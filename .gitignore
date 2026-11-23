@@ -1,0 +1,6 @@
+out/
+*.avi
+.godot/
+.DS_Store
+__pycache__/
+backgrounds/godot/assets/
