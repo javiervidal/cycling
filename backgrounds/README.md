@@ -6,6 +6,7 @@ One clip per track; same config ⇒ same video; different `seed` ⇒ different l
 
 ```bash
 python3 fetch_assets.py   # once: downloads CC0 assets from Poly Haven into godot/assets (not in git)
+/Applications/Godot.app/Contents/MacOS/Godot --path godot -s tools/bake_impostors.gd   # once: distant trees
 python3 render.py --preset norway   --duration 60 --speed 28 --seed 3 --out out/norway.mp4
 python3 render.py --preset colorado --duration 60 --speed 0:22,30:30,60:24 --grade 5 --seed 7 --out out/climb.mp4
 ```
@@ -13,7 +14,8 @@ python3 render.py --preset colorado --duration 60 --speed 0:22,30:30,60:24 --gra
 Per-track parameters: `preset`, `seed`, `duration_s`, `speed_kmh` (fixed or keyframes `[[t, kmh], …]`),
 `grade_pct`, `cadence_rpm`, `start_m`. `overrides` can change any preset value from the JSON
 (e.g. `"sun_az": 180` puts the sun right behind; `"debug_look_sun": true` points the camera at the sun).
-Each `.mp4` is saved with its `.json` next to it.
+Each `.mp4` is saved with its `.json` next to it; `--config out/norway.json` renders from such a file (the only way
+to pass `overrides`).
 
 Presets: `norway` (fjord, firs, grass, snowy ranges) and `colorado` (Monument Valley-style desert floor:
 buttes, spires and mesas whose walls are their own meshes —irregular outline, ledges, grooves— on debris taluses).
@@ -44,7 +46,7 @@ Route: `slalom_a`/`slalom_l` (amplitude/length of the big bends; in Colorado eac
 
 Performance (M2 Pro, 1080p30): a 12 s clip takes ≈ 35–55 s. The Godot window always stays on top: if another
 window covers it, macOS stops drawing it and the video would freeze; `render.py` checks for repeated frames.
-Distant trees are impostors: after changing the tree model, run `Godot --path godot -s tools/bake_impostors.gd`.
+Distant trees are impostors: after changing the tree model, bake them again (`tools/bake_impostors.gd`).
 
 Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, impostors),
 `godot/tools/` (impostor baking), `render.py` (Godot Movie Maker + ffmpeg → H.264 MP4), `fetch_assets.py` (CC0 assets).

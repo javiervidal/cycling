@@ -25,7 +25,7 @@ workout script ──┼─► backgrounds (Godot) ─────────�
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |
 | Music | `music/` | Pending |
-| Avatar | `avatar/` | Pending |
+| Avatar | [`avatar/`](avatar/README.md) | Alicia (Meshy, chibi toon) animated in a three.js viewer; bike and pedalling next |
 | HUD | `hud/` | Pending |
 | Assembly | `assembly/` | Pending |
 | Publishing | `publish/` | Pending |
@@ -43,8 +43,9 @@ YouTube's repetitive-content policy. Languages are published as multiple audio t
 - **Deterministic:** the same config produces the same result. Randomness always goes through `seed`.
 - **MVP → feedback iteration:** each subproject starts as an MVP, a video is generated, feedback is
   collected and the next version builds on it.
-- **Realistic look**, like a modern rally game, not low-poly.
-- **Free assets:** CC0 only (Poly Haven). They are downloaded by scripts and not committed.
+- **Look:** realistic landscapes, like a modern rally game, with a stylized toon instructor on top.
+- **Assets:** CC0 for third-party ones (Poly Haven, Quaternius); the instructor is made in Meshy (paid plan).
+  None are committed: see each subproject's README for how to get them.
 
 ## Requirements
 
@@ -52,9 +53,15 @@ YouTube's repetitive-content policy. Languages are published as multiple audio t
 - Godot 4.7
 - Python 3
 - ffmpeg
+- A modern browser (avatar viewer; it loads three.js from a CDN)
+- Blender (only to convert animation libraries)
 
-The Godot window must be visible while rendering. `render.py` keeps it on top and checks that the
+The Godot window must be visible while rendering backgrounds. `backgrounds/render.py` keeps it on top and checks that the
 video has no frozen frames.
+
+## Working on the repo
+
+Conventions, commands and gotchas for contributors and AI agents are in [AGENTS.md](AGENTS.md).
 
 ## Project management
 

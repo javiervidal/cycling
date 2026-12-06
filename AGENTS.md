@@ -1,0 +1,262 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository. Read [README.md](README.md) first for the product
+overview; this file covers how to work here.
+
+## Project Overview
+
+### Purpose
+Generate AI indoor cycling classes for a YouTube channel: an instructor avatar pedalling and talking, music,
+a HUD, and a realistic landscape background ridden at the pace of the class.
+
+### Tech Stack
+- **Godot 4.7** (GDScript, Movie Maker mode) for the background landscapes.
+- **Python 3** (standard library only) for CLI wrappers: rendering, asset fetching, previews.
+- **Blender** (headless, `blender -b --python`) for asset conversion (animation FBX to GLB).
+- **three.js** (from the jsDelivr CDN, no build step) for the avatar (Alicia) viewer and renderer.
+- **ffmpeg** for encoding (H.264 MP4, ProRes 4444 with alpha) and compositing.
+
+### Architecture at a Glance
+Everything derives from a **workout script** (JSON list of tracks). Each subproject consumes it independently
+and outputs media that is assembled at the end. Each subproject is self-contained in its own top-level directory.
+
+### Key Directories
+| Path | What it is |
+|---|---|
+| `backgrounds/` | Landscape clip generator. `godot/main.gd` is the generator, `render.py` the CLI. |
+| `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
+| `backgrounds/godot/tools/` | Offline tools (impostor baking). |
+| `avatar/` | The instructor, Alicia (bike and pedalling not built yet). |
+| `avatar/web/` | three.js viewer: loads Alicia, retargets the Quaternius clips (`retarget.js`), renders with alpha. |
+| `avatar/blender/` | Headless Blender scripts (animation FBX to GLB). |
+| `avatar/characters/` | Character brief and Meshy prompts (`alicia.md`). |
+
+Planned subprojects (`workout/`, `script/`, `voice/`, `music/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
+Create the directory only when that subproject starts.
+
+## Setup
+
+### Prerequisites
+- macOS (developed on an M2 Pro)
+- Godot 4.7 at `/Applications/Godot.app` (or set `GODOT_BIN`)
+- Python 3, ffmpeg, Blender (only for `avatar/blender/`)
+
+### Installation
+```bash
+python3 backgrounds/fetch_assets.py   # CC0 Poly Haven assets into backgrounds/godot/assets/
+/Applications/Godot.app/Contents/MacOS/Godot --path backgrounds/godot -s tools/bake_impostors.gd   # distant trees
+```
+Avatar assets (Alicia's Meshy exports, Quaternius animations) are downloaded by hand into `avatar/assets/`. See
+[avatar/README.md](avatar/README.md).
+
+### Environment Variables
+| Variable | Default | Use |
+|---|---|---|
+| `GODOT_BIN` | `/Applications/Godot.app/Contents/MacOS/Godot` | Godot executable used by the render scripts |
+
+### Local Services and Dependencies
+- Avatar viewer: static server on port 8765 (`toon-viewer` in `.claude/launch.json`). It needs internet for the CDN.
+
+## Common Commands
+
+### Build
+There is no build step. `backgrounds/render.py` runs the Godot project in a window (it cannot run headless).
+
+### Run / Dev Server
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1 --directory avatar   # then http://localhost:8765/web/
+```
+
+### Render
+```bash
+# Background clip
+python3 backgrounds/render.py --preset norway --duration 60 --speed 28 --seed 3 --out backgrounds/out/norway.mp4
+# Route map for iterating (PNG + JSON)
+python3 backgrounds/render.py --preset colorado --duration 2400 --speed 27 --seed 7 --map --out backgrounds/out/map_colorado
+```
+
+### Offline Tools
+```bash
+/Applications/Godot.app/Contents/MacOS/Godot --path backgrounds/godot -s tools/bake_impostors.gd   # after changing the tree model
+blender -b --python avatar/blender/anim_fbx_to_glb.py -- <in.fbx> <out.glb>   # FBX animation library -> GLB clips
+```
+
+### Test / Lint / Type Check
+None set up yet. See **Testing**.
+
+## Code Conventions
+
+### Language and Style
+- **Everything committed is in English**: code, comments, READMEs, commit messages, config keys.
+- Python: standard library only, `argparse` CLIs with a module docstring showing example invocations,
+  `pathlib` for paths, `ROOT = pathlib.Path(__file__).resolve().parent`.
+- GDScript: Godot 4 typed syntax where practical; the generator lives in a single `main.gd` per project.
+
+### Naming
+- Presets are lowercase landscape names (`norway`, `colorado`).
+- Config keys are snake_case with units in the name (`duration_s`, `speed_kmh`, `grade_pct`, `cadence_rpm`, `start_m`).
+
+### File and Module Organization
+- One self-contained directory per subproject with its own `README.md`.
+- Generated output goes to `<subproject>/out/`; downloaded assets to `<subproject>/assets/` or `godot/assets/`.
+
+### Determinism
+- The same config must produce the same output. All randomness goes through `seed`.
+- Every rendered background `.mp4` is saved with its `.json` config next to it.
+
+### Error Handling
+Scripts exit non-zero on failure. Render wrappers must detect frozen or missing frames and fail loudly rather
+than produce a broken video.
+
+### Comments and Documentation
+- When adding a flag, preset or override, update the subproject README in the same change.
+- Record dropped approaches under "Tried and dropped" in the subproject README, with the reason.
+
+## Testing
+
+### Test Strategy
+No automated tests yet. Verification is visual: render a short clip or a still and look at it.
+
+### Verifying a Change
+- Backgrounds: render a short clip (≈10–15 s), or use `--map` for route/layout changes.
+- Avatar: load the viewer via the `toon-viewer` preview, check the console for errors and look at Alicia.
+
+### What Must Pass Before Committing
+- The touched render path runs end to end without errors.
+- Output is deterministic: rendering twice with the same seed gives the same result.
+
+## Architecture Notes
+
+### Core Domain Concepts
+- **Workout script**: list of tracks (duration, intensity, cadence, grade, work method). Schema pending (CYC-9).
+- **Track**: one segment of a class. One background clip per track; no landscape continuity between tracks is required.
+- **Route**: a continuous path (~18 km for a 40-minute class); each track starts at `start_m` along it.
+- **Variants**: level, landscape, music style, language, avatar. Every published video must be unique.
+
+### Data Flow
+Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / audio) → assembly → publishing.
+
+### External Integrations and APIs
+- Poly Haven (CC0 assets, fetched by script)
+- Quaternius Universal Animation Library (CC0 clips), Meshy (paid image-to-3D and rigging, manual export)
+- Planned: ElevenLabs (voice), Suno (music), YouTube (multi-language audio tracks)
+
+### Known Gotchas
+- **The Godot window must stay visible while rendering.** If another window covers it, macOS stops drawing it
+  and frames freeze. `render.py` uses always-on-top and checks for repeated frames. Do not remove either.
+- Background render speed is ≈60% of real time on an M2 Pro (12 s clip ≈ 35–55 s). Keep test clips short.
+- Distant trees are baked impostors: changing the tree model requires re-running `bake_impostors.gd`.
+- Formation ids in Colorado maps depend on `seed`.
+- Quaternius clips are made for Quaternius' mannequin; Alicia (Meshy/Mixamo-style rig, A-pose, chibi
+  proportions) gets them through `avatar/web/retarget.js`, which needs `Mannequin_F.glb` as the source.
+- Alicia's rig has no finger bones and no face shape keys.
+
+## Workflow
+
+### Branching
+`main` is the default branch. Work on feature branches named after the Linear ticket when there is one.
+
+### Commit Messages
+English, imperative, short subject. Reference the Linear ticket (`CYC-NN`) when there is one.
+
+### Pull Requests
+TODO: define review expectations once there is more than one contributor.
+
+### Project Management
+Linear, workspace **Bolsanova**, team **Cycling (CYC)**. Do not use other teams. One project per subproject,
+milestones "V1 – MVP" and "V2 – Feedback", labels spike / feature / bug / prompt.
+
+### CI/CD
+None yet.
+
+## Boundaries
+
+### Always Do
+- Keep output deterministic and seed-driven.
+- Update the subproject README when behaviour or CLI flags change.
+- Use only CC0 or MIT-licensed assets unless the user approves otherwise, and record attribution requirements.
+
+### Ask First
+- Adding a dependency (pip package, npm package, new external service or paid tool).
+- Changing the look of an approved preset (Norway is approved).
+- Changing the art direction of the avatar. It has been decided and reversed several times, so confirm the current target.
+- Long renders (more than a few minutes).
+
+### Never Do
+- Commit downloaded assets, renders or large binaries (`assets/`, `out/`, `.godot/`).
+- Use assets whose license forbids use in the EU/UK (e.g. Hunyuan3D) or requires terms that were not approved.
+- Switch engines (e.g. to Unreal) without an explicit decision.
+
+### Files and Directories Not to Touch
+- `backgrounds/godot/assets/`, `avatar/assets/`: managed by fetch scripts or manual download.
+- `*.uid`, `*.import`: generated by Godot.
+
+### Generated Code
+None.
+
+## Security
+
+### Secrets Handling
+No secrets in the repo. Future API keys (ElevenLabs, Suno, YouTube) go in environment variables or a git-ignored
+file, never in configs or code.
+
+### Authentication and Authorization
+N/A for now.
+
+### Sensitive Data
+None.
+
+## Performance
+
+### Hot Paths
+- `backgrounds/godot/main.gd`: terrain, vegetation and formation generation; impostors for distant trees.
+- Avatar rendering: alpha frames from the viewer, then ffmpeg compositing.
+
+### Known Constraints
+Target output is 1920x1080 at 30 fps. Renders happen on a single Mac, so keep 40-minute classes feasible overnight.
+
+## Dependencies
+
+### Adding New Dependencies
+Prefer the standard library and existing tools (Godot, Blender, ffmpeg). Ask before adding anything else.
+
+### Pinned or Forbidden Packages
+- Godot 4.7 (`backgrounds/godot/project.godot` declares the `4.7` feature).
+- three.js 0.170.0 from the jsDelivr CDN (import map in `avatar/web/index.html`).
+
+## Deployment
+
+### Environments
+Local only.
+
+### Release Process
+TODO: publishing pipeline (`publish/`) not built yet. Videos are published to YouTube with one audio track per language.
+
+### Rollback
+N/A.
+
+## Troubleshooting
+
+### Common Errors
+- Frozen frames in the output: the Godot window was covered or minimized. Re-render with the window visible.
+- Godot not found: set `GODOT_BIN`.
+- Missing textures or models: run `fetch_assets.py` or download the avatar assets.
+
+### Debugging Tips
+- Use background `overrides` for quick checks (e.g. `"debug_look_sun": true`, `"sun_az": 180`).
+- Use `--map` to inspect a whole route before rendering clips.
+
+## References
+
+### Internal Docs
+- [README.md](README.md), [backgrounds/README.md](backgrounds/README.md), [avatar/README.md](avatar/README.md),
+  [avatar/web/README.md](avatar/web/README.md)
+- Character brief: `avatar/characters/alicia.md`
+
+### External Docs
+- Godot Movie Maker: https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html
+- Poly Haven license: https://polyhaven.com/license
+- Quaternius Universal Animation Library: https://opengameart.org/content/universal-animation-library
+
+### Owners and Contacts
+TODO

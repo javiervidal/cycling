@@ -4,3 +4,5 @@ out/
 .DS_Store
 __pycache__/
 backgrounds/godot/assets/
+avatar/assets/
+avatar/out/

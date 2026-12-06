@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alicia viewer</title>
+<style>
+  :root { --panel: rgba(20, 20, 24, 0.86); --text: #eee; --muted: #9a9aa2; --accent: #2bb3a3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.35 -apple-system, system-ui, sans-serif; color: var(--text); }
+  body { background: #d9d9de; }
+  body.bg-checker { background: repeating-conic-gradient(#cfcfd4 0 25%, #f2f2f4 0 50%) 0 0 / 24px 24px; }
+  body.bg-white { background: #ffffff; }
+  body.bg-grey { background: #8b8b92; }
+  body.bg-green { background: #00b140; }
+  canvas { display: block; }
+  #panel { position: fixed; top: 12px; right: 12px; width: 270px; max-height: calc(100% - 24px); overflow: auto;
+           background: var(--panel); border-radius: 10px; padding: 10px 12px; backdrop-filter: blur(6px); }
+  #panel.hidden { display: none; }
+  #panel h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 12px 0 6px; }
+  #panel h2:first-child { margin-top: 0; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+  .row label { flex: 0 0 92px; color: #ccc; }
+  .row input[type=range] { flex: 1; min-width: 0; }
+  .row output { flex: 0 0 38px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  select, button { font: inherit; color: var(--text); background: #33333a; border: 1px solid #4a4a52; border-radius: 6px; padding: 4px 6px; }
+  select { flex: 1; min-width: 0; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  #status { color: var(--muted); font-size: 12px; margin-top: 6px; white-space: pre-line; }
+  #keys { position: fixed; left: 12px; bottom: 12px; background: var(--panel); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #ddd; }
+  #keys b { color: #fff; }
+  #drop { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; font-size: 22px;
+          background: rgba(43, 179, 163, .25); border: 3px dashed var(--accent); color: #fff; pointer-events: none; }
+  body.dragging #drop { display: flex; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body class="bg-checker">
+<div id="panel">
+  <h2>Model</h2>
+  <div class="row"><select id="preset"></select></div>
+  <div class="btns">
+    <button id="btnModel">Load model…</button>
+    <button id="btnClips">Add clips…</button>
+    <button id="btnFlip">Flip 180°</button>
+  </div>
+  <input type="file" id="fileModel" accept=".glb,.gltf">
+  <input type="file" id="fileClips" accept=".glb,.gltf" multiple>
+  <div class="row"><label>Height (m)</label><input type="range" id="height" min="1.4" max="2.0" step="0.01" value="1.70"><output></output></div>
+
+  <h2>Animation</h2>
+  <div id="roleRows"></div>
+  <div class="row"><label>Arms down (°)</label><input type="range" id="armsDown" min="0" max="80" step="1" value="0"><output></output></div>
+  <div class="row"><label>Arms forward (°)</label><input type="range" id="armsFwd" min="0" max="40" step="1" value="0"><output></output></div>
+  <div class="row"><label>Head up (°)</label><input type="range" id="headUp" min="-20" max="30" step="1" value="0"><output></output></div>
+  <div class="row"><label>Lean</label><input type="range" id="lean" min="0" max="2" step="0.05" value="0.6"><output></output></div>
+  <div class="row"><label>In-place clips</label><input type="checkbox" id="inPlace" checked></div>
+
+  <h2>Shading</h2>
+  <div class="row"><label>Shader</label><select id="shader"><option value="original">Original</option><option value="toon">Toon</option></select></div>
+  <div class="row"><label>Skin lighten</label><input type="range" id="skin" min="-1" max="1" step="0.05" value="0.5"><output></output></div>
+  <div class="row"><label>Toon bands</label><input type="range" id="bands" min="2" max="5" step="1" value="3"><output></output></div>
+  <div class="row"><label>Shadow tone</label><input type="range" id="shadowTone" min="0.2" max="0.9" step="0.01" value="0.55"><output></output></div>
+  <div class="row"><label>Flatten texture</label><input type="range" id="flatten" min="0" max="6" step="0.1" value="0"><output></output></div>
+  <div class="row"><label>Posterize</label><input type="range" id="poster" min="0" max="12" step="1" value="0"><output></output></div>
+  <div class="row"><label>Cast shadows</label><input type="checkbox" id="shadows" checked></div>
+
+  <h2>Ink outline</h2>
+  <div class="row"><label>Thickness</label><input type="range" id="thick" min="0" max="8" step="0.1" value="2.5"><output></output></div>
+  <div class="row"><label>Wobble</label><input type="range" id="wobble" min="0" max="1.5" step="0.01" value="0.6"><output></output></div>
+  <div class="row"><label>Wobble fps</label><input type="range" id="wobbleFps" min="0" max="24" step="1" value="8"><output></output></div>
+  <div class="row"><label>Fade distance</label><input type="range" id="fade" min="3" max="40" step="0.5" value="14"><output></output></div>
+  <div class="row"><label>Ink colour</label><input type="color" id="ink" value="#1c1512"></div>
+
+  <h2>View</h2>
+  <div class="row"><label>Background</label><select id="bg">
+    <option value="checker">Transparent</option><option value="white">White</option>
+    <option value="grey">Grey</option><option value="green">Chroma green</option></select></div>
+  <div class="row"><label>Floor grid</label><input type="checkbox" id="grid" checked></div>
+  <div class="btns"><button id="btnPng">Save PNG (alpha)</button><button id="btnReset">Reset position</button></div>
+  <div id="status"></div>
+</div>
+<div id="keys"><b>WASD/arrows</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>C</b> crouch · <b>E</b> emote · <b>mouse</b> orbit/zoom · <b>H</b> panel</div>
+<div id="drop">Drop GLB: first file = model, others = animation clips</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
