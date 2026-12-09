@@ -19,14 +19,15 @@ to pass `overrides`).
 Presets: `norway` (fjord with a modern rally-game look: tight bends, a fence and a power line by the path,
 knolls and forest clumps in the middle distance, forested slopes and snowy ranges far away) and `colorado`
 (Monument Valley-style desert floor: buttes, spires and mesas whose walls are their own meshes —irregular outline,
-ledges, grooves— on debris taluses).
+ledges, grooves— on debris taluses; same rally look: tight bends, sandstone knolls in the middle distance, haze,
+grade and camera lean, but no fence or power line).
 
-Keys behind Norway's look, all off by default and usable from `overrides` in any preset:
+Keys behind this look, all off by default and usable from `overrides` in any preset:
 
 | Key | Effect |
 |---|---|
 | `bends_a`, `bends_l` | tight, frequent bends (amplitude and wavelength in m) on top of `meander`/`curvy`/`slalom_a` |
-| `knolls_h`, `knolls_l` | grassy hillocks 15–80 m from the path, mountain side only: a middle plane that hides the path behind bends |
+| `knolls_h`, `knolls_l` | hillocks 15–80 m from the path (mountain side only; both sides in the desert): a middle plane that hides the path behind bends |
 | `forest_clump`, `tree_near`, `tree_min_off`, `tree_clearance` | trees in clumps with clearings; share of trees near the path; minimum distance; no crowns over the path and full size only beyond ~90 m |
 | `foliage_scissor` | tree and bush foliage as an alpha cutout (alpha-to-coverage) instead of alpha blend: no streaks in dense stands |
 | `seat_props` | rocks and bushes sink to the lowest ground under them, so they never float on slopes or lake banks |
@@ -71,3 +72,5 @@ Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, imp
 
 - Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.
 - Fence on a random side of the path: it only makes sense on the water side where the bank drops.
+- Bushes in `colorado` (`shrub_04`, `wild_rooibos_bush`): they read as grey-green mossy rocks on red sand. No suitable CC0 desert scrub yet.
+- Power line in `colorado`: it does not fit Monument Valley.

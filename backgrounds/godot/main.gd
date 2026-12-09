@@ -45,10 +45,12 @@ const PRESETS := {
 	"colorado": {
 		"hdri": "res://assets/hdri/sky_colorado.hdr", "sky_energy": 1.0, "sun_az": 150.0, "ridge": 0.08,
 		"layout": "desert", "curvy": 1.0, "slalom_a": 240.0, "slalom_l": 1500.0, "hills": 22.0, "buttes": 1, "butte_spacing": 520.0, "tower_h_scale": 1.0, "badlands": 9.0,
+		"bends_a": 22.0, "bends_l": 300.0, "knolls_h": 16.0, "knolls_l": 220.0,
 		"plateau_d": 3800.0, "plateau_h": 300.0,
-		"exposure": 1.0, "fog": Color(0.85, 0.75, 0.68), "fog_density": 0.00005, "sun_energy": 2.6,
+		"exposure": 1.02, "fog": Color(0.86, 0.74, 0.66), "fog_density": 0.00014, "fog_aerial": 1.0, "sun_energy": 2.7,
+		"vignette": 0.3, "glow": 0.35,
 		"ground": "red_ground", "rock": "red_rock", "path": "red_path", "ground_tint": Color(1.2, 0.9, 0.7),
-		"rock_tint": Color(1.38, 0.7, 0.45), "rock_props_terrain_mat": true, "saturation": 1.08, "contrast": 1.06, "path_tint": Color(1, 1, 1), "strata": 0.5, "rock_desat": 0.0,
+		"rock_tint": Color(1.38, 0.7, 0.45), "rock_props_terrain_mat": true, "saturation": 1.14, "contrast": 1.08, "path_tint": Color(1, 1, 1), "strata": 0.5, "rock_desat": 0.0,
 		"ground_tex_scale": 0.12, "rock_tex_scale": 0.03,
 		"mountain_h": 22.0, "far_mountain_h": 0.0, "terrace": 0.0,
 		"water": false, "water_level": -9999.0, "water_color": Color(0.1, 0.3, 0.3),
@@ -56,12 +58,12 @@ const PRESETS := {
 		"shoulder": 3.0, "rise": 300.0, "rim": 5.0, "bank": 55.0, "lake_w": 380.0, "far_rise": 140.0,
 		"trees": 0, "tree_models": [], "tree_scale": [1.0, 1.0], "treeline": 99999.0,
 		"tree_right_bias": 0.9, "tree_max_step": 2.0,
-		"rocks": 90, "rock_models": ["boulder_01", "namaqualand_boulder_02"], "rock_scale": [0.25, 3.5],
+		"rocks": 180, "rock_models": ["boulder_01", "namaqualand_boulder_02"], "rock_scale": [0.25, 4.0], "seat_props": true,
 		"bushes": 0, "bush_models": [], "bush_scale": [2.0, 4.0],
 		"grass_density": 0.5, "grass_base": Color(0.28, 0.22, 0.12), "grass_tip": Color(0.52, 0.45, 0.3),
 		"grass_h": [0.07, 0.22], "grass_blades": 9, "grass_spread": 0.2, "grass_bend": 1.6, "grass_far": 0.6, "grass_max_h": 99999.0,
 		"snowline": 99999.0, "road_y0": 0.0, "meander": 0.8,
-		"cam_h": 1.5, "lane": 0.0, "look_ahead": 22.0, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
+		"cam_h": 1.5, "lane": 0.0, "look_ahead": 15.0, "lean": 0.4, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
 	},
 }
 
@@ -584,7 +586,7 @@ func height(x: float, z: float, rx: float, ry: float) -> float:
 			var q := absf(d) + 1100.0 * noise_b.get_noise_2d(x * 0.3, z * 0.3) + 250.0 * noise_d.get_noise_2d(x, z)
 			var e := 0.5 * smoothstep(pd, pd + 600.0, q) + 0.5 * smoothstep(pd + 560.0, pd + 620.0, q)
 			h = maxf(h, base + e * float(P.plateau_h) * (1.0 + 0.05 * noise_c.get_noise_2d(x, z)))
-		return h + _form_h(x, z)
+		return h + _form_h(x, z) + _knolls(x, z, absf(d))
 	if d >= 0.0:
 		var k := smoothstep(sh, sh + float(P.rise), d)
 		h = base + k * _mountains(x, z, P.mountain_h) + smoothstep(sh, sh + 8.0, d) * micro
@@ -609,7 +611,8 @@ func height(x: float, z: float, rx: float, ry: float) -> float:
 
 
 ## Knolls: rounded hillocks a few dozen meters from the path, on the mountain side only (the
-## fjord stays open). They make a middle plane and hide the path behind bends.
+## fjord stays open; the desert gets them on both sides). They make a middle plane and hide the
+## path behind bends.
 func _knolls(x: float, z: float, ad: float) -> float:
 	var kh: float = P.get("knolls_h", 0.0)
 	if kh <= 0.0 or ad <= 0.0:
