@@ -9,6 +9,7 @@ Examples:
 """
 import argparse
 import json
+import math
 import os
 import pathlib
 import re
@@ -17,6 +18,28 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 GODOT = os.environ.get("GODOT_BIN", "/Applications/Godot.app/Contents/MacOS/Godot")
+# ffmpeg blurdetect: sharp frames of our landscapes score 3-5; glitched frames (Godot drawing a
+# tiny, upscaled window) score 17+ or have no edges at all (nan)
+BLUR_MAX = 8.0
+
+
+def check_video(out: pathlib.Path, frames: int) -> str:
+    """Return an error message if the video froze or has blurred (glitched) frames, else ''."""
+    log = subprocess.run(["ffmpeg", "-i", str(out), "-vf", "mpdecimate", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    uniq = int(re.findall(r"frame=\s*(\d+)", log)[-1])
+    if uniq < frames * 0.9:
+        return f"only {uniq}/{frames} distinct frames: the video froze"
+    log = subprocess.run(["ffmpeg", "-i", str(out), "-vf",
+                          "blurdetect=block_width=32:block_height=32,metadata=print:file=-",
+                          "-f", "null", "-"], capture_output=True, text=True).stdout
+    blur = [float(v) for v in re.findall(r"lavfi\.blur=(\S+)", log)]
+    bad = [i for i, v in enumerate(blur) if math.isnan(v) or v > BLUR_MAX]
+    if len(blur) < frames * 0.9:
+        return f"blur check read only {len(blur)}/{frames} frames"
+    if bad:
+        return f"{len(bad)}/{frames} blurred frames (first: {bad[0]}): the Godot window was not drawn properly"
+    return ""
 
 
 def parse_speed(s: str):
@@ -38,6 +61,8 @@ def main() -> int:
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--retries", type=int, default=2,
+                    help="re-render this many times if the video froze or has blurred frames")
     ap.add_argument("--map", action="store_true",
                     help="instead of a video: <out>_satellite.png, _aerial_kmNN(_ids).png per 3 km segment, _view.png and _formations.json")
     a = ap.parse_args()
@@ -74,22 +99,20 @@ def main() -> int:
            "--fixed-fps", str(cfg["fps"]), "--resolution", a.size,
            "--quit-after", str(int(frames * 1.2) + 120), "--",
            f"--config={cfg_path}"]
-    print(" ".join(cmd), flush=True)
-    subprocess.run(cmd, check=True)
-
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(avi), "-frames:v", str(frames),
-                    "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
-                    "-an", str(out)], check=True)
-    avi.unlink()
-    # check: the video must not freeze (repeated frames)
-    log = subprocess.run(["ffmpeg", "-i", str(out), "-vf", "mpdecimate", "-f", "null", "-"],
-                         capture_output=True, text=True).stderr
-    uniq = int(re.findall(r"frame=\s*(\d+)", log)[-1])
-    if uniq < frames * 0.9:
-        print(f"ERROR: only {uniq}/{frames} distinct frames: the video froze", file=sys.stderr)
-        return 1
-    print(f"OK -> {out} ({uniq}/{frames} distinct frames)")
-    return 0
+    for attempt in range(a.retries + 1):
+        print(" ".join(cmd), flush=True)
+        subprocess.run(cmd, check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(avi), "-frames:v", str(frames),
+                        "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-an", str(out)], check=True)
+        avi.unlink()
+        err = check_video(out, frames)
+        if not err:
+            print(f"OK -> {out} ({frames} frames, not frozen, sharp)")
+            return 0
+        left = a.retries - attempt
+        print(f"ERROR: {err}" + (f"; retrying ({left} left)" if left else ""), file=sys.stderr, flush=True)
+    return 1
 
 
 if __name__ == "__main__":

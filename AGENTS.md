@@ -104,7 +104,7 @@ None set up yet. See **Testing**.
 - Every rendered background `.mp4` is saved with its `.json` config next to it.
 
 ### Error Handling
-Scripts exit non-zero on failure. Render wrappers must detect frozen or missing frames and fail loudly rather
+Scripts exit non-zero on failure. Render wrappers must detect frozen, blurred or missing frames and fail loudly rather
 than produce a broken video.
 
 ### Comments and Documentation
@@ -143,6 +143,8 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 ### Known Gotchas
 - **The Godot window must stay visible while rendering.** If another window covers it, macOS stops drawing it
   and frames freeze. `render.py` uses always-on-top and checks for repeated frames. Do not remove either.
+- Godot sometimes draws a tiny, upscaled window: frames come out blurred but not frozen. `render.py` checks
+  blur per frame and re-renders (`--retries`).
 - Background render speed is ≈60% of real time on an M2 Pro (12 s clip ≈ 35–55 s). Keep test clips short.
 - Distant trees are baked impostors: changing the tree model requires re-running `bake_impostors.gd`.
 - Formation ids in Colorado maps depend on `seed`.

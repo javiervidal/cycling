@@ -63,6 +63,9 @@ Route: `slalom_a`/`slalom_l` (amplitude/length of the big bends; in Colorado eac
 
 Performance (M2 Pro, 1080p30): a 12 s clip takes ≈ 35–55 s. The Godot window always stays on top: if another
 window covers it, macOS stops drawing it and the video would freeze; `render.py` checks for repeated frames.
+It also checks every frame for blur (ffmpeg `blurdetect`): now and then Godot draws a tiny window that gets
+upscaled, giving blurred frames that are not frozen. Either failure re-renders automatically (`--retries`, default 2)
+and the script exits non-zero if it keeps failing.
 Distant trees are impostors: after changing the tree model, bake them again (`tools/bake_impostors.gd`).
 
 Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, impostors),
@@ -70,7 +73,7 @@ Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, imp
 
 ## Tried and dropped
 
-- Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.
-- Fence on a random side of the path: it only makes sense on the water side where the bank drops.
 - Bushes in `colorado` (`shrub_04`, `wild_rooibos_bush`): they read as grey-green mossy rocks on red sand. No suitable CC0 desert scrub yet.
 - Power line in `colorado`: it does not fit Monument Valley.
+- Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.
+- Fence on a random side of the path: it only makes sense on the water side where the bank drops.
