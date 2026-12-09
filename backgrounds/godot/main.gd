@@ -15,42 +15,32 @@ const MOD := "res://assets/models/"
 const IMPOSTOR_DIST := 130.0   # 3D trees up to here; impostors beyond
 
 const PRESETS := {
+	# Fjord with a modern rally-game look: tight bends, layered depth (fence and power line near the
+	# path, knolls and forest clumps in the middle, forested slopes and snowy ranges far away).
 	"norway": {
 		"hdri": "res://assets/hdri/sky_norway.hdr", "sky_energy": 1.0, "sun_az": 215.0, "ridge": 0.1,
 		"layout": "fjord", "curvy": 1.0, "buttes": 0, "plateau_d": 0.0,
-		"slalom_a": 110.0, "slalom_l": 1000.0, "coast_var": 45.0, "hills": 18.0,
-		"exposure": 1.0, "fog": Color(0.7, 0.78, 0.86), "fog_density": 0.0002, "sun_energy": 2.2,
-		"ground": "grass", "rock": "rock", "path": "path", "ground_tint": Color(0.5, 0.72, 0.36),
+		"meander": 0.6, "slalom_a": 60.0, "slalom_l": 1000.0, "bends_a": 20.0, "bends_l": 260.0,
+		"coast_var": 45.0, "hills": 18.0, "knolls_h": 45.0, "knolls_l": 300.0,
+		"exposure": 1.05, "fog": Color(0.6, 0.72, 0.9), "fog_density": 0.00032, "fog_aerial": 1.0, "sun_energy": 2.7,
+		"saturation": 1.16, "contrast": 1.08, "vignette": 0.32, "glow": 0.35,
+		"ground": "grass", "rock": "rock", "path": "path", "ground_tint": Color(0.46, 0.7, 0.3),
 		"rock_tint": Color(0.36, 0.38, 0.42), "path_tint": Color(0.72, 0.66, 0.58), "strata": 0.0, "rock_desat": 0.75,
 		"ground_tex_scale": 0.12, "rock_tex_scale": 0.035,
-		"mountain_h": 620.0, "far_mountain_h": 680.0, "terrace": 0.0,
+		"mountain_h": 620.0, "far_mountain_h": 680.0, "terrace": 0.0, "green_line": 200.0,
 		"water": true, "water_level": 0.0, "water_color": Color(0.03, 0.09, 0.11),
 		"floor_drop": 30.0, "canyon_depth": 0.0,
 		"shoulder": 3.0, "rise": 450.0, "rim": 6.0, "bank": 45.0, "lake_w": 450.0, "far_rise": 800.0,
-		"trees": 160, "tree_models": ["fir_sapling_medium"], "tree_scale": [1.1, 1.9], "treeline": 260.0,
-		"tree_right_bias": 0.8, "tree_max_step": 2.2,
-		"rocks": 70, "rock_models": ["rock_moss_set_01"], "rock_scale": [0.3, 4.0],
-		"bushes": 0, "bush_models": [], "bush_scale": [1.0, 1.0],
-		"grass_density": 5.0, "grass_base": Color(0.04, 0.08, 0.02), "grass_tip": Color(0.18, 0.3, 0.06),
-		"grass_h": [0.15, 0.42], "grass_max_h": 260.0, "grass_far": 0.35,
-		"snowline": 330.0, "road_y0": 8.0, "meander": 1.0,
-		"cam_h": 1.5, "lane": 0.0, "look_ahead": 22.0, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
-	},
-	# Norway with a modern rally-game look: tighter bends, layered depth (near props, knolls and
-	# forest clumps in the middle, ranges far away) and a punchier grade. Only the keys that differ.
-	"norway_rally": {
-		"base": "norway",
-		"meander": 0.6, "slalom_a": 60.0, "bends_a": 20.0, "bends_l": 260.0,
-		"knolls_h": 45.0, "knolls_l": 300.0,
-		"exposure": 1.05, "sun_energy": 2.7, "fog": Color(0.6, 0.72, 0.9), "fog_density": 0.00032,
-		"fog_aerial": 1.0, "saturation": 1.16, "contrast": 1.08, "vignette": 0.32, "glow": 0.35,
-		"ground_tint": Color(0.46, 0.7, 0.3),
-		"trees": 620, "tree_scale": [1.2, 3.2], "tree_max_step": 3.6, "treeline": 330.0, "forest_clump": -0.05, "tree_near": 0.55, "tree_min_off": 7.0, "tree_clearance": true, "seat_props": true, "foliage_scissor": true, "impostor_dist": 45.0,
-		"rocks": 90, "rock_models": ["rock_moss_set_01", "rock_moss_set_02"],
+		"trees": 620, "tree_models": ["fir_sapling_medium"], "tree_scale": [1.2, 3.2], "treeline": 330.0,
+		"tree_right_bias": 0.8, "tree_max_step": 3.6, "forest_clump": -0.05, "tree_near": 0.55,
+		"tree_min_off": 7.0, "tree_clearance": true, "seat_props": true, "foliage_scissor": true, "impostor_dist": 45.0,
+		"rocks": 90, "rock_models": ["rock_moss_set_01", "rock_moss_set_02"], "rock_scale": [0.3, 4.0],
 		"bushes": 140, "bush_models": ["shrub_02", "shrub_03", "fern_02", "tree_stump_01"], "bush_scale": [0.7, 1.7],
-		"grass_density": 7.0, "grass_far": 0.5, "grass_tip": Color(0.22, 0.36, 0.07),
+		"grass_density": 7.0, "grass_base": Color(0.04, 0.08, 0.02), "grass_tip": Color(0.22, 0.36, 0.07),
+		"grass_h": [0.15, 0.42], "grass_max_h": 260.0, "grass_far": 0.5,
+		"snowline": 330.0, "road_y0": 8.0,
 		"fence_drop": 4.5, "power_line": 0.5,
-		"green_line": 200.0, "look_ahead": 15.0, "lean": 0.4,
+		"cam_h": 1.5, "lane": 0.0, "look_ahead": 15.0, "lean": 0.4, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
 	},
 	"colorado": {
 		"hdri": "res://assets/hdri/sky_colorado.hdr", "sky_energy": 1.0, "sun_az": 150.0, "ridge": 0.08,
@@ -180,10 +170,6 @@ func _load_config() -> void:
 			map_out = a.substr(10)
 	var preset: String = cfg.get("preset", "norway")
 	P = PRESETS[preset].duplicate(true)
-	if P.has("base"):   # variant preset: only the keys that differ from its base
-		var own := P
-		P = PRESETS[String(own.base)].duplicate(true)
-		P.merge(own, true)
 	var ov: Dictionary = cfg.get("overrides", {})
 	P.merge(ov, true)
 	seed_val = int(cfg.get("seed", 1))

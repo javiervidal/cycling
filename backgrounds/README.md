@@ -17,11 +17,12 @@ Per-track parameters: `preset`, `seed`, `duration_s`, `speed_kmh` (fixed or keyf
 Each `.mp4` is saved with its `.json` next to it; `--config out/norway.json` renders from such a file (the only way
 to pass `overrides`).
 
-Presets: `norway` (fjord, firs, grass, snowy ranges) and `colorado` (Monument Valley-style desert floor:
-buttes, spires and mesas whose walls are their own meshes —irregular outline, ledges, grooves— on debris taluses).
+Presets: `norway` (fjord with a modern rally-game look: tight bends, a fence and a power line by the path,
+knolls and forest clumps in the middle distance, forested slopes and snowy ranges far away) and `colorado`
+(Monument Valley-style desert floor: buttes, spires and mesas whose walls are their own meshes —irregular outline,
+ledges, grooves— on debris taluses).
 
-`norway_rally` is a variant of `norway` with a modern rally-game look. A variant preset sets `"base"` and only
-the keys that differ. What it adds, all usable from `overrides` in any preset:
+Keys behind Norway's look, all off by default and usable from `overrides` in any preset:
 
 | Key | Effect |
 |---|---|
@@ -35,10 +36,6 @@ the keys that differ. What it adds, all usable from `overrides` in any preset:
 | `saturation`, `contrast`, `vignette`, `glow`, `fog_aerial` | grade: punchier colors, darker corners, bloom, bluer distance |
 | `green_line` | height (m) below which mountain slopes read as forest from a distance; rock only on cliffs |
 | `lean` | the camera rolls into bends, as a share of a real bike's lean (capped at ±5°) |
-
-```bash
-python3 render.py --preset norway_rally --duration 15 --speed 27 --seed 3 --start 60 --out out/norway_rally.mp4
-```
 
 ## Route map for iterating
 
@@ -73,4 +70,5 @@ Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, imp
 
 ## Tried and dropped
 
-- Procedural cabins in `norway_rally` (box, slate roof, gable): without windows or variety they looked fake.
+- Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.
+- Fence on a random side of the path: it only makes sense on the water side where the bank drops.
