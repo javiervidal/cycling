@@ -156,7 +156,7 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 ## Workflow
 
 ### Branching
-`main` is the default branch. Work on feature branches named after the Linear ticket when there is one.
+Work directly on `main`: no feature branches (the owner's choice). Reference the Linear ticket in the commit message instead.
 
 ### Commit Messages
 English, imperative, short subject. Reference the Linear ticket (`CYC-NN`) when there is one.
