@@ -36,6 +36,10 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	for m in MODELS:
 		var scene: PackedScene = load("res://assets/models/%s/%s.gltf" % [m, m])
+		if scene == null:   # not downloaded or not imported yet: fail instead of hanging
+			push_error("Cannot load %s: run fetch_assets.py first" % m)
+			quit(1)
+			return
 		var inst := scene.instantiate()
 		var vars: Array = []
 		_collect(inst, Transform3D(), vars)

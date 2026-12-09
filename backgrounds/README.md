@@ -5,8 +5,7 @@ photographic PBR textures, an HDRI sky, 3D trees and rocks, and grass in the win
 One clip per track; same config ⇒ same video; different `seed` ⇒ different landscape.
 
 ```bash
-python3 fetch_assets.py   # once: downloads CC0 assets from Poly Haven into godot/assets (not in git)
-/Applications/Godot.app/Contents/MacOS/Godot --path godot -s tools/bake_impostors.gd   # once: distant trees
+python3 fetch_assets.py   # once: CC0 Poly Haven assets into godot/assets (not in git), Godot import, tree impostors
 python3 render.py --preset norway   --duration 60 --speed 28 --seed 3 --out out/norway.mp4
 python3 render.py --preset colorado --duration 60 --speed 0:22,30:30,60:24 --grade 5 --seed 7 --out out/climb.mp4
 ```

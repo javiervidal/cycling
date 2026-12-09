@@ -43,8 +43,7 @@ Create the directory only when that subproject starts.
 
 ### Installation
 ```bash
-python3 backgrounds/fetch_assets.py   # CC0 Poly Haven assets into backgrounds/godot/assets/
-/Applications/Godot.app/Contents/MacOS/Godot --path backgrounds/godot -s tools/bake_impostors.gd   # distant trees
+python3 backgrounds/fetch_assets.py   # CC0 Poly Haven assets, Godot import and distant-tree impostors
 ```
 Avatar assets (Alicia's Meshy exports, Quaternius animations) are downloaded by hand into `avatar/assets/`. See
 [avatar/README.md](avatar/README.md).
