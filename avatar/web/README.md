@@ -12,8 +12,49 @@ Then open http://localhost:8765/web/ (three.js is loaded from the jsDelivr CDN, 
 
 ## Controls
 
-WASD / arrows move (relative to the camera), Shift runs, Space jumps, C crouches, E plays the emote, the mouse orbits and zooms,
+B gets on or off the bike (she starts on it) and Space stands up or sits down on it. Off the bike: WASD / arrows move (relative to the camera), Shift runs, Space jumps, C crouches, E plays the emote, the mouse orbits and zooms,
 H hides the panel. "Save PNG" saves the current frame with alpha.
+
+## Riding (`ride.js`)
+
+Loads `assets/meshy/spin_bike.glb`, builds the cranks and pedals in code and poses the whole body from the crank angle,
+without clips. Each frame starts from the rest pose, so the pose depends only on the crank angle, the time, how far up
+she is (`viewer.ride.up`, 0 = seated, 1 = standing) and the settings.
+
+- Panel: standing, cadence, torso lean seated and standing, hip height over the saddle, crank length, body sway and looking around. The other settings are in
+  `RIDE_DEFAULTS` (`viewer.ride.params` from the console).
+- Legs: two-bone IK to the pedals. The centre and the direction of each shoe's sole are measured on the mesh, the
+  shoes are centred on the pedals, and
+  the pedals are placed as close to the cranks as the shoes allow. The toes point down 6-24° seated
+  and 8-28° standing.
+- Torso: the pelvis takes 45% of the lean and the spine the rest; it rocks slightly towards the pushing leg. The head
+  stays level.
+- Standing: `params.standing` moves her up or down in `params.rise` seconds (1.2). The hips go 16 cm forward and 4 cm up, from the
+  saddle to over the cranks, the torso comes up from 50° to 16° of lean and the body swings over the pushing leg. Higher
+  (`standUp`), the feet do not reach the pedals; further forward (`standForward`), the knees
+  hit the handlebar. The cadence does not change by itself.
+- Grip: seated, overhand on the horizontal bar; standing, on the horns. The left hand changes first and then the right
+  one (`HAND_CHANGE`), so one hand always holds on.
+- Looking around: every few seconds the eyes jump to one side, the head follows slowly (up to `headTurn`, 5° to each
+  side) and the eyes come halfway back. It depends only on the time; `look` scales it (0 = still).
+- Eyes (`eyes.js`): they are painted into her texture, so when she loads they are copied and split into the white and
+  the iris, and the shaders draw the iris shifted (up to `eyeShift`, 5 mm) behind fixed eyelids. The position of the
+  irises is measured by hand per model (`IRISES`): another model, or a new export of Alicia, needs its own. Without
+  it, the eyes stay still and do not blink. They only look around on the bike.
+- Blinking (`blinkAt` in `eyes.js`): every 2-5 seconds, sometimes twice in a row, on and off the bike. The shaders draw
+  an upper eyelid in her skin colour coming down, and fade out the painted upper lashes meanwhile.
+- Hands: Alicia's rig has no fingers, so `addGripBones` adds three bones per hand when a model loads (knuckles, middle
+  joints, thumb) and shares the hand's skin weights among them. They only move on the bike.
+- `viewer.ride.report` has the knee and elbow bend of the last frame, and `miss`: how far a hand or foot was from its
+  target (0 = reached).
+
+Checked over a full turn with the default settings, where every target is reached (also halfway between positions):
+
+| | Seated | Standing |
+|---|---|---|
+| Knee bend | 45-117° | 19-113° |
+| Elbow bend | 53-60° | 55-64° |
+| Legs to handlebar | 9.8 cm | 2.0 cm |
 
 ## Presets
 
@@ -73,6 +114,6 @@ looks stiff and is only a fallback.
 
 `viewer.capture.on = true` (browser console) stops the real-time loop; `viewer.step(dt)` then advances and renders
 one frame with a fixed time step, so a clip can be recorded frame by frame at any speed (set `viewer.keys` /
-press E between steps to drive her). The canvas is read with `renderer.domElement.toBlob` (it keeps its alpha) and
+press E between steps to drive her, or `viewer.ride.angle` and `viewer.ride.params` on the bike). The canvas is read with `renderer.domElement.toBlob` (it keeps its alpha) and
 the PNG frames are encoded with ffmpeg: over a background for social media, or ProRes 4444 to keep the alpha.
 Example output: `../out/alicia/alicia_x.mp4` (1080x1350, walk and dance).

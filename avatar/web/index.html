@@ -50,6 +50,17 @@
   <input type="file" id="fileClips" accept=".glb,.gltf" multiple>
   <div class="row"><label>Height (m)</label><input type="range" id="height" min="1.4" max="2.0" step="0.01" value="1.70"><output></output></div>
 
+  <h2>Bike</h2>
+  <div class="row"><label>Riding (B)</label><input type="checkbox" id="riding"></div>
+  <div class="row"><label>Standing (Space)</label><input type="checkbox" id="standing"></div>
+  <div class="row"><label>Cadence (rpm)</label><input type="range" id="cadence" min="0" max="130" step="1" value="85"><output></output></div>
+  <div class="row"><label>Lean seated (°)</label><input type="range" id="rideLean" min="15" max="60" step="1" value="50"><output></output></div>
+  <div class="row"><label>Lean standing (°)</label><input type="range" id="standLean" min="0" max="60" step="1" value="16"><output></output></div>
+  <div class="row"><label>Hip height (cm)</label><input type="range" id="rideSeat" min="6" max="18" step="0.5" value="13"><output></output></div>
+  <div class="row"><label>Crank (cm)</label><input type="range" id="crank" min="8" max="16" step="0.5" value="13"><output></output></div>
+  <div class="row"><label>Body sway</label><input type="range" id="sway" min="0" max="2" step="0.1" value="1"><output></output></div>
+  <div class="row"><label>Look around</label><input type="range" id="look" min="0" max="1.5" step="0.1" value="1"><output></output></div>
+
   <h2>Animation</h2>
   <div id="roleRows"></div>
   <div class="row"><label>Arms down (°)</label><input type="range" id="armsDown" min="0" max="80" step="1" value="0"><output></output></div>
@@ -82,7 +93,7 @@
   <div class="btns"><button id="btnPng">Save PNG (alpha)</button><button id="btnReset">Reset position</button></div>
   <div id="status"></div>
 </div>
-<div id="keys"><b>WASD/arrows</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>C</b> crouch · <b>E</b> emote · <b>mouse</b> orbit/zoom · <b>H</b> panel</div>
+<div id="keys"><b>B</b> bike on/off · <b>Space</b> stand/sit (bike) · <b>WASD/arrows</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>C</b> crouch · <b>E</b> emote · <b>mouse</b> orbit/zoom · <b>H</b> panel</div>
 <div id="drop">Drop GLB: first file = model, others = animation clips</div>
 
 <script type="importmap">

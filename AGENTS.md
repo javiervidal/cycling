@@ -26,9 +26,9 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `backgrounds/` | Landscape clip generator. `godot/main.gd` is the generator, `render.py` the CLI. |
 | `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
-| `avatar/` | The instructor, Alicia (bike and pedalling not built yet). |
-| `avatar/web/` | three.js viewer: loads Alicia, retargets the Quaternius clips (`retarget.js`), renders with alpha. |
-| `avatar/blender/` | Headless Blender scripts (animation FBX to GLB). |
+| `avatar/` | The instructor, Alicia, and her spin bike. |
+| `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
+| `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up). |
 | `avatar/characters/` | Character brief and Meshy prompts (`alicia.md`). |
 
 Planned subprojects (`workout/`, `script/`, `voice/`, `music/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
@@ -149,7 +149,9 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 - Formation ids in Colorado maps depend on `seed`.
 - Quaternius clips are made for Quaternius' mannequin; Alicia (Meshy/Mixamo-style rig, A-pose, chibi
   proportions) gets them through `avatar/web/retarget.js`, which needs `Mannequin_F.glb` as the source.
-- Alicia's rig has no finger bones and no face shape keys.
+- Alicia's rig has no finger bones (`avatar/web/ride.js` adds simple grip bones at load time) and no face shape keys.
+  Her eyes are painted into the texture; `avatar/web/eyes.js` moves the irises and blinks in the shader.
+- The browser caches the viewer's modules: after editing them, reload without cache.
 
 ## Workflow
 

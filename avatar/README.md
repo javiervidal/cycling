@@ -1,24 +1,39 @@
 # Avatar
 
 The instructor: Alicia, a stylized 3D character rendered with an alpha channel to be composited over the
-background. Today she walks, runs, jumps and dances in a browser viewer; the goal is to have her on the bike,
-animated from a JSON timeline (cadence, seated/standing, gestures, speech).
+background. In the browser viewer she pedals on her spin bike at any cadence, seated or standing, and also walks, runs, jumps and
+dances; the goal is to animate her on the bike from a JSON timeline (cadence, seated/standing, gestures, speech).
 
 - `characters/alicia.md`: who she is, how she was made (Meshy prompts and settings) and her files.
 - `web/`: browser viewer (three.js) that loads her, plays the animations and renders her over a transparent
-  background. See [web/README.md](web/README.md).
+  background. `web/ride.js` is the bike and the pedalling, `web/eyes.js` the eye movement and blinking. See [web/README.md](web/README.md).
 - `blender/anim_fbx_to_glb.py`: converts an FBX animation library to GLB clips.
+- `blender/prepare_spin_bike.py`: turns the Meshy spin bike into the final one (see below).
 
-Next: the spin bike (`assets/meshy/spin_bike.glb`, to be made in Meshy without cranks or pedals), cranks and pedals
-added in code, and pedalling with leg IK driven by crank angle and cadence.
+Next: hand gestures off the handlebar, and the JSON timeline.
 
 ## Assets (not in git)
 
 | Path | What |
 |---|---|
 | `assets/meshy/alicia.glb`, `alicia_rigged.glb` | Alicia from Meshy, unrigged and rigged (Mixamo-style skeleton) |
+| `assets/meshy/spin_bike_meshy.glb`, `spin_bike.glb` | Spin bike: Meshy export and the cleaned-up version |
 | `assets/quaternius/` | Quaternius Universal Animation Library 1 + 2 (CC0) and its female mannequin |
 | `assets/reference/` | Third-party style and face references used in the prompts (not to be published) |
+
+## Spin bike
+
+```bash
+blender -b --factory-startup --python-exit-code 1 --python blender/prepare_spin_bike.py -- \
+    assets/meshy/spin_bike_meshy.glb assets/meshy/spin_bike.glb
+```
+
+Takes about 20 s. Options: `--reach` (saddle to crank axis in metres before lowering the saddle, sets the scale; 0.50), `--bar-up` and
+`--bar-forward` (how far the handlebar is moved from Meshy's position, in metres; 0.08 and 0.07), `--saddle-down` (0.04), `--faces` (80000) and
+`--texture` (4096). In the GLB the floor is y = 0, the origin is under the crank axis and the front points to +Z, like
+Alicia. It carries empty nodes for the next steps: `crank_axis_l`, `crank_axis_r`, `saddle`,
+`bar_l` and `bar_r` (horizontal part of the handlebar), `grip_l` and `grip_r` (horns).
+The paint fixes use coordinates measured on this model, so another Meshy export needs its own.
 
 ## Animations: Quaternius Universal Animation Library (CC0)
 

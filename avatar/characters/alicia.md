@@ -42,17 +42,31 @@ apart, legs straight and slightly apart (a clear gap between the thighs), feet f
 Plain light grey background, even flat lighting, no shadows, no text, no labels.
 ```
 
-### Prompt: spin bike (pending)
+## Her spin bike
 
-Made in Meshy in the same style, without cranks or pedals (they are added in code and turn with the cadence).
-Save it as `assets/meshy/spin_bike.glb`.
+Same toy-like style, black with teal accents. It has no cranks or pedals: `web/ride.js` adds them and turns them
+with the cadence.
 
-```
-Stylized 3D game asset of an indoor cycling spin bike, in a chunky toy-like cartoon style matching a cute
-big-headed character: thick simple shapes, smooth surfaces, rounded edges, flat bold colours (matte black frame
-with teal accents, light grey details), soft toon shading, no logos, no text.
-Heavy front flywheel with a closed cover, sturdy frame, adjustable seat post with a comfortable saddle,
-handlebar with upward horns, wide stable base feet. NO crank arms and NO pedals: leave a plain round bottom
-bracket hub on each side where the cranks would attach. No screen, no console, no bottle holder.
-Side view emphasised, plain light grey background, even lighting.
-```
+- `assets/meshy/spin_bike_meshy.glb`: Meshy export, untouched.
+- `assets/meshy/spin_bike.glb`: the one to use, made from it by `blender/prepare_spin_bike.py` (repainted, flattened,
+  80k faces, to Alicia's scale, with nodes for the crank axis, saddle and both grips).
+
+How it was made:
+
+1. Side view in Meshy's image tool, simplified over a few rounds, then a left / front / back turnaround sheet from it.
+2. The handlebar was too far for Alicia's short arms and prompts would not move it, so it was moved by hand in the
+   three cropped views (`out/spin_bike/spin_bike_v3_{left,front,back}.png`).
+3. Meshy: Image to 3D, multi-view with those three images (right view empty), texture on, image enhancement off.
+4. `prepare_spin_bike.py` raises the handlebar 8 cm and moves it 7 cm forward, to make room for her knees when she
+   stands over the cranks, and lowers the saddle 4 cm, to fit her legs with the shoes centred on the pedals. Seated she holds the horizontal bar; standing, the horns.
+
+Proportions, estimated from her skeleton and confirmed with her on the bike (1.70 m tall, 13 cm cranks). Her torso has
+to lean 50° instead of the estimated 40° to keep the elbows bent:
+
+| | Target | Model |
+|---|---|---|
+| Saddle to crank axis | 50 cm | 46 cm (50 cm before lowering the saddle, sets the scale) |
+| Saddle to grips, horizontal | 48 cm | 46 cm (bar), 54 cm (horns) |
+| Grips above saddle | 10 cm | 12 cm (bar), 22 cm (horns) |
+| Handlebar width | 35-40 cm | 35 cm |
+| Width at the hubs | as slim as possible | 15 cm |

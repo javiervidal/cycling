@@ -1,11 +1,14 @@
 // Character viewer for Alicia, the instructor: loads a rigged GLB, renders it (own textures or toon shader with a
 // wobbly ink outline) over a transparent background, and lets you drive it like a game character (walk, run, jump, crouch).
 // Procedural layers on top of the clips: lean into turns, forward lean with acceleration, crouch with two-bone
-// leg IK, and a procedural walk cycle when the model has no walk clip.
+// leg IK, and a procedural walk cycle when the model has no walk clip. On the spin bike (ride.js) the whole pose is
+// procedural, driven by the crank angle.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Retargeter, humanoidMap } from './retarget.js';
+import { Ride, RIDE_DEFAULTS, addGripBones } from './ride.js';
+import { addEyes, blinkAt, eyeUniforms, setupEyes } from './eyes.js';
 
 // Quaternius Universal Animation Library 1 + 2 (CC0), made for its female mannequin. They play directly on
 // characters with the mannequin's skeleton and are retargeted (retarget.js) onto other humanoid rigs, such as
@@ -107,12 +110,14 @@ function makeToonMaterial(src) {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uFlatten = U.uFlatten;
     shader.uniforms.uPoster = U.uPoster;
+    addEyes(shader);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\nuniform float uFlatten;\nuniform float uPoster;\n' + SKIN_GLSL)
       .replace('#include <map_fragment>', `
 #ifdef USE_MAP
   // Sample a blurrier mip level: detail painted into the texture melts into flat colour blocks.
   vec4 sampledDiffuseColor = texture( map, vMapUv, uFlatten );
+  sampledDiffuseColor.rgb = moveEyes( sampledDiffuseColor.rgb, uFlatten );
   if ( uPoster > 0.5 ) sampledDiffuseColor.rgb = floor( sampledDiffuseColor.rgb * uPoster + 0.5 ) / uPoster;
   sampledDiffuseColor.rgb = skinTone( sampledDiffuseColor.rgb );
   diffuseColor *= sampledDiffuseColor;
@@ -146,11 +151,13 @@ vec3 skinTone( vec3 c ) {
 function addSkinTone(m) {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uSkin = U.uSkin;
+    addEyes(shader);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + SKIN_GLSL)
       .replace('#include <map_fragment>', `
 #ifdef USE_MAP
   vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+  sampledDiffuseColor.rgb = moveEyes( sampledDiffuseColor.rgb, 0.0 );
   sampledDiffuseColor.rgb = skinTone( sampledDiffuseColor.rgb );
   diffuseColor *= sampledDiffuseColor;
 #endif`);
@@ -232,6 +239,7 @@ const ch = {
 };
 
 const loader = new GLTFLoader();
+const ride = new Ride(scene);
 const statusEl = document.getElementById('status');
 const setStatus = (t) => { statusEl.textContent = t; };
 
@@ -274,7 +282,7 @@ function disposeModel() {
   for (const o of ch.outlines) o.parent && o.parent.remove(o);
   ch.model.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
   ch.mixer && ch.mixer.stopAllAction();
-  Object.assign(ch, { model: null, meshes: [], outlines: [], bones: {}, restPose: [], animPose: null, mixer: null, clips: [], actions: {}, retargeted: false });
+  Object.assign(ch, { model: null, meshes: [], outlines: [], bones: {}, grips: null, restPose: [], animPose: null, mixer: null, clips: [], actions: {}, retargeted: false });
 }
 
 async function loadModel(url, label, clipUrls = []) {
@@ -295,8 +303,10 @@ async function loadModel(url, label, clipUrls = []) {
     o.userData.toonMaterial = makeToonMaterial(src);
     ch.meshes.push(o);
   });
+  setupEyes(renderer, url, ch.meshes);
   fit.add(model);
   ch.bones = findBones(model);
+  ch.grips = addGripBones(model, ch.meshes, ch.bones);
   model.traverse((o) => { if (o.isBone) ch.restPose.push([o, o.position.clone(), o.quaternion.clone()]); });
 
   // Ink outline: a back-face hull per mesh, sharing the skeleton of skinned meshes.
@@ -515,6 +525,30 @@ function applyShader() {
   const toon = document.getElementById('shader').value === 'toon';
   for (const m of ch.meshes) m.material = toon ? m.userData.toonMaterial : m.userData.originalMaterial;
   for (const o of ch.outlines) o.visible = toon && U.uThick.value > 0;
+  for (const m of ride.meshes) {
+    m.userData.toonMaterial ||= makeToonMaterial(m.userData.originalMaterial);
+    m.material = toon ? m.userData.toonMaterial : m.userData.originalMaterial;
+  }
+}
+ride.onMeshes = applyShader;
+
+function setStanding(on) {
+  ride.params.standing = on;
+  document.getElementById('standing').checked = on;
+}
+
+// Get on or off the bike. The bike stands at the origin.
+function setRiding(on) {
+  ride.on = on;
+  setStanding(false);
+  ride.up = 0;
+  document.getElementById('riding').checked = on;
+  ride.group.visible = on;
+  root.position.set(0, 0, 0);
+  root.rotation.y = 0;
+  pivot.rotation.set(0, 0, 0);
+  state.vel.set(0, 0, 0);
+  Object.assign(state, { yaw: 0, yawRate: 0, vy: 0, y: 0, grounded: true, jump: null, emote: false, bank: 0, pitch: 0, prevSpeed: 0 });
 }
 
 // ---------------------------------------------------------------------------------------------- input / controller
@@ -537,8 +571,10 @@ window.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'SELECT') e.target.blur();
   if (e.repeat) { keys.add(e.code); return; }
   keys.add(e.code);
+  if (e.code === 'KeyB') setRiding(!ride.on);
   if (e.code === 'Space') {
     e.preventDefault();
+    if (ride.on) { setStanding(!ride.params.standing); return; }
     if (state.grounded && (!state.jump || state.jump === 'land')) {
       state.emote = false;
       if (ch.actions.jumpStart) {
@@ -547,7 +583,7 @@ window.addEventListener('keydown', (e) => {
       } else { state.jump = 'loop'; startAction('jumpLoop'); launch(); }
     }
   }
-  if (e.code === 'KeyE' && ch.actions.emote) { state.emote = !state.emote; if (state.emote) startAction('emote'); }
+  if (e.code === 'KeyE' && ch.actions.emote && !ride.on) { state.emote = !state.emote; if (state.emote) startAction('emote'); }
   if (e.code === 'KeyH') document.getElementById('panel').classList.toggle('hidden');
   if (e.code.startsWith('Arrow')) e.preventDefault();
 });
@@ -815,8 +851,10 @@ function frame() {
 function captureStep(dt) { capture.t += dt; step(dt, capture.t); }
 
 function step(dt, t) {
-  const speed = updateController(dt);
-  if (ch.model) {
+  const riding = ride.on && ch.model && ride.canRide(ch);
+  const speed = riding ? 0 : updateController(dt);
+  if (riding) ride.update(dt, t, ch);
+  else if (ch.model) {
     // Start from the mixer's own output of the previous frame, not the rest pose: three.js only writes a bone
     // when its blended value changes, so resetting to rest made static bones flicker back to the T-pose.
     // The procedural layers are applied after the snapshot, so they never accumulate.
@@ -826,6 +864,8 @@ function step(dt, t) {
     for (const [b, p, q] of ch.animPose) { p.copy(b.position); q.copy(b.quaternion); }
     applyProcedural(speed, dt, t);
   }
+  eyeUniforms.uGaze.value.set(riding ? ride.gaze : 0, 0);
+  eyeUniforms.uBlink.value = blinkAt(t);
   const fps = Number(document.getElementById('wobbleFps').value);
   U.uTime.value = fps > 0 ? t * fps : 0;
 
@@ -855,13 +895,24 @@ function setRange(id, v) {
 }
 function setGradient() {
   gradient = makeGradient(Number(document.getElementById('bands').value), Number(document.getElementById('shadowTone').value));
-  for (const m of ch.meshes) { m.userData.toonMaterial.gradientMap = gradient; m.userData.toonMaterial.needsUpdate = true; }
+  for (const m of [...ch.meshes, ...ride.meshes]) {
+    if (m.userData.toonMaterial) { m.userData.toonMaterial.gradientMap = gradient; m.userData.toonMaterial.needsUpdate = true; }
+  }
 }
 bindRange('height', (v) => { ch.height = v; applyFit(); }, (v) => v.toFixed(2));
 bindRange('armsDown', () => {});
 bindRange('armsFwd', () => {});
 bindRange('headUp', () => {});
 bindRange('lean', () => {}, (v) => v.toFixed(2));
+bindRange('cadence', (v) => { ride.params.cadence = v; });
+bindRange('rideLean', (v) => { ride.params.lean = v; });
+bindRange('standLean', (v) => { ride.params.standLean = v; });
+bindRange('rideSeat', (v) => { ride.params.seat = v / 100; }, (v) => v.toFixed(1));
+bindRange('crank', (v) => { ride.params.crank = v / 100; }, (v) => v.toFixed(1));
+bindRange('sway', (v) => { ride.params.sway = v; }, (v) => v.toFixed(1));
+bindRange('look', (v) => { ride.params.look = v; }, (v) => v.toFixed(1));
+document.getElementById('riding').addEventListener('change', (e) => setRiding(e.target.checked));
+document.getElementById('standing').addEventListener('change', (e) => setStanding(e.target.checked));
 bindRange('bands', setGradient);
 bindRange('shadowTone', setGradient, (v) => v.toFixed(2));
 bindRange('flatten', (v) => { U.uFlatten.value = v; }, (v) => v.toFixed(1));
@@ -943,6 +994,9 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-window.viewer = { THREE, ch, root, fit, state, keys, camera, controls, sun, scene, renderer, U, grid, ground, capture, step: captureStep };  // for debugging from the console
+window.viewer = { THREE, ch, root, fit, state, keys, camera, controls, sun, scene, renderer, U, grid, ground, capture, step: captureStep, ride, setRiding, setStanding };  // for debugging from the console
+for (const [id, v] of [['cadence', RIDE_DEFAULTS.cadence], ['rideLean', RIDE_DEFAULTS.lean], ['standLean', RIDE_DEFAULTS.standLean], ['rideSeat', RIDE_DEFAULTS.seat * 100],
+  ['crank', RIDE_DEFAULTS.crank * 100], ['sway', RIDE_DEFAULTS.sway], ['look', RIDE_DEFAULTS.look]]) setRange(id, v);
+ride.load(loader).then(() => setRiding(true)).catch((e) => { console.error(e); setStatus(`Could not load the bike: ${e.message || e}`); });
 loadModel(PRESETS[0][1], PRESETS[0][0], PRESETS[0][2]);
 frame();
