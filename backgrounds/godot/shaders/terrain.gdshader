@@ -28,6 +28,8 @@ uniform vec3 strata_b = vec3(1.0);
 uniform vec3 strata_c = vec3(1.0);
 uniform float macro_strength = 0.25;
 uniform float rock_desat = 0.0;
+uniform float green_line = -99999.0;   // below this height, slopes are forested instead of bare rock
+uniform vec3 forest_tint = vec3(0.06, 0.1, 0.045);
 uniform float near_cut = 0.0;   // >0: don't draw near the camera (far terrain)
 
 varying vec3 wpos;
@@ -124,6 +126,18 @@ void fragment() {
 	float slope = wnrm.y + (mac2 - 0.5) * 0.12;
 	float rw = 1.0 - smoothstep(slope_rock_end, slope_rock_start, slope);
 	rw = max(rw, 1.0 - smoothstep(shore_level + 0.5, shore_level + 2.0, wpos.y));
+
+	// Forested slopes (seen from a distance): dark canopy with clumps, rock only on real cliffs.
+	float gl = 1.0 - smoothstep(green_line - 40.0, green_line + 40.0, wpos.y + (mac - 0.5) * 140.0);
+	float fw = 0.0;
+	if (gl > 0.0) {
+		float cliff = 1.0 - smoothstep(0.3, 0.45, slope);
+		rw = max(rw * (1.0 - gl), cliff);
+		fw = gl * smoothstep(0.97, 0.8, slope) * far_t * (1.0 - cliff);
+		float canopy = fbm(wpos.xz * 0.11 + 5.0);
+		ga = mix(ga, forest_tint * mix(0.45, 1.5, canopy) * mix(0.85, 1.15, mac2), fw);
+		gr = mix(gr, 0.9, fw);
+	}
 
 	vec3 alb = mix(ga, ra, rw);
 	vec3 n = normalize(mix(gn, rn, rw));

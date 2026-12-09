@@ -20,6 +20,26 @@ to pass `overrides`).
 Presets: `norway` (fjord, firs, grass, snowy ranges) and `colorado` (Monument Valley-style desert floor:
 buttes, spires and mesas whose walls are their own meshes —irregular outline, ledges, grooves— on debris taluses).
 
+`norway_rally` is a variant of `norway` with a modern rally-game look. A variant preset sets `"base"` and only
+the keys that differ. What it adds, all usable from `overrides` in any preset:
+
+| Key | Effect |
+|---|---|
+| `bends_a`, `bends_l` | tight, frequent bends (amplitude and wavelength in m) on top of `meander`/`curvy`/`slalom_a` |
+| `knolls_h`, `knolls_l` | grassy hillocks 15–80 m from the path, mountain side only: a middle plane that hides the path behind bends |
+| `forest_clump`, `tree_near`, `tree_min_off`, `tree_clearance` | trees in clumps with clearings; share of trees near the path; minimum distance; no crowns over the path and full size only beyond ~90 m |
+| `foliage_scissor` | tree and bush foliage as an alpha cutout (alpha-to-coverage) instead of alpha blend: no streaks in dense stands |
+| `seat_props` | rocks and bushes sink to the lowest ground under them, so they never float on slopes or lake banks |
+| `fence_drop` | wooden rail fence on the water side of the path wherever the bank drops more than this many meters within 15 m (4.5 m: about a third of the route); none on flat stretches |
+| `power_line` | share of the route with a wooden power line (poles every 45 m, sagging wires) |
+| `saturation`, `contrast`, `vignette`, `glow`, `fog_aerial` | grade: punchier colors, darker corners, bloom, bluer distance |
+| `green_line` | height (m) below which mountain slopes read as forest from a distance; rock only on cliffs |
+| `lean` | the camera rolls into bends, as a share of a real bike's lean (capped at ±5°) |
+
+```bash
+python3 render.py --preset norway_rally --duration 15 --speed 27 --seed 3 --start 60 --out out/norway_rally.mp4
+```
+
 ## Route map for iterating
 
 ```bash
@@ -50,3 +70,7 @@ Distant trees are impostors: after changing the tree model, bake them again (`to
 
 Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, impostors),
 `godot/tools/` (impostor baking), `render.py` (Godot Movie Maker + ffmpeg → H.264 MP4), `fetch_assets.py` (CC0 assets).
+
+## Tried and dropped
+
+- Procedural cabins in `norway_rally` (box, slate roof, gable): without windows or variety they looked fake.

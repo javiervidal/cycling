@@ -36,6 +36,22 @@ const PRESETS := {
 		"snowline": 330.0, "road_y0": 8.0, "meander": 1.0,
 		"cam_h": 1.5, "lane": 0.0, "look_ahead": 22.0, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
 	},
+	# Norway with a modern rally-game look: tighter bends, layered depth (near props, knolls and
+	# forest clumps in the middle, ranges far away) and a punchier grade. Only the keys that differ.
+	"norway_rally": {
+		"base": "norway",
+		"meander": 0.6, "slalom_a": 60.0, "bends_a": 20.0, "bends_l": 260.0,
+		"knolls_h": 45.0, "knolls_l": 300.0,
+		"exposure": 1.05, "sun_energy": 2.7, "fog": Color(0.6, 0.72, 0.9), "fog_density": 0.00032,
+		"fog_aerial": 1.0, "saturation": 1.16, "contrast": 1.08, "vignette": 0.32, "glow": 0.35,
+		"ground_tint": Color(0.46, 0.7, 0.3),
+		"trees": 620, "tree_scale": [1.2, 3.2], "tree_max_step": 3.6, "treeline": 330.0, "forest_clump": -0.05, "tree_near": 0.55, "tree_min_off": 7.0, "tree_clearance": true, "seat_props": true, "foliage_scissor": true, "impostor_dist": 45.0,
+		"rocks": 90, "rock_models": ["rock_moss_set_01", "rock_moss_set_02"],
+		"bushes": 140, "bush_models": ["shrub_02", "shrub_03", "fern_02", "tree_stump_01"], "bush_scale": [0.7, 1.7],
+		"grass_density": 7.0, "grass_far": 0.5, "grass_tip": Color(0.22, 0.36, 0.07),
+		"fence_drop": 4.5, "power_line": 0.5,
+		"green_line": 200.0, "look_ahead": 15.0, "lean": 0.4,
+	},
 	"colorado": {
 		"hdri": "res://assets/hdri/sky_colorado.hdr", "sky_energy": 1.0, "sun_az": 150.0, "ridge": 0.08,
 		"layout": "desert", "curvy": 1.0, "slalom_a": 240.0, "slalom_l": 1500.0, "hills": 22.0, "buttes": 1, "butte_spacing": 520.0, "tower_h_scale": 1.0, "badlands": 9.0,
@@ -164,6 +180,10 @@ func _load_config() -> void:
 			map_out = a.substr(10)
 	var preset: String = cfg.get("preset", "norway")
 	P = PRESETS[preset].duplicate(true)
+	if P.has("base"):   # variant preset: only the keys that differ from its base
+		var own := P
+		P = PRESETS[String(own.base)].duplicate(true)
+		P.merge(own, true)
 	var ov: Dictionary = cfg.get("overrides", {})
 	P.merge(ov, true)
 	seed_val = int(cfg.get("seed", 1))
@@ -253,7 +273,7 @@ func _setup_world() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = P.fog
 	env.fog_density = P.fog_density
-	env.fog_aerial_perspective = 0.9
+	env.fog_aerial_perspective = P.get("fog_aerial", 0.9)
 	env.fog_sky_affect = 0.0
 	env.ssr_enabled = true
 	env.ssao_enabled = P.get("ssao", true)
@@ -264,10 +284,12 @@ func _setup_world() -> void:
 		env.adjustment_saturation = P.saturation
 		env.adjustment_contrast = P.get("contrast", 1.0)
 	env.glow_enabled = true
-	env.glow_intensity = 0.25
+	env.glow_intensity = P.get("glow", 0.25)
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	if float(P.get("vignette", 0.0)) > 0.0 and map_out == "":
+		_add_vignette(float(P.vignette))
 
 	var sun := DirectionalLight3D.new()
 	add_child(sun)
@@ -296,6 +318,7 @@ func _setup_world() -> void:
 	terrain_mat.set_shader_parameter("snowline", P.snowline)
 	terrain_mat.set_shader_parameter("shore_level", float(P.water_level) if P.water else -99999.0)
 	terrain_mat.set_shader_parameter("strata", P.strata)
+	terrain_mat.set_shader_parameter("green_line", P.get("green_line", -99999.0))
 	terrain_mat.set_shader_parameter("rock_desat", P.rock_desat)
 	terrain_mat.set_shader_parameter("strata_a", Vector3(1.05, 0.78, 0.62))
 	terrain_mat.set_shader_parameter("strata_b", Vector3(1.15, 0.95, 0.8))
@@ -386,11 +409,25 @@ func _load_models(names: Array, impostors := false) -> Array:
 		var part: Array = []
 		_collect_meshes(root, Transform3D(), part)
 		root.free()
+		if P.get("foliage_scissor", false):
+			for vd in part:
+				_foliage_to_scissor(vd.mesh)
 		if impostors:
 			for vi in part.size():
 				_attach_impostor(part[vi], "res://assets/impostors/%s_%d.png" % [n, vi])
 		out.append_array(part)
 	return out
+
+
+## Alpha-blended foliage (Poly Haven twigs) sorts badly in dense stands and shows streaks:
+## switch it to an alpha cutout with alpha-to-coverage (smooth edges with MSAA).
+func _foliage_to_scissor(mesh: Mesh) -> void:
+	for si in mesh.get_surface_count():
+		var m := mesh.surface_get_material(si) as BaseMaterial3D
+		if m and m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			m.alpha_scissor_threshold = 0.45
+			m.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
 
 
 ## Impostor = photo of the tree (bake_impostors.gd) on a card that faces the camera.
@@ -404,8 +441,9 @@ func _attach_impostor(vdef: Dictionary, png: String) -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/impostor.gdshader")
 	mat.set_shader_parameter("tex", ImageTexture.create_from_image(img))
-	mat.set_shader_parameter("fade_start", IMPOSTOR_DIST - 10.0)
-	mat.set_shader_parameter("fade_end", IMPOSTOR_DIST + 15.0)
+	var idist: float = P.get("impostor_dist", IMPOSTOR_DIST)
+	mat.set_shader_parameter("fade_start", idist - 10.0)
+	mat.set_shader_parameter("fade_end", idist + 15.0)
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1, 1)
 	quad.center_offset = Vector3(0, 0.5, 0)
@@ -490,7 +528,8 @@ func road_x(z: float) -> float:
 	var sw := TAU / float(P.get("slalom_l", 1000.0))
 	return m * (70.0 * sin(z * 0.0021 + phase.x) + 28.0 * sin(z * 0.0057 + phase.y) + 9.0 * sin(z * 0.013 + phase.z)) \
 		+ c * (12.0 * sin(z * 0.025 + phase.y * 1.7) + 4.0 * sin(z * 0.061 + phase.z * 2.3)) \
-		+ float(P.get("slalom_a", 0.0)) * sin(z * sw + phase.x * 3.0)
+		+ float(P.get("slalom_a", 0.0)) * sin(z * sw + phase.x * 3.0) \
+		+ _bends(z, false)
 
 
 func road_x_d(z: float) -> float:
@@ -499,7 +538,20 @@ func road_x_d(z: float) -> float:
 	return m * (70.0 * 0.0021 * cos(z * 0.0021 + phase.x) + 28.0 * 0.0057 * cos(z * 0.0057 + phase.y) + 9.0 * 0.013 * cos(z * 0.013 + phase.z)) \
 		+ c * (12.0 * 0.025 * cos(z * 0.025 + phase.y * 1.7) + 4.0 * 0.061 * cos(z * 0.061 + phase.z * 2.3)) \
 		+ float(P.get("slalom_a", 0.0)) * TAU / float(P.get("slalom_l", 1000.0)) \
-		* cos(z * TAU / float(P.get("slalom_l", 1000.0)) + phase.x * 3.0)
+		* cos(z * TAU / float(P.get("slalom_l", 1000.0)) + phase.x * 3.0) \
+		+ _bends(z, true)
+
+
+## Tight, frequent bends (rally stage): two incommensurate waves, so they never repeat evenly.
+func _bends(z: float, deriv: bool) -> float:
+	var a: float = P.get("bends_a", 0.0)
+	if a == 0.0:
+		return 0.0
+	var k1 := TAU / float(P.get("bends_l", 260.0))
+	var k2 := k1 / 0.46
+	if deriv:
+		return a * (0.75 * k1 * cos(z * k1 + phase.y * 2.1) + 0.25 * k2 * cos(z * k2 + phase.x * 1.3))
+	return a * (0.75 * sin(z * k1 + phase.y * 2.1) + 0.25 * sin(z * k2 + phase.x * 1.3))
 
 
 ## Path height: track grade + rolling hills (ups and downs, at most ~10%).
@@ -562,11 +614,24 @@ func height(x: float, z: float, rx: float, ry: float) -> float:
 		h = lerpf(base + smoothstep(sh, sh + 8.0, ad) * micro, fl, drop)
 		var far := smoothstep(float(P.lake_w), float(P.lake_w) + float(P.far_rise), ad)
 		h = lerpf(h, fl + _mountains(x, z, P.far_mountain_h), far)
+	h += _knolls(x, z, d)
 	var tstep: float = P.terrace
 	if tstep > 0.0 and absf(d) > sh + 3.0:
 		var f := floorf(h / tstep)
 		h = (f + smoothstep(0.25, 0.75, h / tstep - f)) * tstep
 	return h
+
+
+## Knolls: rounded hillocks a few dozen meters from the path, on the mountain side only (the
+## fjord stays open). They make a middle plane and hide the path behind bends.
+func _knolls(x: float, z: float, ad: float) -> float:
+	var kh: float = P.get("knolls_h", 0.0)
+	if kh <= 0.0 or ad <= 0.0:
+		return 0.0
+	var f := 450.0 / float(P.get("knolls_l", 320.0))   # noise_b has a ~450 m feature size
+	var n := noise_b.get_noise_2d(x * f + 7000.0, z * f)
+	var k := smoothstep(0.02, 0.45, n)
+	return kh * k * k * (3.0 - 2.0 * k) * smoothstep(float(P.shoulder) + 10.0, float(P.shoulder) + 80.0, ad)
 
 
 # ---------------------------------------------------------------- formations (Monument Valley)
@@ -1073,17 +1138,20 @@ func _grid_sample(x: float, z: float, z0: float, verts: PackedVector3Array, norm
 
 
 func _scatter(rng: RandomNumberGenerator, z0: float, count: int, near_max: float, right_bias: float,
-		max_h: float, max_step: float, spread := false) -> Array[Vector3]:
+		max_h: float, max_step: float, spread := false, near_frac := 0.45, clump := -1.0,
+		min_off := 3.0) -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	for q in count:
 		var z := z0 + rng.randf() * CHUNK_LEN
 		var rx := road_x(z)
 		var ry := road_y(z)
 		var side := 1.0 if rng.randf() < right_bias else -1.0
-		var off := rng.randf_range(PATH_HALF + 3.0, near_max) if rng.randf() < 0.45 else rng.randf_range(near_max, 900.0)
+		var off := rng.randf_range(PATH_HALF + min_off, near_max) if rng.randf() < near_frac else rng.randf_range(near_max, 900.0)
 		if spread:   # spread across the whole landscape, a bit denser nearby
 			off = PATH_HALF + 2.5 + 800.0 * pow(rng.randf(), 1.6)
 		var x := rx + side * off
+		if clump > -1.0 and noise_d.get_noise_2d(x * 2.5 + 3000.0, z * 2.5) < clump:
+			continue   # forest clumps with clearings between them
 		var h := height(x, z, rx, ry)
 		if P.water and h < float(P.water_level) + 1.5:
 			continue
@@ -1099,6 +1167,8 @@ func _scatter(rng: RandomNumberGenerator, z0: float, count: int, near_max: float
 
 func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: Array[Vector3],
 		scale_range: Array, sink: float, vis_end: float, skew := 1.0) -> void:
+	var clear_path: bool = P.get("tree_clearance", false)
+	var seat: bool = P.get("seat_props", false)
 	if vars.is_empty():
 		return
 	var imp: Dictionary = {}   # variant -> impostor transforms
@@ -1106,18 +1176,33 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 		var vi := rng.randi() % vars.size()
 		var vdef: Dictionary = vars[vi]
 		var s := lerpf(float(scale_range[0]), float(scale_range[1]), pow(rng.randf(), skew))
+		if clear_path and vdef.has("imp_mesh") and _path_dist(p, 25.0) < 0.4 * float(vdef.imp_size.x) * s + 2.5:
+			continue   # no crown hanging over the path, also inside bends
 		if skew > 1.0:   # only small stones next to the path
 			s *= lerpf(0.3, 1.0, smoothstep(3.0, 35.0, absf(p.x - road_x(p.z))))
+		if clear_path and vdef.has("imp_mesh"):
+			# big saplings look streaky up close: full size only in the distance
+			s = minf(s, lerpf(1.9, float(scale_range[1]), smoothstep(25.0, 90.0, _path_dist(p, 10.0))))
 		var sy := s * rng.randf_range(0.9, 1.15)
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, sy, s))
 		var base := p - Vector3(0, sink * s, 0)
+		if seat and not vdef.has("imp_mesh"):
+			# on a slope, sink to the lowest point under the footprint so nothing floats downhill
+			var a: AABB = (vdef.xf as Transform3D) * (vdef.mesh as Mesh).get_aabb()
+			var r := 0.5 * maxf(a.size.x, a.size.z) * s
+			var rx := road_x(p.z)
+			var ry := road_y(p.z)
+			var lo := p.y
+			for o in [Vector2(r, 0), Vector2(-r, 0), Vector2(0, r), Vector2(0, -r)]:
+				lo = minf(lo, height(p.x + o.x, p.z + o.y, rx, ry))
+			base.y -= p.y - lo
 		var mi := MeshInstance3D.new()
 		mi.mesh = vdef.mesh
 		mi.transform = Transform3D(b, base) * (vdef.xf as Transform3D)
 		if vdef.has("mat"):
 			mi.material_override = vdef.mat
 		if vdef.has("imp_mesh"):
-			vis_end = IMPOSTOR_DIST + 10.0
+			vis_end = float(P.get("impostor_dist", IMPOSTOR_DIST)) + 10.0
 			var sz: Vector2 = vdef.imp_size
 			if not imp.has(vi):
 				imp[vi] = []
@@ -1132,6 +1217,16 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 		var xf: Array[Transform3D] = []
 		xf.assign(imp[vi])
 		root.add_child(_multimesh(vars[vi].imp_mesh, xf))
+
+
+## Horizontal distance from p to the path centerline (sampled within ±span meters along z).
+func _path_dist(p: Vector3, span: float) -> float:
+	var dmin := 1e9
+	var z := p.z - span
+	while z <= p.z + span:
+		dmin = minf(dmin, Vector2(p.x - road_x(z), p.z - z).length())
+		z += 2.0
+	return dmin
 
 
 func _multimesh(mesh: Mesh, xforms: Array[Transform3D]) -> MultiMeshInstance3D:
@@ -1150,12 +1245,14 @@ func _add_props(root: Node3D, i: int, z0: float, verts: PackedVector3Array, norm
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_val, i])
 	_place_models(root, rng, tree_vars,
-		_scatter(rng, z0, int(P.trees), 70.0, float(P.tree_right_bias), float(P.treeline), float(P.tree_max_step)),
+		_scatter(rng, z0, int(P.trees), 70.0, float(P.tree_right_bias), float(P.treeline), float(P.tree_max_step),
+			false, float(P.get("tree_near", 0.45)), float(P.get("forest_clump", -1.0)), float(P.get("tree_min_off", 3.0))),
 		P.tree_scale, 0.15, 0.0)
 	_place_models(root, rng, rock_vars, _scatter(rng, z0, int(P.rocks), 30.0, 0.5, 99999.0, 4.0, true),
 		P.rock_scale, 0.25, 500.0, 2.6)
 	_place_models(root, rng, bush_vars, _scatter(rng, z0, int(P.bushes), 40.0, 0.6, 99999.0, 2.5),
 		P.bush_scale, 0.05, 600.0)
+	_add_built_props(root, rng, z0)
 
 	# Grass on both sides of the path.
 	var dens: float = P.grass_density
@@ -1198,6 +1295,192 @@ func _grass_band(rng: RandomNumberGenerator, z0: float, verts: PackedVector3Arra
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mmi.visibility_range_end = vis
 	return mmi
+
+
+# ---------------------------------------------------------------- built props (fences, power line)
+
+var _built_mats: Dictionary = {}
+
+
+func _built_mat(tex: String, tint: Color, scale: float) -> StandardMaterial3D:
+	var key := "%s/%s" % [tex, tint]
+	if _built_mats.has(key):
+		return _built_mats[key]
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = _tex(tex + "_albedo.jpg")
+	m.normal_enabled = true
+	m.normal_texture = _tex(tex + "_normal.png")
+	m.roughness_texture = _tex(tex + "_rough.jpg")
+	m.albedo_color = tint
+	m.uv1_triplanar = true
+	m.uv1_world_triplanar = true
+	m.uv1_scale = Vector3.ONE * scale
+	_built_mats[key] = m
+	return m
+
+
+func _box_mm(size: Vector3, mat: Material, xforms: Array[Transform3D], vis: float) -> MultiMeshInstance3D:
+	var bm := BoxMesh.new()
+	bm.size = size
+	bm.material = mat
+	var mmi := _multimesh(bm, xforms)
+	mmi.visibility_range_end = vis
+	return mmi
+
+
+## Man-made props along the route, both optional per preset:
+##   fence_drop - wooden rail fence on the water side wherever the bank drops more than this (m)
+##   power_line - share of the route with a wooden power line next to it (poles every 45 m, sagging wires)
+func _add_built_props(root: Node3D, rng: RandomNumberGenerator, z0: float) -> void:
+	if float(P.get("fence_drop", 0.0)) > 0.0:
+		_add_fence(root, z0)
+	if float(P.get("power_line", 0.0)) > 0.0:
+		_add_power_line(root, z0)
+
+
+## Wooden rail fence on the water (fjord) side, only where the bank drops steeply next to the path.
+## Posts lie on a global 2.5 m grid, so a fence continues seamlessly across chunks.
+func _add_fence(root: Node3D, z0: float) -> void:
+	const STEP := 2.5
+	var posts: Array[Transform3D] = []
+	var rails: Array[Transform3D] = []
+	var k := int(ceil(z0 / STEP))
+	var prev_on := _fence_on(k - 1)
+	var prev := _fence_post(k - 1)
+	while k * STEP < z0 + CHUNK_LEN:
+		var on := _fence_on(k)
+		var p := _fence_post(k)
+		if on:
+			var tilt := Basis(Vector3(1, 0, 0), 0.04 * noise_c.get_noise_1d(k * 7.0)) \
+				* Basis(Vector3.UP, float(hash([seed_val, k]) % 628) * 0.01)
+			posts.append(Transform3D(tilt, p + Vector3(0, 0.5, 0)))
+			if prev_on:
+				var seg := p - prev
+				var bx := Basis.looking_at(seg.normalized(), Vector3.UP) * Basis.from_scale(Vector3(1, 1, seg.length()))
+				for ry in [0.45, 0.88]:
+					rails.append(Transform3D(bx, (p + prev) * 0.5 + Vector3(0, ry, 0)))
+		prev_on = on
+		prev = p
+		k += 1
+	if posts.is_empty():
+		return
+	var wood := _built_mat("wood", Color(0.85, 0.8, 0.72), 0.5)
+	root.add_child(_box_mm(Vector3(0.11, 1.15, 0.11), wood, posts, 400.0))
+	if not rails.is_empty():
+		root.add_child(_box_mm(Vector3(0.05, 0.09, 1.0), wood, rails, 300.0))
+
+
+## Ground point of fence post k: on the water side of the path, 1.6 m from its edge.
+func _fence_post(k: int) -> Vector3:
+	var z := k * 2.5
+	var rx := road_x(z)
+	var x := rx - (PATH_HALF + 1.6 + 0.25 * noise_c.get_noise_1d(z * 0.3))
+	return Vector3(x, height(x, z, rx, road_y(z)), z)
+
+
+## Whether post k stands: the bank drops more than fence_drop meters within 15 m beyond the fence
+## (averaged over ±5 m along the path, so the fence does not flicker on and off), and it is dry.
+func _fence_on(k: int) -> bool:
+	var drop := 0.0
+	for dz in [-5.0, 0.0, 5.0]:
+		var z: float = k * 2.5 + dz
+		var rx := road_x(z)
+		var ry := road_y(z)
+		var x := rx - (PATH_HALF + 1.6)
+		drop += height(x, z, rx, ry) - height(x - 15.0, z, rx, ry)
+	var p := _fence_post(k)
+	return drop / 3.0 > float(P.fence_drop) and not (P.water and p.y < float(P.water_level) + 0.5)
+
+
+func _add_power_line(root: Node3D, z0: float) -> void:
+	const SPAN := 45.0
+	var share: float = P.power_line
+	var poles: Array[Transform3D] = []
+	var arms: Array[Transform3D] = []
+	var wires: Array[Transform3D] = []
+	var k := int(ceil(z0 / SPAN))
+	while k * SPAN < z0 + CHUNK_LEN:
+		var on0 := _line_on(k, share)
+		var on1 := _line_on(k + 1, share)
+		var a := _pole_top(k)
+		if on0:
+			poles.append(Transform3D(Basis(), a - Vector3(0, 4.5, 0)))
+			var dir := (_pole_top(k + 1) - _pole_top(k - 1)).normalized()
+			arms.append(Transform3D(Basis.looking_at(dir, Vector3.UP), a - Vector3(0, 0.3, 0)))
+		if on0 and on1:
+			var b := _pole_top(k + 1)
+			var ax := Basis.looking_at((b - a).normalized(), Vector3.UP)
+			var right := ax.x
+			for wo: float in [-0.7, 0.0, 0.7]:
+				var pa: Vector3 = a + right * wo - Vector3(0, 0.25 if wo == 0.0 else 0.3, 0)
+				var pb: Vector3 = b + right * wo - Vector3(0, 0.25 if wo == 0.0 else 0.3, 0)
+				var n := 10
+				for s in n:
+					var f0 := s / float(n)
+					var f1 := (s + 1) / float(n)
+					var q0: Vector3 = pa.lerp(pb, f0) - Vector3(0, 1.1 * 4.0 * f0 * (1.0 - f0), 0)
+					var q1: Vector3 = pa.lerp(pb, f1) - Vector3(0, 1.1 * 4.0 * f1 * (1.0 - f1), 0)
+					var sg: Vector3 = q1 - q0
+					wires.append(Transform3D(Basis.looking_at(sg.normalized(), Vector3.UP) * Basis.from_scale(Vector3(1, 1, sg.length())),
+						(q0 + q1) * 0.5))
+		k += 1
+	if poles.is_empty():
+		return
+	var wood := _built_mat("wood", Color(0.55, 0.45, 0.36), 0.4)
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.11
+	cyl.bottom_radius = 0.14
+	cyl.height = 9.0
+	cyl.radial_segments = 8
+	cyl.material = wood
+	var pm := _multimesh(cyl, poles)
+	pm.visibility_range_end = 900.0
+	root.add_child(pm)
+	root.add_child(_box_mm(Vector3(2.0, 0.12, 0.12), wood, arms, 600.0))
+	var wm := StandardMaterial3D.new()
+	wm.albedo_color = Color(0.08, 0.08, 0.08)
+	wm.roughness = 0.6
+	var wmi := _box_mm(Vector3(0.025, 0.025, 1.0), wm, wires, 400.0)
+	wmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(wmi)
+
+
+## Whether pole k exists: the line runs on and off along the route (deterministic per seed).
+func _line_on(k: int, share: float) -> bool:
+	return noise_b.get_noise_2d(k * 45.0 * 0.25, 9100.0) > 0.6 - 1.2 * share
+
+
+## Top of pole k: always on the mountain side, 7-10 m from the path, following the terrain.
+func _pole_top(k: int) -> Vector3:
+	var z := k * 45.0
+	var rx := road_x(z)
+	var x := rx + 7.5 + 2.5 * noise_c.get_noise_2d(z * 0.1, 50.0)
+	return Vector3(x, height(x, z, rx, road_y(z)) - 0.6 + 9.0, z)
+
+
+## Soft darkening of the frame corners (full-screen overlay, captured by Movie Maker).
+func _add_vignette(strength: float) -> void:
+	var layer := CanvasLayer.new()
+	var rect := ColorRect.new()
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = """
+shader_type canvas_item;
+uniform float strength = 0.3;
+void fragment() {
+	vec2 p = UV - 0.5;
+	p.x *= 1.35;
+	float v = smoothstep(0.35, 0.95, length(p));
+	COLOR = vec4(0.0, 0.0, 0.0, v * strength);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("strength", strength)
+	rect.material = mat
+	layer.add_child(rect)
+	add_child(layer)
 
 
 # ---------------------------------------------------------------- map mode
@@ -1386,6 +1669,11 @@ func _place_camera(t: float) -> void:
 	var zt := z_pos + float(P.look_ahead)
 	var tgt := Vector3(road_x(zt), road_y(zt) + cam_h - 0.5, zt) + _perp(zt) * lane
 	cam.look_at_from_position(pos, tgt, Vector3.UP)
+	var lean: float = P.get("lean", 0.0)
+	if lean > 0.0:   # the rider leans into bends: roll = share of the real bike lean atan(v^2 k / g)
+		var v := _speed_at(t) / 3.6 * float(P.speed_scale)
+		var k := (road_x_d(z_pos + 6.0) - road_x_d(z_pos - 6.0)) / 12.0
+		cam.rotate_object_local(Vector3(0, 0, 1), clampf(lean * atan(v * v * k / 9.81), -0.09, 0.09))
 	if P.get("debug_look_sun", false):
 		var sun: DirectionalLight3D = find_children("*", "DirectionalLight3D", false, false)[0]
 		cam.look_at_from_position(pos, pos + sun.global_transform.basis.z * 100.0, Vector3.UP)

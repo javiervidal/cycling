@@ -19,6 +19,7 @@ TEXTURES = {  # local name -> Poly Haven asset
     "red_ground": "red_laterite_soil_stones",
     "red_rock": "terrain_red_01",
     "red_path": "red_dirt_mud_01",
+    "wood": "weathered_planks",           # fences and power poles
 }
 TEX_MAPS = {"Diffuse": "albedo", "nor_gl": "normal", "Rough": "rough"}
 HDRIS = {
@@ -26,7 +27,8 @@ HDRIS = {
     "sky_colorado": "syferfontein_18d_clear_puresky",
 }
 MODELS = ["fir_sapling_medium", "rock_moss_set_01", "boulder_01",
-          "namaqualand_boulder_02", "shrub_04", "wild_rooibos_bush"]
+          "namaqualand_boulder_02", "shrub_04", "wild_rooibos_bush",
+          "rock_moss_set_02", "shrub_02", "shrub_03", "fern_02", "tree_stump_01"]
 
 
 def get_json(url):
