@@ -20,12 +20,12 @@ workout script ──┼─► backgrounds (Godot) ─────────�
 
 | Subproject | Directory | Status |
 |---|---|---|
-| Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | V2 in iteration (Norway approved, Monument Valley in review) |
-| Workout script (JSON schema) | `workout/` | Next (CYC-9) |
+| Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | Presets `norway` and `monument_valley`, both approved |
+| Workout script (JSON schema) | `workout/` | Next |
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |
 | Music | `music/` | Pending |
-| Avatar | [`avatar/`](avatar/README.md) | Alicia (Meshy, chibi toon) animated in a three.js viewer; bike and pedalling next |
+| Avatar | [`avatar/`](avatar/README.md) | Alicia (Meshy, chibi toon) pedals on her spin bike in a three.js viewer; gestures and JSON timeline next |
 | HUD | `hud/` | Pending |
 | Assembly | `assembly/` | Pending |
 | Publishing | `publish/` | Pending |
@@ -62,8 +62,3 @@ video has no frozen frames.
 ## Working on the repo
 
 Conventions, commands and gotchas for contributors and AI agents are in [AGENTS.md](AGENTS.md).
-
-## Project management
-
-Tasks live in Linear, Bolsanova workspace, **Cycling (CYC)** team. There is one project per subproject,
-with the milestones "V1 – MVP" and "V2 – Feedback".

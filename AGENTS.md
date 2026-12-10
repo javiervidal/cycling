@@ -127,7 +127,7 @@ No automated tests yet. Verification is visual: render a short clip or a still a
 ## Architecture Notes
 
 ### Core Domain Concepts
-- **Workout script**: list of tracks (duration, intensity, cadence, grade, work method). Schema pending (CYC-9).
+- **Workout script**: list of tracks (duration, intensity, cadence, grade, work method). Schema pending.
 - **Track**: one segment of a class. One background clip per track; no landscape continuity between tracks is required.
 - **Route**: a continuous path (~18 km for a 40-minute class); each track starts at `start_m` along it.
 - **Variants**: level, landscape, music style, language, avatar. Every published video must be unique.
@@ -157,17 +157,13 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 ## Workflow
 
 ### Branching
-Work directly on `main`: no feature branches (the owner's choice). Reference the Linear ticket in the commit message instead.
+Work directly on `main`: no feature branches (the owner's choice).
 
 ### Commit Messages
-English, imperative, short subject. Reference the Linear ticket (`CYC-NN`) when there is one.
+English, imperative, short subject.
 
 ### Pull Requests
 TODO: define review expectations once there is more than one contributor.
-
-### Project Management
-Linear, workspace **Bolsanova**, team **Cycling (CYC)**. Do not use other teams. One project per subproject,
-milestones "V1 – MVP" and "V2 – Feedback", labels spike / feature / bug / prompt.
 
 ### CI/CD
 None yet.
@@ -181,7 +177,7 @@ None yet.
 
 ### Ask First
 - Adding a dependency (pip package, npm package, new external service or paid tool).
-- Changing the look of an approved preset (Norway is approved).
+- Changing the look of an approved preset (Norway and Monument Valley are approved).
 - Changing the art direction of the avatar. It has been decided and reversed several times, so confirm the current target.
 - Long renders (more than a few minutes).
 
