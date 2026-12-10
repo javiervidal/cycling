@@ -7,7 +7,7 @@ One clip per track; same config ⇒ same video; different `seed` ⇒ different l
 ```bash
 python3 fetch_assets.py   # once: CC0 Poly Haven assets into godot/assets (not in git), Godot import, tree impostors
 python3 render.py --preset norway   --duration 60 --speed 28 --seed 3 --out out/norway.mp4
-python3 render.py --preset colorado --duration 60 --speed 0:22,30:30,60:24 --grade 5 --seed 7 --out out/climb.mp4
+python3 render.py --preset monument_valley --duration 60 --speed 0:22,30:30,60:24 --grade 5 --seed 7 --out out/climb.mp4
 ```
 
 Per-track parameters: `preset`, `seed`, `duration_s`, `speed_kmh` (fixed or keyframes `[[t, kmh], …]`),
@@ -17,7 +17,7 @@ Each `.mp4` is saved with its `.json` next to it; `--config out/norway.json` ren
 to pass `overrides`).
 
 Presets: `norway` (fjord with a modern rally-game look: tight bends, a fence and a power line by the path,
-knolls and forest clumps in the middle distance, forested slopes and snowy ranges far away) and `colorado`
+knolls and forest clumps in the middle distance, forested slopes and snowy ranges far away) and `monument_valley`
 (Monument Valley-style desert floor: buttes, spires and mesas whose walls are their own meshes —irregular outline,
 ledges, grooves— on debris taluses; same rally look: tight bends, sandstone knolls in the middle distance, haze,
 grade and camera lean, but no fence or power line).
@@ -40,7 +40,7 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 ## Route map for iterating
 
 ```bash
-python3 render.py --preset colorado --duration 2400 --speed 27 --seed 7 --map --out out/map_colorado
+python3 render.py --preset monument_valley --duration 2400 --speed 27 --seed 7 --map --out out/map_monument_valley
 ```
 
 With `--duration 2400` it covers a 40-minute class (~18 km at 27 km/h). It produces:
@@ -58,7 +58,7 @@ The drone camera can be adjusted with `"aerial": [x_rel, height, z_rel, look_z_r
 ```
 Ids depend on `seed`; same seed ⇒ same ids.
 
-Route: `slalom_a`/`slalom_l` (amplitude/length of the big bends; in Colorado each bend goes around a formation),
+Route: `slalom_a`/`slalom_l` (amplitude/length of the big bends; in Monument Valley each bend goes around a formation),
 `hills` (rolling hills up to ~10%, added to `grade_pct`), `coast_var` (coves and points of the coast in Norway).
 
 Performance (M2 Pro, 1080p30): a 12 s clip takes ≈ 35–55 s. The Godot window always stays on top: if another
@@ -73,7 +73,7 @@ Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, imp
 
 ## Tried and dropped
 
-- Bushes in `colorado` (`shrub_04`, `wild_rooibos_bush`): they read as grey-green mossy rocks on red sand. No suitable CC0 desert scrub yet.
-- Power line in `colorado`: it does not fit Monument Valley.
+- Bushes in `monument_valley` (`shrub_04`, `wild_rooibos_bush`): they read as grey-green mossy rocks on red sand. No suitable CC0 desert scrub yet.
+- Power line in `monument_valley`: it does not fit Monument Valley.
 - Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.
 - Fence on a random side of the path: it only makes sense on the water side where the bank drops.

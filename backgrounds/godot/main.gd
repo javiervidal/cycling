@@ -42,8 +42,8 @@ const PRESETS := {
 		"fence_drop": 4.5, "power_line": 0.5,
 		"cam_h": 1.5, "lane": 0.0, "look_ahead": 15.0, "lean": 0.4, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
 	},
-	"colorado": {
-		"hdri": "res://assets/hdri/sky_colorado.hdr", "sky_energy": 1.0, "sun_az": 150.0, "ridge": 0.08,
+	"monument_valley": {
+		"hdri": "res://assets/hdri/sky_monument_valley.hdr", "sky_energy": 1.0, "sun_az": 150.0, "ridge": 0.08,
 		"layout": "desert", "curvy": 1.0, "slalom_a": 240.0, "slalom_l": 1500.0, "hills": 22.0, "buttes": 1, "butte_spacing": 520.0, "tower_h_scale": 1.0, "badlands": 9.0,
 		"bends_a": 22.0, "bends_l": 300.0, "knolls_h": 16.0, "knolls_l": 220.0,
 		"plateau_d": 3800.0, "plateau_h": 300.0,

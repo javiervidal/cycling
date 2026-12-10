@@ -20,7 +20,7 @@ workout script ──┼─► backgrounds (Godot) ─────────�
 
 | Subproject | Directory | Status |
 |---|---|---|
-| Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | V2 in iteration (Norway approved, Colorado in review) |
+| Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | V2 in iteration (Norway approved, Monument Valley in review) |
 | Workout script (JSON schema) | `workout/` | Next (CYC-9) |
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |

@@ -71,7 +71,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory avatar   # then http://
 # Background clip
 python3 backgrounds/render.py --preset norway --duration 60 --speed 28 --seed 3 --out backgrounds/out/norway.mp4
 # Route map for iterating (PNG + JSON)
-python3 backgrounds/render.py --preset colorado --duration 2400 --speed 27 --seed 7 --map --out backgrounds/out/map_colorado
+python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 27 --seed 7 --map --out backgrounds/out/map_monument_valley
 ```
 
 ### Offline Tools
@@ -92,7 +92,7 @@ None set up yet. See **Testing**.
 - GDScript: Godot 4 typed syntax where practical; the generator lives in a single `main.gd` per project.
 
 ### Naming
-- Presets are lowercase landscape names (`norway`, `colorado`).
+- Presets are lowercase landscape names (`norway`, `monument_valley`).
 - Config keys are snake_case with units in the name (`duration_s`, `speed_kmh`, `grade_pct`, `cadence_rpm`, `start_m`).
 
 ### File and Module Organization
@@ -147,7 +147,7 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
   blur per frame and re-renders (`--retries`).
 - Background render speed is ≈60% of real time on an M2 Pro (12 s clip ≈ 35–55 s). Keep test clips short.
 - Distant trees are baked impostors: changing the tree model requires re-running `bake_impostors.gd`.
-- Formation ids in Colorado maps depend on `seed`.
+- Formation ids in Monument Valley maps depend on `seed`.
 - Quaternius clips are made for Quaternius' mannequin; Alicia (Meshy/Mixamo-style rig, A-pose, chibi
   proportions) gets them through `avatar/web/retarget.js`, which needs `Mannequin_F.glb` as the source.
 - Alicia's rig has no finger bones (`avatar/web/ride.js` adds simple grip bones at load time) and no face shape keys.

@@ -3,9 +3,9 @@
 
 Examples:
   python3 render.py --preset norway --duration 20 --speed 28 --seed 3 --out out/norway.mp4
-  python3 render.py --preset colorado --duration 60 --speed 0:22,30:30,60:24 --grade 4 --out out/climb.mp4
+  python3 render.py --preset monument_valley --duration 60 --speed 0:22,30:30,60:24 --grade 4 --out out/climb.mp4
   python3 render.py --config out/norway.json --out out/norway_v2.mp4
-  python3 render.py --preset colorado --seed 7 --map --out out/col7   # route map for iterating (PNG + JSON)
+  python3 render.py --preset monument_valley --seed 7 --map --out out/mv7   # route map for iterating (PNG + JSON)
 """
 import argparse
 import json

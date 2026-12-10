@@ -38,7 +38,7 @@ TEXTURES = {  # local name -> Poly Haven asset
 TEX_MAPS = {"Diffuse": "albedo", "nor_gl": "normal", "Rough": "rough"}
 HDRIS = {
     "sky_norway": "kloofendal_48d_partly_cloudy_puresky",
-    "sky_colorado": "syferfontein_18d_clear_puresky",
+    "sky_monument_valley": "syferfontein_18d_clear_puresky",
 }
 MODELS = ["fir_sapling_medium", "rock_moss_set_01", "boulder_01",
           "namaqualand_boulder_02",
