@@ -1570,6 +1570,8 @@ func _map_goto_seg(k: int) -> void:
 	var xf := Transform3D.IDENTITY.looking_at(Vector3(road_x(zt), road_y(zt), zt) - pos, Vector3.UP).translated(pos)
 	for vp in [map_aerial, map_ids]:
 		(vp.get_child(0) as Camera3D).global_transform = xf
+	if water:   # in clips the water plane follows the camera; here it must follow the segment
+		water.position = Vector3(snappedf(pos.x, 50.0), float(P.water_level), snappedf(zs + 1000.0, 50.0))
 	for l in map_labels:
 		(l[0] as Label3D).visible = float(l[1]) >= zs - 200.0 and float(l[1]) < zs + 3500.0
 
@@ -1666,5 +1668,5 @@ func _place_camera(t: float) -> void:
 	if P.get("debug_look_sun", false):
 		var sun: DirectionalLight3D = find_children("*", "DirectionalLight3D", false, false)[0]
 		cam.look_at_from_position(pos, pos + sun.global_transform.basis.z * 100.0, Vector3.UP)
-	if water:
+	if water and map_out == "":   # in map mode _map_goto_seg places it per segment
 		water.position = Vector3(snappedf(pos.x, 50.0), float(P.water_level), snappedf(pos.z, 50.0))
