@@ -128,6 +128,9 @@ No automated tests yet. Verification is visual: render a short clip or a still a
 
 ### Core Domain Concepts
 - **Workout script**: list of tracks (duration, intensity, cadence, grade, work method). Schema pending.
+- **Class format**: levels (keys `beginner`, `intermediate`, `advanced`, with their duration ranges), mandatory
+  warm-up and cool down tracks with chill music, and the four music styles (`electronic`, `rock_metal`, `latin`,
+  `funk_disco`) are defined in [README.md](README.md#classes). Validate against them; ask before changing them.
 - **Track**: one segment of a class. One background clip per track; no landscape continuity between tracks is required.
 - **Route**: a continuous path (~18 km for a 40-minute class); each track starts at `start_m` along it.
 - **Variants**: level, landscape, music style, language, avatar. Every published video must be unique.

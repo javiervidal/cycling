@@ -2,7 +2,7 @@
 
 A YouTube channel of AI-generated indoor cycling classes: an avatar instructor who talks and pedals,
 music, a HUD with zones and timers, and a realistic landscape in the background (Norwegian fjords,
-Monument Valley…) that you ride through at the pace of the class. Format reference: Bestcycling.
+Monument Valley…) that you ride through at the pace of the class. Format reference: Peloton.
 
 ## Pipeline
 
@@ -32,10 +32,31 @@ workout script ──┼─► backgrounds (Godot) ─────────�
 
 Directories for pending subprojects don't exist yet; each one is created when its subproject starts.
 
+## Classes
+
+| Level | Key | Duration |
+|---|---|---|
+| Beginner | `beginner` | 25–30 min |
+| Intermediate | `intermediate` | 30–40 min |
+| Advanced | `advanced` | 40–50 min |
+
+Every class starts with a **warm-up** track and ends with a **cool down** track.
+
+Music styles (one per class):
+
+| Style | Key |
+|---|---|
+| Electronic | `electronic` |
+| Rock & Metal | `rock_metal` |
+| Latin | `latin` |
+| Funk & Disco | `funk_disco` |
+
+The warm-up and cool down use **chill** music in the class's style (chill electronic, chill rock, latin chill,
+chill funk / nu-disco); the other tracks use the style itself.
+
 ## Variants
 
-Each class combines several axes: level (beginner, intermediate, advanced), landscape, music style,
-language and avatar. Not every combination is uploaded: **every video must be unique**, to stay clear of
+Each class combines several axes: level, landscape, music style, language and avatar. Not every combination is uploaded: **every video must be unique**, to stay clear of
 YouTube's repetitive-content policy. Languages are published as multiple audio tracks of the same video.
 
 ## Principles
