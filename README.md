@@ -21,7 +21,7 @@ workout script ──┼─► backgrounds (Godot) ─────────�
 | Subproject | Directory | Status |
 |---|---|---|
 | Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | Presets `norway` and `monument_valley`, both approved |
-| Workout script (JSON schema) | `workout/` | Next |
+| Workout script | [`workout/`](workout/README.md) | Class format and validator; first class: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |
 | Music | `music/` | Pending |

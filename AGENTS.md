@@ -26,12 +26,13 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `backgrounds/` | Landscape clip generator. `godot/main.gd` is the generator, `render.py` the CLI. |
 | `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
+| `workout/` | Workout scripts: class JSON files (`classes/`) and `validate.py` (rules, summary, profile chart). |
 | `avatar/` | The instructor, Alicia, and her spin bike. |
 | `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
 | `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up). |
 | `avatar/characters/` | Character brief and Meshy prompts (`alicia.md`). |
 
-Planned subprojects (`workout/`, `script/`, `voice/`, `music/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
+Planned subprojects (`script/`, `voice/`, `music/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
 Create the directory only when that subproject starts.
 
 ## Setup
@@ -72,6 +73,11 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory avatar   # then http://
 python3 backgrounds/render.py --preset norway --duration 60 --speed 28 --seed 3 --out backgrounds/out/norway.mp4
 # Route map for iterating (PNG + JSON)
 python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 27 --seed 7 --map --out backgrounds/out/map_monument_valley
+```
+
+### Workout scripts
+```bash
+python3 workout/validate.py workout/classes/<class>.json   # check a class, summary + out/<id>/profile.svg
 ```
 
 ### Offline Tools
@@ -117,6 +123,7 @@ than produce a broken video.
 No automated tests yet. Verification is visual: render a short clip or a still and look at it.
 
 ### Verifying a Change
+- Workout: run `validate.py` on the class and look at `profile.png`.
 - Backgrounds: render a short clip (≈10–15 s), or use `--map` for route/layout changes.
 - Avatar: load the viewer via the `toon-viewer` preview, check the console for errors and look at Alicia.
 
@@ -127,7 +134,8 @@ No automated tests yet. Verification is visual: render a short clip or a still a
 ## Architecture Notes
 
 ### Core Domain Concepts
-- **Workout script**: list of tracks (duration, intensity, cadence, grade, work method). Schema pending.
+- **Workout script**: a class JSON (header, tracks, segments with position, cadence, zone and grade). Format and
+  rules in [workout/README.md](workout/README.md).
 - **Class format**: levels (keys `beginner`, `intermediate`, `advanced`, with their duration ranges), mandatory
   warm-up and cool down tracks with chill music, and the four music styles (`electronic`, `rock_metal`, `latin`,
   `funk_disco`) are defined in [README.md](README.md#classes). Validate against them; ask before changing them.
@@ -251,7 +259,7 @@ N/A.
 ## References
 
 ### Internal Docs
-- [README.md](README.md), [backgrounds/README.md](backgrounds/README.md), [avatar/README.md](avatar/README.md),
+- [README.md](README.md), [workout/README.md](workout/README.md), [backgrounds/README.md](backgrounds/README.md), [avatar/README.md](avatar/README.md),
   [avatar/web/README.md](avatar/web/README.md)
 - Character brief: `avatar/characters/alicia.md`
 

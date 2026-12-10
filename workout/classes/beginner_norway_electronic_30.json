@@ -1,0 +1,108 @@
+{
+  "id": "beginner_norway_electronic_30",
+  "title": "Beginner · Norwegian Fjords · Electronic · 30 min",
+  "level": "beginner",
+  "landscape": "norway",
+  "music_style": "electronic",
+  "avatar": "alicia",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+    {
+      "name": "Warm-up",
+      "type": "warmup",
+      "work_method": "Warm-up",
+      "music": {"mood": "chill", "bpm": 110, "energy": 2},
+      "segments": [
+        {"duration_s": 120, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Easy spin, find your rhythm"},
+        {"duration_s": 120, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1, "cue": "A touch of resistance"},
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 2, "cue": "Ready to work"}
+      ]
+    },
+    {
+      "name": "Fjord Roll",
+      "type": "flat",
+      "work_method": "Steady endurance",
+      "music": {"bpm": 124, "energy": 3},
+      "segments": [
+        {"duration_s": 120, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1},
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 85, "zone": 3, "grade_pct": 2, "cue": "Add resistance"},
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1, "cue": "Back off a little"}
+      ]
+    },
+    {
+      "name": "First Climb",
+      "type": "climb",
+      "work_method": "Seated climb, first time standing",
+      "music": {"bpm": 120, "energy": 3},
+      "segments": [
+        {"duration_s": 90, "position": "seated", "cadence_rpm": 75, "zone": 3, "grade_pct": 3, "cue": "Climb seated"},
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 70, "zone": 3, "grade_pct": 4, "cue": "More resistance"},
+        {"duration_s": 30, "position": "standing", "cadence_rpm": 70, "zone": 3, "grade_pct": 4, "cue": "Stand up"},
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 80, "zone": 2, "grade_pct": 2, "cue": "Sit down, breathe"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 75, "zone": 3, "grade_pct": 4, "cue": "Last push to the top"}
+      ]
+    },
+    {
+      "name": "Recovery",
+      "type": "recovery",
+      "work_method": "Active recovery",
+      "music": {"bpm": 115, "energy": 2},
+      "segments": [
+        {"duration_s": 120, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Drink some water"}
+      ]
+    },
+    {
+      "name": "Lights On",
+      "type": "intervals",
+      "work_method": "30/30 intervals",
+      "music": {"bpm": 128, "energy": 4},
+      "segments": [
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 95, "zone": 4, "grade_pct": 2, "cue": "Go!"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Recover"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 95, "zone": 4, "grade_pct": 2, "cue": "Go!"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Recover"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 95, "zone": 4, "grade_pct": 2, "cue": "Go!"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Recover"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 95, "zone": 4, "grade_pct": 2, "cue": "Last one!"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Recover"}
+      ]
+    },
+    {
+      "name": "Summit Push",
+      "type": "climb",
+      "work_method": "Progressive climb, seated and standing",
+      "music": {"bpm": 126, "energy": 4},
+      "segments": [
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 75, "zone": 3, "grade_pct": 4, "cue": "Long climb ahead"},
+        {"duration_s": 45, "position": "standing", "cadence_rpm": 70, "zone": 3, "grade_pct": 5, "cue": "Stand up"},
+        {"duration_s": 45, "position": "seated", "cadence_rpm": 75, "zone": 3, "grade_pct": 4, "cue": "Sit, keep the pace"},
+        {"duration_s": 30, "position": "standing", "cadence_rpm": 70, "zone": 4, "grade_pct": 5, "cue": "Up again, almost there"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 80, "zone": 4, "grade_pct": 5, "cue": "Summit!"},
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 2, "cue": "Enjoy the view"}
+      ]
+    },
+    {
+      "name": "Final Push",
+      "type": "sprint",
+      "work_method": "Build-up to the finish",
+      "music": {"bpm": 130, "energy": 5},
+      "segments": [
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 95, "zone": 3, "grade_pct": 2, "cue": "Speed up"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 100, "zone": 4, "grade_pct": 2, "cue": "Everything you have left"},
+        {"duration_s": 30, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Done, well done!"}
+      ]
+    },
+    {
+      "name": "Cool Down",
+      "type": "cooldown",
+      "work_method": "Cool down",
+      "music": {"mood": "chill", "bpm": 100, "energy": 1},
+      "segments": [
+        {"duration_s": 60, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Lower the resistance"},
+        {"duration_s": 90, "position": "seated", "cadence_rpm": 80, "zone": 1, "grade_pct": 0, "cue": "Slow down, breathe deep"},
+        {"duration_s": 90, "position": "seated", "cadence_rpm": 75, "zone": 1, "grade_pct": 0, "cue": "Thank you for riding"}
+      ]
+    }
+  ]
+}
