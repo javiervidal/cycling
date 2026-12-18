@@ -243,6 +243,11 @@ def has_prompt(song: dict) -> bool:
     return bool(song.get("style") or song.get("exclude_styles") or song.get("audio"))
 
 
+def only_started(d: pathlib.Path, song: dict) -> bool:
+    """A song that the studio initialized and nobody has worked on: what its track asks for, a book and a chapter."""
+    return not song.get("title") and {p.name for p in d.iterdir()} <= {"song.json", ".DS_Store"}
+
+
 def problems(d: pathlib.Path, song: dict) -> list[str]:
     out = []
 
@@ -447,8 +452,13 @@ def upload(d: pathlib.Path, bucket: Bucket, replace: bool = False) -> str:
     return result
 
 
+def named_or_written(names: list[str]) -> list[pathlib.Path]:
+    """The songs given, or all but the ones only started, which cannot be complete yet."""
+    return [d for d in all_songs(names) if names or not only_started(d, load(d))]
+
+
 def cmd_push(args):
-    dirs = all_songs(args.songs)
+    dirs = named_or_written(args.songs)
     validate(dirs)
     bucket, uploaded, converted = None, 0, 0
     for d in dirs:
@@ -513,13 +523,14 @@ def cmd_status(args):
 
 
 def cmd_check(args):
-    dirs = all_songs(args.songs)
+    dirs = named_or_written(args.songs)
     if bad := library_problems():
         die(f"{SOUNDS.name}:\n" + "\n".join(f"  {p}" for p in bad))
     validate(dirs)
     for gap in library_gaps():
         print(gap)
-    print(f"{len(dirs)} song(s) OK")
+    started = len(all_songs(args.songs)) - len(dirs)
+    print(f"{len(dirs)} song(s) OK" + (f", {started} to write with /cycling-suno" if started else ""))
 
 
 def cmd_selftest(_args):

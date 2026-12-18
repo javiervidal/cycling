@@ -48,6 +48,13 @@ a:hover { text-decoration-thickness: 2px; }
 #sidebar a:hover { background: var(--raised); }
 #sidebar a[aria-current] { background: var(--raised); font-weight: 600; }
 
+/* starting a song */
+.start { margin-top: 14px; }
+.start .fields { display: flex; flex-wrap: wrap; gap: 12px; }
+.start label { display: grid; gap: 4px; flex: 1 1 260px; max-width: 380px; min-width: 0; color: var(--ink-2); font-size: 13px; }
+.start select { font: inherit; font-size: 15px; color: var(--ink); width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); cursor: pointer; }
+.start select:hover { border-color: var(--ink-3); }
+
 /* list of workouts */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
 .filters input, .filters select, .filters button {
@@ -219,6 +226,7 @@ h2 .pill { padding: 2px 14px; }
 .lyrics-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .copy { flex: none; border: 1px solid var(--line); background: var(--raised); border-radius: var(--radius); padding: 4px 12px; cursor: pointer; }
 .copy:hover { border-color: var(--ink-3); }
+.copy.after { margin-left: 12px; }
 .verse { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .verse.silent { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
 .verse.silent .verse-name { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }

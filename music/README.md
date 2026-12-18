@@ -9,7 +9,7 @@ the library will grow past what a git repository should hold.
 ## Workflow: making a song
 
 ```
- workout and track ──────► /cycling-suno ─► brief, lyrics, style, excluded styles ─► Suno ─► WAV
+ Initialize a track ─────► /cycling-suno ─► brief, lyrics, style, excluded styles ─► Suno ─► WAV
                             ▲                                                              │
                             │ not what the track needs                    Analyze song ─► audio.flac, analysis.json
                             │                                                              │
@@ -20,21 +20,25 @@ the library will grow past what a git repository should hold.
 
 1. **Choose the track** that needs a song. Its type, BPM, energy and length say what the song has to do, and the category is
    the music style of its workout (see [README.md](../README.md#workouts)).
-2. **Make the song** with the [`cycling-suno`](../.claude/skills/cycling-suno/SKILL.md) skill, in Claude Code. Give it the workout
-   and the track; the [studio](../studio/README.md) shows the command, ready to copy, on every track without a song:
+   **Start it** on the page of the track in the [studio](../studio/README.md#starting-a-song): choose one of the
+   [books](#the-books) and a chapter, and press *Initialize*. It creates the song with what the track asks for.
+2. **Write the rest** with the [`cycling-suno`](../.claude/skills/cycling-suno/SKILL.md) skill, in Claude Code. The studio shows the
+   command, ready to copy, once the song is initialized:
 
    ```
    /cycling-suno beginner_norway_electronic_30 "Track 2"
    ```
 
-   It picks a chapter of one of the [books](#the-books) that no other song of the workout uses, the scene and the title, creates the song in `songs/<book>/<song>/`, completes the brief (with a genre
-   from the [library](#the-library-of-genres)), gets the lyrics through the `cycling-lyrics` skill, writes the style and the
-   excluded styles, and links the song to the track. You do not edit any JSON. Everything is then in the studio, ready to
+   It chooses a scene of the chapter and the title, names the directory of the song after it, completes the brief (with a genre
+   from the [library](#the-library-of-genres)), gets the lyrics through the `cycling-lyrics` skill, and writes the style and
+   the excluded styles. You do not edit any JSON. Everything is then in the studio, ready to
    paste. If you have something in mind, write it after the command:
 
    ```
    /cycling-suno beginner_norway_electronic_30 "Track 2" the party scene, sung by a woman
    ```
+
+   On a track that was not initialized, it also picks the chapter, from a book that no other song of the workout uses.
 
 3. **Make it again** or change something of it with the path of the song. What is already there is kept, unless you ask:
 
@@ -72,7 +76,8 @@ replacing, or sync with `--replace`: it overwrites the audio in the bucket for g
 
 ## The books
 
-Every song is about a chapter of one of the books in `books/`. They are added and deleted on the *Books* page of the
+Every song is about a chapter of one of the books in `books/`, and every song of a workout about a different book: a workout of
+8 tracks needs 8 books. They are added and deleted on the *Books* page of the
 [studio](../studio/README.md#books), or with `books.py`:
 
 ```bash
@@ -116,14 +121,17 @@ The directory is the song's id: `gatsby/green_light` is what the scripts take an
 
 `song.json` ([example](songs/gatsby/green_light/song.json)) has three parts.
 
-**1. The brief**: what the song must be. The `cycling-suno` skill writes it, with what you asked for.
+**1. The brief**: what the song must be. *Initialize* in the studio writes what is known from the start (`category`, the book and
+chapter, and `track_type`, `bpm`, `energy` and `target_duration_s` from the track), in `songs/<book>/chapter_<n>/`. The
+`cycling-suno` skill writes the rest, with what you asked for, and renames the directory to the title. Until then `sync.py`
+leaves the song out of `check` and `push`, unless you name it.
 
 | Field | Content |
 |---|---|
 | `title` | Song title |
 | `category` | `electronic`, `rock_metal`, `latin` or `funk_disco` |
 | `genre` | Its key in the [library](#the-library-of-genres), like `tech_house`. How it sounds and what to avoid are there, not in the song |
-| `reference` | `book` (its directory in [`books/`](#the-books), the same as the one of the song in `songs/`), `chapter` (its number in `book.json`), `focus` (the moment of the chapter the song is about). Two songs of a workout never have the same book and chapter |
+| `reference` | `book` (its directory in [`books/`](#the-books), the same as the one of the song in `songs/`), `chapter` (its number in `book.json`), `focus` (the moment of the chapter the song is about). Two songs of a workout are never about the same book |
 | `track_type` | Kind of track it is written for, as in the [workout format](../workout/README.md): `warmup`, `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` |
 | `bpm`, `energy` | Intended tempo (60-180; 120-150 in a climb, which is [ridden on the beat](../workout/README.md#riding-on-the-beat)) and energy (1-5), on the workout scale |
 | `target_duration_s` | Length wanted, in seconds. Suno only follows it roughly |

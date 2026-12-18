@@ -99,7 +99,7 @@ def validate(c: dict) -> list:
         err.append("workout: the last track must be the cool down (type 'cooldown')")
 
     # flatten into segments, checking each one
-    segs, references = [], {}
+    segs, used_books = [], {}
     for ti, (t, name) in enumerate(zip(tracks, track_names(tracks)), 1):
         where = t.get("name", name)
         if t.get("name", name) != name:
@@ -135,10 +135,10 @@ def validate(c: dict) -> list:
                 song = json.loads(song_file.read_text())
                 if song.get("category") != c["music_style"]:
                     err.append(f"{where}: song '{music['song']}' is {song.get('category')}, the workout is {c['music_style']}")
-                ref = tuple((song.get("reference") or {}).get(k) for k in ("book", "chapter"))
-                if None not in ref and references.setdefault(ref, where) != where:
-                    err.append(f"{where}: its song is about chapter {ref[1]} of '{ref[0]}', like the one of {references[ref]} "
-                               "(every song of a workout has a different reference)")
+                book = (song.get("reference") or {}).get("book")
+                if book and used_books.setdefault(book, where) != where:
+                    err.append(f"{where}: its song is about the book '{book}', like the one of {used_books[book]} "
+                               "(every song of a workout is about a different book)")
         for si, s in enumerate(t.get("segments", []), 1):
             sw = f"{where}, segment {si}"
             if not all(need(s, k, sw) for k in ("duration_s", "position", "cadence_rpm", "zone", "grade_pct")):

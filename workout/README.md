@@ -59,7 +59,7 @@ Track:
 | `name` | generic, shown in the HUD: `Warm-up`, `Track 1`, `Track 2`…, `Recovery` (then `Recovery 2`…), `Cool Down`. Tracks count from the first one after the warm-up, skipping recoveries (checked) |
 | `type` | `warmup` (first), `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` (last) |
 | `work_method` | short text for the HUD ("30/30 intervals") |
-| `music` | `bpm` (60-180), `energy` (1-5); `"mood": "chill"` on the warm-up and cool down only; `song`: the accepted song, `<book>/<song>` in `music/songs/`, of the workout's music style, about a book and chapter that no other song of the workout uses; `"on_beat": true`: the track is [ridden on the beat](#riding-on-the-beat), needed in climbs |
+| `music` | `bpm` (60-180), `energy` (1-5); `"mood": "chill"` on the warm-up and cool down only; `song`: the accepted song, `<book>/<song>` in `music/songs/`, of the workout's music style, about a book that no other song of the workout uses; `"on_beat": true`: the track is [ridden on the beat](#riding-on-the-beat), needed in climbs |
 | `segments` | what the rider does; the track lasts as long as its segments |
 
 Segment:
@@ -107,7 +107,7 @@ The track then lasts exactly as long as the song (in whole seconds) and `bpm` is
 cadence follows it). Efforts come from
 the track itself, so no moment is harder than its hardest one, but the time spent at each effort changes with the
 song; runs over the level's limits are cut. If the workout
-leaves its level's duration, the difference comes out of tracks without a song, at most 20% of a segment, warm-up
+leaves its level's duration, the difference comes out of tracks whose song is not written yet, at most 20% of a segment, warm-up
 and cool down last. When every track has a song there is nothing left to adjust: a workout over the limit is
 reported and not written.
 

@@ -15,6 +15,7 @@ import http.server
 import json
 import pathlib
 import re
+import shutil
 import sys
 import threading
 import urllib.parse
@@ -88,12 +89,13 @@ def song_view(track: dict) -> dict | None:
         return {"id": sid, "state": "missing"}
     lyrics, audio = sync.lyrics_text(d), song.get("audio")
     local = audio is not None and (d / sync.AUDIO_FILE).exists()
-    state = "no_audio" if audio is None else "analyzed" if data else "not_analyzed"
+    state = "to_write" if not sync.has_prompt(song) else "no_audio" if audio is None else "analyzed" if data else "not_analyzed"
     files = sync.source_files(d)
     new = files[0].name if len(files) == 1 and sync.to_convert(d, song, files[0], digest) else None
-    if new:     # what is known about the old audio does not describe this one
+    if new and state != "to_write":     # what is known about the old audio does not describe this one
         state, data, local = "new_audio", None, False
-    return {"id": sid, "state": state, "song": song, "book": book_names().get((song.get("reference") or {}).get("book")), "analysis": data, "local": local, "new_file": new,
+    return {"id": sid, "state": state, "song": song, "analysis": data, "local": local, "new_file": new,
+            "book": book_names().get((song.get("reference") or {}).get("book")), "only_started": sync.only_started(d, song),
             "error": sync.several_sources(d, files) if len(files) > 1 else None,
             "lyrics": lyrics, "sections": sync.lyrics_sections(lyrics),
             "translation": sync.lyrics_sections(sync.lyrics_text(d, sync.TRANSLATION)),
@@ -126,9 +128,9 @@ def workout_view(path: pathlib.Path) -> dict:
             t += tracks[-1]["length_s"]
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         return {**base, "title": path.stem, "stage": "broken", "errors": [f"cannot read the file: {e!r}"], "tracks": []}
-    songs = sum(x["song"] is not None for x in tracks)
+    songs = sum(x["state"] not in ("no_song", "missing", "to_write") for x in tracks)
     adapted = sum(x["state"] in ("adapted", "synced") for x in tracks)
-    stage = "ready" if adapted == len(tracks) and not errors else "progress" if songs else "new"
+    stage = "ready" if adapted == len(tracks) and not errors else "progress" if any(x["song"] for x in tracks) else "new"
     return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t,
             "errors": errors, "songs": songs, "adapted": adapted, "stage": stage}
 
@@ -178,13 +180,14 @@ def book_view(book: str) -> dict:
         try:
             for i, t in enumerate(json.loads(path.read_text())["tracks"], 1):
                 if sid := t["music"].get("song"):
-                    played.setdefault(sid, f"{path.stem}/{i}")
+                    played.setdefault(sid, (f"{path.stem}/{i}", t["name"]))
         except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
             continue        # its own page says what is wrong
 
     def songs(number) -> list[dict]:
         found = [(sid, sync.load(sync.SONGS / sid)) for sid in used.get(number, [])]
-        return [{"id": sid, "title": s.get("title") or sid, "track": played.get(sid)} for sid, s in found]
+        return [{"id": sid, "title": s.get("title") or f"{name}, to write", "track": track}
+                for sid, s in found for track, name in [played.get(sid, (None, "a song"))]]
 
     state = SUMMARIES.get(book)
     return {**data, "id": book, "chapters": [{**c, "songs": songs(c["number"])} for c in data["chapters"]],
@@ -236,6 +239,44 @@ def apply(q: dict) -> dict:
         raise ApiError("the adapted workout breaks a rule: " + "; ".join(result["errors"]))
     workout_file(q["workout"]).write_text(fit.dump(result["workout"]))
     return {"ok": True}
+
+
+def start_song(q: dict) -> dict:
+    """Create the song of a track: its directory and a song.json with what its track asks for and the chapter chosen.
+    /cycling-suno writes the rest. Again on a song that is only started, it changes the chapter."""
+    path = workout_file(q.get("workout"))
+    if q.get("revision") != revision(path):
+        raise ApiError("the workout file changed meanwhile; look at the new one and try again")
+    c = json.loads(path.read_text())
+    tracks, index = c["tracks"], q.get("track")
+    if not isinstance(index, int) or not 0 <= index < len(tracks):
+        raise ApiError("no such track")
+    track = tracks[index]
+    old, song, _ = fit.linked_song(track)
+    if track["music"].get("song") and not (song and sync.only_started(old, song)):
+        raise ApiError(f"{track['name']} already has a song")
+    book, number = q.get("book"), q.get("chapter")
+    if number not in [x["number"] for x in books.load(book)["chapters"]]:
+        raise ApiError("choose a chapter of the book")
+    reference = {"book": book, "chapter": number}
+    if song and song.get("reference") == reference:
+        return {"song": sync.song_id(old)}
+
+    before, n = validate.validate(c), 1
+    while (d := sync.SONGS / book / (f"chapter_{number}" + (f"_{n}" if n > 1 else ""))).exists():
+        n += 1
+    d.mkdir(parents=True)
+    music = track["music"]
+    sync.save(d, {"category": c["music_style"], "reference": reference, "track_type": track["type"], "bpm": music["bpm"],
+                  "energy": music["energy"], "target_duration_s": fit.length(track)})
+    music["song"] = sync.song_id(d)
+    if broken := [e for e in validate.validate(c) if e not in before]:     # the same book in two tracks
+        shutil.rmtree(d)
+        raise ApiError("; ".join(broken))
+    path.write_text(fit.dump(c))
+    if old:
+        shutil.rmtree(old)      # only_started: it has nothing but its song.json
+    return {"song": music["song"]}
 
 
 def song_dir(sid) -> pathlib.Path:
@@ -336,7 +377,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if not self.local() or self.headers.get("Content-Type") != "application/json":
             return self.send_json({"error": "forbidden"}, 403)
-        calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song,
+        calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song, "/api/songs/start": start_song,
                  "/api/books/add": add_book, "/api/books/summaries": write_summaries, "/api/books/delete": delete_book}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)

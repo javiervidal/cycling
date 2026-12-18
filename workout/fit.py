@@ -13,7 +13,7 @@ quiet phases the easiest. The track keeps its vocabulary (zones, cadence, grade,
 on the beat (music.on_beat) takes its cadence from the measured tempo instead.
 
 The track ends up exactly as long as the song, in whole seconds. When that takes the workout out of the duration of
-its level, the difference is taken from (or given to) tracks that have no song yet, whose length is provisional.
+its level, the difference is taken from (or given to) tracks whose song is not written yet, whose length is provisional.
 """
 from __future__ import annotations
 
@@ -129,14 +129,20 @@ def limit(seg: dict, segments: list[dict], level: dict) -> list[dict]:
     return [{**seg, "duration_s": cap}, {**rest, "duration_s": left, "cue": "Hold it here"}]
 
 
+def written(track: dict) -> bool:
+    """The song of the track has its prompt, so the length of the track is no longer provisional."""
+    _, song, _ = linked_song(track)
+    return bool(track["music"].get("song")) and (song is None or sync.has_prompt(song))
+
+
 def balance(c: dict, skip: int, level: dict) -> list[dict]:
-    """Bring the workout back into its level's duration using tracks without a song. Returns the changes made."""
+    """Bring the workout back into its level's duration using tracks whose song is not written yet. Returns the changes made."""
     lo, hi = level["duration"]
     total = sum(length(t) for t in c["tracks"])
     diff = min(0, hi - total) or max(0, lo - total)
     changes = []
     # warm-up and cool down last: they are there for safety
-    free = [(s, t, si) for ti, t in enumerate(c["tracks"]) if ti != skip and not t["music"].get("song")
+    free = [(s, t, si) for ti, t in enumerate(c["tracks"]) if ti != skip and not written(t)
             for si, s in enumerate(t["segments"], 1)]
     for s, t, si in sorted(free, key=lambda x: (x[1]["type"] in ("warmup", "cooldown"), -x[0]["duration_s"])):
         if diff == 0:

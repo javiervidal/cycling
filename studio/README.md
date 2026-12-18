@@ -51,7 +51,7 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
   | Status | Meaning |
   |---|---|
   | Not started | no track has a song |
-  | In progress | some tracks have a song |
+  | In progress | some tracks have a song, at least initialized |
   | Music ready | every track has a song, the script is adapted to all of them and the workout passes `validate.py` |
   | Cannot be read | the JSON is broken; open the workout to see the error |
 
@@ -66,15 +66,14 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 
   | Status | Meaning |
   |---|---|
-  | Pending | something is missing before the script follows a real song: the song, its audio, the analysis or the adaptation |
+  | Pending | something is missing before the script follows a real song: the song, its lyrics and prompt, its audio, the analysis or the adaptation |
   | Adapted | the song is on this computer, analyzed, and the script is adapted to it. The cloud button uploads it to R2 |
   | Synced | adapted, and the song is in R2 (`audio.uploaded` in its `song.json`) |
 
 - **A track**: the song's phases, level and tempo above the script, on the same time axis, so it is easy to see
   whether an effort lands on a change in the music. Press *Play song* (or the space bar) to hear it with a playhead;
   click the song to jump. Tracks [ridden on the beat](../workout/README.md#riding-on-the-beat) have an *On the beat* pill.
-- **A track without a song** shows what it needs and the `/cycling-suno` command that makes it, with a button to copy it. Paste
-  it in Claude Code: the skill creates the song and links it to the track, and the page shows it.
+- **A track without a song** shows what it needs and lets you [start the song](#starting-a-song).
 - **Song and Script**: in the chart and in the tables, *Song* is the script the song asks for and *Script* is the one in
   the workout file. When they are the same, *Script* is not repeated: it shows a green check.
 - **The song**, in two blocks:
@@ -85,6 +84,18 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
     the exclude styles have a copy button.
 - **The lyrics**, in English and Spanish side by side: one block per section, each line next to its translation. *Copy
   lyrics* copies the English ones with their section tags.
+
+### Starting a song
+
+1. On a track without a song, choose a **book** and a **chapter**. Every song of a workout is about a different
+   book, so the ones that another track uses cannot be chosen; when none is left, add another on the *Books* page. You can read
+   the summary of the chapter before deciding.
+2. **Initialize** creates the directory of the song and its `song.json`, with the chapter and what the track already says:
+   category, type of track, BPM, energy and length. It also links the song to the track.
+3. The page then shows the `/cycling-suno` command that writes the rest (scene, title, genre, lyrics and Suno prompt), with a
+   button to copy it. Paste it in Claude Code, and the page shows the song as it is written.
+
+Until the skill starts writing, *Change*, next to the chapter, lets you choose another one.
 
 ### Books
 
@@ -113,6 +124,7 @@ Categories without genres say so. The steps are a summary of the
 |---|---|---|
 | Add book | stores the book and has its summaries written | `python3 music/books.py add <link>` |
 | Delete book | deletes the book, after asking, if no song uses it | `python3 music/books.py remove <book>` |
+| Initialize | creates the song of the track, from the book and chapter chosen, and links it to the track | |
 | Analyze song | if there is a new WAV in the song's directory, converts it and records it in `song.json` as the song's audio; then measures the song (about 10 s) and writes `analysis.json` ([what it does](../music/README.md#analyzepy)) | `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>` |
 | Adapt script | writes the previewed script to the workout file | `python3 workout/fit.py … --apply` |
 | Cloud button of an adapted track | uploads the song to R2 and records it in `song.json`. If R2 has another audio for the song, it asks before replacing it for good | `python3 music/sync.py push <song>`, with `--replace` if you accept |

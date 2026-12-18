@@ -10,8 +10,9 @@ Arguments: `$ARGUMENTS`. First, what to make the song for; anything after it is 
 the scene, the genre, who sings…). It can be:
 
 - **A workout and a track**: `beginner_norway_electronic_30 "Track 2"` is the track with that `name` in
-  `workout/workouts/beginner_norway_electronic_30.json`. If the track already has a `song` in its `music`, work on that song.
-  Otherwise make a new one: see "A new song for a track".
+  `workout/workouts/beginner_norway_electronic_30.json`. If the track already has a `song` in its `music`, work on that song;
+  without a `title`, it is one that the user started in the studio: see "A song started in the studio". If it has none, make a new
+  one: see "A new song for a track".
 - **A song**: its directory, its `song.json`, or `<book>/<song>`. It may not exist yet, or only have some fields.
 
 The user never edits a JSON file by hand: this skill writes `song.json` and links the song to its track. It works
@@ -34,13 +35,30 @@ Never replace what is already there unless the user asks for it: fields the user
 
 ## 2. Complete the brief
 
+### A song started in the studio
+
+Usually the user presses *Initialize* on the track first. That creates `music/songs/<book>/chapter_<n>/song.json`, linked to the
+track, with the `category`, what the track asks for (`track_type`, `bpm`, `energy`, `target_duration_s`) and the `reference` to
+the book and chapter that the user chose. Such a song has no `title`.
+
+1. **Keep the book and the chapter.** They are the user's choice, even if another one would suit the track better. Only change
+   them if the user asks for it here.
+2. **What the track asks for** may have changed since: take `bpm`, `energy` and `target_duration_s` from the track again.
+3. Choose **the scene** and **the title** as in the steps 2 and 3 below.
+4. **Rename the directory** to the title (`chapter_5` becomes `soft_shirts`) with `mv`, and right after, change the `song` of
+   the track to the new path. Only for a song that had no title: a song with one never moves.
+
 ### A new song for a track
 
+The track has no song at all: do here what the studio would have done.
+
+
 1. **The book and the chapter**. What the user names; otherwise choose, so that the workout is not boring:
-   - Every song of a workout has a different reference (book and chapter). Never repeat one: `validate.py` refuses it.
-   - The book: the one with the fewest songs in this workout, then the one with the fewest songs in all.
+   - Every song of a workout is about a different book. Never repeat one, not even if the user names it: `validate.py` refuses it.
+   - The book: of those that this workout does not use, the one with the fewest songs in all. If it uses all of them, stop and
+     ask the user to add another book (in the studio, or with its Project Gutenberg link here).
    - The chapter: one that no song uses yet, whose summary suits what the track asks of the rider. If all of them are used,
-     one that this workout does not use, with another moment of it.
+     another moment of one of them.
    - The user names a book that is not there: if they give its Project Gutenberg link, add it with
      `python3 music/books.py add <link>`; otherwise ask for the link. No books at all: ask for one too.
 2. **The scene**: the one the user describes, or one of that chapter that no other song uses and whose feeling suits the track.

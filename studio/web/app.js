@@ -9,7 +9,7 @@
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 const view = {
-  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, refused: null, workout: null, track: 0, proposal: null, problem: null, missing: null, busy: false, drawn: 0,
+  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, refused: null, workout: null, track: 0, proposal: null, problem: null, missing: null, pick: null, busy: false, drawn: 0,
   list: { hash: '#workouts', scroll: 0 },     // the list as it was left, to go back to it
 };
 
@@ -18,7 +18,7 @@ const PAGE_SIZE = 50;
 
 const STAGES = [['progress', 'In progress'], ['new', 'Not started'], ['ready', 'Music ready'], ['broken', 'Cannot be read']];
 const STATES = {
-  no_song: 'No song yet', missing: 'Song not found', no_audio: 'Song without audio',
+  no_song: 'No song yet', missing: 'Song not found', to_write: 'Song to write', no_audio: 'Song without audio',
   new_audio: 'New audio to analyze', not_analyzed: 'Song to analyze', to_adapt: 'Script to adapt', not_local: 'Audio not on this computer',
   adapted: 'Adapted to its song, not in R2 yet', synced: 'Adapted to its song, and the song is in R2',
 };
@@ -140,7 +140,16 @@ async function open() {
       next.track = n ? Math.min(Math.max(0, Number(n) - 1 || 0), Math.max(0, tracks.length - 1))
         : Math.max(0, tracks.findIndex((t) => t.song));
     } catch (e) { next.missing = e.message; }
-    if (next.workout?.tracks[next.track]?.song?.state === 'analyzed') {
+    const track = next.workout?.tracks[next.track], place = `${id}/${next.track}`;
+    next.pick = view.pick?.place === place ? view.pick : null;      // what is being chosen survives a change in the files
+    if (track && (!track.song || (next.pick && track.song.only_started))) {
+      try {
+        next.pick = await readPick(next.pick ?? { place }, next.workout);
+      } catch (e) { next.problem = e.message; }
+    } else {
+      next.pick = null;
+    }
+    if (track?.song?.state === 'analyzed') {
       try {
         next.proposal = await api(`/api/fit?${new URLSearchParams({ workout: id, track: next.track })}`);
       } catch (e) { next.problem = e.message; }
@@ -330,7 +339,7 @@ function overview(s) {
   el('span.ov-bars', {}, t.segments.map((g) => el(`span.z${g.zone}${g.position === 'standing' ? '.standing' : ''}`,
     { style: { flex: `${g.duration_s} 1 0`, height: `${g.zone * 20}%` } }))),
   el('span.ov-text', {}, el('span.ov-name', {}, el('b', {}, t.name), onBeat(t) ? el('span.pill', {}, 'On the beat') : null), el('span', {}, mmss(t.length_s)),
-    el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title ?? STATES[t.state])))));
+    el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title || STATES[t.state])))));
   return el('section', { 'aria-label': 'Whole workout' },
     el('div.overview', {}, el('div.overview-in', {}, columns)),
     el('div.legend', {}, [1, 2, 3, 4, 5].filter((z) => z <= (view.lib.levels[s.level]?.max_zone ?? 5))
@@ -360,7 +369,7 @@ function trackPanel(s, t) {
       el('p.meta', {}, [...new Set([trackName(t.type), t.work_method]), `starts at ${mmss(t.start_s)}`].join(' · ')))),
     facts(t),
     lanes(t, p?.segments),
-    t.song ? controls(s, t, changed) : null,
+    t.song && t.state !== 'to_write' ? controls(s, t, changed) : null,
     notes(s, t, changed),
     el('div.columns.scripts', {},
       p ? table('Song', p.segments) : null,
@@ -487,10 +496,16 @@ function notes(s, t, changed) {
   if (song?.error) fail(song.error);
   if (!song) {
     say(`No song yet. It needs about ${mmss(t.length_s)} of ${t.music.mood ? `${t.music.mood} ` : ''}`, categoryPill(s.music_style), ` music at ${t.music.bpm} BPM${onBeat(t) ? ', with a clear, steady beat to pedal on' : ''}. `,
-      'To make it, run this in Claude Code:');
-    command(`/cycling-suno ${s.id} "${t.name}"`);
-    say('It picks a chapter of one of your ', el('a', { href: '#books' }, 'books'), ' that no other song of this workout uses, writes the lyrics and the Suno prompt, ',
-      'and links the song to this track. If you have something in mind (the book, the chapter, the genre, who sings), write it after the command.');
+      view.pick?.book ? 'To start it, choose the book and the chapter it will be about.' : '');
+    if (view.pick) out.push(startForm(s, t));
+  } else if (song.state === 'to_write') {
+    if (view.pick) {
+      out.push(startForm(s, t));
+    } else {
+      say('The song is initialized. To write the rest (title, genre, lyrics and Suno prompt), run this in Claude Code:');
+      command(`/cycling-suno ${s.id} "${t.name}"`);
+      say('If you have something in mind (the scene of the chapter, the genre, who sings), write it after the command.');
+    }
   } else if (song.state === 'missing') {
     fail('The song of this track is not in ', el('code', {}, `music/songs/${song.id}/`), '. To make it, run this in Claude Code:');
     command(`/cycling-suno music/songs/${song.id}`);
@@ -513,6 +528,74 @@ function notes(s, t, changed) {
   return el('div', {}, out);
 }
 
+// Starting a song: its book and chapter are chosen here, and /cycling-suno writes the rest.
+
+/** Completes what is being chosen (`place`, `book`, `chapter`) with the books, and the chapters of the chosen one. */
+async function readPick(pick, s) {
+  const own = s.tracks[Number(pick.place.split('/')[1])].song?.song?.reference;
+  const taken = s.tracks.map((t) => t.song?.song?.reference).filter((r) => r && r !== own).map((r) => r.book);
+  const { books } = await api('/api/books');
+  // every song of a workout is about a different book; the first choice is the one with the fewest songs in all
+  const free = books.filter((b) => !taken.includes(b.id)).sort((a, b) => a.used - b.used);
+  const book = free.find((b) => b.id === (pick.book ?? own?.book)) ?? free[0];
+  if (!book) return { ...pick, books, taken, book: null, chapter: null };
+  const { chapters } = await api(`/api/book?${new URLSearchParams({ id: book.id })}`);
+  const chapter = pick.book && pick.book !== book.id ? null : pick.chapter;     // the chosen one was taken meanwhile
+  return { ...pick, books, taken, book: book.id, chapters, chapter: chapter ?? (own?.book === book.id ? own.chapter : null) };
+}
+
+function startForm(s, t) {
+  const p = view.pick, busy = Boolean(view.busy), again = Boolean(t.song);
+  if (!p.book) {
+    return el('p.note', {}, el('b', {}, p.books.length ? 'All your books are already in this workout. ' : 'There are no books yet. '),
+      p.books.length ? 'Every song of a workout is about a different book. ' : '', el('a', { href: '#books' }, p.books.length ? 'Add another book' : 'Add a book'), ' to start this song.');
+  }
+  const choose = async (change) => {
+    try {
+      const next = await readPick({ ...view.pick, ...change }, s);
+      if (view.pick?.place !== next.place) return;
+      view.pick = next;
+    } catch (e) { toast(e.message, true); }
+    const focused = document.activeElement?.id;
+    draw();
+    if (focused) $(focused)?.focus();
+  };
+  const option = (value, text, selected, disabled = false) => {
+    const o = el('option', { value, disabled }, text);
+    o.selected = selected;
+    return o;
+  };
+  const name = (c) => `Chapter ${c.number}${c.title ? `: ${c.title}` : ''}`;
+  const chapter = p.chapters.find((c) => c.number === p.chapter);
+  const others = (c) => c.songs.filter((x) => x.id !== t.song?.id);
+  return el('form.start', { onsubmit: (e) => {
+    e.preventDefault();
+    act('start', async () => {
+      await api('/api/songs/start', { workout: s.id, track: view.track, revision: s.revision, book: p.book, chapter: p.chapter });
+      view.pick = null;
+    }, again ? 'Chapter changed' : `The song of ${t.name} is initialized`);
+  } },
+  el('div.fields', {},
+    el('label', {}, 'Book', el('select', { id: 'pick-book', disabled: busy, onchange: (e) => choose({ book: e.target.value, chapter: null }) },
+      p.books.map((b) => option(b.id, b.title + (p.taken.includes(b.id) ? ' (already in this workout)' : ''), b.id === p.book, p.taken.includes(b.id))))),
+    el('label', {}, 'Chapter', el('select', { id: 'pick-chapter', required: true, disabled: busy, onchange: (e) => choose({ chapter: Number(e.target.value) }) },
+      option('', 'Choose a chapter', !chapter, true),
+      p.chapters.map((c) => option(c.number, name(c) + (others(c).length ? ' (used by another song)' : ''), c === chapter))))),
+  chapter ? el('p.note', {}, chapter.summary ?? 'This chapter has no summary yet.')
+    : el('p.note', {}, 'Choose a chapter to read its summary, or see them all in ', el('a', { href: `#books/${p.book}` }, 'the book'), '.'),
+  el('div.controls', {}, el('button.main', { disabled: busy || !chapter },
+    view.busy === 'start' ? 'Working…' : again ? 'Change chapter' : 'Initialize'),
+  again ? el('button', { type: 'button', disabled: busy, onclick: () => { view.pick = null; draw(); } }, 'Cancel') : null));
+}
+
+async function changeChapter(s) {
+  try {
+    view.pick = await readPick({ place: `${s.id}/${view.track}` }, s);
+  } catch (e) { toast(e.message, true); }
+  draw();
+  $('pick-book')?.scrollIntoView({ block: 'center' });
+}
+
 function table(name, segments) {
   let start = 0;
   return el('section', {}, el('h3', {}, name), el('div.scroll', {}, el('table', { 'data-script': name },
@@ -530,25 +613,27 @@ const copyButton = (label, text, done) => el('button.copy', {
   onclick: () => navigator.clipboard.writeText(text).then(() => toast(done), (e) => toast(`Cannot copy: ${e.message}`, true)),
 }, label);
 
-function songCard({ song, book }) {
+function songCard({ song, book, state, only_started: started }) {
   const ref = song.reference ?? {};
   const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
-  return el('section.song', {}, el('h3', {}, `Song: ${song.title}`),
-    el('h4', {}, 'Brief'), el('p.meta', {}, 'What the song must be'),
+  return el('section.song', {}, el('h3', {}, song.title ? `Song: ${song.title}` : 'Song'),
+    el('h4', {}, 'Brief'), el('p.meta', {}, state === 'to_write' ? 'What is known of the song so far' : 'What the song must be'),
     el('dl', {}, row('Category', categoryPill(song.category)), row('Genre', genrePill(song.category, song.genre)),
-      row('Based on', book && [el('a', { href: `#books/${book.id}/${ref.chapter}` }, `${book.title}, ${book.author}, chapter ${ref.chapter}`), ' · ', gutenberg(book)]),
+      row('Based on', book && [el('a', { href: `#books/${book.id}/${ref.chapter}` }, `${book.title}, ${book.author}, chapter ${ref.chapter}`), ' · ', gutenberg(book),
+        started && !view.pick ? el('button.copy.after', { onclick: () => changeChapter(workout()) }, 'Change') : null]),
       row('Moment', ref.focus),
-      row('Written for', [[song.track_type && `${trackName(song.track_type)} track`, song.bpm && `${song.bpm} BPM`, song.energy && `energy ${song.energy} of 5`].filter(Boolean).join(', '),
+      row('Written for', [[song.track_type && `${trackName(song.track_type)} track`, song.bpm && `${song.bpm} BPM`, song.energy && `energy ${song.energy} of 5`,
+        state === 'to_write' && song.target_duration_s && `about ${mmss(song.target_duration_s)}`].filter(Boolean).join(', '),
         song.track_type === 'climb' ? el('span.pill.after', {}, 'On the beat') : '']),
       row('Lyrics', [song.lyrics?.point_of_view, song.lyrics?.feeling].filter(Boolean).join('; ')),
       row('Structure', song.structure?.map((p) => p.section).join(' → '))),
-    el('h4', {}, 'For Suno'), el('p.meta', {}, 'What to set and paste, with the lyrics below'),
+    state === 'to_write' ? null : [el('h4', {}, 'For Suno'), el('p.meta', {}, 'What to set and paste, with the lyrics below'),
     el('dl', {},
       row(song.vocals === 'instrumental' ? 'Vocals' : 'Vocal gender', song.vocals && el('span.pill', {}, capital(song.vocals))),
       row('Duration', song.target_duration_s && el('span.pill', {}, mmss(song.target_duration_s))),
       row('Styles', song.style && el('div.copyable', {}, el('p', {}, song.style), copyButton('Copy styles', song.style, 'Styles copied'))),
       row('Exclude styles', song.exclude_styles && el('div.copyable', {}, el('p', {}, song.exclude_styles),
-        copyButton('Copy exclude styles', song.exclude_styles, 'Exclude styles copied')))));
+        copyButton('Copy exclude styles', song.exclude_styles, 'Exclude styles copied'))))]);
 }
 
 // English and Spanish side by side, section by section: each row holds a line and its translation.
@@ -625,7 +710,7 @@ function drawBook(b) {
   };
   $('main').replaceChildren(back('#books', 'Books'),
     el('header.book', {}, cover(b.id), el('div', {}, el('h1', {}, b.title),
-      el('p.meta', {}, [b.author, b.author_died && ` (died in ${b.author_died})`, b.translator && `, translated by ${b.translator}`, ' · ', language(b.language), ' · ', gutenberg(b)]),
+      el('p.meta', {}, [b.author, b.author_died && ` (died in ${b.author_died < 0 ? `${-b.author_died} BC` : b.author_died})`, b.translator && `, translated by ${b.translator}`, ' · ', language(b.language), ' · ', gutenberg(b)]),
       el('p.meta', {}, `${count(b.chapters.length, 'chapter')}, ${used} used`),
       b.summary ? el('p.about', {}, b.summary) : null,
       b.check_rights ? el('p.note.bad', {}, `${b.check_rights}. Check that it was more than 70 years ago before using the book.`) : null,
@@ -656,10 +741,10 @@ function showChapter() {
 
 const CHILL = ['warmup', 'recovery', 'cooldown'];
 const STEPS = () => [
-  ['Category', 'It is the one of the workout. Each track without a song shows the ', el('code', {}, '/cycling-suno'), ' command that makes it.'],
+  ['Category', 'It is the one of the workout. The song starts on the page of a track, where you choose its chapter; the ', el('code', {}, '/cycling-suno'), ' command writes the rest.'],
   ['Track', 'The song is for one track of a workout. Its type, BPM, energy and length say what the music has to do.'],
   ['Genre', 'One from the library below that suits the type of track and is not in the same workout yet, starting with the least used. If there is none, it is added.'],
-  ['Lyrics', 'A chapter of one of your ', el('a', { href: '#books' }, 'books'), ', different for every song of a workout, gives the theme, who sings and the words.'],
+  ['Lyrics', 'A chapter of one of your ', el('a', { href: '#books' }, 'books'), ', with a different book for every song of a workout, gives the theme, who sings and the words.'],
   ['Suno prompt', 'The recipe of the genre, with the BPM, voice and structure of the song, becomes the style. What to avoid becomes the excluded styles.'],
 ];
 // The recipe of a genre, in the order it goes in the prompt, next to its name
