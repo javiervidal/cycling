@@ -227,7 +227,12 @@ def chapters(page: str) -> list[dict]:
         long = [h for h in found if h[kind] and len(h["text"]) >= MIN_CHAPTER]
         levels = [h["level"] for h in long]
         best = max(sorted(set(levels)), key=levels.count, default=None)
-        return [h for h in long if h["level"] == best]
+        long = [h for h in long if h["level"] == best]
+        number = {h["at"]: numeral(h[kind][2]) for h in found if h[kind] and h["level"] == best}
+        # a chapter of a few lines counts when its number is the one missing between its neighbours (Moby Dick, 122)
+        short = [h for a, b in zip(long, long[1:]) if number[a["at"]] and number[b["at"]] == number[a["at"]] + 2
+                 for h in found if a["at"] < h["at"] < b["at"] and number.get(h["at"]) == number[a["at"]] + 1 and h["text"]]
+        return sorted(long + short, key=lambda h: h["at"])
 
     picked, kind = at_best_level("chapter"), "chapter"
     if len(picked) < 2:

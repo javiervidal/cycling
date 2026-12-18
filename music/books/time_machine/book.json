@@ -1,0 +1,79 @@
+{
+  "title": "The Time Machine",
+  "author": "H. G. Wells",
+  "author_died": 1946,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/35",
+  "gutenberg_id": 35,
+  "summary": "\"The Time Machine\" by H. G. Wells is a science fiction novella published in 1895. A Victorian scientist known as the Time Traveller journeys to the year 802,701, where he discovers humanity has evolved into two distinct species: the childlike Eloi and the savage Morlocks. This groundbreaking work popularized the concept of time travel and coined the term \"time machine.\" Wells crafts a haunting vision of the future that explores class divisions and social inequality, taking readers on an unforgettable adventure through time's darkest possibilities.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction"
+    },
+    {
+      "number": 2,
+      "title": "The Machine"
+    },
+    {
+      "number": 3,
+      "title": "The Time Traveller Returns"
+    },
+    {
+      "number": 4,
+      "title": "Time Travelling"
+    },
+    {
+      "number": 5,
+      "title": "In the Golden Age"
+    },
+    {
+      "number": 6,
+      "title": "The Sunset of Mankind"
+    },
+    {
+      "number": 7,
+      "title": "A Sudden Shock"
+    },
+    {
+      "number": 8,
+      "title": "Explanation"
+    },
+    {
+      "number": 9,
+      "title": "The Morlocks"
+    },
+    {
+      "number": 10,
+      "title": "When Night Came"
+    },
+    {
+      "number": 11,
+      "title": "The Palace of Green Porcelain"
+    },
+    {
+      "number": 12,
+      "title": "In the Darkness"
+    },
+    {
+      "number": 13,
+      "title": "The Trap of the White Sphinx"
+    },
+    {
+      "number": 14,
+      "title": "The Further Vision"
+    },
+    {
+      "number": 15,
+      "title": "The Time Traveller’s Return"
+    },
+    {
+      "number": 16,
+      "title": "After the Story"
+    },
+    {
+      "number": 17,
+      "title": "Epilogue"
+    }
+  ]
+}

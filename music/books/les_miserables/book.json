@@ -1,0 +1,1472 @@
+{
+  "title": "Les Misérables",
+  "author": "Victor Hugo",
+  "author_died": 1885,
+  "translator": "Isabel Florence Hapgood",
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/135",
+  "gutenberg_id": 135,
+  "summary": "\"Les Misérables\" by Victor Hugo is a French epic historical novel published in 1862. Beginning in 1815 and culminating in the 1832 June Rebellion in Paris, it follows ex-convict Jean Valjean's struggle for redemption. The novel explores the nature of law and grace, examining themes of justice, poverty, and love through the lives of interconnected characters in nineteenth-century France. Considered one of the greatest novels of its century, it depicts society's most downtrodden members and their fight for dignity.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "M. Myriel"
+    },
+    {
+      "number": 2,
+      "title": "M. Myriel Becomes M. Welcome"
+    },
+    {
+      "number": 3,
+      "title": "A Hard Bishopric for a Good Bishop"
+    },
+    {
+      "number": 4,
+      "title": "Works Corresponding to Words"
+    },
+    {
+      "number": 5,
+      "title": "Monseigneur Bienvenu Made His Cassocks Last Too Long"
+    },
+    {
+      "number": 6,
+      "title": "Who Guarded His House for Him"
+    },
+    {
+      "number": 7,
+      "title": "Cravatte"
+    },
+    {
+      "number": 8,
+      "title": "Philosophy After Drinking"
+    },
+    {
+      "number": 9,
+      "title": "The Brother As Depicted by the Sister"
+    },
+    {
+      "number": 10,
+      "title": "The Bishop in the Presence of an Unknown Light"
+    },
+    {
+      "number": 11,
+      "title": "A Restriction"
+    },
+    {
+      "number": 12,
+      "title": "The Solitude of Monseigneur Welcome"
+    },
+    {
+      "number": 13,
+      "title": "What He Believed"
+    },
+    {
+      "number": 14,
+      "title": "What He Thought"
+    },
+    {
+      "number": 15,
+      "title": "The Evening of a Day of Walking"
+    },
+    {
+      "number": 16,
+      "title": "Prudence Counselled to Wisdom"
+    },
+    {
+      "number": 17,
+      "title": "The Heroism of Passive Obedience"
+    },
+    {
+      "number": 18,
+      "title": "Details Concerning the Cheese-dairies of Pontarlier"
+    },
+    {
+      "number": 19,
+      "title": "Tranquillity"
+    },
+    {
+      "number": 20,
+      "title": "Jean Valjean"
+    },
+    {
+      "number": 21,
+      "title": "The Interior of Despair"
+    },
+    {
+      "number": 22,
+      "title": "Billows and Shadows"
+    },
+    {
+      "number": 23,
+      "title": "New Troubles"
+    },
+    {
+      "number": 24,
+      "title": "The Man Aroused"
+    },
+    {
+      "number": 25,
+      "title": "What He Does"
+    },
+    {
+      "number": 26,
+      "title": "The Bishop Works"
+    },
+    {
+      "number": 27,
+      "title": "Little Gervais"
+    },
+    {
+      "number": 28,
+      "title": "The Year 1817"
+    },
+    {
+      "number": 29,
+      "title": "A Double Quartette"
+    },
+    {
+      "number": 30,
+      "title": "Four and Four"
+    },
+    {
+      "number": 31,
+      "title": "Tholomyès Is So Merry That He Sings a Spanish Ditty"
+    },
+    {
+      "number": 32,
+      "title": "At Bombarda’s"
+    },
+    {
+      "number": 33,
+      "title": "A Chapter in Which They Adore Each Other"
+    },
+    {
+      "number": 34,
+      "title": "The Wisdom of Tholomyès"
+    },
+    {
+      "number": 35,
+      "title": "The Death of a Horse"
+    },
+    {
+      "number": 36,
+      "title": "A Merry End to Mirth"
+    },
+    {
+      "number": 37,
+      "title": "One Mother Meets Another Mother"
+    },
+    {
+      "number": 38,
+      "title": "First Sketch of Two Unprepossessing Figures"
+    },
+    {
+      "number": 39,
+      "title": "The Lark"
+    },
+    {
+      "number": 40,
+      "title": "The History of a Progress in Black Glass Trinkets"
+    },
+    {
+      "number": 41,
+      "title": "Madeleine"
+    },
+    {
+      "number": 42,
+      "title": "Sums Deposited with Laffitte"
+    },
+    {
+      "number": 43,
+      "title": "M. Madeleine in Mourning"
+    },
+    {
+      "number": 44,
+      "title": "Vague Flashes on the Horizon"
+    },
+    {
+      "number": 45,
+      "title": "Father Fauchelevent"
+    },
+    {
+      "number": 46,
+      "title": "Fauchelevent Becomes a Gardener in Paris"
+    },
+    {
+      "number": 47,
+      "title": "Madame Victurnien Expends Thirty Francs on Morality"
+    },
+    {
+      "number": 48,
+      "title": "Madame Victurnien’s Success"
+    },
+    {
+      "number": 49,
+      "title": "Result of the Success"
+    },
+    {
+      "number": 50,
+      "title": "Christus Nos Liberavit"
+    },
+    {
+      "number": 51,
+      "title": "M. Bamatabois’s Inactivity"
+    },
+    {
+      "number": 52,
+      "title": "The Solution of Some Questions Connected with the Municipal Police"
+    },
+    {
+      "number": 53,
+      "title": "The Beginning of Repose"
+    },
+    {
+      "number": 54,
+      "title": "How Jean May Become Champ"
+    },
+    {
+      "number": 55,
+      "title": "Sister Simplice"
+    },
+    {
+      "number": 56,
+      "title": "The Perspicacity of Master Scaufflaire"
+    },
+    {
+      "number": 57,
+      "title": "A Tempest in a Skull"
+    },
+    {
+      "number": 58,
+      "title": "Forms Assumed by Suffering During Sleep"
+    },
+    {
+      "number": 59,
+      "title": "Hindrances"
+    },
+    {
+      "number": 60,
+      "title": "Sister Simplice Put to the Proof"
+    },
+    {
+      "number": 61,
+      "title": "The Traveller on His Arrival Takes Precautions for Departure"
+    },
+    {
+      "number": 62,
+      "title": "An Entrance by Favor"
+    },
+    {
+      "number": 63,
+      "title": "A Place Where Convictions Are in Process of Formation"
+    },
+    {
+      "number": 64,
+      "title": "The System of Denials"
+    },
+    {
+      "number": 65,
+      "title": "Champmathieu More and More Astonished"
+    },
+    {
+      "number": 66,
+      "title": "In What Mirror M. Madeleine Contemplates His Hair"
+    },
+    {
+      "number": 67,
+      "title": "Fantine Happy"
+    },
+    {
+      "number": 68,
+      "title": "Javert Satisfied"
+    },
+    {
+      "number": 69,
+      "title": "Authority Reasserts Its Rights"
+    },
+    {
+      "number": 70,
+      "title": "A Suitable Tomb"
+    },
+    {
+      "number": 71,
+      "title": "What Is Met with on the Way from Nivelles"
+    },
+    {
+      "number": 72,
+      "title": "Hougomont"
+    },
+    {
+      "number": 73,
+      "title": "The Eighteenth of June, 1815"
+    },
+    {
+      "number": 74,
+      "title": "A"
+    },
+    {
+      "number": 75,
+      "title": "The Quid Obscurum of Battles"
+    },
+    {
+      "number": 76,
+      "title": "Four O’clock in the Afternoon"
+    },
+    {
+      "number": 77,
+      "title": "Napoleon in a Good Humor"
+    },
+    {
+      "number": 78,
+      "title": "The Emperor Puts a Question to the Guide Lacoste"
+    },
+    {
+      "number": 79,
+      "title": "The Unexpected"
+    },
+    {
+      "number": 80,
+      "title": "The Plateau of Mont-saint-jean"
+    },
+    {
+      "number": 81,
+      "title": "A Bad Guide to Napoleon; a Good Guide to Bülow"
+    },
+    {
+      "number": 82,
+      "title": "The Guard"
+    },
+    {
+      "number": 83,
+      "title": "The Catastrophe"
+    },
+    {
+      "number": 84,
+      "title": "The Last Square"
+    },
+    {
+      "number": 85,
+      "title": "Cambronne"
+    },
+    {
+      "number": 86,
+      "title": "Quot Libras in Duce?"
+    },
+    {
+      "number": 87,
+      "title": "Is Waterloo to Be Considered Good?"
+    },
+    {
+      "number": 88,
+      "title": "A Recrudescence of Divine Right"
+    },
+    {
+      "number": 89,
+      "title": "The Battle-field at Night"
+    },
+    {
+      "number": 90,
+      "title": "Number 24,601 Becomes Number 9,430"
+    },
+    {
+      "number": 91,
+      "title": "In Which the Reader Will Peruse Two Verses, Which Are of the Devil’s Composition, Possibly"
+    },
+    {
+      "number": 92,
+      "title": "The Ankle-chain Must Have Undergone a Certain Preparatory Manipulation to Be Thus Broken with a Blow from a Hammer"
+    },
+    {
+      "number": 93,
+      "title": "The Water Question at Montfermeil"
+    },
+    {
+      "number": 94,
+      "title": "Two Complete Portraits"
+    },
+    {
+      "number": 95,
+      "title": "Men Must Have Wine, and Horses Must Have Water"
+    },
+    {
+      "number": 96,
+      "title": "Entrance on the Scene of a Doll"
+    },
+    {
+      "number": 97,
+      "title": "The Little One All Alone"
+    },
+    {
+      "number": 98,
+      "title": "Which Possibly Proves Boulatruelle’s Intelligence"
+    },
+    {
+      "number": 99,
+      "title": "Cosette Side by Side with the Stranger in the Dark"
+    },
+    {
+      "number": 100,
+      "title": "The Unpleasantness of Receiving Into One’s House a Poor Man Who May Be a Rich Man"
+    },
+    {
+      "number": 101,
+      "title": "Thénardier and His Manœuvres"
+    },
+    {
+      "number": 102,
+      "title": "He Who Seeks to Better Himself May Render His Situation Worse"
+    },
+    {
+      "number": 103,
+      "title": "Number 9,430 Reappears, and Cosette Wins It in the Lottery"
+    },
+    {
+      "number": 104,
+      "title": "Master Gorbeau"
+    },
+    {
+      "number": 105,
+      "title": "A Nest for Owl and a Warbler"
+    },
+    {
+      "number": 106,
+      "title": "Two Misfortunes Make One Piece of Good Fortune"
+    },
+    {
+      "number": 107,
+      "title": "The Remarks of the Principal Tenant"
+    },
+    {
+      "number": 108,
+      "title": "A Five-franc Piece Falls on the Ground and Produces a Tumult"
+    },
+    {
+      "number": 109,
+      "title": "The Zigzags of Strategy"
+    },
+    {
+      "number": 110,
+      "title": "It Is Lucky That the Pont D’austerlitz Bears Carriages"
+    },
+    {
+      "number": 111,
+      "title": "To Wit, the Plan of Paris in 1727"
+    },
+    {
+      "number": 112,
+      "title": "The Gropings of Flight"
+    },
+    {
+      "number": 113,
+      "title": "Which Would Be Impossible with Gas Lanterns"
+    },
+    {
+      "number": 114,
+      "title": "The Beginning of an Enigma"
+    },
+    {
+      "number": 115,
+      "title": "Continuation of the Enigma"
+    },
+    {
+      "number": 116,
+      "title": "The Enigma Becomes Doubly Mysterious"
+    },
+    {
+      "number": 117,
+      "title": "The Man with the Bell"
+    },
+    {
+      "number": 118,
+      "title": "Which Explains How Javert Got on the Scent"
+    },
+    {
+      "number": 119,
+      "title": "Number 62 Rue Petit-picpus"
+    },
+    {
+      "number": 120,
+      "title": "The Obedience of Martin Verga"
+    },
+    {
+      "number": 121,
+      "title": "Austerities"
+    },
+    {
+      "number": 122,
+      "title": "Gayeties"
+    },
+    {
+      "number": 123,
+      "title": "Distractions"
+    },
+    {
+      "number": 124,
+      "title": "The Little Convent"
+    },
+    {
+      "number": 125,
+      "title": "Some Silhouettes of This Darkness"
+    },
+    {
+      "number": 126,
+      "title": "Post Corda Lapides"
+    },
+    {
+      "number": 127,
+      "title": "A Century Under a Guimpe"
+    },
+    {
+      "number": 128,
+      "title": "Origin of the Perpetual Adoration"
+    },
+    {
+      "number": 129,
+      "title": "End of the Petit-picpus"
+    },
+    {
+      "number": 130,
+      "title": "The Convent As an Abstract Idea"
+    },
+    {
+      "number": 131,
+      "title": "The Convent As an Historical Fact"
+    },
+    {
+      "number": 132,
+      "title": "On What Conditions One Can Respect the Past"
+    },
+    {
+      "number": 133,
+      "title": "The Convent from the Point of View of Principles"
+    },
+    {
+      "number": 134,
+      "title": "Prayer"
+    },
+    {
+      "number": 135,
+      "title": "The Absolute Goodness of Prayer"
+    },
+    {
+      "number": 136,
+      "title": "Precautions to Be Observed in Blame"
+    },
+    {
+      "number": 137,
+      "title": "Faith, Law"
+    },
+    {
+      "number": 138,
+      "title": "Which Treats of the Manner of Entering a Convent"
+    },
+    {
+      "number": 139,
+      "title": "Fauchelevent in the Presence of a Difficulty"
+    },
+    {
+      "number": 140,
+      "title": "Mother Innocente"
+    },
+    {
+      "number": 141,
+      "title": "In Which Jean Valjean Has Quite the Air of Having Read Austin Castillejo"
+    },
+    {
+      "number": 142,
+      "title": "It Is Not Necessary to Be Drunk in Order to Be Immortal"
+    },
+    {
+      "number": 143,
+      "title": "Between Four Planks"
+    },
+    {
+      "number": 144,
+      "title": "In Which Will Be Found the Origin of the Saying: Don’t Lose the Card"
+    },
+    {
+      "number": 145,
+      "title": "A Successful Interrogatory"
+    },
+    {
+      "number": 146,
+      "title": "Cloistered"
+    },
+    {
+      "number": 147,
+      "title": "Parvulus"
+    },
+    {
+      "number": 148,
+      "title": "Some of His Particular Characteristics"
+    },
+    {
+      "number": 149,
+      "title": "He Is Agreeable"
+    },
+    {
+      "number": 150,
+      "title": "He May Be of Use"
+    },
+    {
+      "number": 151,
+      "title": "His Frontiers"
+    },
+    {
+      "number": 152,
+      "title": "A Bit of History"
+    },
+    {
+      "number": 153,
+      "title": "The Gamin Should Have His Place in the Classifications of India"
+    },
+    {
+      "number": 154,
+      "title": "In Which the Reader Will Find a Charming Saying of the Last King"
+    },
+    {
+      "number": 155,
+      "title": "The Old Soul of Gaul"
+    },
+    {
+      "number": 156,
+      "title": "Ecce Paris, Ecce Homo"
+    },
+    {
+      "number": 157,
+      "title": "To Scoff, to Reign"
+    },
+    {
+      "number": 158,
+      "title": "The Future Latent in the People"
+    },
+    {
+      "number": 159,
+      "title": "Little Gavroche"
+    },
+    {
+      "number": 160,
+      "title": "Ninety Years and Thirty-two Teeth"
+    },
+    {
+      "number": 161,
+      "title": "Like Master, Like House"
+    },
+    {
+      "number": 162,
+      "title": "Luc-esprit"
+    },
+    {
+      "number": 163,
+      "title": "A Centenarian Aspirant"
+    },
+    {
+      "number": 164,
+      "title": "Basque and Nicolette"
+    },
+    {
+      "number": 165,
+      "title": "In Which Magnon and Her Two Children Are Seen"
+    },
+    {
+      "number": 166,
+      "title": "Rule: Receive No One Except in the Evening"
+    },
+    {
+      "number": 167,
+      "title": "Two Do Not Make a Pair"
+    },
+    {
+      "number": 168,
+      "title": "An Ancient Salon"
+    },
+    {
+      "number": 169,
+      "title": "One of the Red Spectres of That Epoch"
+    },
+    {
+      "number": 170,
+      "title": "Requiescant"
+    },
+    {
+      "number": 171,
+      "title": "End of the Brigand"
+    },
+    {
+      "number": 172,
+      "title": "The Utility of Going to Mass, in Order to Become a Revolutionist"
+    },
+    {
+      "number": 173,
+      "title": "The Consequences of Having Met a Warden"
+    },
+    {
+      "number": 174,
+      "title": "Some Petticoat"
+    },
+    {
+      "number": 175,
+      "title": "Marble Against Granite"
+    },
+    {
+      "number": 176,
+      "title": "A Group Which Barely Missed Becoming Historic"
+    },
+    {
+      "number": 177,
+      "title": "Blondeau’s Funeral Oration by Bossuet"
+    },
+    {
+      "number": 178,
+      "title": "Marius’ Astonishments"
+    },
+    {
+      "number": 179,
+      "title": "The Back Room of the Café Musain"
+    },
+    {
+      "number": 180,
+      "title": "Enlargement of Horizon"
+    },
+    {
+      "number": 181,
+      "title": "Res Angusta"
+    },
+    {
+      "number": 182,
+      "title": "Marius Indigent"
+    },
+    {
+      "number": 183,
+      "title": "Marius Poor"
+    },
+    {
+      "number": 184,
+      "title": "Marius Grown Up"
+    },
+    {
+      "number": 185,
+      "title": "M. Mabeuf"
+    },
+    {
+      "number": 186,
+      "title": "Poverty a Good Neighbor for Misery"
+    },
+    {
+      "number": 187,
+      "title": "The Substitute"
+    },
+    {
+      "number": 188,
+      "title": "The Sobriquet: Mode of Formation of Family Names"
+    },
+    {
+      "number": 189,
+      "title": "Lux Facta Est"
+    },
+    {
+      "number": 190,
+      "title": "Effect of the Spring"
+    },
+    {
+      "number": 191,
+      "title": "Beginning of a Great Malady"
+    },
+    {
+      "number": 192,
+      "title": "Divers Claps of Thunder Fall on Ma’am Bougon"
+    },
+    {
+      "number": 193,
+      "title": "Taken Prisoner"
+    },
+    {
+      "number": 194,
+      "title": "Adventures of the Letter U Delivered Over to Conjectures"
+    },
+    {
+      "number": 195,
+      "title": "The Veterans Themselves Can Be Happy"
+    },
+    {
+      "number": 196,
+      "title": "Eclipse"
+    },
+    {
+      "number": 197,
+      "title": "Mines and Miners"
+    },
+    {
+      "number": 198,
+      "title": "The Lowest Depths"
+    },
+    {
+      "number": 199,
+      "title": "Babet, Gueulemer, Claquesous, and Montparnasse"
+    },
+    {
+      "number": 200,
+      "title": "Composition of the Troupe"
+    },
+    {
+      "number": 201,
+      "title": "Marius, While Seeking a Girl in a Bonnet, Encounters a Man in a Cap"
+    },
+    {
+      "number": 202,
+      "title": "Treasure Trove"
+    },
+    {
+      "number": 203,
+      "title": "Quadrifrons"
+    },
+    {
+      "number": 204,
+      "title": "A Rose in Misery"
+    },
+    {
+      "number": 205,
+      "title": "A Providential Peep-hole"
+    },
+    {
+      "number": 206,
+      "title": "The Wild Man in His Lair"
+    },
+    {
+      "number": 207,
+      "title": "Strategy and Tactics"
+    },
+    {
+      "number": 208,
+      "title": "The Ray of Light in the Hovel"
+    },
+    {
+      "number": 209,
+      "title": "Jondrette Comes Near Weeping"
+    },
+    {
+      "number": 210,
+      "title": "Tariff of Licensed Cabs: Two Francs an Hour"
+    },
+    {
+      "number": 211,
+      "title": "Offers of Service from Misery to Wretchedness"
+    },
+    {
+      "number": 212,
+      "title": "The Use Made of M. Leblanc’s Five-franc Piece"
+    },
+    {
+      "number": 213,
+      "title": "Solus Cum Solo, in Loco Remoto, Non Cogitabuntur Orare Pater Noster"
+    },
+    {
+      "number": 214,
+      "title": "In Which a Police Agent Bestows Two Fistfuls on a Lawyer"
+    },
+    {
+      "number": 215,
+      "title": "Jondrette Makes His Purchases"
+    },
+    {
+      "number": 216,
+      "title": "In Which Will Be Found the Words to an English Air Which Was in Fashion in 1832"
+    },
+    {
+      "number": 217,
+      "title": "The Use Made of Marius’ Five-franc Piece"
+    },
+    {
+      "number": 218,
+      "title": "Marius’ Two Chairs Form a Vis-a-vis"
+    },
+    {
+      "number": 219,
+      "title": "Occupying One’s Self with Obscure Depths"
+    },
+    {
+      "number": 220,
+      "title": "The Trap"
+    },
+    {
+      "number": 221,
+      "title": "One Should Always Begin by Arresting the Victims"
+    },
+    {
+      "number": 222,
+      "title": "The Little One Who Was Crying in Volume Two"
+    },
+    {
+      "number": 223,
+      "title": "Well Cut"
+    },
+    {
+      "number": 224,
+      "title": "Badly Sewed"
+    },
+    {
+      "number": 225,
+      "title": "Louis Philippe"
+    },
+    {
+      "number": 226,
+      "title": "Cracks Beneath the Foundation"
+    },
+    {
+      "number": 227,
+      "title": "Facts Whence History Springs and Which History Ignores"
+    },
+    {
+      "number": 228,
+      "title": "Enjolras and His Lieutenants"
+    },
+    {
+      "number": 229,
+      "title": "The Lark’s Meadow"
+    },
+    {
+      "number": 230,
+      "title": "Embryonic Formation of Crimes in the Incubation of Prisons"
+    },
+    {
+      "number": 231,
+      "title": "Apparition to Father Mabeuf"
+    },
+    {
+      "number": 232,
+      "title": "An Apparition to Marius"
+    },
+    {
+      "number": 233,
+      "title": "The House with a Secret"
+    },
+    {
+      "number": 234,
+      "title": "Jean Valjean As a National Guard"
+    },
+    {
+      "number": 235,
+      "title": "Foliis Ac Frondibus"
+    },
+    {
+      "number": 236,
+      "title": "Change of Gate"
+    },
+    {
+      "number": 237,
+      "title": "The Rose Perceives That It Is an Engine of War"
+    },
+    {
+      "number": 238,
+      "title": "The Battle Begun"
+    },
+    {
+      "number": 239,
+      "title": "To One Sadness Oppose a Sadness and a Half"
+    },
+    {
+      "number": 240,
+      "title": "The Chain-gang"
+    },
+    {
+      "number": 241,
+      "title": "A Wound Without, Healing Within"
+    },
+    {
+      "number": 242,
+      "title": "Mother Plutarque Finds No Difficulty in Explaining a Phenomenon"
+    },
+    {
+      "number": 243,
+      "title": "Solitude and the Barracks Combined"
+    },
+    {
+      "number": 244,
+      "title": "Cosette’s Apprehensions"
+    },
+    {
+      "number": 245,
+      "title": "Enriched with Commentaries by Toussaint"
+    },
+    {
+      "number": 246,
+      "title": "A Heart Beneath a Stone"
+    },
+    {
+      "number": 247,
+      "title": "Cosette After the Letter"
+    },
+    {
+      "number": 248,
+      "title": "Old People Are Made to Go Out Opportunely"
+    },
+    {
+      "number": 249,
+      "title": "The Malicious Playfulness of the Wind"
+    },
+    {
+      "number": 250,
+      "title": "In Which Little Gavroche Extracts Profit from Napoleon the Great"
+    },
+    {
+      "number": 251,
+      "title": "The Vicissitudes of Flight"
+    },
+    {
+      "number": 252,
+      "title": "Origin"
+    },
+    {
+      "number": 253,
+      "title": "Roots"
+    },
+    {
+      "number": 254,
+      "title": "Slang Which Weeps and Slang Which Laughs"
+    },
+    {
+      "number": 255,
+      "title": "The Two Duties: to Watch and to Hope"
+    },
+    {
+      "number": 256,
+      "title": "Full Light"
+    },
+    {
+      "number": 257,
+      "title": "The Bewilderment of Perfect Happiness"
+    },
+    {
+      "number": 258,
+      "title": "The Beginning of Shadow"
+    },
+    {
+      "number": 259,
+      "title": "A Cab Runs in English and Barks in Slang"
+    },
+    {
+      "number": 260,
+      "title": "Things of the Night"
+    },
+    {
+      "number": 261,
+      "title": "Marius Becomes Practical Once More to the Extent of Giving Cosette His Address"
+    },
+    {
+      "number": 262,
+      "title": "The Old Heart and the Young Heart in the Presence of Each Other"
+    },
+    {
+      "number": 263,
+      "title": "Jean Valjean"
+    },
+    {
+      "number": 264,
+      "title": "Marius"
+    },
+    {
+      "number": 265,
+      "title": "M. Mabeuf"
+    },
+    {
+      "number": 266,
+      "title": "The Surface of the Question"
+    },
+    {
+      "number": 267,
+      "title": "The Root of the Matter"
+    },
+    {
+      "number": 268,
+      "title": "A Burial; an Occasion to Be Born Again"
+    },
+    {
+      "number": 269,
+      "title": "The Ebullitions of Former Days"
+    },
+    {
+      "number": 270,
+      "title": "Originality of Paris"
+    },
+    {
+      "number": 271,
+      "title": "Some Explanations with Regard to the Origin of Gavroche’s Poetry. the Influence of an Academician on This Poetry"
+    },
+    {
+      "number": 272,
+      "title": "Gavroche on the March"
+    },
+    {
+      "number": 273,
+      "title": "Just Indignation of a Hair-dresser"
+    },
+    {
+      "number": 274,
+      "title": "The Child Is Amazed at the Old Man"
+    },
+    {
+      "number": 275,
+      "title": "The Old Man"
+    },
+    {
+      "number": 276,
+      "title": "Recruits"
+    },
+    {
+      "number": 277,
+      "title": "History of Corinthe from Its Foundation"
+    },
+    {
+      "number": 278,
+      "title": "Preliminary Gayeties"
+    },
+    {
+      "number": 279,
+      "title": "Night Begins to Descend Upon Grantaire"
+    },
+    {
+      "number": 280,
+      "title": "An Attempt to Console the Widow Hucheloup"
+    },
+    {
+      "number": 281,
+      "title": "Preparations"
+    },
+    {
+      "number": 282,
+      "title": "Waiting"
+    },
+    {
+      "number": 283,
+      "title": "The Man Recruited in the Rue Des Billettes"
+    },
+    {
+      "number": 284,
+      "title": "Many Interrogation Points with Regard to a Certain Le Cabuc Whose Name May Not Have Been Le Cabuc"
+    },
+    {
+      "number": 285,
+      "title": "From the Rue Plumet to the Quartier Saint-denis"
+    },
+    {
+      "number": 286,
+      "title": "An Owl’s View of Paris"
+    },
+    {
+      "number": 287,
+      "title": "The Extreme Edge"
+    },
+    {
+      "number": 288,
+      "title": "The Flag: Act First"
+    },
+    {
+      "number": 289,
+      "title": "The Flag: Act Second"
+    },
+    {
+      "number": 290,
+      "title": "Gavroche Would Have Done Better to Accept Enjolras’ Carbine"
+    },
+    {
+      "number": 291,
+      "title": "The Barrel of Powder"
+    },
+    {
+      "number": 292,
+      "title": "End of the Verses of Jean Prouvaire"
+    },
+    {
+      "number": 293,
+      "title": "The Agony of Death After the Agony of Life"
+    },
+    {
+      "number": 294,
+      "title": "Gavroche As a Profound Calculator of Distances"
+    },
+    {
+      "number": 295,
+      "title": "A Drinker Is a Babbler"
+    },
+    {
+      "number": 296,
+      "title": "The Street Urchin an Enemy of Light"
+    },
+    {
+      "number": 297,
+      "title": "While Cosette and Toussaint Are Asleep"
+    },
+    {
+      "number": 298,
+      "title": "Gavroche’s Excess of Zeal"
+    },
+    {
+      "number": 299,
+      "title": "The Charybdis of the Faubourg Saint Antoine and the Scylla of the Faubourg Du Temple"
+    },
+    {
+      "number": 300,
+      "title": "What Is to Be Done in the Abyss If One Does Not Converse"
+    },
+    {
+      "number": 301,
+      "title": "Light and Shadow"
+    },
+    {
+      "number": 302,
+      "title": "Minus Five, Plus One"
+    },
+    {
+      "number": 303,
+      "title": "The Horizon Which One Beholds from the Summit of a Barricade"
+    },
+    {
+      "number": 304,
+      "title": "Marius Haggard, Javert Laconic"
+    },
+    {
+      "number": 305,
+      "title": "The Situation Becomes Aggravated"
+    },
+    {
+      "number": 306,
+      "title": "The Artillery-men Compel People to Take Them Seriously"
+    },
+    {
+      "number": 307,
+      "title": "Employment of the Old Talents of a Poacher and That Infallible Marksmanship Which Influenced the Condemnation of 1796"
+    },
+    {
+      "number": 308,
+      "title": "Dawn"
+    },
+    {
+      "number": 309,
+      "title": "The Shot Which Misses Nothing and Kills No One"
+    },
+    {
+      "number": 310,
+      "title": "Disorder a Partisan of Order"
+    },
+    {
+      "number": 311,
+      "title": "Passing Gleams"
+    },
+    {
+      "number": 312,
+      "title": "Wherein Will Appear the Name of Enjolras’ Mistress"
+    },
+    {
+      "number": 313,
+      "title": "Gavroche Outside"
+    },
+    {
+      "number": 314,
+      "title": "How from a Brother One Becomes a Father"
+    },
+    {
+      "number": 315,
+      "title": "Mortuus Pater Filium Moriturum Expectat"
+    },
+    {
+      "number": 316,
+      "title": "The Vulture Become Prey"
+    },
+    {
+      "number": 317,
+      "title": "Jean Valjean Takes His Revenge"
+    },
+    {
+      "number": 318,
+      "title": "The Dead Are in the Right and the Living Are Not in the Wrong"
+    },
+    {
+      "number": 319,
+      "title": "The Heroes"
+    },
+    {
+      "number": 320,
+      "title": "Foot to Foot"
+    },
+    {
+      "number": 321,
+      "title": "Orestes Fasting and Pylades Drunk"
+    },
+    {
+      "number": 322,
+      "title": "Prisoner"
+    },
+    {
+      "number": 323,
+      "title": "The Land Impoverished by the Sea"
+    },
+    {
+      "number": 324,
+      "title": "Ancient History of the Sewer"
+    },
+    {
+      "number": 325,
+      "title": "Bruneseau"
+    },
+    {
+      "number": 326,
+      "title": "Book Second, Chapter IV"
+    },
+    {
+      "number": 327,
+      "title": "Present Progress"
+    },
+    {
+      "number": 328,
+      "title": "Future Progress"
+    },
+    {
+      "number": 329,
+      "title": "The Sewer and Its Surprises"
+    },
+    {
+      "number": 330,
+      "title": "Explanation"
+    },
+    {
+      "number": 331,
+      "title": "The “spun” Man"
+    },
+    {
+      "number": 332,
+      "title": "He Also Bears His Cross"
+    },
+    {
+      "number": 333,
+      "title": "In the Case of Sand As in That of Woman, There Is a Fineness Which Is Treacherous"
+    },
+    {
+      "number": 334,
+      "title": "The Fontis"
+    },
+    {
+      "number": 335,
+      "title": "One Sometimes Runs Aground When One Fancies That One Is Disembarking"
+    },
+    {
+      "number": 336,
+      "title": "The Torn Coat-tail"
+    },
+    {
+      "number": 337,
+      "title": "Marius Produces on Some One Who Is a Judge of the Matter, the Effect of Being Dead"
+    },
+    {
+      "number": 338,
+      "title": "Return of the Son Who Was Prodigal of His Life"
+    },
+    {
+      "number": 339,
+      "title": "Concussion in the Absolute"
+    },
+    {
+      "number": 340,
+      "title": "The Grandfather"
+    },
+    {
+      "number": 341,
+      "title": "Book Fourth, Chapter I"
+    },
+    {
+      "number": 342,
+      "title": "In Which the Tree with the Zinc Plaster Appears Again"
+    },
+    {
+      "number": 343,
+      "title": "Marius, Emerging from Civil War, Makes Ready for Domestic War"
+    },
+    {
+      "number": 344,
+      "title": "Marius Attacked"
+    },
+    {
+      "number": 345,
+      "title": "Mademoiselle Gillenormand Ends by No Longer Thinking It a Bad Thing That M. Fauchelevent Should Have Entered with Something Under His Arm"
+    },
+    {
+      "number": 346,
+      "title": "Deposit Your Money in a Forest Rather Than with a Notary"
+    },
+    {
+      "number": 347,
+      "title": "The Two Old Men Do Everything, Each One After His Own Fashion, to Render Cosette Happy"
+    },
+    {
+      "number": 348,
+      "title": "The Effects of Dreams Mingled with Happiness"
+    },
+    {
+      "number": 349,
+      "title": "Two Men Impossible to Find"
+    },
+    {
+      "number": 350,
+      "title": "The 16th of February, 1833"
+    },
+    {
+      "number": 351,
+      "title": "Jean Valjean Still Wears His Arm in a Sling"
+    },
+    {
+      "number": 352,
+      "title": "The Inseparable"
+    },
+    {
+      "number": 353,
+      "title": "The Immortal Liver 68"
+    },
+    {
+      "number": 354,
+      "title": "The Seventh Circle and the Eighth Heaven"
+    },
+    {
+      "number": 355,
+      "title": "The Obscurities Which a Revelation Can Contain"
+    },
+    {
+      "number": 356,
+      "title": "The Lower Chamber"
+    },
+    {
+      "number": 357,
+      "title": "Another Step Backwards"
+    },
+    {
+      "number": 358,
+      "title": "They Recall the Garden of the Rue Plumet"
+    },
+    {
+      "number": 359,
+      "title": "Attraction and Extinction"
+    },
+    {
+      "number": 360,
+      "title": "Pity for the Unhappy, But Indulgence for the Happy"
+    },
+    {
+      "number": 361,
+      "title": "Last Flickerings of a Lamp Without Oil"
+    },
+    {
+      "number": 362,
+      "title": "A Pen Is Heavy to the Man Who Lifted the Fauchelevent’s Cart"
+    },
+    {
+      "number": 363,
+      "title": "A Bottle of Ink Which Only Succeeded in Whitening"
+    },
+    {
+      "number": 364,
+      "title": "A Night Behind Which There Is Day"
+    },
+    {
+      "number": 365,
+      "title": "The Grass Covers and the Rain Effaces"
+    }
+  ]
+}

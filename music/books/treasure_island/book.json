@@ -1,0 +1,147 @@
+{
+  "title": "Treasure Island",
+  "author": "Robert Louis Stevenson",
+  "author_died": 1894,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/120",
+  "gutenberg_id": 120,
+  "summary": "\"Treasure Island\" by Robert Louis Stevenson is an adventure novel published in 1883. When young Jim Hawkins discovers a mysterious treasure map in a dead pirate's sea chest, he sets sail with a crew to find Captain Flint's legendary buried gold. But aboard the ship Hispaniola lurks danger: the charming one-legged cook Long John Silver leads a band of mutinous pirates with their own deadly plans. On a remote island filled with treachery and violence, Jim must navigate shifting alliances and mortal threats to survive this perilous quest for fortune.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Old Sea-dog at the “Admiral Benbow”"
+    },
+    {
+      "number": 2,
+      "title": "Black Dog Appears and Disappears"
+    },
+    {
+      "number": 3,
+      "title": "The Black Spot"
+    },
+    {
+      "number": 4,
+      "title": "The Sea-chest"
+    },
+    {
+      "number": 5,
+      "title": "The Last of the Blind Man"
+    },
+    {
+      "number": 6,
+      "title": "The Captain’s Papers"
+    },
+    {
+      "number": 7,
+      "title": "I Go to Bristol"
+    },
+    {
+      "number": 8,
+      "title": "At the Sign of the Spy-glass"
+    },
+    {
+      "number": 9,
+      "title": "Powder and Arms"
+    },
+    {
+      "number": 10,
+      "title": "The Voyage"
+    },
+    {
+      "number": 11,
+      "title": "What I Heard in the Apple-Barrel"
+    },
+    {
+      "number": 12,
+      "title": "Council of War"
+    },
+    {
+      "number": 13,
+      "title": "How I Began My Shore Adventure"
+    },
+    {
+      "number": 14,
+      "title": "The First Blow"
+    },
+    {
+      "number": 15,
+      "title": "The Man of the Island"
+    },
+    {
+      "number": 16,
+      "title": "Narrative Continued by the Doctor: How the Ship Was Abandoned"
+    },
+    {
+      "number": 17,
+      "title": "Narrative Continued by the Doctor: The Jolly-boat’s Last Trip"
+    },
+    {
+      "number": 18,
+      "title": "Narrative Continued by the Doctor: End of the First Day’s Fighting"
+    },
+    {
+      "number": 19,
+      "title": "Narrative Resumed by Jim Hawkins: The Garrison in the Stockade"
+    },
+    {
+      "number": 20,
+      "title": "Silver’s Embassy"
+    },
+    {
+      "number": 21,
+      "title": "The Attack"
+    },
+    {
+      "number": 22,
+      "title": "How I Began My Sea Adventure"
+    },
+    {
+      "number": 23,
+      "title": "The Ebb-tide Runs"
+    },
+    {
+      "number": 24,
+      "title": "The Cruise of the Coracle"
+    },
+    {
+      "number": 25,
+      "title": "I Strike the Jolly Roger"
+    },
+    {
+      "number": 26,
+      "title": "Israel Hands"
+    },
+    {
+      "number": 27,
+      "title": "“Pieces of Eight”"
+    },
+    {
+      "number": 28,
+      "title": "In the Enemy’s Camp"
+    },
+    {
+      "number": 29,
+      "title": "The Black Spot Again"
+    },
+    {
+      "number": 30,
+      "title": "On Parole"
+    },
+    {
+      "number": 31,
+      "title": "The Treasure-hunt—Flint’s Pointer"
+    },
+    {
+      "number": 32,
+      "title": "The Treasure-hunt—The Voice Among the Trees"
+    },
+    {
+      "number": 33,
+      "title": "The Fall of a Chieftain"
+    },
+    {
+      "number": 34,
+      "title": "And Last"
+    }
+  ]
+}

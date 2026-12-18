@@ -1,0 +1,107 @@
+{
+  "title": "The Wonderful Wizard of Oz",
+  "author": "L. Frank Baum",
+  "author_died": 1919,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/55",
+  "gutenberg_id": 55,
+  "summary": "\"The Wonderful Wizard of Oz\" by L. Frank Baum is a children's novel written in 1900. When a cyclone sweeps young Dorothy and her dog Toto from Kansas to the magical Land of Oz, she discovers only one way home: she must destroy the Wicked Witch of the West. Joined by a Scarecrow seeking brains, a Tin Woodman wanting a heart, and a Cowardly Lion desiring courage, Dorothy follows the yellow brick road to seek help from the mysterious Wizard of Oz.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Cyclone"
+    },
+    {
+      "number": 2,
+      "title": "The Council with the Munchkins"
+    },
+    {
+      "number": 3,
+      "title": "How Dorothy Saved the Scarecrow"
+    },
+    {
+      "number": 4,
+      "title": "The Road Through the Forest"
+    },
+    {
+      "number": 5,
+      "title": "The Rescue of the Tin Woodman"
+    },
+    {
+      "number": 6,
+      "title": "The Cowardly Lion"
+    },
+    {
+      "number": 7,
+      "title": "The Journey to the Great Oz"
+    },
+    {
+      "number": 8,
+      "title": "The Deadly Poppy Field"
+    },
+    {
+      "number": 9,
+      "title": "The Queen of the Field Mice"
+    },
+    {
+      "number": 10,
+      "title": "The Guardian of the Gate"
+    },
+    {
+      "number": 11,
+      "title": "The Wonderful City of Oz"
+    },
+    {
+      "number": 12,
+      "title": "The Search for the Wicked Witch"
+    },
+    {
+      "number": 13,
+      "title": "The Rescue"
+    },
+    {
+      "number": 14,
+      "title": "The Winged Monkeys"
+    },
+    {
+      "number": 15,
+      "title": "The Discovery of Oz, the Terrible"
+    },
+    {
+      "number": 16,
+      "title": "The Magic Art of the Great Humbug"
+    },
+    {
+      "number": 17,
+      "title": "How the Balloon Was Launched"
+    },
+    {
+      "number": 18,
+      "title": "Away to the South"
+    },
+    {
+      "number": 19,
+      "title": "Attacked by the Fighting Trees"
+    },
+    {
+      "number": 20,
+      "title": "The Dainty China Country"
+    },
+    {
+      "number": 21,
+      "title": "The Lion Becomes the King of Beasts"
+    },
+    {
+      "number": 22,
+      "title": "The Country of the Quadlings"
+    },
+    {
+      "number": 23,
+      "title": "Glinda The Good Witch Grants Dorothy’s Wish"
+    },
+    {
+      "number": 24,
+      "title": "Home Again"
+    }
+  ]
+}

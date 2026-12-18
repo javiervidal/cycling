@@ -1,0 +1,516 @@
+{
+  "title": "Don Quixote",
+  "author": "Miguel de Cervantes Saavedra",
+  "author_died": 1616,
+  "translator": "John Ormsby",
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/996",
+  "gutenberg_id": 996,
+  "summary": "\"Don Quixote\" by Miguel de Cervantes Saavedra is a Spanish novel published in two parts in 1605 and 1615. Considered the first modern novel, it follows Alonso Quijano, a man who reads so many chivalric romances that he loses his mind and reinvents himself as the knight-errant Don Quixote. Accompanied by his earthy squire Sancho Panza, he embarks on misguided adventures, mistaking windmills for giants and inns for castles, determined to revive chivalry in a world that has moved on.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Which Treats of the Character and Pursuits of the Famous Gentleman Don Quixote of La Mancha"
+    },
+    {
+      "number": 2,
+      "title": "Which Treats of the First Sally the Ingenious Don Quixote Made from Home"
+    },
+    {
+      "number": 3,
+      "title": "Wherein Is Related the Droll Way in Which Don Quixote Had Himself Dubbed a Knight"
+    },
+    {
+      "number": 4,
+      "title": "Of What Happened to Our Knight When He Left the Inn"
+    },
+    {
+      "number": 5,
+      "title": "In Which the Narrative of Our Knight’s Mishap Is Continued"
+    },
+    {
+      "number": 6,
+      "title": "Of the Diverting and Important Scrutiny Which the Curate and the Barber Made in the Library of Our Ingenious Gentleman"
+    },
+    {
+      "number": 7,
+      "title": "Of the Second Sally of Our Worthy Knight Don Quixote of La Mancha"
+    },
+    {
+      "number": 8,
+      "title": "Of the Good Fortune Which the Valiant Don Quixote Had in the Terrible and Undreamt-of Adventure of the Windmills, with Other Occurrences Worthy to Be Fitly Recorded"
+    },
+    {
+      "number": 9,
+      "title": "In Which Is Concluded and Finished the Terrific Battle Between the Gallant Biscayan and the Valiant Manchegan"
+    },
+    {
+      "number": 10,
+      "title": "Of the Pleasant Discourse That Passed Between Don Quixote and His Squire Sancho Panza"
+    },
+    {
+      "number": 11,
+      "title": "What Befell Don Quixote with Certain Goatherds"
+    },
+    {
+      "number": 12,
+      "title": "Of What a Goatherd Related to Those with Don Quixote"
+    },
+    {
+      "number": 13,
+      "title": "In Which Is Ended the Story of the Shepherdess Marcela, with Other Incidents"
+    },
+    {
+      "number": 14,
+      "title": "Wherein Are Inserted the Despairing Verses of the Dead Shepherd, Together with Other Incidents Not Looked for"
+    },
+    {
+      "number": 15,
+      "title": "In Which Is Related the Unfortunate Adventure That Don Quixote Fell in with When He Fell Out with Certain Heartless Yanguesans"
+    },
+    {
+      "number": 16,
+      "title": "Of What Happened to the Ingenious Gentleman in the Inn Which He Took to Be a Castle"
+    },
+    {
+      "number": 17,
+      "title": "In Which Are Contained the Innumerable Troubles Which the Brave Don Quixote and His Good Squire Sancho Panza Endured in the Inn, Which to His Misfortune He Took to Be a Castle"
+    },
+    {
+      "number": 18,
+      "title": "In Which Is Related the Discourse Sancho Panza Held with His Master, Don Quixote, and Other Adventures Worth Relating"
+    },
+    {
+      "number": 19,
+      "title": "Of the Shrewd Discourse Which Sancho Held with His Master, and of the Adventure That Befell Him with a Dead Body, Together with Other Notable Occurrences"
+    },
+    {
+      "number": 20,
+      "title": "Of the Unexampled and Unheard-of Adventure Which Was Achieved by the Valiant Don Quixote of La Mancha with Less Peril Than Any Ever Achieved by Any Famous Knight in the World"
+    },
+    {
+      "number": 21,
+      "title": "Which Treats of the Exalted Adventure and Rich Prize of Mambrino’s Helmet, Together with Other Things That Happened to Our Invincible Knight"
+    },
+    {
+      "number": 22,
+      "title": "Of the Freedom Don Quixote Conferred on Several Unfortunates Who Against Their Will Were Being Carried Where They Had No Wish to Go"
+    },
+    {
+      "number": 23,
+      "title": "Of What Befell Don Quixote in the Sierra Morena, Which Was One of the Rarest Adventures Related in This Veracious History"
+    },
+    {
+      "number": 24,
+      "title": "In Which Is Continued the Adventure of the Sierra Morena"
+    },
+    {
+      "number": 25,
+      "title": "Which Treats of the Strange Things That Happened to the Stout Knight of La Mancha in the Sierra Morena, and of His Imitation of the Penance of Beltenebros"
+    },
+    {
+      "number": 26,
+      "title": "In Which Are Continued the Refinements Wherewith Don Quixote Played the Part of a Lover in the Sierra Morena"
+    },
+    {
+      "number": 27,
+      "title": "Of How the Curate and the Barber Proceeded with Their Scheme; Together with Other Matters Worthy of Record in This Great History"
+    },
+    {
+      "number": 28,
+      "title": "Which Treats of the Strange and Delightful Adventure That Befell the Curate and the Barber in the Same Sierra"
+    },
+    {
+      "number": 29,
+      "title": "Which Treats of the Droll Device and Method Adopted to Extricate Our Love-stricken Knight from the Severe Penance He Had Imposed Upon Himself"
+    },
+    {
+      "number": 30,
+      "title": "Which Treats of Address Displayed by the Fair Dorothea, with Other Matters Pleasant and Amusing"
+    },
+    {
+      "number": 31,
+      "title": "Of the Delectable Discussion Between Don Quixote and Sancho Panza, His Squire, Together with Other Incidents"
+    },
+    {
+      "number": 32,
+      "title": "Which Treats of What Befell Don Quixote’s Party at the Inn"
+    },
+    {
+      "number": 33,
+      "title": "In Which Is Related the Novel of “the Ill-advised Curiosity”"
+    },
+    {
+      "number": 34,
+      "title": "In Which Is Continued the Novel of “the Ill-advised Curiosity”"
+    },
+    {
+      "number": 35,
+      "title": "Which Treats of the Heroic and Prodigious Battle Don Quixote Had with Certain Skins of Red Wine, and Brings the Novel of “the Ill-advised Curiosity” to a Close"
+    },
+    {
+      "number": 36,
+      "title": "Which Treats of More Curious Incidents That Occurred at the Inn"
+    },
+    {
+      "number": 37,
+      "title": "In Which Is Continued the Story of the Famous Princess Micomicona, with Other Droll Adventures"
+    },
+    {
+      "number": 38,
+      "title": "Which Treats of the Curious Discourse Don Quixote Delivered on Arms and Letters"
+    },
+    {
+      "number": 39,
+      "title": "Wherein the Captive Relates His Life and Adventures"
+    },
+    {
+      "number": 40,
+      "title": "In Which the Story of the Captive Is Continued"
+    },
+    {
+      "number": 41,
+      "title": "In Which the Captive Still Continues His Adventures"
+    },
+    {
+      "number": 42,
+      "title": "Which Treats of What Further Took Place in the Inn, and of Several Other Things Worth Knowing"
+    },
+    {
+      "number": 43,
+      "title": "Wherein Is Related the Pleasant Story of the Muleteer, Together with Other Strange Things That Came to Pass in the Inn"
+    },
+    {
+      "number": 44,
+      "title": "In Which Are Continued the Unheard-of Adventures of the Inn"
+    },
+    {
+      "number": 45,
+      "title": "In Which the Doubtful Question of Mambrino’s Helmet and the Pack-saddle Is Finally Settled, with Other Adventures That Occurred in Truth and Earnest"
+    },
+    {
+      "number": 46,
+      "title": "Of the End of the Notable Adventure of the Officers of the Holy Brotherhood; and of the Great Ferocity of Our Worthy Knight, Don Quixote"
+    },
+    {
+      "number": 47,
+      "title": "Of the Strange Manner in Which Don Quixote of La Mancha Was Carried Away Enchanted, Together with Other Remarkable Incidents"
+    },
+    {
+      "number": 48,
+      "title": "In Which the Canon Pursues the Subject of the Books of Chivalry, with Other Matters Worthy of His Wit"
+    },
+    {
+      "number": 49,
+      "title": "Which Treats of the Shrewd Conversation Which Sancho Panza Held with His Master Don Quixote"
+    },
+    {
+      "number": 50,
+      "title": "Of the Shrewd Controversy Which Don Quixote and the Canon Held, Together with Other Incidents"
+    },
+    {
+      "number": 51,
+      "title": "Which Deals with What the Goatherd Told Those Who Were Carrying Off Don Quixote"
+    },
+    {
+      "number": 52,
+      "title": "Of the Quarrel That Don Quixote Had with the Goatherd, Together with the Rare Adventure of the Penitents, Which with an Expenditure of Sweat He Brought to a Happy Conclusion"
+    },
+    {
+      "number": 53,
+      "title": "Of the Interview the Curate and the Barber Had with Don Quixote About His Malady"
+    },
+    {
+      "number": 54,
+      "title": "Which Treats of the Notable Altercation Which Sancho Panza Had with Don Quixote’s Niece, and Housekeeper, Together with Other Droll Matters"
+    },
+    {
+      "number": 55,
+      "title": "Of the Laughable Conversation That Passed Between Don Quixote, Sancho Panza, and the Bachelor Samson Carrasco"
+    },
+    {
+      "number": 56,
+      "title": "In Which Sancho Panza Gives a Satisfactory Reply to the Doubts and Questions of the Bachelor Samson Carrasco, Together with Other Matters Worth Knowing and Telling"
+    },
+    {
+      "number": 57,
+      "title": "Of the Shrewd and Droll Conversation That Passed Between Sancho Panza and His Wife Teresa Panza, and Other Matters Worthy of Being Duly Recorded"
+    },
+    {
+      "number": 58,
+      "title": "Of What Took Place Between Don Quixote and His Niece and Housekeeper; One of the Most Important Chapters in the Whole History"
+    },
+    {
+      "number": 59,
+      "title": "Of What Passed Between Don Quixote and His Squire, Together with Other Very Notable Incidents"
+    },
+    {
+      "number": 60,
+      "title": "Wherein Is Related What Befell Don Quixote on His Way to See His Lady Dulcinea Del Toboso"
+    },
+    {
+      "number": 61,
+      "title": "Wherein Is Related What Will Be Seen There"
+    },
+    {
+      "number": 62,
+      "title": "Wherein Is Related the Crafty Device Sancho Adopted to Enchant the Lady Dulcinea, and Other Incidents As Ludicrous As They Are True"
+    },
+    {
+      "number": 63,
+      "title": "Of the Strange Adventure Which the Valiant Don Quixote Had with the Car or Cart of “the Cortes of Death”"
+    },
+    {
+      "number": 64,
+      "title": "Of the Strange Adventure Which Befell the Valiant Don Quixote with the Bold Knight of the Mirrors"
+    },
+    {
+      "number": 65,
+      "title": "In Which Is Continued the Adventure of the Knight of the Grove, Together with the Sensible, Original, and Tranquil Colloquy That Passed Between the Two Squires"
+    },
+    {
+      "number": 66,
+      "title": "Wherein Is Continued the Adventure of the Knight of the Grove"
+    },
+    {
+      "number": 67,
+      "title": "Wherein It Is Told and Known Who the Knight of the Mirrors and His Squire Were"
+    },
+    {
+      "number": 68,
+      "title": "Of What Befell Don Quixote with a Discreet Gentleman of La Mancha"
+    },
+    {
+      "number": 69,
+      "title": "Wherein Is Shown the Furthest and Highest Point Which the Unexampled Courage of Don Quixote Reached or Could Reach; Together with the Happily Achieved Adventure of the Lions"
+    },
+    {
+      "number": 70,
+      "title": "Of What Happened Don Quixote in the Castle or House of the Knight of the Green Gaban, Together with Other Matters Out of the Common"
+    },
+    {
+      "number": 71,
+      "title": "In Which Is Related the Adventure of the Enamoured Shepherd, Together with Other Truly Droll Incidents"
+    },
+    {
+      "number": 72,
+      "title": "Wherein an Account Is Given of the Wedding of Camacho the Rich, Together with the Incident of Basilio the Poor"
+    },
+    {
+      "number": 73,
+      "title": "In Which Camacho’s Wedding Is Continued, with Other Delightful Incidents"
+    },
+    {
+      "number": 74,
+      "title": "Wherein Is Related the Grand Adventure of the Cave of Montesinos in the Heart of La Mancha, Which the Valiant Don Quixote Brought to a Happy Termination"
+    },
+    {
+      "number": 75,
+      "title": "Of the Wonderful Things the Incomparable Don Quixote Said He Saw in the Profound Cave of Montesinos, the Impossibility and Magnitude of Which Cause This Adventure to Be Deemed Apocryphal"
+    },
+    {
+      "number": 76,
+      "title": "Wherein Are Related a Thousand Trifling Matters, As Trivial As They Are Necessary to the Right Understanding of This Great History"
+    },
+    {
+      "number": 77,
+      "title": "Wherein Is Set Down the Braying Adventure, and the Droll One of the Puppet-showman, Together with the Memorable Divinations of the Divining Ape"
+    },
+    {
+      "number": 78,
+      "title": "Wherein Is Continued the Droll Adventure of the Puppet-showman, Together with Other Things in Truth Right Good"
+    },
+    {
+      "number": 79,
+      "title": "Wherein It Is Shown Who Master Pedro and His Ape Were, Together with the Mishap Don Quixote Had in the Braying Adventure, Which He Did Not Conclude As He Would Have Liked or As He Had Expected"
+    },
+    {
+      "number": 80,
+      "title": "Of Matters That Benengeli Says He Who Reads Them Will Know, If He Reads Them with Attention"
+    },
+    {
+      "number": 81,
+      "title": "Of the Famous Adventure of the Enchanted Bark"
+    },
+    {
+      "number": 82,
+      "title": "Of Don Quixote’s Adventure with a Fair Huntress"
+    },
+    {
+      "number": 83,
+      "title": "Which Treats of Many and Great Matters"
+    },
+    {
+      "number": 84,
+      "title": "Of the Reply Don Quixote Gave His Censurer, with Other Incidents, Grave and Droll"
+    },
+    {
+      "number": 85,
+      "title": "Of the Delectable Discourse Which the Duchess and Her Damsels Held with Sancho Panza, Well Worth Reading and Noting"
+    },
+    {
+      "number": 86,
+      "title": "Which Relates How They Learned the Way in Which They Were to Disenchant the Peerless Dulcinea Del Toboso, Which Is One of the Rarest Adventures in This Book"
+    },
+    {
+      "number": 87,
+      "title": "Wherein Is Continued the Instruction Given to Don Quixote Touching the Disenchantment of Dulcinea, Together with Other Marvellous Incidents"
+    },
+    {
+      "number": 88,
+      "title": "Wherein Is Related the Strange and Undreamt-of Adventure of the Distressed Duenna, Alias the Countess Trifaldi, Together with a Letter Which Sancho Panza Wrote to His Wife, Teresa Panza"
+    },
+    {
+      "number": 89,
+      "title": "Wherein Is Continued the Notable Adventure of the Distressed Duenna"
+    },
+    {
+      "number": 90,
+      "title": "Wherein Is Told the Distressed Duenna’s Tale of Her Misfortunes"
+    },
+    {
+      "number": 91,
+      "title": "In Which the Trifaldi Continues Her Marvellous and Memorable Story"
+    },
+    {
+      "number": 92,
+      "title": "Of Matters Relating and Belonging to This Adventure and to This Memorable History"
+    },
+    {
+      "number": 93,
+      "title": "Of the Arrival of Clavileño and the End of This Protracted Adventure"
+    },
+    {
+      "number": 94,
+      "title": "Of the Counsels Which Don Quixote Gave Sancho Panza Before He Set Out to Govern the Island, Together with Other Well-considered Matters"
+    },
+    {
+      "number": 95,
+      "title": "Of the Second Set of Counsels Don Quixote Gave Sancho Panza"
+    },
+    {
+      "number": 96,
+      "title": "How Sancho Panza Was Conducted to His Government, and of the Strange Adventure That Befell Don Quixote in the Castle"
+    },
+    {
+      "number": 97,
+      "title": "Of How the Great Sancho Panza Took Possession of His Island, and of How He Made a Beginning in Governing"
+    },
+    {
+      "number": 98,
+      "title": "Of the Terrible Bell and Cat Fright That Don Quixote Got in the Course of the Enamoured Altisidora’s Wooing"
+    },
+    {
+      "number": 99,
+      "title": "Wherein Is Continued the Account of How Sancho Panza Conducted Himself in His Government"
+    },
+    {
+      "number": 100,
+      "title": "Of What Befell Don Quixote with Doña Rodriguez, the Duchess’s Duenna, Together with Other Occurrences Worthy of Record and Eternal Remembrance"
+    },
+    {
+      "number": 101,
+      "title": "Of What Happened Sancho in Making the Round of His Island"
+    },
+    {
+      "number": 102,
+      "title": "Wherein Is Set Forth Who the Enchanters and Executioners Were Who Flogged the Duenna and Pinched Don Quixote, and Also What Befell the Page Who Carried the Letter to Teresa Panza, Sancho Panza’s Wife"
+    },
+    {
+      "number": 103,
+      "title": "Of the Progress of Sancho’s Government, and Other Such Entertaining Matters"
+    },
+    {
+      "number": 104,
+      "title": "Wherein Is Related the Adventure of the Second Distressed or Afflicted Duenna, Otherwise Called Doña Rodriguez"
+    },
+    {
+      "number": 105,
+      "title": "Of the Troublous End and Termination Sancho Panza’s Government Came to"
+    },
+    {
+      "number": 106,
+      "title": "Which Deals with Matters Relating to This History and No Other"
+    },
+    {
+      "number": 107,
+      "title": "Of What Befell Sancho on the Road, and Other Things That Cannot Be Surpassed"
+    },
+    {
+      "number": 108,
+      "title": "Of the Prodigious and Unparalleled Battle That Took Place Between Don Quixote of La Mancha and the Lacquey Tosilos in Defence of the Daughter of Doña Rodriguez"
+    },
+    {
+      "number": 109,
+      "title": "Which Treats of How Don Quixote Took Leave of the Duke, and of What Followed with the Witty and Impudent Altisidora, One of the Duchess’s Damsels"
+    },
+    {
+      "number": 110,
+      "title": "Which Tells How Adventures Came Crowding on Don Quixote in Such Numbers That They Gave One Another No Breathing-time"
+    },
+    {
+      "number": 111,
+      "title": "Wherein Is Related the Strange Thing, Which May Be Regarded As an Adventure, That Happened Don Quixote"
+    },
+    {
+      "number": 112,
+      "title": "Of What Happened Don Quixote on His Way to Barcelona"
+    },
+    {
+      "number": 113,
+      "title": "Of What Happened Don Quixote on Entering Barcelona, Together with Other Matters That Partake of the True Rather Than of the Ingenious"
+    },
+    {
+      "number": 114,
+      "title": "Which Deals with the Adventure of the Enchanted Head, Together with Other Trivial Matters Which Cannot Be Left Untold"
+    },
+    {
+      "number": 115,
+      "title": "Of the Mishap That Befell Sancho Panza Through the Visit to the Galleys, and the Strange Adventure of the Fair Morisco"
+    },
+    {
+      "number": 116,
+      "title": "Treating of the Adventure Which Gave Don Quixote More Unhappiness Than All That Had Hitherto Befallen Him"
+    },
+    {
+      "number": 117,
+      "title": "Wherein Is Made Known Who the Knight of the White Moon Was; Likewise Don Gregorio’s Release, and Other Events"
+    },
+    {
+      "number": 118,
+      "title": "Which Treats of What He Who Reads Will See, or What He Who Has It Read to Him Will Hear"
+    },
+    {
+      "number": 119,
+      "title": "Of the Resolution Don Quixote Formed to Turn Shepherd and Take to a Life in the Fields While the Year for Which He Had Given His Word Was Running Its Course; with Other Events Truly Delectable and Happy"
+    },
+    {
+      "number": 120,
+      "title": "Of the Bristly Adventure That Befell Don Quixote"
+    },
+    {
+      "number": 121,
+      "title": "Of the Strangest and Most Extraordinary Adventure That Befell Don Quixote in the Whole Course of This Great History"
+    },
+    {
+      "number": 122,
+      "title": "Which Follows Sixty-nine and Deals with Matters Indispensable for the Clear Comprehension of This History"
+    },
+    {
+      "number": 123,
+      "title": "Of What Passed Between Don Quixote and His Squire Sancho on the Way to Their Village"
+    },
+    {
+      "number": 124,
+      "title": "Of How Don Quixote and Sancho Reached Their Village"
+    },
+    {
+      "number": 125,
+      "title": "Of the Omens Don Quixote Had As He Entered His Own Village, and Other Incidents That Embellish and Give a Colour to This Great History"
+    },
+    {
+      "number": 126,
+      "title": "Of How Don Quixote Fell Sick, and of the Will He Made, and How He Died"
+    }
+  ]
+}

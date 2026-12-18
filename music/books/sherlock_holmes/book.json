@@ -1,0 +1,59 @@
+{
+  "title": "The Adventures of Sherlock Holmes",
+  "author": "Arthur Conan Doyle",
+  "author_died": 1930,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/1661",
+  "gutenberg_id": 1661,
+  "summary": "\"The Adventures of Sherlock Holmes\" by Arthur Conan Doyle is a collection of short stories first published in 1892. These twelve tales feature the legendary consulting detective Sherlock Holmes and his companion Dr. Watson, narrated from Watson's perspective. Each mystery explores social injustices while showcasing Holmes's brilliant deductive methods and unconventional approach to justice. The stories introduce memorable characters and cases that have captivated readers for over a century, establishing Holmes as one of literature's most enduring detectives.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A Scandal in Bohemia"
+    },
+    {
+      "number": 2,
+      "title": "The Red-headed League"
+    },
+    {
+      "number": 3,
+      "title": "A Case of Identity"
+    },
+    {
+      "number": 4,
+      "title": "The Boscombe Valley Mystery"
+    },
+    {
+      "number": 5,
+      "title": "The Five Orange Pips"
+    },
+    {
+      "number": 6,
+      "title": "The Man with the Twisted Lip"
+    },
+    {
+      "number": 7,
+      "title": "The Adventure of the Blue Carbuncle"
+    },
+    {
+      "number": 8,
+      "title": "The Adventure of the Speckled Band"
+    },
+    {
+      "number": 9,
+      "title": "The Adventure of the Engineer’s Thumb"
+    },
+    {
+      "number": 10,
+      "title": "The Adventure of the Noble Bachelor"
+    },
+    {
+      "number": 11,
+      "title": "The Adventure of the Beryl Coronet"
+    },
+    {
+      "number": 12,
+      "title": "The Adventure of the Copper Beeches"
+    }
+  ]
+}

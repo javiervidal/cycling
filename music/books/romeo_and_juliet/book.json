@@ -1,0 +1,103 @@
+{
+  "title": "Romeo and Juliet",
+  "author": "William Shakespeare",
+  "author_died": 1616,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/1513",
+  "gutenberg_id": 1513,
+  "summary": "\"Romeo and Juliet\" by William Shakespeare is a tragedy written between 1591 and 1595. Two young lovers from feuding Italian families meet and fall secretly in love in Verona. Their forbidden romance leads them to marry in secret with a friar's help, hoping to unite their warring households. But family hatred, violent duels, and tragic misunderstandings threaten to destroy their bond. This tale of star-crossed lovers has become the archetypal story of young love and remains one of Shakespeare's most frequently performed plays.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Act 1, Scene 1: A public place"
+    },
+    {
+      "number": 2,
+      "title": "Act 1, Scene 2: A Street"
+    },
+    {
+      "number": 3,
+      "title": "Act 1, Scene 3: Room in Capulet’s House"
+    },
+    {
+      "number": 4,
+      "title": "Act 1, Scene 4: A Street"
+    },
+    {
+      "number": 5,
+      "title": "Act 1, Scene 5: A Hall in Capulet’s House"
+    },
+    {
+      "number": 6,
+      "title": "Act 2, Scene 1: An open place adjoining Capulet’s Garden"
+    },
+    {
+      "number": 7,
+      "title": "Act 2, Scene 2: Capulet’s Garden"
+    },
+    {
+      "number": 8,
+      "title": "Act 2, Scene 3: Friar Lawrence’s Cell"
+    },
+    {
+      "number": 9,
+      "title": "Act 2, Scene 4: A Street"
+    },
+    {
+      "number": 10,
+      "title": "Act 2, Scene 5: Capulet’s Garden"
+    },
+    {
+      "number": 11,
+      "title": "Act 2, Scene 6: Friar Lawrence’s Cell"
+    },
+    {
+      "number": 12,
+      "title": "Act 3, Scene 1: A public Place"
+    },
+    {
+      "number": 13,
+      "title": "Act 3, Scene 2: A Room in Capulet’s House"
+    },
+    {
+      "number": 14,
+      "title": "Act 3, Scene 3: Friar Lawrence’s cell"
+    },
+    {
+      "number": 15,
+      "title": "Act 3, Scene 4: A Room in Capulet’s House"
+    },
+    {
+      "number": 16,
+      "title": "Act 3, Scene 5: An open Gallery to Juliet’s Chamber, overlooking the Garden"
+    },
+    {
+      "number": 17,
+      "title": "Act 4, Scene 1: Friar Lawrence’s Cell"
+    },
+    {
+      "number": 18,
+      "title": "Act 4, Scene 2: Hall in Capulet’s House"
+    },
+    {
+      "number": 19,
+      "title": "Act 4, Scene 3: Juliet’s Chamber"
+    },
+    {
+      "number": 20,
+      "title": "Act 4, Scene 4: Hall in Capulet’s House"
+    },
+    {
+      "number": 21,
+      "title": "Act 4, Scene 5: Juliet’s Chamber; Juliet on the bed"
+    },
+    {
+      "number": 22,
+      "title": "Act 5, Scene 1: Mantua. A Street"
+    },
+    {
+      "number": 23,
+      "title": "Act 5, Scene 3: A churchyard; in it a Monument belonging to the Capulets"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "author_died": 1898,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/11",
+  "gutenberg_id": 11,
+  "summary": "\"Alice's Adventures in Wonderland\" by Lewis Carroll is a children's novel published in 1865. When a curious girl named Alice spots a White Rabbit with a pocket watch, she tumbles down a rabbit hole into an extraordinary fantasy world filled with peculiar anthropomorphic creatures. This pioneering work of literary nonsense plays with logic and language, creating a whimsical tale that delights both children and adults. Illustrated by John Tenniel, it helped transform children's literature from didactic instruction to pure entertainment.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Down the Rabbit-Hole"
+    },
+    {
+      "number": 2,
+      "title": "The Pool of Tears"
+    },
+    {
+      "number": 3,
+      "title": "A Caucus-Race and a Long Tale"
+    },
+    {
+      "number": 4,
+      "title": "The Rabbit Sends in a Little Bill"
+    },
+    {
+      "number": 5,
+      "title": "Advice from a Caterpillar"
+    },
+    {
+      "number": 6,
+      "title": "Pig and Pepper"
+    },
+    {
+      "number": 7,
+      "title": "A Mad Tea-Party"
+    },
+    {
+      "number": 8,
+      "title": "The Queen’s Croquet-Ground"
+    },
+    {
+      "number": 9,
+      "title": "The Mock Turtle’s Story"
+    },
+    {
+      "number": 10,
+      "title": "The Lobster Quadrille"
+    },
+    {
+      "number": 11,
+      "title": "Who Stole the Tarts?"
+    },
+    {
+      "number": 12,
+      "title": "Alice’s Evidence"
+    }
+  ]
+}

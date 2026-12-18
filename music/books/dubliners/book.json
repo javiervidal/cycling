@@ -1,0 +1,71 @@
+{
+  "title": "Dubliners",
+  "author": "James Joyce",
+  "author_died": 1941,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/2814",
+  "gutenberg_id": 2814,
+  "summary": "\"Dubliners\" by James Joyce is a collection of fifteen short stories written from 1904 to 1907 and published in 1914. Set in early twentieth-century Dublin, these stories portray Irish middle-class life through a lens of paralysis and disillusionment. Joyce holds up a mirror to his countrymen, exploring themes of nationalism, Catholicism, and British rule. The collection progresses chronologically from childhood through public life, with characters experiencing moments of sudden self-understanding. Each story captures lives marked by stagnation, failed dreams, and the struggle for spiritual liberation in a city caught at history's crossroads.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Sisters"
+    },
+    {
+      "number": 2,
+      "title": "An Encounter"
+    },
+    {
+      "number": 3,
+      "title": "Araby"
+    },
+    {
+      "number": 4,
+      "title": "Eveline"
+    },
+    {
+      "number": 5,
+      "title": "After the Race"
+    },
+    {
+      "number": 6,
+      "title": "Two Gallants"
+    },
+    {
+      "number": 7,
+      "title": "The Boarding House"
+    },
+    {
+      "number": 8,
+      "title": "A Little Cloud"
+    },
+    {
+      "number": 9,
+      "title": "Counterparts"
+    },
+    {
+      "number": 10,
+      "title": "Clay"
+    },
+    {
+      "number": 11,
+      "title": "A Painful Case"
+    },
+    {
+      "number": 12,
+      "title": "Ivy Day in the Committee Room"
+    },
+    {
+      "number": 13,
+      "title": "A Mother"
+    },
+    {
+      "number": 14,
+      "title": "Grace"
+    },
+    {
+      "number": 15,
+      "title": "The Dead"
+    }
+  ]
+}

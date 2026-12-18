@@ -1,0 +1,479 @@
+{
+  "title": "The Count of Monte Cristo",
+  "author": "Alexandre Dumas and Auguste Maquet",
+  "author_died": 1888,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/1184",
+  "gutenberg_id": 1184,
+  "summary": "\"The Count of Monte Cristo\" by Alexandre Dumas and Auguste Maquet is an adventure novel serialized from 1844 to 1846. When sailor Edmond Dantès is falsely accused and imprisoned on his wedding day, he spends fourteen years in solitary confinement. After a daring escape and the discovery of a vast hidden treasure, he reinvents himself as the wealthy Count of Monte Cristo. Returning to Paris, he methodically infiltrates high society to confront the three men who destroyed his life, exploring themes of justice, vengeance, mercy, and forgiveness.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Marseilles—The Arrival"
+    },
+    {
+      "number": 2,
+      "title": "Father and Son"
+    },
+    {
+      "number": 3,
+      "title": "The Catalans"
+    },
+    {
+      "number": 4,
+      "title": "Conspiracy"
+    },
+    {
+      "number": 5,
+      "title": "The Marriage Feast"
+    },
+    {
+      "number": 6,
+      "title": "The Deputy Procureur du Roi"
+    },
+    {
+      "number": 7,
+      "title": "The Examination"
+    },
+    {
+      "number": 8,
+      "title": "The Château d’If"
+    },
+    {
+      "number": 9,
+      "title": "The Evening of the Betrothal"
+    },
+    {
+      "number": 10,
+      "title": "The King’s Closet at the Tuileries"
+    },
+    {
+      "number": 11,
+      "title": "The Corsican Ogre"
+    },
+    {
+      "number": 12,
+      "title": "Father and Son"
+    },
+    {
+      "number": 13,
+      "title": "The Hundred Days"
+    },
+    {
+      "number": 14,
+      "title": "The Two Prisoners"
+    },
+    {
+      "number": 15,
+      "title": "Number 34 and Number 27"
+    },
+    {
+      "number": 16,
+      "title": "A Learned Italian"
+    },
+    {
+      "number": 17,
+      "title": "The Abbé’s Chamber"
+    },
+    {
+      "number": 18,
+      "title": "The Treasure"
+    },
+    {
+      "number": 19,
+      "title": "The Third Attack"
+    },
+    {
+      "number": 20,
+      "title": "The Cemetery of the Château d’If"
+    },
+    {
+      "number": 21,
+      "title": "The Island of Tiboulen"
+    },
+    {
+      "number": 22,
+      "title": "The Smugglers"
+    },
+    {
+      "number": 23,
+      "title": "The Island of Monte Cristo"
+    },
+    {
+      "number": 24,
+      "title": "The Secret Cave"
+    },
+    {
+      "number": 25,
+      "title": "The Unknown"
+    },
+    {
+      "number": 26,
+      "title": "The Pont du Gard Inn"
+    },
+    {
+      "number": 27,
+      "title": "The Story"
+    },
+    {
+      "number": 28,
+      "title": "The Prison Register"
+    },
+    {
+      "number": 29,
+      "title": "The House of Morrel & Son"
+    },
+    {
+      "number": 30,
+      "title": "The Fifth of September"
+    },
+    {
+      "number": 31,
+      "title": "Italy: Sinbad the Sailor"
+    },
+    {
+      "number": 32,
+      "title": "The Waking"
+    },
+    {
+      "number": 33,
+      "title": "Roman Bandits"
+    },
+    {
+      "number": 34,
+      "title": "The Colosseum"
+    },
+    {
+      "number": 35,
+      "title": "La Mazzolata"
+    },
+    {
+      "number": 36,
+      "title": "The Carnival at Rome"
+    },
+    {
+      "number": 37,
+      "title": "The Catacombs of Saint Sebastian"
+    },
+    {
+      "number": 38,
+      "title": "The Rendezvous"
+    },
+    {
+      "number": 39,
+      "title": "The Guests"
+    },
+    {
+      "number": 40,
+      "title": "The Breakfast"
+    },
+    {
+      "number": 41,
+      "title": "The Presentation"
+    },
+    {
+      "number": 42,
+      "title": "Monsieur Bertuccio"
+    },
+    {
+      "number": 43,
+      "title": "The House at Auteuil"
+    },
+    {
+      "number": 44,
+      "title": "The Vendetta"
+    },
+    {
+      "number": 45,
+      "title": "The Rain of Blood"
+    },
+    {
+      "number": 46,
+      "title": "Unlimited Credit"
+    },
+    {
+      "number": 47,
+      "title": "The Dappled Grays"
+    },
+    {
+      "number": 48,
+      "title": "Ideology"
+    },
+    {
+      "number": 49,
+      "title": "Haydée"
+    },
+    {
+      "number": 50,
+      "title": "The Morrel Family"
+    },
+    {
+      "number": 51,
+      "title": "Pyramus and Thisbe"
+    },
+    {
+      "number": 52,
+      "title": "Toxicology"
+    },
+    {
+      "number": 53,
+      "title": "Robert le Diable"
+    },
+    {
+      "number": 54,
+      "title": "A Flurry in Stocks"
+    },
+    {
+      "number": 55,
+      "title": "Major Cavalcanti"
+    },
+    {
+      "number": 56,
+      "title": "Andrea Cavalcanti"
+    },
+    {
+      "number": 57,
+      "title": "In the Lucern Patch"
+    },
+    {
+      "number": 58,
+      "title": "M. Noirtier de Villefort"
+    },
+    {
+      "number": 59,
+      "title": "The Will"
+    },
+    {
+      "number": 60,
+      "title": "The Telegraph"
+    },
+    {
+      "number": 61,
+      "title": "How a Gardener May Get Rid of the Dormice that Eat His Peaches"
+    },
+    {
+      "number": 62,
+      "title": "Ghosts"
+    },
+    {
+      "number": 63,
+      "title": "The Dinner"
+    },
+    {
+      "number": 64,
+      "title": "The Beggar"
+    },
+    {
+      "number": 65,
+      "title": "A Conjugal Scene"
+    },
+    {
+      "number": 66,
+      "title": "Matrimonial Projects"
+    },
+    {
+      "number": 67,
+      "title": "The Office of the King’s Attorney"
+    },
+    {
+      "number": 68,
+      "title": "A Summer Ball"
+    },
+    {
+      "number": 69,
+      "title": "The Inquiry"
+    },
+    {
+      "number": 70,
+      "title": "The Ball"
+    },
+    {
+      "number": 71,
+      "title": "Bread and Salt"
+    },
+    {
+      "number": 72,
+      "title": "Madame de Saint-Méran"
+    },
+    {
+      "number": 73,
+      "title": "The Promise"
+    },
+    {
+      "number": 74,
+      "title": "The Villefort Family Vault"
+    },
+    {
+      "number": 75,
+      "title": "A Signed Statement"
+    },
+    {
+      "number": 76,
+      "title": "Progress of Cavalcanti the Younger"
+    },
+    {
+      "number": 77,
+      "title": "Haydée"
+    },
+    {
+      "number": 78,
+      "title": "We hear From Yanina"
+    },
+    {
+      "number": 79,
+      "title": "The Lemonade"
+    },
+    {
+      "number": 80,
+      "title": "The Accusation"
+    },
+    {
+      "number": 81,
+      "title": "The Room of the Retired Baker"
+    },
+    {
+      "number": 82,
+      "title": "The Burglary"
+    },
+    {
+      "number": 83,
+      "title": "The Hand of God"
+    },
+    {
+      "number": 84,
+      "title": "Beauchamp"
+    },
+    {
+      "number": 85,
+      "title": "The Journey"
+    },
+    {
+      "number": 86,
+      "title": "The Trial"
+    },
+    {
+      "number": 87,
+      "title": "The Challenge"
+    },
+    {
+      "number": 88,
+      "title": "The Insult"
+    },
+    {
+      "number": 89,
+      "title": "The Night"
+    },
+    {
+      "number": 90,
+      "title": "The Meeting"
+    },
+    {
+      "number": 91,
+      "title": "Mother and Son"
+    },
+    {
+      "number": 92,
+      "title": "The Suicide"
+    },
+    {
+      "number": 93,
+      "title": "Valentine"
+    },
+    {
+      "number": 94,
+      "title": "Maximilian’s Avowal"
+    },
+    {
+      "number": 95,
+      "title": "Father and Daughter"
+    },
+    {
+      "number": 96,
+      "title": "The Contract"
+    },
+    {
+      "number": 97,
+      "title": "The Departure for Belgium"
+    },
+    {
+      "number": 98,
+      "title": "The Bell and Bottle Tavern"
+    },
+    {
+      "number": 99,
+      "title": "The Law"
+    },
+    {
+      "number": 100,
+      "title": "The Apparition"
+    },
+    {
+      "number": 101,
+      "title": "Locusta"
+    },
+    {
+      "number": 102,
+      "title": "Valentine"
+    },
+    {
+      "number": 103,
+      "title": "Maximilian"
+    },
+    {
+      "number": 104,
+      "title": "Danglars’ Signature"
+    },
+    {
+      "number": 105,
+      "title": "The Cemetery of Père-Lachaise"
+    },
+    {
+      "number": 106,
+      "title": "Dividing the Proceeds"
+    },
+    {
+      "number": 107,
+      "title": "The Lions’ Den"
+    },
+    {
+      "number": 108,
+      "title": "The Judge"
+    },
+    {
+      "number": 109,
+      "title": "The Assizes"
+    },
+    {
+      "number": 110,
+      "title": "The Indictment"
+    },
+    {
+      "number": 111,
+      "title": "Expiation"
+    },
+    {
+      "number": 112,
+      "title": "The Departure"
+    },
+    {
+      "number": 113,
+      "title": "The Past"
+    },
+    {
+      "number": 114,
+      "title": "Peppino"
+    },
+    {
+      "number": 115,
+      "title": "Luigi Vampa’s Bill of Fare"
+    },
+    {
+      "number": 116,
+      "title": "The Pardon"
+    },
+    {
+      "number": 117,
+      "title": "The Fifth of October"
+    }
+  ]
+}

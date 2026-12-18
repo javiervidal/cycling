@@ -1,0 +1,251 @@
+{
+  "title": "Grimms' Fairy Tales",
+  "author": "Jacob Grimm and Wilhelm Grimm",
+  "author_died": 1863,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/2591",
+  "gutenberg_id": 2591,
+  "summary": "\"Grimms' Fairy Tales\" by Jacob Grimm and Wilhelm Grimm is a German collection of fairy tales first published in 1812. Beginning with 86 stories and eventually expanding to 210 tales across seven editions, this seminal work transformed oral folklore into written literature. The brothers collected stories from friends, acquaintances, and old books to preserve German cultural history. What started as a scholarly project evolved through decades of revisions, with tales added and removed, content adjusted for young readers, and illustrations incorporated to become a cornerstone of Western children's literature.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Golden Bird"
+    },
+    {
+      "number": 2,
+      "title": "Hans in Luck"
+    },
+    {
+      "number": 3,
+      "title": "Jorinda and Jorindel"
+    },
+    {
+      "number": 4,
+      "title": "The Travelling Musicians"
+    },
+    {
+      "number": 5,
+      "title": "Old Sultan"
+    },
+    {
+      "number": 6,
+      "title": "The Straw, the Coal, and the Bean"
+    },
+    {
+      "number": 7,
+      "title": "Briar Rose"
+    },
+    {
+      "number": 8,
+      "title": "The Dog and the Sparrow"
+    },
+    {
+      "number": 9,
+      "title": "The Twelve Dancing Princesses"
+    },
+    {
+      "number": 10,
+      "title": "The Fisherman and His Wife"
+    },
+    {
+      "number": 11,
+      "title": "The Willow-wren and the Bear"
+    },
+    {
+      "number": 12,
+      "title": "The Frog-prince"
+    },
+    {
+      "number": 13,
+      "title": "Cat and Mouse in Partnership"
+    },
+    {
+      "number": 14,
+      "title": "The Goose-girl"
+    },
+    {
+      "number": 15,
+      "title": "The Adventures of Chanticleer and Partlet"
+    },
+    {
+      "number": 16,
+      "title": "Rapunzel"
+    },
+    {
+      "number": 17,
+      "title": "Fundevogel"
+    },
+    {
+      "number": 18,
+      "title": "The Valiant Little Tailor"
+    },
+    {
+      "number": 19,
+      "title": "Hansel and Gretel"
+    },
+    {
+      "number": 20,
+      "title": "The Mouse, the Bird, and the Sausage"
+    },
+    {
+      "number": 21,
+      "title": "Mother Holle"
+    },
+    {
+      "number": 22,
+      "title": "Little Red-cap [little Red Riding Hood]"
+    },
+    {
+      "number": 23,
+      "title": "The Robber Bridegroom"
+    },
+    {
+      "number": 24,
+      "title": "Tom Thumb"
+    },
+    {
+      "number": 25,
+      "title": "Rumpelstiltskin"
+    },
+    {
+      "number": 26,
+      "title": "Clever Gretel"
+    },
+    {
+      "number": 27,
+      "title": "The Little Peasant"
+    },
+    {
+      "number": 28,
+      "title": "Frederick and Catherine"
+    },
+    {
+      "number": 29,
+      "title": "Sweetheart Roland"
+    },
+    {
+      "number": 30,
+      "title": "Snowdrop"
+    },
+    {
+      "number": 31,
+      "title": "The Pink"
+    },
+    {
+      "number": 32,
+      "title": "Clever Elsie"
+    },
+    {
+      "number": 33,
+      "title": "The Miser in the Bush"
+    },
+    {
+      "number": 34,
+      "title": "Ashputtel"
+    },
+    {
+      "number": 35,
+      "title": "The White Snake"
+    },
+    {
+      "number": 36,
+      "title": "The Wolf and the Seven Little Kids"
+    },
+    {
+      "number": 37,
+      "title": "The Queen Bee"
+    },
+    {
+      "number": 38,
+      "title": "The Elves and the Shoemaker"
+    },
+    {
+      "number": 39,
+      "title": "The Juniper-tree"
+    },
+    {
+      "number": 40,
+      "title": "The Turnip"
+    },
+    {
+      "number": 41,
+      "title": "Clever Hans"
+    },
+    {
+      "number": 42,
+      "title": "The Three Languages"
+    },
+    {
+      "number": 43,
+      "title": "The Four Clever Brothers"
+    },
+    {
+      "number": 44,
+      "title": "Lily and the Lion"
+    },
+    {
+      "number": 45,
+      "title": "The Fox and the Horse"
+    },
+    {
+      "number": 46,
+      "title": "The Blue Light"
+    },
+    {
+      "number": 47,
+      "title": "The Raven"
+    },
+    {
+      "number": 48,
+      "title": "The Golden Goose"
+    },
+    {
+      "number": 49,
+      "title": "The Water of Life"
+    },
+    {
+      "number": 50,
+      "title": "The Twelve Huntsmen"
+    },
+    {
+      "number": 51,
+      "title": "The King of the Golden Mountain"
+    },
+    {
+      "number": 52,
+      "title": "Doctor Knowall"
+    },
+    {
+      "number": 53,
+      "title": "The Seven Ravens"
+    },
+    {
+      "number": 54,
+      "title": "The Wedding of Mrs Fox"
+    },
+    {
+      "number": 55,
+      "title": "The Salad"
+    },
+    {
+      "number": 56,
+      "title": "The Story of the Youth Who Went Forth to Learn What Fear Was"
+    },
+    {
+      "number": 57,
+      "title": "King Grisly-beard"
+    },
+    {
+      "number": 58,
+      "title": "Iron Hans"
+    },
+    {
+      "number": 59,
+      "title": "Cat-skin"
+    },
+    {
+      "number": 60,
+      "title": "Snow-white and Rose-red"
+    }
+  ]
+}

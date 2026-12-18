@@ -1,0 +1,24 @@
+{
+  "title": "A Doll's House",
+  "author": "Henrik Ibsen",
+  "author_died": 1906,
+  "translator": "R. Farquharson Sharp",
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/2542",
+  "gutenberg_id": 2542,
+  "summary": "\"A Doll's House : a play by Henrik Ibsen\" is a three-act play written in 1879. Set in a Norwegian town, it follows Nora Helmer, a married woman navigating life in a male-dominated society where opportunities for self-fulfillment are scarce. When a figure from her past threatens to expose a secret financial transgression, Nora faces a crisis that challenges everything she knows about her marriage and identity. The play sparked outraged controversy upon its premiere and remains one of the most performed works in theater history.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Act 1"
+    },
+    {
+      "number": 2,
+      "title": "Act 2"
+    },
+    {
+      "number": 3,
+      "title": "Act 3"
+    }
+  ]
+}

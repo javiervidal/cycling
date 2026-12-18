@@ -1,0 +1,51 @@
+{
+  "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+  "author": "Robert Louis Stevenson",
+  "author_died": 1894,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/43",
+  "gutenberg_id": 43,
+  "summary": "\"The Strange Case of Dr. Jekyll and Mr. Hyde\" by Robert Louis Stevenson is a Gothic horror novella published in 1886. When London lawyer Gabriel John Utterson investigates strange occurrences involving his old friend Dr. Henry Jekyll and a murderous criminal named Edward Hyde, he uncovers a disturbing mystery. This defining work of Gothic horror explores the duality of human nature and has profoundly influenced popular culture, making \"Jekyll and Hyde\" synonymous with hidden evil beneath respectable appearances.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Story of the Door"
+    },
+    {
+      "number": 2,
+      "title": "Search for Mr. Hyde"
+    },
+    {
+      "number": 3,
+      "title": "Dr. Jekyll Was Quite at Ease"
+    },
+    {
+      "number": 4,
+      "title": "The Carew Murder Case"
+    },
+    {
+      "number": 5,
+      "title": "Incident of the Letter"
+    },
+    {
+      "number": 6,
+      "title": "Incident of Dr. Lanyon"
+    },
+    {
+      "number": 7,
+      "title": "Incident at the Window"
+    },
+    {
+      "number": 8,
+      "title": "The Last Night"
+    },
+    {
+      "number": 9,
+      "title": "Dr. Lanyon’s Narrative"
+    },
+    {
+      "number": 10,
+      "title": "Henry Jekyll’s Full Statement of the Case"
+    }
+  ]
+}

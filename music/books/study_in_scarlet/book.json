@@ -1,0 +1,67 @@
+{
+  "title": "A Study in Scarlet",
+  "author": "Arthur Conan Doyle",
+  "author_died": 1930,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/244",
+  "gutenberg_id": 244,
+  "summary": "\"A Study in Scarlet\" by Arthur Conan Doyle is a detective novel published in 1887. This groundbreaking work introduces Sherlock Holmes and Dr. Watson as they investigate a mysterious murder in London. When a man is found dead with the word \"RACHE\" written in blood, Holmes must unravel the scarlet thread of murder running through the case. The investigation leads to a dramatic tale of revenge spanning two continents, connecting a London crime scene to events in Utah's Salt Lake Valley decades earlier.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Mr. Sherlock Holmes"
+    },
+    {
+      "number": 2,
+      "title": "The Science of Deduction"
+    },
+    {
+      "number": 3,
+      "title": "The Lauriston Gardens Mystery"
+    },
+    {
+      "number": 4,
+      "title": "What John Rance Had to Tell"
+    },
+    {
+      "number": 5,
+      "title": "Our Advertisement Brings a Visitor"
+    },
+    {
+      "number": 6,
+      "title": "Tobias Gregson Shows What He Can Do"
+    },
+    {
+      "number": 7,
+      "title": "Light in the Darkness"
+    },
+    {
+      "number": 8,
+      "title": "On the Great Alkali Plain"
+    },
+    {
+      "number": 9,
+      "title": "The Flower of Utah"
+    },
+    {
+      "number": 10,
+      "title": "John Ferrier Talks with the Prophet"
+    },
+    {
+      "number": 11,
+      "title": "A Flight for Life"
+    },
+    {
+      "number": 12,
+      "title": "The Avenging Angels"
+    },
+    {
+      "number": 13,
+      "title": "A Continuation of the Reminiscences of John Watson, M.d"
+    },
+    {
+      "number": 14,
+      "title": "The Conclusion"
+    }
+  ]
+}

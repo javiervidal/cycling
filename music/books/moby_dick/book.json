@@ -1,0 +1,555 @@
+{
+  "title": "Moby Dick; Or, The Whale",
+  "author": "Herman Melville",
+  "author_died": 1891,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/2701",
+  "gutenberg_id": 2701,
+  "summary": "\"Moby Dick; Or, The Whale\" by Herman Melville is an epic novel published in 1851. Sailor Ishmael narrates the obsessive quest of Captain Ahab, who commands the whaling ship Pequod in pursuit of Moby Dick, a giant white sperm whale that destroyed his leg. Ahab's monomaniacal hunt for vengeance drives the ship and its diverse crew across the world's oceans, blending realistic whaling details with profound explorations of good, evil, fate, and human nature in this cornerstone of American literature.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Loomings"
+    },
+    {
+      "number": 2,
+      "title": "The Carpet-Bag"
+    },
+    {
+      "number": 3,
+      "title": "The Spouter-Inn"
+    },
+    {
+      "number": 4,
+      "title": "The Counterpane"
+    },
+    {
+      "number": 5,
+      "title": "Breakfast"
+    },
+    {
+      "number": 6,
+      "title": "The Street"
+    },
+    {
+      "number": 7,
+      "title": "The Chapel"
+    },
+    {
+      "number": 8,
+      "title": "The Pulpit"
+    },
+    {
+      "number": 9,
+      "title": "The Sermon"
+    },
+    {
+      "number": 10,
+      "title": "A Bosom Friend"
+    },
+    {
+      "number": 11,
+      "title": "Nightgown"
+    },
+    {
+      "number": 12,
+      "title": "Biographical"
+    },
+    {
+      "number": 13,
+      "title": "Wheelbarrow"
+    },
+    {
+      "number": 14,
+      "title": "Nantucket"
+    },
+    {
+      "number": 15,
+      "title": "Chowder"
+    },
+    {
+      "number": 16,
+      "title": "The Ship"
+    },
+    {
+      "number": 17,
+      "title": "The Ramadan"
+    },
+    {
+      "number": 18,
+      "title": "His Mark"
+    },
+    {
+      "number": 19,
+      "title": "The Prophet"
+    },
+    {
+      "number": 20,
+      "title": "All Astir"
+    },
+    {
+      "number": 21,
+      "title": "Going Aboard"
+    },
+    {
+      "number": 22,
+      "title": "Merry Christmas"
+    },
+    {
+      "number": 23,
+      "title": "The Lee Shore"
+    },
+    {
+      "number": 24,
+      "title": "The Advocate"
+    },
+    {
+      "number": 25,
+      "title": "Postscript"
+    },
+    {
+      "number": 26,
+      "title": "Knights and Squires"
+    },
+    {
+      "number": 27,
+      "title": "Knights and Squires"
+    },
+    {
+      "number": 28,
+      "title": "Ahab"
+    },
+    {
+      "number": 29,
+      "title": "Enter Ahab; to Him, Stubb"
+    },
+    {
+      "number": 30,
+      "title": "The Pipe"
+    },
+    {
+      "number": 31,
+      "title": "Queen Mab"
+    },
+    {
+      "number": 32,
+      "title": "Cetology"
+    },
+    {
+      "number": 33,
+      "title": "The Specksnyder"
+    },
+    {
+      "number": 34,
+      "title": "The Cabin-Table"
+    },
+    {
+      "number": 35,
+      "title": "The Mast-Head"
+    },
+    {
+      "number": 36,
+      "title": "The Quarter-Deck"
+    },
+    {
+      "number": 37,
+      "title": "Sunset"
+    },
+    {
+      "number": 38,
+      "title": "Dusk"
+    },
+    {
+      "number": 39,
+      "title": "First Night-Watch"
+    },
+    {
+      "number": 40,
+      "title": "Midnight, Forecastle"
+    },
+    {
+      "number": 41,
+      "title": "Moby Dick"
+    },
+    {
+      "number": 42,
+      "title": "The Whiteness of the Whale"
+    },
+    {
+      "number": 43,
+      "title": "Hark!"
+    },
+    {
+      "number": 44,
+      "title": "The Chart"
+    },
+    {
+      "number": 45,
+      "title": "The Affidavit"
+    },
+    {
+      "number": 46,
+      "title": "Surmises"
+    },
+    {
+      "number": 47,
+      "title": "The Mat-Maker"
+    },
+    {
+      "number": 48,
+      "title": "The First Lowering"
+    },
+    {
+      "number": 49,
+      "title": "The Hyena"
+    },
+    {
+      "number": 50,
+      "title": "Ahab’s Boat and Crew. Fedallah"
+    },
+    {
+      "number": 51,
+      "title": "The Spirit-Spout"
+    },
+    {
+      "number": 52,
+      "title": "The Albatross"
+    },
+    {
+      "number": 53,
+      "title": "The Gam"
+    },
+    {
+      "number": 54,
+      "title": "The Town-Ho’s Story"
+    },
+    {
+      "number": 55,
+      "title": "Of the Monstrous Pictures of Whales"
+    },
+    {
+      "number": 56,
+      "title": "Of the Less Erroneous Pictures of Whales, and the True Pictures of Whaling Scenes"
+    },
+    {
+      "number": 57,
+      "title": "Of Whales in Paint; in Teeth; in Wood; in Sheet-Iron; in Stone; in Mountains; in Stars"
+    },
+    {
+      "number": 58,
+      "title": "Brit"
+    },
+    {
+      "number": 59,
+      "title": "Squid"
+    },
+    {
+      "number": 60,
+      "title": "The Line"
+    },
+    {
+      "number": 61,
+      "title": "Stubb Kills a Whale"
+    },
+    {
+      "number": 62,
+      "title": "The Dart"
+    },
+    {
+      "number": 63,
+      "title": "The Crotch"
+    },
+    {
+      "number": 64,
+      "title": "Stubb’s Supper"
+    },
+    {
+      "number": 65,
+      "title": "The Whale as a Dish"
+    },
+    {
+      "number": 66,
+      "title": "The Shark Massacre"
+    },
+    {
+      "number": 67,
+      "title": "Cutting In"
+    },
+    {
+      "number": 68,
+      "title": "The Blanket"
+    },
+    {
+      "number": 69,
+      "title": "The Funeral"
+    },
+    {
+      "number": 70,
+      "title": "The Sphynx"
+    },
+    {
+      "number": 71,
+      "title": "The Jeroboam’s Story"
+    },
+    {
+      "number": 72,
+      "title": "The Monkey-Rope"
+    },
+    {
+      "number": 73,
+      "title": "Stubb and Flask kill a Right Whale; and Then Have a Talk over Him"
+    },
+    {
+      "number": 74,
+      "title": "The Sperm Whale’s Head—Contrasted View"
+    },
+    {
+      "number": 75,
+      "title": "The Right Whale’s Head—Contrasted View"
+    },
+    {
+      "number": 76,
+      "title": "The Battering-Ram"
+    },
+    {
+      "number": 77,
+      "title": "The Great Heidelburgh Tun"
+    },
+    {
+      "number": 78,
+      "title": "Cistern and Buckets"
+    },
+    {
+      "number": 79,
+      "title": "The Prairie"
+    },
+    {
+      "number": 80,
+      "title": "The Nut"
+    },
+    {
+      "number": 81,
+      "title": "The Pequod Meets The Virgin"
+    },
+    {
+      "number": 82,
+      "title": "The Honor and Glory of Whaling"
+    },
+    {
+      "number": 83,
+      "title": "Jonah Historically Regarded"
+    },
+    {
+      "number": 84,
+      "title": "Pitchpoling"
+    },
+    {
+      "number": 85,
+      "title": "The Fountain"
+    },
+    {
+      "number": 86,
+      "title": "The Tail"
+    },
+    {
+      "number": 87,
+      "title": "The Grand Armada"
+    },
+    {
+      "number": 88,
+      "title": "Schools and Schoolmasters"
+    },
+    {
+      "number": 89,
+      "title": "Fast-Fish and Loose-Fish"
+    },
+    {
+      "number": 90,
+      "title": "Heads or Tails"
+    },
+    {
+      "number": 91,
+      "title": "The Pequod Meets The Rose-Bud"
+    },
+    {
+      "number": 92,
+      "title": "Ambergris"
+    },
+    {
+      "number": 93,
+      "title": "The Castaway"
+    },
+    {
+      "number": 94,
+      "title": "A Squeeze of the Hand"
+    },
+    {
+      "number": 95,
+      "title": "The Cassock"
+    },
+    {
+      "number": 96,
+      "title": "The Try-Works"
+    },
+    {
+      "number": 97,
+      "title": "The Lamp"
+    },
+    {
+      "number": 98,
+      "title": "Stowing Down and Clearing Up"
+    },
+    {
+      "number": 99,
+      "title": "The Doubloon"
+    },
+    {
+      "number": 100,
+      "title": "Leg and Arm"
+    },
+    {
+      "number": 101,
+      "title": "The Decanter"
+    },
+    {
+      "number": 102,
+      "title": "A Bower in the Arsacides"
+    },
+    {
+      "number": 103,
+      "title": "Measurement of The Whale’s Skeleton"
+    },
+    {
+      "number": 104,
+      "title": "The Fossil Whale"
+    },
+    {
+      "number": 105,
+      "title": "Does the Whale’s Magnitude Diminish?—Will He Perish?"
+    },
+    {
+      "number": 106,
+      "title": "Ahab’s Leg"
+    },
+    {
+      "number": 107,
+      "title": "The Carpenter"
+    },
+    {
+      "number": 108,
+      "title": "Ahab and the Carpenter"
+    },
+    {
+      "number": 109,
+      "title": "Ahab and Starbuck in the Cabin"
+    },
+    {
+      "number": 110,
+      "title": "Queequeg in His Coffin"
+    },
+    {
+      "number": 111,
+      "title": "The Pacific"
+    },
+    {
+      "number": 112,
+      "title": "The Blacksmith"
+    },
+    {
+      "number": 113,
+      "title": "The Forge"
+    },
+    {
+      "number": 114,
+      "title": "The Gilder"
+    },
+    {
+      "number": 115,
+      "title": "The Pequod Meets The Bachelor"
+    },
+    {
+      "number": 116,
+      "title": "The Dying Whale"
+    },
+    {
+      "number": 117,
+      "title": "The Whale Watch"
+    },
+    {
+      "number": 118,
+      "title": "The Quadrant"
+    },
+    {
+      "number": 119,
+      "title": "The Candles"
+    },
+    {
+      "number": 120,
+      "title": "The Deck Towards the End of the First Night Watch"
+    },
+    {
+      "number": 121,
+      "title": "Midnight.—The Forecastle Bulwarks"
+    },
+    {
+      "number": 122,
+      "title": "Midnight Aloft.—Thunder and Lightning"
+    },
+    {
+      "number": 123,
+      "title": "The Musket"
+    },
+    {
+      "number": 124,
+      "title": "The Needle"
+    },
+    {
+      "number": 125,
+      "title": "The Log and Line"
+    },
+    {
+      "number": 126,
+      "title": "The Life-Buoy"
+    },
+    {
+      "number": 127,
+      "title": "The Deck"
+    },
+    {
+      "number": 128,
+      "title": "The Pequod Meets The Rachel"
+    },
+    {
+      "number": 129,
+      "title": "The Cabin"
+    },
+    {
+      "number": 130,
+      "title": "The Hat"
+    },
+    {
+      "number": 131,
+      "title": "The Pequod Meets The Delight"
+    },
+    {
+      "number": 132,
+      "title": "The Symphony"
+    },
+    {
+      "number": 133,
+      "title": "The Chase—First Day"
+    },
+    {
+      "number": 134,
+      "title": "The Chase—Second Day"
+    },
+    {
+      "number": 135,
+      "title": "The Chase.—Third Day"
+    },
+    {
+      "number": 136,
+      "title": "Epilogue"
+    }
+  ]
+}

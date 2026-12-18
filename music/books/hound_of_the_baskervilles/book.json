@@ -1,0 +1,71 @@
+{
+  "title": "The Hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "author_died": 1930,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/2852",
+  "gutenberg_id": 2852,
+  "summary": "\"The Hound of the Baskervilles\" by Arthur Conan Doyle is a crime novel serialized from 1901 to 1902. Sherlock Holmes and Watson investigate a centuries-old legend of a demonic hound haunting the Baskerville family on the desolate moors of Dartmoor. When Sir Charles Baskerville dies under mysterious circumstances, his heir Sir Henry arrives from Canada to claim his inheritance—only to face strange threats and supernatural dangers. Holmes must determine whether the curse is real or if a cunning murderer lurks behind the legend.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Mr. Sherlock Holmes"
+    },
+    {
+      "number": 2,
+      "title": "The Curse of the Baskervilles"
+    },
+    {
+      "number": 3,
+      "title": "The Problem"
+    },
+    {
+      "number": 4,
+      "title": "Sir Henry Baskerville"
+    },
+    {
+      "number": 5,
+      "title": "Three Broken Threads"
+    },
+    {
+      "number": 6,
+      "title": "Baskerville Hall"
+    },
+    {
+      "number": 7,
+      "title": "The Stapletons of Merripit House"
+    },
+    {
+      "number": 8,
+      "title": "First Report of Dr. Watson"
+    },
+    {
+      "number": 9,
+      "title": "The Light upon the Moor [Second Report of Dr. Watson]"
+    },
+    {
+      "number": 10,
+      "title": "Extract from the Diary of Dr. Watson"
+    },
+    {
+      "number": 11,
+      "title": "The Man on the Tor"
+    },
+    {
+      "number": 12,
+      "title": "Death on the Moor"
+    },
+    {
+      "number": 13,
+      "title": "Fixing the Nets"
+    },
+    {
+      "number": 14,
+      "title": "The Hound of the Baskervilles"
+    },
+    {
+      "number": 15,
+      "title": "A Retrospection"
+    }
+  ]
+}

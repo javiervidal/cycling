@@ -1,0 +1,39 @@
+{
+  "title": "The Call of the Wild",
+  "author": "Jack London",
+  "author_died": 1916,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/215",
+  "gutenberg_id": 215,
+  "summary": "\"The Call of the Wild\" by Jack London is an adventure novel published in 1903. Buck, a powerful dog living comfortably in California, is stolen and sold into service as a sled dog during the Klondike Gold Rush. Thrust into the brutal Yukon wilderness, he must fight to survive among other dogs and harsh masters. As Buck endures the unforgiving environment, he grows increasingly primitive, shedding his domesticated life and answering an ancient instinct that pulls him toward something wild and primal.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Into the Primitive"
+    },
+    {
+      "number": 2,
+      "title": "The Law of Club and Fang"
+    },
+    {
+      "number": 3,
+      "title": "The Dominant Primordial Beast"
+    },
+    {
+      "number": 4,
+      "title": "Who Has Won to Mastership"
+    },
+    {
+      "number": 5,
+      "title": "The Toil of Trace and Trail"
+    },
+    {
+      "number": 6,
+      "title": "For the Love of a Man"
+    },
+    {
+      "number": 7,
+      "title": "The Sounding of the Call"
+    }
+  ]
+}

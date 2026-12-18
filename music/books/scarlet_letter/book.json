@@ -1,0 +1,107 @@
+{
+  "title": "The Scarlet Letter",
+  "author": "Nathaniel Hawthorne",
+  "author_died": 1864,
+  "language": "en",
+  "url": "https://www.gutenberg.org/ebooks/25344",
+  "gutenberg_id": 25344,
+  "summary": "\"The Scarlet Letter\" by Nathaniel Hawthorne is a historical novel published in 1850. Set in Puritan Massachusetts during the 1640s, it follows Hester Prynne, who bears a child out of wedlock and must wear a scarlet \"A\" as punishment for adultery. While she refuses to name the father, her long-lost husband arrives in town seeking revenge. The story explores themes of sin, guilt, and redemption as secrets threaten to destroy lives in this unforgiving community.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Prison-door"
+    },
+    {
+      "number": 2,
+      "title": "The Market-place"
+    },
+    {
+      "number": 3,
+      "title": "The Recognition"
+    },
+    {
+      "number": 4,
+      "title": "The Interview"
+    },
+    {
+      "number": 5,
+      "title": "Hester at Her Needle"
+    },
+    {
+      "number": 6,
+      "title": "Pearl"
+    },
+    {
+      "number": 7,
+      "title": "The Governor’s Hall"
+    },
+    {
+      "number": 8,
+      "title": "The Elf-child and the Minister"
+    },
+    {
+      "number": 9,
+      "title": "The Leech"
+    },
+    {
+      "number": 10,
+      "title": "The Leech and His Patient"
+    },
+    {
+      "number": 11,
+      "title": "The Interior of a Heart"
+    },
+    {
+      "number": 12,
+      "title": "The Minister’s Vigil"
+    },
+    {
+      "number": 13,
+      "title": "Another View of Hester"
+    },
+    {
+      "number": 14,
+      "title": "Hester and the Physician"
+    },
+    {
+      "number": 15,
+      "title": "Hester and Pearl"
+    },
+    {
+      "number": 16,
+      "title": "A Forest Walk"
+    },
+    {
+      "number": 17,
+      "title": "The Pastor and His Parishioner"
+    },
+    {
+      "number": 18,
+      "title": "A Flood of Sunshine"
+    },
+    {
+      "number": 19,
+      "title": "The Child at the Brook-side"
+    },
+    {
+      "number": 20,
+      "title": "The Minister in a Maze"
+    },
+    {
+      "number": 21,
+      "title": "The New England Holiday"
+    },
+    {
+      "number": 22,
+      "title": "The Procession"
+    },
+    {
+      "number": 23,
+      "title": "The Revelation of the Scarlet Letter"
+    },
+    {
+      "number": 24,
+      "title": "Conclusion"
+    }
+  ]
+}
