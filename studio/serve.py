@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Studio: a local page to see every class, its tracks and songs, and to adapt the script to the real songs.
+"""Cycling Studio: the local app for making the classes. Today it covers the scripts and the music; the videos come next.
 
 Reads the JSON files of workout/ and music/ on every request, so edits made by hand or by scripts show up at once.
 
@@ -97,8 +97,12 @@ def track_view(track: dict, start: int) -> dict:
         state = "no_song"
     elif song["state"] != "analyzed":
         state = song["state"]
+    elif seconds != round(song["analysis"]["duration_s"]):
+        state = "to_adapt"
+    elif song["song"]["audio"].get("uploaded"):
+        state = "synced"
     else:
-        state = "adapted" if seconds == round(song["analysis"]["duration_s"]) else "to_adapt"
+        state = "adapted" if song["local"] else "not_local"
     return {**track, "start_s": start, "length_s": seconds, "state": state, "song": song}
 
 
@@ -114,17 +118,23 @@ def session_view(path: pathlib.Path) -> dict:
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         return {**base, "title": path.stem, "stage": "broken", "errors": [f"cannot read the file: {e!r}"], "tracks": []}
     songs = sum(x["song"] is not None for x in tracks)
-    adapted = sum(x["state"] == "adapted" for x in tracks)
+    adapted = sum(x["state"] in ("adapted", "synced") for x in tracks)
     stage = "ready" if adapted == len(tracks) and not errors else "progress" if songs else "new"
     return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t,
             "errors": errors, "songs": songs, "adapted": adapted, "stage": stage}
+
+
+def summary(path: pathlib.Path) -> dict:
+    """What the list of sessions needs. The tracks, with their songs and lyrics, are only sent for the open session."""
+    s = session_view(path)
+    return {k: v for k, v in s.items() if k != "tracks"} | {"track_count": len(s["tracks"])}
 
 
 def library() -> dict:
     return {"revision": library_revision(), "levels": validate.LEVELS, "level_names": validate.LEVEL_NAMES,
             "styles": validate.MUSIC_STYLES, "landscapes": validate.LANDSCAPES,
             "zone_colours": validate.ZONE_COLOURS,
-            "sessions": [session_view(p) for p in sorted(CLASSES.glob("*.json"))]}
+            "sessions": [summary(p) for p in sorted(CLASSES.glob("*.json"))]}
 
 
 def propose(q: dict) -> dict:
@@ -144,11 +154,26 @@ def apply(q: dict) -> dict:
     return {"ok": True}
 
 
-def analyze_song(q: dict) -> dict:
-    sid = str(q.get("song"))
-    if not re.fullmatch(r"[\w-]+/[\w-]+", sid) or not (sync.SONGS / sid / "song.json").exists():
+def song_dir(sid) -> pathlib.Path:
+    if not re.fullmatch(r"[\w-]+/[\w-]+", str(sid)) or not (sync.SONGS / sid / "song.json").exists():
         raise ApiError(f"no song '{sid}'")
-    d = sync.SONGS / sid
+    return sync.SONGS / sid
+
+
+def sync_song(q: dict) -> dict:
+    """Upload the audio of a song to R2. `other` in the answer: R2 has another audio, and it needs `replace`."""
+    d = song_dir(q.get("song"))
+    if not sync.load(d).get("audio"):
+        raise ApiError("the song has no audio yet")
+    sync.validate([d])
+    result = sync.upload(d, sync.Bucket(), q.get("replace") is True)
+    if result == "missing":
+        raise ApiError("the audio is neither on this computer nor in R2")
+    return {"result": result}
+
+
+def analyze_song(q: dict) -> dict:
+    d = song_dir(q.get("song"))
     song = sync.load(d)
     if sync.ingest(d, song):
         sync.save(d, song)
@@ -200,6 +225,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(200, (WEB / name).read_bytes(), kind)
         if url.path == "/api/library":
             return self.answer(library)
+        if url.path == "/api/session":
+            return self.answer(lambda: session_view(class_file(dict(urllib.parse.parse_qsl(url.query)).get("id"))))
         if url.path == "/api/revision":
             return self.answer(lambda: {"revision": library_revision()})
         if url.path == "/api/fit":
@@ -214,7 +241,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if not self.local() or self.headers.get("Content-Type") != "application/json":
             return self.send_json({"error": "forbidden"}, 403)
-        calls = {"/api/analyze": analyze_song, "/api/apply": apply}
+        calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)
         with LOCK:
@@ -254,7 +281,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8766)
     a = ap.parse_args()
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    try:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    except OSError as e:
+        sys.exit(f"error: cannot use port {a.port} ({e.strerror}). The studio may be running already: open "
+                 f"http://localhost:{a.port}, or choose another port with --port")
     print(f"studio: http://localhost:{a.port}", flush=True)
     try:
         server.serve_forever()

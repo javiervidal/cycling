@@ -1,5 +1,5 @@
 /* The song is drawn in greys and the effort in colour: zones are the only saturated thing on the page, with the
-   green check of a script that matches its song,
+   green of a script that matches its song and of a synced track,
    the light blue pills (the options to set in Suno, and the tracks ridden on the beat) and the red pills of the errors. */
 :root {
   color-scheme: light;
@@ -23,7 +23,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
-  margin: 0; min-height: 100vh; display: grid; grid-template-columns: 264px minmax(0, 1fr);
+  margin: 0; min-height: 100vh; display: grid; grid-template-columns: 208px minmax(0, 1fr);
   background: var(--bg); color: var(--ink);
   font: 14px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
@@ -37,18 +37,47 @@ a { color: var(--pill-ink); text-underline-offset: 2px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* classes */
-nav { background: var(--panel); border-right: 1px solid var(--line); padding: 20px 12px; }
-nav h2 { padding: 0 8px 12px; }
-nav h3 { color: var(--ink-3); font-weight: 500; font-size: 13px; padding: 12px 8px 4px; }
-nav button {
-  display: block; width: 100%; text-align: left; border: 0; border-radius: var(--radius);
-  background: none; padding: 8px; cursor: pointer;
+/* sidebar: the main sections */
+#sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 24px 12px; }
+#sidebar .brand { padding: 0 10px 16px; font-size: 16px; font-weight: 600; }
+#sidebar ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+#sidebar a { display: block; padding: 8px 10px; border-radius: var(--radius); color: var(--ink); text-decoration: none; }
+#sidebar a:hover { background: var(--raised); }
+#sidebar a[aria-current] { background: var(--raised); font-weight: 600; }
+
+/* list of sessions */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.filters input, .filters select, .filters button {
+  font: inherit; color: var(--ink); min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
 }
-nav button:hover { background: var(--raised); }
-nav button[aria-current="true"] { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
-nav button { overflow-wrap: anywhere; }
-nav small { display: block; color: var(--ink-2); font-size: 13px; }
+.filters input { flex: 1 1 240px; max-width: 360px; min-width: 0; }
+.filters input::placeholder { color: var(--ink-3); opacity: 1; }
+.filters select, .filters button { cursor: pointer; }
+.filters button { border-color: transparent; color: var(--ink-2); }
+.filters :is(input, select):hover { border-color: var(--ink-3); }
+.filters button:hover { background: var(--raised); }
+#results:focus { outline: 0; }
+.sessions { font-size: 14px; }
+.sessions th, .sessions td { padding: 10px 24px 10px 8px; }
+.sessions td:first-child { width: 100%; white-space: normal; min-width: 260px; }
+.sessions td:last-child { white-space: nowrap; }
+.sessions tbody tr { position: relative; }
+.sessions tbody tr:hover { background: var(--panel); }
+.sessions a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.sessions a::after { content: ""; position: absolute; inset: 0; }      /* the whole row opens the session */
+.sessions a:focus-visible { outline: 0; }
+.sessions a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: -2px; }
+.sessions small { display: block; color: var(--ink-3); font-size: 12.5px; overflow-wrap: anywhere; }
+.pager { display: flex; align-items: center; gap: 14px; margin-top: 18px; color: var(--ink-2); }
+.pager a, .pager span { padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.pager a { color: var(--ink); background: var(--raised); text-decoration: none; }
+.pager a:hover { border-color: var(--ink-3); }
+.pager span { opacity: .5; }
+
+.back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 10px; color: var(--ink-2); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.back svg { width: 16px; height: 16px; }
+.back path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 main { padding: 24px 32px 64px; max-width: 1440px; width: 100%; }
 .meta { color: var(--ink-2); margin-top: 4px; }
@@ -59,8 +88,23 @@ code { font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: var(--ink-2); ove
 /* whole class: one column per track, as wide as it is long */
 .overview { margin-top: 24px; overflow-x: auto; padding: 2px 2px 6px; }
 .overview-in { display: flex; gap: 2px; min-width: 940px; }
+.ov-column { flex: 1 1 0; min-width: 0; container-type: inline-size; }
+.ov-status { display: flex; align-items: center; gap: 2px; height: 28px; padding-left: 6px; }
+.status { display: flex; align-items: center; gap: 4px; min-width: 0; color: var(--ink-3); font-size: 12.5px; white-space: nowrap; }
+.status > span { overflow: hidden; text-overflow: ellipsis; }
+.status.adapted { color: var(--ink); font-weight: 600; }
+.status.synced { color: var(--ok); font-weight: 600; }
+.ov-status svg { display: block; flex: none; width: 16px; height: 16px; }
+.ov-status path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.upload { display: grid; place-items: center; flex: none; width: 28px; height: 26px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--pill-ink); cursor: pointer; }
+.upload svg { width: 18px; height: 18px; }
+.upload:hover:not(:disabled) { background: var(--pill); }
+.upload:disabled { opacity: .45; cursor: default; }
+.upload.working { opacity: 1; animation: working 1s ease-in-out infinite alternate; }
+@keyframes working { to { opacity: .25; } }
+@container (max-width: 104px) { .status:is(.adapted, .synced) > span { display: none; } }    /* only the icon fits */
 .ov-track {
-  flex: 1 1 0; min-width: 0; border: 0; border-radius: var(--radius); background: none; padding: 8px 0 8px; cursor: pointer; text-align: left;
+  width: 100%; border: 0; border-radius: var(--radius); background: none; padding: 8px 0 8px; cursor: pointer; text-align: left;
   display: flex; flex-direction: column; justify-content: flex-start;
 }
 .ov-track:hover { background: var(--panel); }
@@ -162,6 +206,7 @@ td i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; mar
 .copyable { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 20px; }
 .copyable .copy { min-width: 158px; }
 .pill { display: inline-block; background: var(--pill); color: var(--pill-ink); border-radius: 999px; padding: 1px 12px; font-weight: 600; }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
 
 /* lyrics: a line and its translation share a row */
 .lyrics { margin-top: 36px; max-width: 960px; }
@@ -182,13 +227,20 @@ td i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; mar
 #tip { position: fixed; z-index: 5; max-width: 280px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; pointer-events: none; font-size: 13px; white-space: pre-line; }
 #toast { position: fixed; z-index: 6; right: 24px; bottom: 24px; max-width: min(440px, calc(100vw - 32px)); background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 10px 14px; }
 
+#ask { max-width: min(440px, calc(100vw - 32px)); padding: 20px 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+#ask::backdrop { background: #171c2066; }
+#ask p { margin-top: 8px; color: var(--ink-2); }
+#ask .controls { justify-content: flex-end; }
+
 #toast.bad { background: var(--bad-bg); color: var(--bad); border-radius: 18px; }
 
 @media (max-width: 1240px) { .columns.scripts { grid-template-columns: minmax(0, 1fr); } }   /* the tables need the width */
 @media (max-width: 860px) {
   .columns { grid-template-columns: minmax(0, 1fr); }
   body { display: block; }
-  nav { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px; }
+  #sidebar { position: static; height: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; }
+  #sidebar .brand { padding: 0 4px; }
+  #sidebar ul { display: flex; }
   main { padding: 20px 16px 48px; }
   :root { --label: 64px; }
   .controls .push { margin-left: 0; }

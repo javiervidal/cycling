@@ -137,6 +137,8 @@ class Bucket:
                 pass
         except urllib.error.HTTPError as e:
             die(f"PUT {key}: HTTP {e.code} {e.reason}\n{e.read().decode(errors='replace')}")
+        except urllib.error.URLError as e:
+            die(f"cannot reach the bucket: {e.reason}")
 
     def get(self, key: str, dest: pathlib.Path, sha256: str):
         tmp = dest.with_suffix(dest.suffix + ".part")
@@ -412,6 +414,30 @@ def mmss(s: float) -> str:
 # ---------------------------------------------------------------------------------------------------------------
 # Commands
 
+def upload(d: pathlib.Path, bucket: Bucket, replace: bool = False) -> str:
+    """Put the audio of a song in the bucket and note it in song.json (`audio.uploaded`). Returns what happened:
+    'uploaded', 'same' (it was there), 'other' (the bucket has another audio; only `replace` overwrites it) or
+    'missing' (the audio is neither here nor in the bucket)."""
+    sid, audio, path = song_id(d), load(d)["audio"], d / AUDIO_FILE
+    remote = bucket.head(audio_key(sid))
+    if remote is not None and remote.get("x-amz-meta-sha256", audio["sha256"]) == audio["sha256"]:
+        result = "same"
+    elif remote is not None and not replace:
+        return "other"
+    elif not path.exists():
+        return "missing"
+    elif sha256_file(path) != audio["sha256"]:
+        die(f"{path} does not match its sha256 in song.json")
+    else:
+        bucket.put(audio_key(sid), path, audio["sha256"])
+        result = "uploaded"
+    song = load(d)      # again: the file may have been edited during the upload
+    if song["audio"]["sha256"] == audio["sha256"] and not song["audio"].get("uploaded"):
+        song["audio"]["uploaded"] = True
+        save(d, song)
+    return result
+
+
 def cmd_push(args):
     dirs = all_songs(args.songs)
     validate(dirs)
@@ -421,26 +447,18 @@ def cmd_push(args):
         if ingest(d, song):
             save(d, song)   # record the audio before uploading, so a failed upload loses nothing
             converted += 1
-        audio = song.get("audio")
-        if args.no_upload or not audio:
+        if args.no_upload or not song.get("audio"):
             continue
-        key, path = audio_key(sid), d / AUDIO_FILE
         bucket = bucket or Bucket()
-        remote = bucket.head(key)
-        if remote is not None:
-            if remote.get("x-amz-meta-sha256", audio["sha256"]) == audio["sha256"]:
-                continue
-            if not args.replace:
-                die(f"the bucket has another audio for {sid}. To overwrite it for good: "
-                    f"python3 music/sync.py push {sid} --replace")
-        if not path.exists():
+        result = upload(d, bucket, args.replace)
+        if result == "other":
+            die(f"the bucket has another audio for {sid}. To overwrite it for good: "
+                f"python3 music/sync.py push {sid} --replace")
+        if result == "missing":
             print(f"warning: the audio of {sid} is neither here nor in the bucket", file=sys.stderr)
-            continue
-        if sha256_file(path) != audio["sha256"]:
-            die(f"{path} does not match its sha256 in song.json")
-        bucket.put(key, path, audio["sha256"])
-        print(f"uploaded {key}")
-        uploaded += 1
+        if result == "uploaded":
+            print(f"uploaded {audio_key(sid)}")
+            uploaded += 1
     print(f"{len(dirs)} song(s), {converted} converted, {uploaded} uploaded")
 
 

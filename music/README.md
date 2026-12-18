@@ -57,14 +57,14 @@ the library will grow past what a git repository should hold.
    audio.
 9. **Use it in a class**: set the track's `song` and adapt the script to it (see
    [workout/README.md](../workout/README.md#adapting-a-track-to-its-song)).
-10. **Upload it**: `python3 music/sync.py` keeps the audio in R2.
+10. **Upload it**: the cloud button of the track in the studio, or `python3 music/sync.py`, keeps the audio in R2.
 11. **Commit** `song.json`, `lyrics.txt`, `lyrics.es.txt` and `analysis.json`.
 
 The WAV can be deleted after the sync: `audio.flac` holds the same audio, without loss, and is in the bucket.
 
 **To change a song's audio**, replace the WAV with the new one, press *Analyze song* in the [studio](../studio/README.md) (it
-converts and measures it, without uploading it) and, when you are sure, sync with `--replace`: it overwrites the audio in
-the bucket for good.
+converts and measures it, without uploading it) and, when you are sure, upload it from the studio, which asks before
+replacing, or sync with `--replace`: it overwrites the audio in the bucket for good.
 
 ## How a song is stored
 
@@ -127,7 +127,7 @@ takes one that suits the type of track and is not in the same class yet, startin
 
 | Field | Content |
 |---|---|
-| `audio` | `source_sha256` (the WAV), `sha256`, `bytes` and `duration_s` (`audio.flac`) |
+| `audio` | `source_sha256` (the WAV), `sha256`, `bytes` and `duration_s` (`audio.flac`); `uploaded`: `true` once this audio is in R2 |
 
 `sync.py check` validates all of it, including that the section tags of `lyrics.txt` (at most 5000 characters) are those
 of `structure`, and that `lyrics.es.txt` has the same sections with the same number of lines. A song with only the brief, or the brief and the lyrics, is valid: the rest is still to be written. The character limits are those

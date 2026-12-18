@@ -1,14 +1,30 @@
-// Class Studio: draws what /api/library returns. The JSON files are the source; the page keeps no state of its own
-// beyond the selection, which lives in the URL (#class/track).
+// Cycling Studio: draws what the server reads from the JSON files. The page keeps no state of its own beyond where you
+// are, which lives in the URL:
+//   #sessions?q=fjords&level=beginner&page=2    the list of sessions, from /api/library
+//   #sessions/<class>/<track>                   one session, from /api/session
 
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
-const view = { lib: null, cls: null, track: 0, proposal: null, problem: null, busy: false, drawn: 0 };
+const view = {
+  lib: null, query: {}, session: null, track: 0, proposal: null, problem: null, missing: null, busy: false, drawn: 0,
+  list: { hash: '#sessions', scroll: 0 },     // the list as it was left, to go back to it
+};
+
+const SECTIONS = [['sessions', 'Sessions']];    // the sidebar
+const PAGE_SIZE = 50;
 
 const STAGES = [['progress', 'In progress'], ['new', 'Not started'], ['ready', 'Music ready'], ['broken', 'Cannot be read']];
 const STATES = {
   no_song: 'No song yet', missing: 'Song not found', no_audio: 'Song without audio',
-  new_audio: 'New audio to analyze', not_analyzed: 'Song to analyze', to_adapt: 'Script to adapt', adapted: 'Adapted to song',
+  new_audio: 'New audio to analyze', not_analyzed: 'Song to analyze', to_adapt: 'Script to adapt', not_local: 'Audio not on this computer',
+  adapted: 'Adapted to its song, not in R2 yet', synced: 'Adapted to its song, and the song is in R2',
+};
+// The status of a track on the chart. Everything before the script is adapted is pending; the tooltip says what is missing.
+const STATUS = { adapted: 'Adapted', synced: 'Synced' };
+const ICONS = {
+  adapted: 'M3 8.5l3.2 3.2L13 5',
+  synced: 'M4.6 12.5a3.1 3.1 0 0 1-.3-6.2 4 4 0 0 1 7.7.9 2.7 2.7 0 0 1-.4 5.3zM6 9.3l1.5 1.5 2.6-2.8',
+  upload: 'M4.8 11.5a2.9 2.9 0 0 1-.5-5.7 4 4 0 0 1 7.7.9 2.5 2.5 0 0 1-.3 4.8M8 14V8.2M5.9 10.2L8 8.1l2.1 2.1',
 };
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -76,75 +92,194 @@ async function api(path, body) {
 // ---------------------------------------------------------------------------------------------------------------
 // State
 
-const session = () => view.lib.sessions.find((s) => s.id === view.cls);
+const session = () => view.session;
 const track = () => session()?.tracks[view.track];
 
 async function load() {
   view.lib = await api('/api/library');
   for (const [z, colour] of Object.entries(view.lib.zone_colours)) document.documentElement.style.setProperty(`--z${z}`, colour);
-  readHash();
-  await propose();
+  await open();
 }
 
-function readHash() {
-  const [cls, n] = location.hash.slice(1).split('/');
-  const found = view.lib.sessions.find((s) => s.id === cls) ?? view.lib.sessions[0];
-  view.cls = found?.id;
-  // without a track in the URL, open the first one that has a song
-  const first = Math.max(0, found?.tracks.findIndex((t) => t.song) ?? 0);
-  view.track = n ? Math.min(Math.max(0, Number(n) - 1 || 0), (found?.tracks.length || 1) - 1) : first;
+/** The session and track of the URL, or the search and filters of the list. */
+function route() {
+  const [path, search] = location.hash.slice(1).split('?');
+  const [section, id, n] = path.split('/');
+  return section === 'sessions' && id ? { id, n } : { query: Object.fromEntries(new URLSearchParams(search)) };
 }
 
-async function propose() {
+/** Reads what the URL asks for and draws it. */
+async function open() {
   const ticket = ++view.drawn;
-  let proposal = null, problem = null;
-  if (track()?.song?.state === 'analyzed') {
+  const { id, n, query } = route();
+  const next = { session: null, track: 0, proposal: null, problem: null, missing: null };
+  if (id) {
     try {
-      proposal = await api(`/api/fit?${new URLSearchParams({ class: view.cls, track: view.track })}`);
-    } catch (e) { problem = e.message; }
+      next.session = await api(`/api/session?${new URLSearchParams({ id })}`);
+      const { tracks } = next.session;
+      // without a track in the URL, open the first one that has a song
+      next.track = n ? Math.min(Math.max(0, Number(n) - 1 || 0), Math.max(0, tracks.length - 1))
+        : Math.max(0, tracks.findIndex((t) => t.song));
+    } catch (e) { next.missing = e.message; }
+    if (next.session?.tracks[next.track]?.song?.state === 'analyzed') {
+      try {
+        next.proposal = await api(`/api/fit?${new URLSearchParams({ class: id, track: next.track })}`);
+      } catch (e) { next.problem = e.message; }
+    }
+  } else {
+    view.query = query;
+    view.list.hash = location.hash || '#sessions';
   }
-  if (ticket !== view.drawn) return;    // another track was chosen meanwhile
-  Object.assign(view, { proposal, problem });
+  if (ticket !== view.drawn) return;    // something else was opened meanwhile
+  Object.assign(view, next);
   draw();
 }
 
-async function act(call, done) {
-  view.busy = true;
+/** Runs a call that writes files. `what` is the button that shows it is working; `call` returns false if nothing was done. */
+async function act(what, call, done) {
+  view.busy = what;
   draw();
   try {
-    await call();
-    toast(done);
+    if (await call() !== false) toast(done);
   } catch (e) { toast(e.message, true); }
   view.busy = false;
   await load();
 }
+
+/** Asks before something that cannot be undone. */
+function ask(title, text, yes) {
+  const box = $('ask');
+  box.returnValue = '';
+  box.replaceChildren(el('h2', { id: 'ask-title' }, title), el('p', {}, text), el('form.controls', { method: 'dialog' },
+    el('button', { value: '', autofocus: true }, 'Cancel'), el('button.main', { value: 'yes' }, yes)));
+  box.setAttribute('aria-labelledby', 'ask-title');
+  box.showModal();
+  return new Promise((resolve) => { box.onclose = () => resolve(box.returnValue === 'yes'); });
+}
+
+const upload = ({ id, song }) => act(`sync ${id}`, async () => {
+  const { result } = await api('/api/sync', { song: id });
+  if (result !== 'other') return true;
+  if (!await ask(`Replace the audio of “${song.title}” in R2?`,
+    'R2 has a different audio for this song. Replacing it with the one on this computer cannot be undone.', 'Replace audio')) return false;
+  return api('/api/sync', { song: id, replace: true });
+}, `${song.title} is in R2`);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Drawing
 
 function draw() {
   $('tip').hidden = true;
-  drawSessions();
+  drawSidebar();
   const s = session();
-  document.title = s ? `${s.title} · Class Studio` : 'Class Studio';
-  const scroll = document.querySelector('.overview')?.scrollLeft ?? 0;
-  $('main').replaceChildren(...(s ? [header(s), overview(s), s.tracks.length ? trackPanel(s, track()) : ''] : [
-    el('h1', {}, 'No classes yet'), el('p.note', {}, 'Add a class file to workout/classes/ and it shows up here.')]));
-  const strip = document.querySelector('.overview');
-  if (strip) strip.scrollLeft = scroll;
+  document.title = `${s ? s.title : 'Sessions'} · Cycling Studio`;
+  if (s) {
+    const scroll = document.querySelector('.overview')?.scrollLeft ?? 0;
+    $('main').replaceChildren(...[back(), header(s), overview(s), s.tracks.length ? trackPanel(s, track()) : '']);
+    const strip = document.querySelector('.overview');
+    if (strip) strip.scrollLeft = scroll;
+  } else if (view.missing) {
+    $('main').replaceChildren(back(), el('h1', {}, 'Cannot open this session'), el('p.note', {}, view.missing));
+  } else {
+    drawList();
+  }
   setAudio();
   tick();
 }
 
-function drawSessions() {
-  const groups = STAGES.map(([key, name]) => {
-    const list = view.lib.sessions.filter((s) => s.stage === key);
-    return list.length ? [el('h3', {}, name), ...list.map((s) => el('button', {
-      'aria-current': s.id === view.cls, onclick: () => { location.hash = s.id; },
-    }, s.title, el('small', {}, s.tracks.length ? `${s.songs} of ${s.tracks.length} songs, ${s.adapted} adapted` : s.file)))] : [];
-  });
-  $('sessions').replaceChildren(el('h2', {}, 'Classes'), ...groups.flat());
+function drawSidebar() {
+  const inList = !session() && !view.missing;
+  $('sidebar').replaceChildren(el('p.brand', {}, 'Cycling Studio'), el('ul', {}, SECTIONS.map(([key, name]) => el('li', {},
+    el('a', { href: `#${key}`, 'aria-current': inList ? 'page' : 'true' }, name)))));
 }
+
+const back = () => el('a.back', { href: view.list.hash }, svg(16, 16, ['path', { d: 'M10 3L5 8l5 5' }]), 'Sessions');
+
+// ---------------------------------------------------------------------------------------------------------------
+// List of sessions
+
+// The filters: name in the URL, label, field of the session, and its choices as {key: name}
+const FILTERS = [
+  ['level', 'All levels', 'level', () => view.lib.level_names],
+  ['music', 'All music', 'music_style', () => view.lib.styles],
+  ['landscape', 'All landscapes', 'landscape', () => view.lib.landscapes],
+  ['status', 'Any status', 'stage', () => Object.fromEntries(STAGES)],
+];
+const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const listHash = (query) => {
+  const search = new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString();
+  return `#sessions${search ? `?${search}` : ''}`;
+};
+
+/** Changes the search or a filter. It starts again at page 1, and typing does not fill the browser's history. */
+function refine(change) {
+  history.replaceState(null, '', listHash({ ...view.query, page: null, ...change }));
+  open();
+}
+
+/** The filters of the URL that exist: [field, value]. */
+const activeFilters = () => FILTERS.filter(([key, , , choices]) => Object.hasOwn(choices(), view.query[key] ?? ''))
+  .map(([key, , field]) => [field, view.query[key]]);
+
+function matches() {
+  const words = plain(view.query.q ?? '').split(/\s+/).filter(Boolean), filters = activeFilters();
+  return view.lib.sessions.filter((s) => filters.every(([field, value]) => s[field] === value)
+    && words.every((w) => plain(`${s.title} ${s.id}`).includes(w)))
+    .sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }) || a.id.localeCompare(b.id));
+}
+
+function drawList() {
+  // the search box stays in place between draws, so that it keeps the focus and the cursor while typing
+  if (!$('results')) {
+    $('main').replaceChildren(el('h1', {}, 'Sessions'),
+      el('div.filters', { role: 'search' },
+        el('input', { id: 'q', type: 'search', placeholder: 'Search sessions', 'aria-label': 'Search sessions', autocomplete: 'off',
+          oninput: (e) => refine({ q: e.target.value }) }),
+        FILTERS.map(([key, all, , choices]) => el('select', { id: `f-${key}`, 'aria-label': capital(key),
+          onchange: (e) => refine({ [key]: e.target.value }) },
+        el('option', { value: '' }, all), Object.entries(choices()).map(([value, name]) => el('option', { value }, name)))),
+        el('button', { id: 'clear', onclick: () => { refine({ q: null, ...Object.fromEntries(FILTERS.map(([key]) => [key, null])) }); $('q').focus(); } }, 'Clear filters')),
+      el('div', { id: 'results', tabindex: -1 }));
+  }
+  const { q = '' } = view.query;
+  if ($('q').value !== q) $('q').value = q;
+  for (const [key, , , choices] of FILTERS) {
+    const value = view.query[key] ?? '';
+    $(`f-${key}`).value = Object.hasOwn(choices(), value) ? value : '';
+  }
+  $('clear').hidden = !q && !activeFilters().length;
+
+  const found = matches(), pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+  const page = Math.min(Math.max(1, Math.floor(Number(view.query.page)) || 1), pages), first = (page - 1) * PAGE_SIZE;
+  const shown = found.slice(first, first + PAGE_SIZE);
+  $('results').replaceChildren(...(shown.length ? [
+    el('p.meta', { role: 'status' }, pages > 1 ? `${first + 1}–${first + shown.length} of ${found.length} sessions`
+      : `${found.length} session${found.length === 1 ? '' : 's'}`),
+    sessionsTable(shown), pages > 1 ? pager(page, pages) : '',
+  ] : view.lib.sessions.length ? [el('p.note', { role: 'status' }, 'No session matches the search and the filters.')]
+    : [el('p.note', {}, 'No sessions yet. Add a class file to ', el('code', {}, 'workout/classes/'), ' and it shows up here.')]));
+}
+
+function sessionsTable(sessions) {
+  const stages = Object.fromEntries(STAGES);
+  const count = (s, n) => (s.track_count ? `${n} of ${s.track_count}` : '–');
+  return el('div.scroll', {}, el('table.sessions', {},
+    el('thead', {}, el('tr', {}, ['Session', 'Length', 'Songs', 'Adapted', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
+    el('tbody', {}, sessions.map((s) => el('tr', {},
+      el('td', {}, el('a', { href: `#sessions/${s.id}` }, s.title), s.title === s.id ? null : el('small', {}, s.id)),
+      [s.length_s ? mmss(s.length_s) : '–', count(s, s.songs), count(s, s.adapted)].map((v) => el('td', {}, v)),
+      el('td', {}, s.stage === 'broken' ? el('span.pill.bad', {}, stages.broken)
+        : [stages[s.stage], s.errors.length ? el('span.pill.bad.after', {}, 'Breaks its rules') : null]))))));
+}
+
+function pager(page, pages) {
+  const link = (name, to) => (to < 1 || to > pages ? el('span', { 'aria-disabled': true }, name)
+    : el('a', { href: listHash({ ...view.query, page: to > 1 ? to : null }) }, name));
+  return el('nav.pager', { 'aria-label': 'Pages' }, link('Previous', page - 1), `Page ${page} of ${pages}`, link('Next', page + 1));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// One session
 
 function header(s) {
   const lib = view.lib;
@@ -164,19 +299,33 @@ const describe = (s) => `Zone ${s.zone}, ${s.position}, ${s.cadence_rpm} rpm, ${
 
 function overview(s) {
   if (!s.tracks.length) return '';
-  const columns = s.tracks.map((t, i) => el('button.ov-track', {
-    'aria-pressed': i === view.track, style: { flexGrow: t.length_s },
-    onclick: () => { location.hash = `${s.id}/${i + 1}`; },
+  const columns = s.tracks.map((t, i) => el('div.ov-column', { style: { flexGrow: t.length_s } }, status(t), el('button.ov-track', {
+    'aria-pressed': i === view.track,
+    onclick: () => { location.hash = `sessions/${s.id}/${i + 1}`; },
     tip: `${t.name}\n${mmss(t.start_s)}–${mmss(t.start_s + t.length_s)} (${mmss(t.length_s)})\n${t.work_method}\n${onBeat(t) ? 'Ridden on the beat\n' : ''}${STATES[t.state]}`,
   },
   el('span.ov-bars', {}, t.segments.map((g) => el(`span.z${g.zone}${g.position === 'standing' ? '.standing' : ''}`,
     { style: { flex: `${g.duration_s} 1 0`, height: `${g.zone * 20}%` } }))),
   el('span.ov-text', {}, el('span.ov-name', {}, el('b', {}, t.name), onBeat(t) ? el('span.pill', {}, 'On the beat') : null), el('span', {}, mmss(t.length_s)),
-    el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title ?? STATES[t.state]))));
+    el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title ?? STATES[t.state])))));
   return el('section', { 'aria-label': 'Whole class' },
     el('div.overview', {}, el('div.overview-in', {}, columns)),
     el('div.legend', {}, [1, 2, 3, 4, 5].filter((z) => z <= (view.lib.levels[s.level]?.max_zone ?? 5))
       .map((z) => el('span', {}, el(`i.z${z}`), `Zone ${z}`)), el('span', {}, el('i.standing'), 'Standing')));
+}
+
+const icon = (name) => svg(16, 16, ['path', { d: ICONS[name] }]);
+
+/** Above each track of the chart: pending, adapted or synced, and the button that uploads the song of an adapted one. */
+function status(t) {
+  const name = STATUS[t.state], uploading = t.song && view.busy === `sync ${t.song.id}`;
+  return el('div.ov-status', {},
+    el(`span.status${name ? `.${t.state}` : ''}`, { tip: STATES[t.state] }, name ? icon(t.state) : null, el('span', {}, name ?? 'Pending')),
+    t.state === 'adapted' ? el(`button.upload${uploading ? '.working' : ''}`, {
+      disabled: Boolean(view.busy), onclick: () => upload(t.song),
+      'aria-label': `${uploading ? 'Uploading' : 'Upload'} the song of ${t.name} to R2`,
+      tip: uploading ? 'Uploading the song to R2…' : 'Upload the song to R2',
+    }, icon('upload')) : null);
 }
 
 function trackPanel(s, t) {
@@ -212,7 +361,7 @@ function facts(t) {
   const planned = t.song.song.bpm;
   return el('dl.facts', {},
     fact('Song length', `${Math.floor(a.duration_s / 60)}:${(a.duration_s % 60).toFixed(2).padStart(5, '0')}`,
-      t.state === 'adapted' ? 'same as the script' : `script is ${mmss(t.length_s)}`),
+      STATUS[t.state] ? 'same as the script' : `script is ${mmss(t.length_s)}`),
     fact('Real tempo', `${a.bpm} BPM`, [a.bpm_range[0] !== a.bpm_range[1] && `drifts ${a.bpm_range.join('–')}`,
       planned && planned !== a.bpm && `prompt asked for ${planned}`].filter(Boolean).join(', ')),
     fact('With a strong beat', `${Math.round(100 * kick / a.duration_s)}%`, `${mmss(kick)} of the song`));
@@ -297,12 +446,12 @@ function controls(s, t, changed) {
     el('span.now', { id: 'now' }),
     el('span.push'),
     ready || fresh || song.state === 'not_analyzed' ? el(ready ? 'button' : 'button.main', {
-      disabled: view.busy || !(song.local || fresh) || Boolean(song.error),
-      onclick: () => act(() => api('/api/analyze', { song: song.id }), fresh ? `${song.new_file} analyzed: it is now the song’s audio` : 'Song analyzed'),
-    }, view.busy ? 'Working…' : ready ? 'Analyze again' : 'Analyze song') : null,
+      disabled: Boolean(view.busy) || !(song.local || fresh) || Boolean(song.error),
+      onclick: () => act('song', () => api('/api/analyze', { song: song.id }), fresh ? `${song.new_file} analyzed: it is now the song’s audio` : 'Song analyzed'),
+    }, view.busy === 'song' ? 'Working…' : ready ? 'Analyze again' : 'Analyze song') : null,
     ready ? el('button.main', {
-      disabled: view.busy || !changed || p.errors.length > 0,
-      onclick: () => act(() => api('/api/apply', { class: s.id, track: view.track, revision: p.revision }),
+      disabled: Boolean(view.busy) || !changed || p.errors.length > 0,
+      onclick: () => act('script', () => api('/api/apply', { class: s.id, track: view.track, revision: p.revision }),
         `${t.name} adapted in ${s.file}`),
     }, 'Adapt script') : null);
 }
@@ -435,7 +584,18 @@ audio.onpause = audio.onseeked = audio.onended = tick;
 
 // ---------------------------------------------------------------------------------------------------------------
 
-addEventListener('hashchange', () => { readHash(); view.proposal = view.problem = null; propose(); });
+history.scrollRestoration = 'manual';
+const place = () => session()?.id ?? view.missing;      // nothing on the list
+addEventListener('hashchange', async () => {
+  if (!view.lib) return;
+  const from = place(), { hash } = view.list;
+  if (!from) view.list.scroll = scrollY;
+  await open();
+  const to = place();
+  if (to && to === from) return;      // another track of the same session: stay where you are
+  scrollTo(0, from && !to && location.hash === hash ? view.list.scroll : 0);
+  if (!from && !to) $('results').focus({ preventScroll: true });
+});
 addEventListener('keydown', (e) => {
   if (e.code === 'Space' && track()?.song?.audio && !e.target.closest('button')) { e.preventDefault(); toggle(); }
 });
@@ -449,4 +609,4 @@ setInterval(async () => {
   } catch { /* the server is stopped or restarting: try again later */ }
 }, 2000);
 
-load().catch((e) => { $('main').replaceChildren(el('h1', {}, 'Cannot load the classes'), el('p.note', {}, e.message)); });
+load().catch((e) => { $('main').replaceChildren(el('h1', {}, 'Cannot load the sessions'), el('p.note', {}, e.message)); });

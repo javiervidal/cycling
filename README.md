@@ -18,6 +18,14 @@ workout script ──┼─► backgrounds (Godot) ─────────�
                  └─► HUD ──────────────────────────────────┘
 ```
 
+The **studio** is the app where all of it comes together. From the root of the repo:
+
+```bash
+python3 studio/serve.py     # then open http://localhost:8766; stop it with Ctrl+C
+```
+
+Today it covers the scripts and the music; the videos come next (see [studio/README.md](studio/README.md)).
+
 How a class gets made, with what exists today:
 
 1. **Write the class** in `workout/classes/<class>.json`: tracks and segments, and the music each track needs (BPM and
@@ -29,7 +37,7 @@ How a class gets made, with what exists today:
    changes ([what it does](music/README.md#analyzepy)).
 4. **Adapt the track to the song** with `python3 workout/fit.py`: the script always follows the real song, because Suno
    never follows the script exactly ([how](workout/README.md#adapting-a-track-to-its-song)).
-5. **Review it in the studio** (`python3 studio/serve.py`): script and song on one timeline. Steps 3 and 4 can be done
+5. **Review it in the studio** : script and song on one timeline. Steps 3 and 4 can be done
    there too.
 6. **Render the background** of each track with `python3 backgrounds/render.py`. Voice, HUD, assembly and publishing are
    still to come.
@@ -38,7 +46,7 @@ How a class gets made, with what exists today:
 |---|---|---|
 | Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | Presets `norway` and `monument_valley`, both approved |
 | Workout script | [`workout/`](workout/README.md) | Class format, validator and `fit.py` (adapts a track to its real song); first class: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
-| Class studio | [`studio/`](studio/README.md) | Local page: classes, scripts and songs on one timeline; analyzes a song and adapts the script to it |
+| Studio | [`studio/`](studio/README.md) | The app for making the classes: scripts and songs today, videos next. Start it with `python3 studio/serve.py` |
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |
 | Music | [`music/`](music/README.md) | One song per book chapter (public domain): brief, lyrics and Suno prompt in git (the `cycling-lyrics` and `cycling-suno` skills write them), audio (FLAC) in Cloudflare R2 via `sync.py`; first song: Green Light (Gatsby, ch. 1) |

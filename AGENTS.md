@@ -34,7 +34,7 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
 | `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
 | `.claude/skills/cycling-suno/` | Skill: makes a whole song from a `song.json` with just the category: brief (sound from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. |
-| `studio/` | Local page (`serve.py` + `web/`) over the JSON of `workout/` and `music/`: classes, tracks, songs, and the control to analyze a song and adapt the script. |
+| `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: classes, tracks and songs, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
 
 Planned subprojects (`script/`, `voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
 Create the directory only when that subproject starts.
@@ -60,7 +60,7 @@ Avatar assets (Alicia's Meshy exports, Quaternius animations) are downloaded by 
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | none | Cloudflare R2 bucket for the music audio (`music/sync.py`); can also go in the git-ignored `music/r2.env` |
 
 ### Local Services and Dependencies
-- Class studio: `studio/serve.py` on port 8766 (`studio` in `.claude/launch.json`). Local only, no internet needed.
+- Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to upload songs to R2.
 - Avatar viewer: static server on port 8765 (`toon-viewer` in `.claude/launch.json`). It needs internet for the CDN.
 
 ## Common Commands
@@ -70,7 +70,8 @@ There is no build step. `backgrounds/render.py` runs the Godot project in a wind
 
 ### Run / Dev Server
 ```bash
-python3 -m http.server 8765 --bind 127.0.0.1 --directory avatar   # then http://localhost:8765/web/
+python3 studio/serve.py                                           # the studio: http://localhost:8766
+python3 -m http.server 8765 --bind 127.0.0.1 --directory avatar   # avatar viewer: http://localhost:8765/web/
 ```
 
 ### Render
