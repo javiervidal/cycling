@@ -62,7 +62,7 @@ The track has no song at all: do here what the studio would have done.
    - The user names a book that is not there: if they give its Project Gutenberg link, add it with
      `python3 music/books.py add <link>`; otherwise ask for the link. No books at all: ask for one too.
 2. **The scene**: the one the user describes, or one of that chapter that no other song uses and whose feeling suits the track.
-3. **The title**: two or three words of that scene, easy to sing. The directory is the title in snake_case
+3. **The title**: two or three words of that scene, easy to sing, without characters of the book or its title. The directory is the title in snake_case
    and goes in the directory of its book (`music/songs/gatsby/green_light/`). It must not exist yet.
 
 ### The fields
@@ -80,7 +80,7 @@ Ask only for what this table says.
 | `bpm`, `energy`, `target_duration_s` | That track (`music` and the length of its segments). Without a track, the table below. `bpm` must be in the range of the genre: if not, the nearest value in it |
 | `genre` | The library: see "The genre" |
 | `vocals` | `male` or `female`: whoever sings in `lyrics.point_of_view`, unless the user wants another voice; if the singer has no clear gender, choose one and say so. `instrumental` only if the user asks for it |
-| `lyrics` | `language` is `en`. `point_of_view`, `feeling` and `hook` from the scene; the hook is short and easy to sing, usually with the title |
+| `lyrics` | `language` is `en`. `point_of_view`, `feeling` and `hook` from the scene; the hook is short and easy to sing, usually with the title. Like the title, it does not mention characters of the book. `point_of_view` may name the character: it is not sung |
 | `structure` | The table below and the two rules after it. Green Light is an example |
 
 | `track_type` | What the music must do | BPM | Energy | Length |

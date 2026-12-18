@@ -55,6 +55,8 @@ in an earlier one. Nothing from later chapters:
   train journey and a never-used pool that are only told in chapter 8.
 - What you remember of the book mixes all its chapters. Trust the text of the chapter, not your memory.
 - If the brief itself gives away something told later, keep it out of the lyrics and say so in the answer.
+- If `lyrics.hook` mentions a character that gives the book away (see section 3), use it all the same, because it opens the
+  chorus, and say so in the answer: `/cycling-suno <path>` changes it.
 
 ## 3. Write
 
@@ -68,8 +70,15 @@ in an earlier one. Nothing from later chapters:
   fire inside. If the scene really has a moon, find another thing to look at. The user rejected "The moon is silver on the
   lawn" for this.
 - **No line that fits any song.** If it could be moved to another song unnoticed, replace it.
-- **It works without the book.** The listener is on a bike and may not have read it: no character names or plot that need
-  explaining.
+- **Very specific, but without the characters.** Use the concrete things and actions of the scene, as odd and precise as they
+  are, but do not mention the characters, so that someone without a deep knowledge of the book does not guess which one it is:
+  - Neither by name nor by what everybody knows them for: in *Alice's Adventures in Wonderland*, no Alice and no white rabbit,
+    and no cat that is only a grin either. Say "I", "you", "she", "a man at the door", or what that person does.
+  - The things, places and actions of the scene are fine, also the famous ones: the user kept "green light" for *The Great
+    Gatsby*. Not the title of the book.
+  - The details that only a reader remembers are the best ones. In *Alice*: falling so slowly that there is time to take a jar
+    off a shelf, find it empty and put it back on another one.
+- **It works without the book.** The listener is on a bike and may not have read it: no plot that needs explaining.
 - **Not a workout song.** No pedals, sweat or "push harder": the instructor says that.
 - **Original.** No sentences or recognisable phrases from the book, and nothing from its films or other adaptations.
 
@@ -118,10 +127,12 @@ Read it as a stranger would, and rewrite until all of these are true:
 
 1. Every line passes the rules of section 3. Find the weakest line of each section and write a better one.
 2. Someone who has not read the book can say who is singing, where they are and what they want.
-3. Read in time with the beat, no line needs to be rushed or stretched.
-4. No important word is repeated by accident between sections.
-5. For every fact, you can point to the passage that tells it, in `reference.chapter` or earlier. If you cannot, replace it.
-6. Each Spanish line says the same as the English line next to it, and sounds like something a Spanish speaker would say.
+3. No character can be recognised, in the English or in the Spanish. Replace the words that give one away with other details of
+   the scene, not with vaguer ones.
+4. Read in time with the beat, no line needs to be rushed or stretched.
+5. No important word is repeated by accident between sections.
+6. For every fact, you can point to the passage that tells it, in `reference.chapter` or earlier. If you cannot, replace it.
+7. Each Spanish line says the same as the English line next to it, and sounds like something a Spanish speaker would say.
 
 ## 5. Changing existing lyrics
 
