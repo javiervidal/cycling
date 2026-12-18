@@ -1,0 +1,534 @@
+#!/usr/bin/env python3
+"""Keep the song audio in a Cloudflare R2 bucket and the song metadata in git.
+
+Each song is a directory songs/<collection>/<song>/ with song.json (the brief: what the song must be; and the Suno
+style and excluded styles written from it), lyrics.txt, its Spanish translation lyrics.es.txt and one audio. Drop the WAV downloaded from Suno into that directory and run this script: it
+converts the file to audio.flac, uploads it to the bucket at music/<collection>/<song>/audio.flac and records its
+sha256 in song.json. Audio files are git-ignored. To change a song's audio, put the new WAV in place of the old one.
+
+Examples:
+  python3 sync.py                                   # validate every song, convert new audio, upload
+  python3 sync.py push gatsby/green_light           # the same, for one song
+  python3 sync.py push gatsby/green_light --replace # overwrite the audio in the bucket with a new one
+  python3 sync.py push --no-upload                  # convert only; upload on a later push
+  python3 sync.py pull                              # download the audio missing here (e.g. on a new machine)
+  python3 sync.py status --remote                   # songs, local copies and the bucket
+  python3 sync.py check                             # validate song.json, lyrics.txt and lyrics.es.txt only
+  python3 sync.py selftest                          # check the request signing against the AWS test vector
+
+Credentials (environment variables, or KEY=value lines in the git-ignored music/r2.env):
+  R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+  R2_ENDPOINT (optional, defaults to https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import hmac
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SONGS = ROOT / "songs"
+SOUNDS = ROOT / "sounds.json"     # library of sounds per category, for the briefs
+ENV_FILE = ROOT / "r2.env"
+KEY_PREFIX = "music"
+CLIMB_BPM = (120, 150)      # climbs are ridden on the beat at half the BPM, workout/README.md, "Riding on the beat"
+CLIMB_BPM_ASKED = (124, 140)     # what the brief asks for, with room for Suno missing the tempo
+SOUND_FIELDS = ("track_types", "bpm", "genre", "mood", "drums", "bass", "instruments", "vocals", "production")
+VOCAL_GENDERS = {"male", "female"}     # the values of Suno's Vocal Gender option
+TRANSLATION = "lyrics.es.txt"     # Spanish, to read next to lyrics.txt; never sung
+CATEGORIES = {"electronic", "rock_metal", "latin", "funk_disco"}   # music styles, README.md (repo root), "Classes"
+TRACK_TYPES = {"warmup", "flat", "climb", "intervals", "sprint", "recovery", "cooldown"}   # as in workout/validate.py
+SUNO_LIMITS = {"style": 1000, "exclude_styles": 1000, "lyrics.txt": 5000}   # characters, Suno v4.5 and later
+AUDIO = {".wav", ".flac", ".aiff", ".aif", ".mp3", ".m4a", ".aac", ".ogg", ".opus"}
+LOSSY = {".mp3", ".m4a", ".aac", ".ogg", ".opus"}
+AUDIO_FILE = "audio.flac"
+EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
+
+
+def die(msg: str):
+    sys.exit(f"error: {msg}")     # printed to stderr, exit code 1
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# S3-compatible client (AWS Signature Version 4), standard library only.
+
+def _hmac(key: bytes, msg: str) -> bytes:
+    return hmac.new(key, msg.encode(), hashlib.sha256).digest()
+
+
+def sign_v4(method: str, host: str, path: str, headers: dict, payload_sha256: str, access_key: str,
+            secret_key: str, region: str, amz_date: str, query: str = "", service: str = "s3") -> str:
+    """Return the Authorization header value. `headers` must include x-amz-date and x-amz-content-sha256."""
+    canonical_uri = urllib.parse.quote(path, safe="/~")
+    all_headers = {"host": host, **{k.lower(): " ".join(str(v).split()) for k, v in headers.items()}}
+    names = sorted(all_headers)
+    canonical_headers = "".join(f"{n}:{all_headers[n]}\n" for n in names)
+    signed_headers = ";".join(names)
+    canonical_request = "\n".join([method, canonical_uri, query, canonical_headers, signed_headers, payload_sha256])
+    date = amz_date[:8]
+    scope = f"{date}/{region}/{service}/aws4_request"
+    string_to_sign = "\n".join(["AWS4-HMAC-SHA256", amz_date, scope,
+                                hashlib.sha256(canonical_request.encode()).hexdigest()])
+    key = _hmac(("AWS4" + secret_key).encode(), date)
+    for part in (region, service, "aws4_request"):
+        key = _hmac(key, part)
+    signature = hmac.new(key, string_to_sign.encode(), hashlib.sha256).hexdigest()
+    return f"AWS4-HMAC-SHA256 Credential={access_key}/{scope}, SignedHeaders={signed_headers}, Signature={signature}"
+
+
+class Bucket:
+    def __init__(self):
+        load_env_file()
+        missing = [v for v in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET") if not os.environ.get(v)]
+        endpoint = os.environ.get("R2_ENDPOINT")
+        if not endpoint:
+            if not os.environ.get("R2_ACCOUNT_ID"):
+                missing.insert(0, "R2_ACCOUNT_ID")
+            else:
+                endpoint = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
+        if missing:
+            die(f"missing {', '.join(missing)} (set them in the environment or in {ENV_FILE.relative_to(ROOT.parent)})")
+        url = urllib.parse.urlsplit(endpoint)
+        self.scheme, self.host = url.scheme, url.netloc
+        self.bucket = os.environ["R2_BUCKET"]
+        self.access_key = os.environ["R2_ACCESS_KEY_ID"]
+        self.secret_key = os.environ["R2_SECRET_ACCESS_KEY"]
+        self.region = "auto"   # R2 accepts "auto"; any S3 region name also works
+
+    def _request(self, method: str, key: str, body: bytes = b"", payload_sha256: str = EMPTY_SHA256,
+                 extra: dict | None = None):
+        path = f"/{self.bucket}/{key}"
+        amz_date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        headers = {"x-amz-date": amz_date, "x-amz-content-sha256": payload_sha256, **(extra or {})}
+        headers["Authorization"] = sign_v4(method, self.host, path, headers, payload_sha256, self.access_key,
+                                           self.secret_key, self.region, amz_date)
+        url = f"{self.scheme}://{self.host}{urllib.parse.quote(path, safe='/~')}"
+        req = urllib.request.Request(url, data=body if method == "PUT" else None, headers=headers, method=method)
+        return urllib.request.urlopen(req, timeout=300)
+
+    def head(self, key: str) -> dict | None:
+        try:
+            with self._request("HEAD", key) as r:
+                return {k.lower(): v for k, v in r.headers.items()}
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            die(f"HEAD {key}: HTTP {e.code} {e.reason}")
+        except urllib.error.URLError as e:
+            die(f"cannot reach the bucket: {e.reason}")
+
+    def put(self, key: str, path: pathlib.Path, sha256: str):
+        body = path.read_bytes()
+        try:
+            with self._request("PUT", key, body, sha256,
+                               {"content-type": "audio/flac", "x-amz-meta-sha256": sha256}):
+                pass
+        except urllib.error.HTTPError as e:
+            die(f"PUT {key}: HTTP {e.code} {e.reason}\n{e.read().decode(errors='replace')}")
+
+    def get(self, key: str, dest: pathlib.Path, sha256: str):
+        tmp = dest.with_suffix(dest.suffix + ".part")
+        h = hashlib.sha256()
+        try:
+            with self._request("GET", key) as r, open(tmp, "wb") as f:
+                while chunk := r.read(1 << 20):
+                    h.update(chunk)
+                    f.write(chunk)
+        except urllib.error.HTTPError as e:
+            tmp.unlink(missing_ok=True)
+            die(f"GET {key}: HTTP {e.code} {e.reason}")
+        if h.hexdigest() != sha256:
+            tmp.unlink()
+            die(f"GET {key}: sha256 mismatch (got {h.hexdigest()}, song.json says {sha256})")
+        tmp.replace(dest)
+
+
+def load_env_file():
+    if not ENV_FILE.exists():
+        return
+    for line in ENV_FILE.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Songs
+
+def song_dir(name: str) -> pathlib.Path:
+    """Accept 'gatsby/green_light', 'songs/gatsby/green_light', or a path to the song directory or its song.json."""
+    name = str(pathlib.Path(name).parent) if name.endswith("song.json") else name
+    for cand in (pathlib.Path(name), SONGS / name, ROOT / name):
+        if (cand / "song.json").exists():
+            return cand.resolve()
+    die(f"no song.json for '{name}' (expected {SONGS.relative_to(ROOT.parent)}/<collection>/<song>/song.json)")
+
+
+def song_id(d: pathlib.Path) -> str:
+    return d.relative_to(SONGS).as_posix()
+
+
+def all_songs(names: list[str]) -> list[pathlib.Path]:
+    if names:
+        return [song_dir(n) for n in names]
+    return sorted(p.parent.resolve() for p in SONGS.glob("*/*/song.json"))
+
+
+def load(d: pathlib.Path) -> dict:
+    try:
+        return json.loads((d / "song.json").read_text())
+    except json.JSONDecodeError as e:
+        die(f"{d / 'song.json'}: {e}")
+
+
+def save(d: pathlib.Path, song: dict):
+    (d / "song.json").write_text(dump(song))
+
+
+def dump(song: dict) -> str:
+    """JSON with one section of the structure per line."""
+    text = json.dumps({**song, "structure": "@"} if song.get("structure") else song, indent=2, ensure_ascii=False)
+    rows = ",\n".join("    " + json.dumps(x, ensure_ascii=False) for x in song.get("structure") or [])
+    return text.replace('"structure": "@"', f'"structure": [\n{rows}\n  ]', 1) + "\n"
+
+
+def lyrics_text(d: pathlib.Path, name: str = "lyrics.txt") -> str:
+    path = d / name
+    return path.read_text().strip() if path.exists() else ""
+
+
+def lyrics_sections(text: str) -> list[dict]:
+    """The lyrics split at their [Section: direction] tags. Blank lines are dropped."""
+    out = []
+    for line in filter(None, map(str.strip, text.splitlines())):
+        if m := re.fullmatch(r"\[([^\]:]+)(?::([^\]]*))?\]", line):
+            out.append({"section": m[1].strip(), "direction": (m[2] or "").strip(), "lines": []})
+        else:
+            if not out:
+                out.append({"section": "", "direction": "", "lines": []})
+            out[-1]["lines"].append(line)
+    return out
+
+
+def translation_problems(lyrics: str, translation: str) -> list[str]:
+    """The translation is read next to the lyrics, so it needs the same sections with as many lines in each."""
+    if not translation:
+        return [f"missing or empty {TRANSLATION}"]
+    ours, theirs = lyrics_sections(lyrics), lyrics_sections(translation)
+    if [s["section"] for s in ours] != [s["section"] for s in theirs]:
+        return [f"the sections of {TRANSLATION} ({', '.join(s['section'] for s in theirs)}) are not those of lyrics.txt"]
+    return [f"{TRANSLATION}: section {i} ({a['section']}) has {len(b['lines'])} lines, lyrics.txt has {len(a['lines'])}"
+            for i, (a, b) in enumerate(zip(ours, theirs), 1) if len(a["lines"]) != len(b["lines"])]
+
+
+def has_prompt(song: dict) -> bool:
+    """False for a song with only the brief, or the brief and the lyrics: the Suno prompt is still to be written."""
+    return bool(song.get("style") or song.get("exclude_styles") or song.get("audio"))
+
+
+def problems(d: pathlib.Path, song: dict) -> list[str]:
+    out = []
+
+    def need(where: dict, prefix: str, *fields: str):
+        out.extend(f"missing '{prefix}{f}'" for f in fields if where.get(f) in (None, "", [], {}))
+
+    def within(field: str, low: int, high: int):
+        v = song.get(field)
+        if v is not None and not (isinstance(v, (int, float)) and low <= v <= high):
+            out.append(f"{field} {v!r} is not between {low} and {high}")
+
+    # The brief: what the song must be.
+    need(song, "", "title", "category", "track_type", "bpm", "energy", "target_duration_s", "structure")
+    if song.get("category") and song["category"] not in CATEGORIES:
+        out.append(f"category '{song['category']}' is not one of {', '.join(sorted(CATEGORIES))}")
+    if song.get("track_type") and song["track_type"] not in TRACK_TYPES:
+        out.append(f"track_type '{song['track_type']}' is not one of {', '.join(sorted(TRACK_TYPES))}")
+    within("bpm", 60, 180)
+    within("energy", 1, 5)
+    if song.get("track_type") == "climb":
+        within("bpm", *CLIMB_BPM)
+    within("target_duration_s", 30, 480)
+    need(song.get("reference") or {}, "reference.", "book", "author", "chapter", "focus")
+    sound = song.get("sound") or {}
+    instrumental = str(sound.get("vocals") or "").strip().lower() == "instrumental"
+    need(song.get("lyrics") or {}, "lyrics.", "language", *(() if instrumental else ("point_of_view", "feeling", "hook")))
+    preset = sound.get("preset")
+    if preset and preset not in json.loads(SOUNDS.read_text())["sounds"].get(song.get("category"), {}):
+        out.append(f"sound.preset '{preset}' is not a sound of '{song.get('category')}' in {SOUNDS.name}")
+    need(sound, "sound.", "genre", "drums", "vocals")
+    gender = sound.get("vocal_gender")
+    if instrumental:
+        if gender:
+            out.append("'sound.vocal_gender' is set, but the song is instrumental")
+    elif gender not in VOCAL_GENDERS:
+        out.append(f"sound.vocal_gender '{gender}' is not one of {', '.join(sorted(VOCAL_GENDERS))}" if gender
+                   else "missing 'sound.vocal_gender'")
+    for i, part in enumerate(song.get("structure") or [], 1):
+        need(part, f"structure[{i}].", "section", "direction")
+
+    # The Suno prompt, written from the brief. The lyrics come first, so they can be there without the styles.
+    lyrics = lyrics_text(d)
+    if has_prompt(song):
+        need(song, "", "style", "exclude_styles")
+        if not lyrics:
+            out.append("missing or empty lyrics.txt")
+    for name, text in (("style", song.get("style")), ("exclude_styles", song.get("exclude_styles")),
+                       ("lyrics.txt", lyrics)):
+        if len(text or "") > SUNO_LIMITS[name]:
+            out.append(f"{name} has {len(text)} characters; Suno takes {SUNO_LIMITS[name]}")
+    if lyrics and song.get("structure"):
+        tags = [t.split(":")[0].strip() for t in re.findall(r"^\[([^\]]+)\]\s*$", lyrics, re.M)]
+        wanted = [part.get("section") for part in song["structure"]]
+        if tags != wanted:
+            out.append(f"the sections of lyrics.txt ({', '.join(tags)}) are not those of 'structure' "
+                       f"({', '.join(map(str, wanted))})")
+    if lyrics:
+        out += translation_problems(lyrics, lyrics_text(d, TRANSLATION))
+    return out
+
+
+def library_problems() -> list[str]:
+    """The library of sounds: every sound complete, and at least one for each type of track in every category."""
+    out, library = [], json.loads(SOUNDS.read_text())
+    out += [f"missing avoid.{k}" for k in ("workout", "chill") if not library.get("avoid", {}).get(k)]
+    for category, sounds in library["sounds"].items():
+        if category not in CATEGORIES:
+            out.append(f"unknown category '{category}'")
+        for name, s in sounds.items():
+            where = f"{category}/{name}"
+            out += [f"{where}: missing '{f}'" for f in SOUND_FIELDS if not s.get(f)]
+            out += [f"{where}: unknown track type '{t}'" for t in s.get("track_types", []) if t not in TRACK_TYPES]
+            lo, hi = s.get("bpm") or (0, 0)
+            if not 60 <= lo <= hi <= 180:
+                out.append(f"{where}: bpm must be a range within 60-180")
+            if "climb" in s.get("track_types", []) and (hi < CLIMB_BPM_ASKED[0] or lo > CLIMB_BPM_ASKED[1]):
+                out.append(f"{where}: a climb needs {CLIMB_BPM_ASKED[0]}-{CLIMB_BPM_ASKED[1]} bpm")
+            if "{gender}" not in s.get("vocals", ""):
+                out.append(f"{where}: vocals needs {{gender}}")
+        covered = {t for s in sounds.values() for t in s.get("track_types", [])}
+        out += [f"{category}: no sound for '{t}' tracks" for t in sorted(TRACK_TYPES - covered)]
+    return out
+
+
+def validate(dirs: list[pathlib.Path]):
+    bad = [(song_id(d), p) for d in dirs for p in problems(d, load(d))]
+    if bad:
+        die("invalid songs:\n" + "\n".join(f"  {sid}: {p}" for sid, p in bad))
+
+
+def audio_key(sid: str) -> str:
+    return f"{KEY_PREFIX}/{sid}/{AUDIO_FILE}"
+
+
+def sha256_file(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def probe_duration(path: pathlib.Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        die(f"ffprobe failed on {path}:\n{out.stderr}")
+    return round(float(out.stdout.strip()), 2)
+
+
+def to_flac(src: pathlib.Path, dest: pathlib.Path):
+    if not shutil.which("ffmpeg"):
+        die("ffmpeg not found")
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = pathlib.Path(tmpdir) / dest.name
+        # No metadata and bit-exact flags: the same input gives the same bytes.
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-map", "0:a:0", "-map_metadata", "-1",
+               "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "flac", "-compression_level", "8", str(tmp)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            die(f"ffmpeg failed on {src}:\n{r.stderr}")
+        shutil.move(tmp, dest)
+
+
+def source_files(d: pathlib.Path) -> list[pathlib.Path]:
+    """The audio files dropped in the song directory. There should be one at most."""
+    return sorted(p for p in d.iterdir() if p.is_file() and p.suffix.lower() in AUDIO and p.name != AUDIO_FILE)
+
+
+def several_sources(d: pathlib.Path, files: list[pathlib.Path]) -> str:
+    return f"{song_id(d)} has several audio files ({', '.join(p.name for p in files)}); leave only the one to use"
+
+
+def to_convert(d: pathlib.Path, song: dict, src: pathlib.Path, digest=None) -> bool:
+    """Whether the file dropped in the song directory is not the song's audio yet, or its audio.flac is gone."""
+    old = song.get("audio")
+    return not old or not (d / AUDIO_FILE).exists() or old.get("source_sha256") != (digest or sha256_file)(src)
+
+
+def ingest(d: pathlib.Path, song: dict) -> bool:
+    """Convert the audio file dropped in the song directory, if it is new. Returns whether it did (save song.json)."""
+    sid, old, dest = song_id(d), song.get("audio"), d / AUDIO_FILE
+    files = source_files(d)
+    if not files:
+        return False
+    if len(files) > 1:
+        die(several_sources(d, files))
+    src = files[0]
+    if not to_convert(d, song, src):
+        return False
+    src_sha = sha256_file(src)
+    if dest.exists() and not old:
+        die(f"{dest} exists but is not in song.json; move it away first")
+    if src.suffix.lower() in LOSSY:
+        print(f"warning: {src.name} is lossy; download the WAV from Suno when you can", file=sys.stderr)
+    to_flac(src, dest)
+    song["audio"] = {"source_sha256": src_sha, "sha256": sha256_file(dest), "bytes": dest.stat().st_size,
+                     "duration_s": probe_duration(dest)}
+    print(f"{sid}: {src.name} -> {AUDIO_FILE} ({describe(song['audio'])}){', replaces the old one' if old and old.get('source_sha256') != src_sha else ''}")
+    return True
+
+
+def describe(audio: dict) -> str:
+    return f"{mmss(audio['duration_s'])}, {audio['bytes'] / 1e6:.1f} MB"
+
+
+def mmss(s: float) -> str:
+    return f"{int(s) // 60}:{int(s) % 60:02d}"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Commands
+
+def cmd_push(args):
+    dirs = all_songs(args.songs)
+    validate(dirs)
+    bucket, uploaded, converted = None, 0, 0
+    for d in dirs:
+        sid, song = song_id(d), load(d)
+        if ingest(d, song):
+            save(d, song)   # record the audio before uploading, so a failed upload loses nothing
+            converted += 1
+        audio = song.get("audio")
+        if args.no_upload or not audio:
+            continue
+        key, path = audio_key(sid), d / AUDIO_FILE
+        bucket = bucket or Bucket()
+        remote = bucket.head(key)
+        if remote is not None:
+            if remote.get("x-amz-meta-sha256", audio["sha256"]) == audio["sha256"]:
+                continue
+            if not args.replace:
+                die(f"the bucket has another audio for {sid}. To overwrite it for good: "
+                    f"python3 music/sync.py push {sid} --replace")
+        if not path.exists():
+            print(f"warning: the audio of {sid} is neither here nor in the bucket", file=sys.stderr)
+            continue
+        if sha256_file(path) != audio["sha256"]:
+            die(f"{path} does not match its sha256 in song.json")
+        bucket.put(key, path, audio["sha256"])
+        print(f"uploaded {key}")
+        uploaded += 1
+    print(f"{len(dirs)} song(s), {converted} converted, {uploaded} uploaded")
+
+
+def cmd_pull(args):
+    bucket, n = None, 0
+    for d in all_songs(args.songs):
+        sid, audio, path = song_id(d), load(d).get("audio"), d / AUDIO_FILE
+        if not audio:
+            continue
+        if path.exists():
+            if sha256_file(path) == audio["sha256"]:
+                continue
+            die(f"{path} does not match its sha256 in song.json; move it away to re-download")
+        bucket = bucket or Bucket()
+        bucket.get(audio_key(sid), path, audio["sha256"])
+        print(f"downloaded {path.relative_to(ROOT)}")
+        n += 1
+    print(f"{n} song(s) downloaded")
+
+
+def cmd_status(args):
+    bucket = Bucket() if args.remote else None
+    for d in all_songs(args.songs):
+        sid, song = song_id(d), load(d)
+        ref, audio, path = song.get("reference", {}), song.get("audio"), d / AUDIO_FILE
+        print(f"{sid}  {song.get('title', '')}  [{song.get('category', '?')}]  "
+              f"{ref.get('book', '?')}, chapter {ref.get('chapter', '?')}")
+        for p in problems(d, song):
+            print(f"  ! {p}")
+        if not audio:
+            print("  no audio yet" if has_prompt(song) else
+                  "  brief and lyrics; no style yet" if lyrics_text(d) else "  only the brief; no lyrics yet")
+            continue
+        local = "not here" if not path.exists() else \
+                "local" if sha256_file(path) == audio["sha256"] else "LOCAL CHANGED"
+        remote = ""
+        if bucket:
+            head = bucket.head(audio_key(sid))
+            remote = ", NOT IN BUCKET" if head is None else \
+                     ", bucket" if head.get("x-amz-meta-sha256", audio["sha256"]) == audio["sha256"] else \
+                     ", BUCKET HAS ANOTHER AUDIO"
+        print(f"  {describe(audio)}, {local}{remote}")
+
+
+def cmd_check(args):
+    dirs = all_songs(args.songs)
+    if bad := library_problems():
+        die(f"{SOUNDS.name}:\n" + "\n".join(f"  {p}" for p in bad))
+    validate(dirs)
+    print(f"{len(dirs)} song(s) OK")
+
+
+def cmd_selftest(_args):
+    # "GET Object" example from the AWS Signature Version 4 documentation for S3.
+    auth = sign_v4("GET", "examplebucket.s3.amazonaws.com", "/test.txt",
+                   {"range": "bytes=0-9", "x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20130524T000000Z"},
+                   EMPTY_SHA256, "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+                   "us-east-1", "20130524T000000Z")
+    expected = "f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41"
+    if not auth.endswith(f"Signature={expected}"):
+        die(f"signature mismatch:\n  {auth}\n  expected Signature={expected}")
+    print("signing OK")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd")
+    s = sub.add_parser("push", help="convert new audio and upload it (the default command)")
+    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.add_argument("--no-upload", action="store_true", help="convert only")
+    s.add_argument("--replace", action="store_true", help="overwrite a different audio in the bucket, for good")
+    s.set_defaults(func=cmd_push)
+    s = sub.add_parser("pull", help="download the audio missing here")
+    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.set_defaults(func=cmd_pull)
+    s = sub.add_parser("status", help="list songs and their audio")
+    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.add_argument("--remote", action="store_true", help="also check the bucket")
+    s.set_defaults(func=cmd_status)
+    s = sub.add_parser("check", help="validate song.json, lyrics.txt and lyrics.es.txt")
+    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.set_defaults(func=cmd_check)
+    sub.add_parser("selftest", help="check request signing").set_defaults(func=cmd_selftest)
+    args = p.parse_args()
+    if args.cmd is None:
+        args = p.parse_args(["push"])
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Adapt a track of a class to its real song.
+
+The track names its accepted song in "music": {"song": "<collection>/<song>"}. The song must have been
+measured with music/analyze.py. Prints the proposed segments; --apply writes them to the class file.
+
+Examples:
+  python3 fit.py classes/beginner_norway_electronic_30.json --track "Track 1"
+  python3 fit.py classes/beginner_norway_electronic_30.json --track "Track 1" --apply
+
+The script always follows the song: one segment per phase, loud phases get the hardest efforts the track already has,
+quiet phases the easiest. The track keeps its vocabulary (zones, cadence, grade, cues), not its timings. A track ridden
+on the beat (music.on_beat) takes its cadence from the measured tempo instead.
+
+The track ends up exactly as long as the song, in whole seconds. When that takes the class out of the duration of
+its level, the difference is taken from (or given to) tracks that have no song yet, whose length is provisional.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / "music"))
+
+import analyze  # noqa: E402  (music/)
+import sync     # noqa: E402  (music/)
+import validate  # noqa: E402
+
+MIN_SEGMENT = 10        # s, shorter phases are joined to a neighbour
+MAX_BALANCE = 0.2       # share of a song-less segment that balancing may add or remove
+
+
+class FitError(Exception):
+    pass
+
+
+def effort(s: dict) -> tuple:
+    return s["zone"], s["position"] == "standing", s["grade_pct"], s["cadence_rpm"]
+
+
+def length(track: dict) -> int:
+    return sum(s["duration_s"] for s in track["segments"])
+
+
+def linked_song(track: dict) -> tuple:
+    """(song directory, song, analysis) of a track; None where there is none."""
+    sid = track["music"].get("song")
+    if not sid:
+        return None, None, None
+    d = sync.SONGS / sid
+    if not (d / "song.json").exists():
+        return None, None, None
+    song = sync.load(d)
+    return d, song, analyze.read(d, song)
+
+
+def phases_in_seconds(data: dict) -> list[dict]:
+    """Phases with whole-second limits: each limit is rounded on its own, so errors do not add up."""
+    end = round(data["duration_s"])
+    out = [{"start": round(p["start_s"]), "end": min(end, round(p["end_s"])), "intensity": p["intensity"]}
+           for p in data["phases"]]
+    out[-1]["end"] = end
+    # a phase too short to ride joins the neighbour that feels most like it
+    while len(out) > 1:
+        i = min(range(len(out)), key=lambda i: out[i]["end"] - out[i]["start"])
+        if out[i]["end"] - out[i]["start"] >= MIN_SEGMENT:
+            break
+        j = min((j for j in (i + 1, i - 1) if 0 <= j < len(out)),
+                key=lambda j: abs(out[j]["intensity"] - out[i]["intensity"]))
+        out[j]["start"], out[j]["end"] = min(out[i]["start"], out[j]["start"]), max(out[i]["end"], out[j]["end"])
+        del out[i]
+    return out
+
+
+def follow(segments: list[dict], phases: list[dict], level: dict) -> list[dict]:
+    zones = sorted({s["zone"] for s in segments})
+    old_total = sum(s["duration_s"] for s in segments)
+    total = phases[-1]["end"]
+    middles, t = [], 0
+    for s in segments:
+        middles.append((t + s["duration_s"] / 2) / old_total)
+        t += s["duration_s"]
+
+    chosen = []     # [index of the original segment, seconds]
+    for p in phases:
+        zone = zones[int((p["intensity"] - 1) / 4 * (len(zones) - 1) + 0.49)]
+        middle = (p["start"] + p["end"]) / 2 / total
+        options = [i for i, s in enumerate(segments) if s["zone"] == zone]
+        i = min(options, key=lambda i: abs(middles[i] - middle))
+        if chosen and effort(segments[chosen[-1][0]]) == effort(segments[i]):
+            chosen[-1][1] += p["end"] - p["start"]
+        else:
+            chosen.append([i, p["end"] - p["start"]])
+
+    out, used = [], set()
+    for i, seconds in chosen:
+        src = segments[i]
+        new = {k: v for k, v in src.items() if k != "cue"}
+        new["duration_s"] = seconds
+        if i not in used and "cue" in src:
+            new["cue"] = src["cue"]
+        elif out:
+            new["cue"] = "Add resistance" if effort(src) > effort(out[-1]) else "Back off a little"
+        used.add(i)
+        out.extend(limit(new, segments, level))
+    return out
+
+
+def limit(seg: dict, segments: list[dict], level: dict) -> list[dict]:
+    """Cut a segment that is longer than the level allows and go on one step easier."""
+    cap = None
+    if seg["zone"] == level["max_zone"]:
+        cap = level["max_top_run"]
+    if seg["position"] == "standing":
+        cap = min(cap or level["max_standing_run"], level["max_standing_run"])
+    if cap is None or seg["duration_s"] <= cap:
+        return [seg]
+    easier = [s for s in segments if s["zone"] < level["max_zone"] and s["position"] == "seated"]
+    if not easier:
+        return [seg]        # nothing easier in this track: validate() reports it
+    rest = {k: v for k, v in max(easier, key=effort).items() if k != "cue"}
+    left = seg["duration_s"] - cap
+    if left < MIN_SEGMENT:
+        cap, left = cap - (MIN_SEGMENT - left), MIN_SEGMENT
+    return [{**seg, "duration_s": cap}, {**rest, "duration_s": left, "cue": "Hold it here"}]
+
+
+def balance(c: dict, skip: int, level: dict) -> list[dict]:
+    """Bring the class back into its level's duration using tracks without a song. Returns the changes made."""
+    lo, hi = level["duration"]
+    total = sum(length(t) for t in c["tracks"])
+    diff = min(0, hi - total) or max(0, lo - total)
+    changes = []
+    # warm-up and cool down last: they are there for safety
+    free = [(s, t, si) for ti, t in enumerate(c["tracks"]) if ti != skip and not t["music"].get("song")
+            for si, s in enumerate(t["segments"], 1)]
+    for s, t, si in sorted(free, key=lambda x: (x[1]["type"] in ("warmup", "cooldown"), -x[0]["duration_s"])):
+        if diff == 0:
+            break
+        room = int(s["duration_s"] * MAX_BALANCE)
+        step = max(-room, min(room, diff))
+        if step:
+            changes.append({"track": t["name"], "segment": si, "from_s": s["duration_s"],
+                            "to_s": s["duration_s"] + step})
+            s["duration_s"] += step
+            diff -= step
+    return changes
+
+
+def fit(c: dict, index: int) -> dict:
+    """Propose a class with track `index` (from 0) adapted to its song. Does not change `c`."""
+    if not 0 <= index < len(c["tracks"]):
+        raise FitError("no such track")
+    track = c["tracks"][index]
+    if not track["music"].get("song"):
+        raise FitError(f"{track['name']} has no accepted song (set music.song in the class file)")
+    d, song, data = linked_song(track)
+    if d is None:
+        raise FitError(f"song {track['music']['song']} does not exist")
+    if not song.get("audio"):
+        raise FitError(f"{track['music']['song']} has no audio yet")
+    if data is None:
+        raise FitError(f"{track['music']['song']} is not analyzed yet")
+    level = validate.LEVELS[c["level"]]
+    bpm, source = round(data["bpm"]), track["segments"]
+    if track["music"].get("on_beat"):
+        source = [{**s, "cadence_rpm": validate.beat_cadence(bpm)} for s in source]
+    segments = follow(source, phases_in_seconds(data), level)
+
+    new = copy.deepcopy(c)
+    new["tracks"][index]["segments"] = segments
+    new["tracks"][index]["music"]["bpm"] = bpm
+    changes = balance(new, index, level)
+    return {"class": new, "segments": segments, "balance": changes, "errors": validate.validate(new),
+            "from_s": length(track), "to_s": length(new["tracks"][index]),
+            "class_from_s": sum(length(t) for t in c["tracks"]), "class_to_s": sum(length(t) for t in new["tracks"])}
+
+
+def dump(c: dict) -> str:
+    """Class JSON in the style of classes/: one segment per line."""
+    one = lambda x: json.dumps(x, ensure_ascii=False)     # noqa: E731
+    lines = ["{"]
+    lines += [f"  {one(k)}: {one(v)}," for k, v in c.items() if k != "tracks"]
+    lines.append('  "tracks": [')
+    for ti, t in enumerate(c["tracks"]):
+        lines.append("    {")
+        lines += [f"      {one(k)}: {one(v)}," for k, v in t.items() if k != "segments"]
+        lines.append('      "segments": [')
+        lines.append(",\n".join(f"        {one(s)}" for s in t["segments"]))
+        lines.append("      ]")
+        lines.append("    }" + ("," if ti < len(c["tracks"]) - 1 else ""))
+    return "\n".join(lines + ["  ]", "}"]) + "\n"
+
+
+def report(result: dict, track: dict) -> str:
+    rows = [f"{track['name']}: {validate.mmss(result['from_s'])} -> {validate.mmss(result['to_s'])}"]
+    t = 0
+    for s in result["segments"]:
+        rows.append(f"  {validate.mmss(t)}-{validate.mmss(t + s['duration_s'])}  {s['duration_s']:>3} s  Z{s['zone']}  "
+                    f"{s['position']:<8}  {s['cadence_rpm']} rpm  {s['grade_pct']}%  {s.get('cue', '')}")
+        t += s["duration_s"]
+    for b in result["balance"]:
+        rows.append(f"  balance: {b['track']}, segment {b['segment']}: {b['from_s']} s -> {b['to_s']} s")
+    rows.append(f"class {validate.mmss(result['class_from_s'])} -> {validate.mmss(result['class_to_s'])}")
+    return "\n".join(rows)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("klass", help="class JSON")
+    ap.add_argument("--track", required=True, help="track name, e.g. \"Track 1\"")
+    ap.add_argument("--apply", action="store_true", help="write the result to the class file")
+    a = ap.parse_args()
+    path = pathlib.Path(a.klass)
+    c = json.loads(path.read_text())
+    names = [t["name"] for t in c["tracks"]]
+    index = next((i for i, n in enumerate(names) if n.lower() == a.track.lower()), None)
+    if index is None:
+        print(f"ERROR no track '{a.track}' ({', '.join(names)})", file=sys.stderr)
+        return 1
+    try:
+        result = fit(c, index)
+    except FitError as e:
+        print(f"ERROR {e}", file=sys.stderr)
+        return 1
+    print(report(result, c["tracks"][index]))
+    if result["errors"]:
+        print("\n".join("ERROR " + e for e in result["errors"]), file=sys.stderr)
+        return 1
+    if a.apply:
+        path.write_text(dump(result["class"]))
+        print("OK ->", path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

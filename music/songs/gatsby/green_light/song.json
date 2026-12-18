@@ -1,0 +1,54 @@
+{
+  "title": "Green Light",
+  "category": "electronic",
+  "reference": {
+    "book": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "chapter": 1,
+    "url": "https://www.gutenberg.org/ebooks/64317",
+    "focus": "Gatsby alone on his lawn at night, arms stretched toward the green light at the end of Daisy's dock"
+  },
+  "track_type": "flat",
+  "bpm": 126,
+  "energy": 4,
+  "target_duration_s": 240,
+  "lyrics": {
+    "language": "en",
+    "point_of_view": "Gatsby, in the first person",
+    "feeling": "longing for something close that he cannot reach",
+    "hook": "Green light, green light"
+  },
+  "sound": {
+    "preset": "melodic_house",
+    "genre": "melodic house",
+    "mood": "driving, energetic",
+    "drums": "four-on-the-floor kick from the first bar to the last, loud and punchy up front in every chorus and drop, with big claps and driving hi-hats",
+    "bass": "punchy sidechained bass",
+    "instruments": "bright plucky arpeggio",
+    "vocals": "clear male vocal",
+    "vocal_gender": "male",
+    "production": "festival club mix, constant groove, steady tempo",
+    "avoid": "breakdowns, ambient intro, half-time, slow or acoustic parts"
+  },
+  "structure": [
+    {"section": "Intro", "direction": "full kick and bass from the first beat", "bars": 4},
+    {"section": "Verse 1", "direction": "full kick and bass"},
+    {"section": "Pre-Chorus", "direction": "rising energy, full kick and bass"},
+    {"section": "Chorus", "direction": "loud punchy drums up front, hard kick, big claps, driving hi-hats, full energy"},
+    {"section": "Instrumental Drop", "direction": "loud punchy drums up front, hard kick, big claps, arpeggio lead", "bars": 8},
+    {"section": "Verse 2", "direction": "full kick and bass"},
+    {"section": "Pre-Chorus", "direction": "rising energy, full kick and bass"},
+    {"section": "Chorus", "direction": "loud punchy drums up front, hard kick, big claps, driving hi-hats, full energy"},
+    {"section": "Instrumental Drop", "direction": "loud punchy drums up front, hard kick, big claps, arpeggio lead", "bars": 8},
+    {"section": "Final Chorus", "direction": "loudest drums of the song, hard kick, big claps, driving hi-hats, full energy, layered vocals"},
+    {"section": "Outro", "direction": "full kick and bass, vocal chops \"green light\", ends on the beat"}
+  ],
+  "style": "driving energetic melodic house, 126 BPM, four-on-the-floor kick from the first bar to the last, loud punchy drums up front in every chorus and drop with hard kick, big claps and driving hi-hats, kick and bass playing under every verse and pre-chorus, punchy sidechained bass, bright plucky arpeggio, clear male vocal, festival club mix, constant groove, steady tempo, workout music, short instrumental drops, choruses and drops louder over the same beat",
+  "exclude_styles": "ambient, downtempo, slow, ballad, piano solo, acoustic, breakdown, beatless, half-time, chill, lo-fi",
+  "audio": {
+    "source_sha256": "2544211f0a85d7e4d12bdee3c19d00595b144f8ad14802e2258334d255116f6d",
+    "sha256": "16b0db42556d314638d50e56f103bd1e39475d444c5321bd6bdfb5bb813bee31",
+    "bytes": 26967807,
+    "duration_s": 238.4
+  }
+}

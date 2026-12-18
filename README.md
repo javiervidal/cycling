@@ -18,13 +18,30 @@ workout script ──┼─► backgrounds (Godot) ─────────�
                  └─► HUD ──────────────────────────────────┘
 ```
 
+How a class gets made, with what exists today:
+
+1. **Write the class** in `workout/classes/<class>.json`: tracks and segments, and the music each track needs (BPM and
+   energy). Check it with `python3 workout/validate.py`.
+2. **Make a song per track**: a `music/songs/<book>/<song>/song.json` with its category, then in Claude Code
+   `/cycling-suno <path>` for everything that Suno needs (`/cycling-lyrics <path>` changes only the words), then Suno (by hand), and
+   `python3 music/sync.py` to store the audio. Every step is in [music/README.md](music/README.md#workflow-making-a-song).
+3. **Measure the song** with `python3 music/analyze.py <book>/<song>`: its exact length, its tempo and where its energy
+   changes ([what it does](music/README.md#analyzepy)).
+4. **Adapt the track to the song** with `python3 workout/fit.py`: the script always follows the real song, because Suno
+   never follows the script exactly ([how](workout/README.md#adapting-a-track-to-its-song)).
+5. **Review it in the studio** (`python3 studio/serve.py`): script and song on one timeline. Steps 3 and 4 can be done
+   there too.
+6. **Render the background** of each track with `python3 backgrounds/render.py`. Voice, HUD, assembly and publishing are
+   still to come.
+
 | Subproject | Directory | Status |
 |---|---|---|
 | Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | Presets `norway` and `monument_valley`, both approved |
-| Workout script | [`workout/`](workout/README.md) | Class format and validator; first class: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
+| Workout script | [`workout/`](workout/README.md) | Class format, validator and `fit.py` (adapts a track to its real song); first class: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
+| Class studio | [`studio/`](studio/README.md) | Local page: classes, scripts and songs on one timeline; analyzes a song and adapts the script to it |
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |
-| Music | `music/` | Pending |
+| Music | [`music/`](music/README.md) | One song per book chapter (public domain): brief, lyrics and Suno prompt in git (the `cycling-lyrics` and `cycling-suno` skills write them), audio (FLAC) in Cloudflare R2 via `sync.py`; first song: Green Light (Gatsby, ch. 1) |
 | Avatar | [`avatar/`](avatar/README.md) | Alicia (Meshy, chibi toon) pedals on her spin bike in a three.js viewer; gestures and JSON timeline next |
 | HUD | `hud/` | Pending |
 | Assembly | `assembly/` | Pending |
@@ -54,6 +71,10 @@ Music styles (one per class):
 The warm-up and cool down use **chill** music in the class's style (chill electronic, chill rock, latin chill,
 chill funk / nu-disco); the other tracks use the style itself.
 
+**Climbs are ridden on the beat**: one pedal stroke, right or left, on every beat of the song, and the instructor says so
+("we match the beat in this song"). In the other tracks the cadence is free and the music only gives energy. Rules in
+[workout/README.md](workout/README.md#riding-on-the-beat).
+
 ## Variants
 
 Each class combines several axes: level, landscape, music style, language and avatar. Not every combination is uploaded: **every video must be unique**, to stay clear of
@@ -75,7 +96,7 @@ YouTube's repetitive-content policy. Languages are published as multiple audio t
 - Python 3
 - ffmpeg
 - A modern browser (avatar viewer; it loads three.js from a CDN)
-- Blender (only to convert animation libraries)
+- Blender (only to prepare avatar assets: the spin bike and the animation library)
 
 The Godot window must be visible while rendering backgrounds. `backgrounds/render.py` keeps it on top and checks that the
 video has no frozen frames.

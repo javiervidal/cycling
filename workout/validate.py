@@ -17,6 +17,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
+SONGS = ROOT.parent / "music" / "songs"
 
 # Class format: README.md (repo root), section "Classes".
 LEVELS = {
@@ -32,12 +33,36 @@ AVATARS = {"alicia"}
 TRACK_TYPES = {"warmup", "flat", "climb", "intervals", "sprint", "recovery", "cooldown"}
 POSITIONS = {"seated", "standing"}
 CADENCE = {"seated": (70, 110), "standing": (60, 90)}   # rpm
+CLIMB_SEATED_MIN = 60                                    # rpm, lower than in the other tracks: climbs are heavy and slow
+CLIMB_BPM = (120, 150)                                   # climbs are ridden on the beat, so this is 60-75 rpm
 GRADE = (0, 10)                                          # %
-ZONE_COLOURS = {1: "#8fa3b8", 2: "#3d8fd6", 3: "#3fb37f", 4: "#f29b30", 5: "#e5484d"}
+# The only definition of the zone colours: the profile, the studio and (later) the HUD read it. Tailwind steps from
+# easy to hard: lime-400, yellow-300, orange-400, red-700, purple-900. Dark text on 1-3, white on 4-5.
+ZONE_COLOURS = {1: "#a3e635", 2: "#fde047", 3: "#fb923c", 4: "#b91c1c", 5: "#581c87"}
 
 
 def mmss(s: float) -> str:
     return f"{int(s) // 60}:{int(s) % 60:02d}"
+
+
+def beat_cadence(bpm: float) -> int:
+    """Cadence that puts a pedal stroke, right or left, on every beat: one turn of the pedals every two beats."""
+    return int(bpm / 2 + 0.5)
+
+
+def track_names(tracks: list) -> list:
+    """Generic names, so they say nothing about the landscape or the song: Warm-up, Track 1, Track 2, Recovery…"""
+    names, count, rests = [], 0, 0
+    for t in tracks:
+        if t.get("type") in ("warmup", "cooldown"):
+            names.append({"warmup": "Warm-up", "cooldown": "Cool Down"}[t["type"]])
+        elif t.get("type") == "recovery":
+            rests += 1
+            names.append("Recovery" if rests == 1 else f"Recovery {rests}")
+        else:
+            count += 1
+            names.append(f"Track {count}")
+    return names
 
 
 def validate(c: dict) -> list:
@@ -75,8 +100,10 @@ def validate(c: dict) -> list:
 
     # flatten into segments, checking each one
     segs = []
-    for ti, t in enumerate(tracks, 1):
-        where = f"track {ti} ({t.get('name', '?')})"
+    for ti, (t, name) in enumerate(zip(tracks, track_names(tracks)), 1):
+        where = t.get("name", name)
+        if t.get("name", name) != name:
+            err.append(f"{where}: the name should be \"{name}\" (track names are generic)")
         for k in ("name", "type", "work_method", "music", "segments"):
             need(t, k, where)
         if t.get("type") not in TRACK_TYPES:
@@ -91,8 +118,21 @@ def validate(c: dict) -> list:
             err.append(f"{where}: only the warm-up and cool down use chill music")
         if not (60 <= music.get("bpm", 0) <= 180):
             err.append(f"{where}: music bpm must be 60-180")
+        if music.get("on_beat") not in (None, True, False):
+            err.append(f"{where}: music on_beat must be true or false")
+        if t.get("type") == "climb":
+            if music.get("on_beat") is not True:
+                err.append(f"{where}: climbs are ridden on the beat, music needs \"on_beat\": true")
+            if not (CLIMB_BPM[0] <= music.get("bpm", 0) <= CLIMB_BPM[1]):
+                err.append(f"{where}: climb music must be {CLIMB_BPM[0]}-{CLIMB_BPM[1]} bpm, to be ridden on the beat")
         if music.get("energy") not in (1, 2, 3, 4, 5):
             err.append(f"{where}: music energy must be 1-5")
+        if "song" in music:
+            song_file = SONGS / str(music["song"]) / "song.json"
+            if not song_file.exists():
+                err.append(f"{where}: song '{music['song']}' does not exist (music/songs/{music['song']}/song.json)")
+            elif (category := json.loads(song_file.read_text()).get("category")) != c["music_style"]:
+                err.append(f"{where}: song '{music['song']}' is {category}, the class is {c['music_style']}")
         for si, s in enumerate(t.get("segments", []), 1):
             sw = f"{where}, segment {si}"
             if not all(need(s, k, sw) for k in ("duration_s", "position", "cadence_rpm", "zone", "grade_pct")):
@@ -103,8 +143,13 @@ def validate(c: dict) -> list:
                 err.append(f"{sw}: position must be seated or standing")
                 continue
             lo, hi = CADENCE[s["position"]]
+            if t.get("type") == "climb":
+                lo = min(lo, CLIMB_SEATED_MIN)
             if not (lo <= s["cadence_rpm"] <= hi):
                 err.append(f"{sw}: {s['cadence_rpm']} rpm {s['position']} is outside {lo}-{hi}")
+            if music.get("on_beat") is True and s["cadence_rpm"] != beat_cadence(music.get("bpm", 0)):
+                err.append(f"{sw}: {s['cadence_rpm']} rpm is off the beat, {music.get('bpm')} bpm needs "
+                           f"{beat_cadence(music.get('bpm', 0))} rpm")
             if s["zone"] not in range(1, level["max_zone"] + 1):
                 err.append(f"{sw}: zone {s['zone']} not allowed for {c['level']} (1-{level['max_zone']})")
             if not (GRADE[0] <= s["grade_pct"] <= GRADE[1]):
@@ -141,7 +186,7 @@ def validate(c: dict) -> list:
 
 def summary(c: dict) -> str:
     rows, t0 = [], 0
-    for ti, t in enumerate(c["tracks"], 1):
+    for t in c["tracks"]:
         segs = t["segments"]
         d = sum(s["duration_s"] for s in segs)
         zones = sorted({s["zone"] for s in segs})
@@ -149,7 +194,8 @@ def summary(c: dict) -> str:
         cad = sorted({s["cadence_rpm"] for s in segs})
         style = MUSIC_STYLES.get(c["music_style"], c["music_style"])
         music = ("chill " + style.lower() if t["music"].get("mood") == "chill" else style) + f" {t['music']['bpm']} bpm e{t['music']['energy']}"
-        rows.append(f"{ti:>2}  {mmss(t0):>5}-{mmss(t0 + d):<5}  {mmss(d):>5}  {t['name']:<13} {t['type']:<9}  "
+        music += ", on the beat" if t["music"].get("on_beat") else ""
+        rows.append(f"{mmss(t0):>5}-{mmss(t0 + d):<5}  {mmss(d):>5}  {t['name']:<13} {t['type']:<9}  "
                     f"Z{min(zones)}-{max(zones)}  {cad[0]}-{cad[-1]} rpm  standing {stand:>3} s  {music}")
         t0 += d
     zone_time = {z: 0 for z in range(1, 6)}
@@ -159,7 +205,7 @@ def summary(c: dict) -> str:
     split = "  ".join(f"Z{z} {mmss(v)}" for z, v in zone_time.items() if v)
     standing = sum(s["duration_s"] for t in c["tracks"] for s in t["segments"] if s["position"] == "standing")
     return (f"{c['title']}\n"
-            f" #  time          length track         type       zones cadence     standing  music\n"
+            f"time          length track         type       zones cadence     standing  music\n"
             + "\n".join(rows)
             + f"\ntotal {mmss(t0)}   time in zones: {split}   standing: {mmss(standing)}")
 
@@ -175,15 +221,15 @@ def profile_svg(c: dict) -> str:
 
     e = html.escape
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="Helvetica, Arial, sans-serif">',
-           f'<rect width="{W}" height="{H}" fill="#16181d"/>',
+           f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
            '<defs><pattern id="stand" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-           '<rect width="3" height="8" fill="#ffffff" fill-opacity="0.35"/></pattern></defs>',
-           f'<text x="{L}" y="30" fill="#fff" font-size="22" font-weight="bold">{e(c["title"])}</text>',
-           f'<text x="{W - R}" y="30" fill="#9aa3ad" font-size="14" text-anchor="end">hatched = standing · line = cadence (60-110 rpm)</text>']
+           '<rect width="3" height="8" fill="#171c20" fill-opacity="0.35"/></pattern></defs>',
+           f'<text x="{L}" y="30" fill="#171c20" font-size="22" font-weight="bold">{e(c["title"])}</text>',
+           f'<text x="{W - R}" y="30" fill="#4c5760" font-size="14" text-anchor="end">hatched = standing · line = cadence (60-110 rpm)</text>']
     for z in range(1, 6):
         y = H - B - z * zh
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" stroke="#2a2e36"/>')
-        out.append(f'<text x="{L - 10}" y="{y + zh / 2 + 5:.1f}" fill="{ZONE_COLOURS[z]}" font-size="14" text-anchor="end">Z{z}</text>')
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" stroke="#d3d9de"/>')
+        out.append(f'<text x="{L - 10}" y="{y + zh / 2 + 5:.1f}" fill="#4c5760" font-size="14" text-anchor="end">Z{z}</text>')
     t = 0
     cad_pts = []
     for tr in c["tracks"]:
@@ -197,12 +243,12 @@ def profile_svg(c: dict) -> str:
             cy = H - B - (s["cadence_rpm"] - 60) / 50 * (H - T - B)
             cad_pts += [(x0, cy), (x0 + w, cy)]
             t += s["duration_s"]
-        out.append(f'<line x1="{X(start):.1f}" x2="{X(start):.1f}" y1="{T - 20}" y2="{H - B}" stroke="#fff" stroke-opacity="0.5"/>')
-        out.append(f'<text x="{X(start) + 5:.1f}" y="{T - 6}" fill="#fff" font-size="13">{e(tr["name"])}</text>')
-    out.append('<polyline fill="none" stroke="#fff" stroke-width="2" points="'
+        out.append(f'<line x1="{X(start):.1f}" x2="{X(start):.1f}" y1="{T - 20}" y2="{H - B}" stroke="#171c20" stroke-opacity="0.5"/>')
+        out.append(f'<text x="{X(start) + 5:.1f}" y="{T - 6}" fill="#171c20" font-size="13">{e(tr["name"])}</text>')
+    out.append('<polyline fill="none" stroke="#171c20" stroke-width="2" points="'
                + " ".join(f"{x:.1f},{y:.1f}" for x, y in cad_pts) + '"/>')
     for m in range(0, total // 60 + 1, 5):
-        out.append(f'<text x="{X(m * 60):.1f}" y="{H - B + 22}" fill="#9aa3ad" font-size="13" text-anchor="middle">{m}\'</text>')
+        out.append(f'<text x="{X(m * 60):.1f}" y="{H - B + 22}" fill="#4c5760" font-size="13" text-anchor="middle">{m}\'</text>')
     out.append("</svg>")
     return "\n".join(out)
 

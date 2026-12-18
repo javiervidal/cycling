@@ -5,3 +5,9 @@ out/
 __pycache__/
 backgrounds/godot/assets/
 avatar/out/
+music/songs/**/*.wav
+music/songs/**/*.flac
+music/songs/**/*.mp3
+music/songs/**/*.m4a
+music/songs/**/*.part
+music/r2.env

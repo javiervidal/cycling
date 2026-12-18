@@ -1,0 +1,145 @@
+{
+  "avoid": {
+    "workout": "breakdowns, ambient intro, half-time, slow or acoustic parts",
+    "chill": "hard drops, loud drums, distorted or aggressive synths, sudden changes, fast builds"
+  },
+  "sounds": {
+    "electronic": {
+      "melodic_house": {
+        "track_types": ["flat", "climb"],
+        "bpm": [122, 128],
+        "genre": "melodic house",
+        "mood": "driving, energetic",
+        "drums": "four-on-the-floor kick from the first bar to the last, loud and punchy up front in every chorus and drop, with big claps and driving hi-hats",
+        "bass": "punchy sidechained bass",
+        "instruments": "bright plucky arpeggio",
+        "vocals": "clear {gender} vocal",
+        "production": "festival club mix, constant groove, steady tempo"
+      },
+      "tech_house": {
+        "track_types": ["flat", "climb", "intervals"],
+        "bpm": [124, 130],
+        "genre": "tech house",
+        "mood": "groovy, confident",
+        "drums": "tight four-on-the-floor kick from the first bar to the last, loud and dry up front in every chorus and drop, with crisp claps, shuffling hi-hats and congas",
+        "bass": "rolling, bouncy bassline that leads the groove",
+        "instruments": "short synth stabs, filtered vocal chops",
+        "vocals": "rhythmic, catchy {gender} vocal",
+        "production": "clean club mix, hypnotic groove, steady tempo"
+      },
+      "afro_house": {
+        "track_types": ["climb", "flat"],
+        "bpm": [120, 126],
+        "genre": "afro house",
+        "mood": "uplifting, hypnotic",
+        "drums": "steady kick on every beat from the first bar to the last, loud up front in every chorus and drop, with layered congas, shakers and wooden percussion",
+        "bass": "warm, round bass locked to the kick",
+        "instruments": "marimba and kalimba patterns, bright synth chords",
+        "vocals": "warm {gender} vocal with group backing vocals",
+        "production": "organic percussion over a big club low end, building layer by layer, steady tempo"
+      },
+      "french_house": {
+        "track_types": ["flat", "intervals"],
+        "bpm": [120, 128],
+        "genre": "french house",
+        "mood": "euphoric, sunny",
+        "drums": "four-on-the-floor kick from the first bar to the last, loud and pumping up front in every chorus and drop, with disco claps and open hi-hats",
+        "bass": "funky, melodic disco bassline",
+        "instruments": "filtered disco loops, chopped guitar, bright strings",
+        "vocals": "soulful {gender} vocal, lightly processed",
+        "production": "heavy sidechain pump, filter sweeps into every chorus, steady tempo"
+      },
+      "speed_garage": {
+        "track_types": ["intervals", "sprint"],
+        "bpm": [130, 138],
+        "genre": "speed garage",
+        "mood": "bouncy, cheeky, high-energy",
+        "drums": "four-on-the-floor kick with swung hi-hats, loud and punchy up front in every chorus and drop, with snappy snares and skipping percussion",
+        "bass": "big warped bassline with pitch slides",
+        "instruments": "organ stabs, short rave chords",
+        "vocals": "soulful {gender} vocal with chopped answers",
+        "production": "loud club mix, sharp contrast between verses and drops, steady tempo"
+      },
+      "uplifting_trance": {
+        "track_types": ["climb", "sprint"],
+        "bpm": [132, 140],
+        "genre": "uplifting trance",
+        "mood": "soaring, determined",
+        "drums": "hard four-on-the-floor kick from the first bar to the last, loud up front in every chorus and drop, with bright open hi-hats, claps and snare rolls",
+        "bass": "rolling offbeat bass",
+        "instruments": "wide supersaw lead, fast arpeggios",
+        "vocals": "powerful, clear {gender} vocal",
+        "production": "wide festival mix, the beat keeps going through every build, steady tempo",
+        "avoid": "long beatless breakdowns"
+      },
+      "eurodance": {
+        "track_types": ["intervals", "sprint"],
+        "bpm": [130, 142],
+        "genre": "modern eurodance",
+        "mood": "joyful, unstoppable",
+        "drums": "pounding four-on-the-floor kick from the first bar to the last, loud up front in every chorus and drop, with big claps and offbeat open hi-hats",
+        "bass": "bouncing offbeat bass",
+        "instruments": "bright synth hook, piano house chords",
+        "vocals": "big sing-along {gender} vocal",
+        "production": "loud, polished dance-pop mix, short verses and huge choruses, steady tempo"
+      },
+      "drum_and_bass": {
+        "track_types": ["flat", "sprint"],
+        "bpm": [170, 176],
+        "genre": "melodic dancefloor drum and bass",
+        "mood": "fast, euphoric",
+        "drums": "full-speed two-step breakbeat from the first bar to the last, loud up front in every chorus and drop, with a cracking snare and fast rides",
+        "bass": "rolling reese bass with solid sub",
+        "instruments": "bright synth chords, fast arpeggio",
+        "vocals": "clear, soaring {gender} vocal",
+        "production": "punchy festival mix, constant drive, steady tempo",
+        "avoid": "dubstep"
+      },
+      "hard_dance": {
+        "track_types": ["sprint"],
+        "bpm": [142, 150],
+        "genre": "melodic hard dance",
+        "mood": "fierce, euphoric",
+        "drums": "hard pounding kick on every beat from the first bar to the last, loudest up front in every chorus and drop, with sharp claps and driving rides",
+        "bass": "driving offbeat bass",
+        "instruments": "bright anthem lead, rave stabs",
+        "vocals": "strong, shouted {gender} hook",
+        "production": "big loud festival mix, one long climb to the peak, steady tempo",
+        "avoid": "screamed vocals, harsh noise"
+      },
+      "organic_house": {
+        "track_types": ["warmup", "recovery"],
+        "bpm": [108, 118],
+        "genre": "organic house",
+        "mood": "warm, relaxed, optimistic",
+        "drums": "soft steady kick with light shakers and hand percussion",
+        "bass": "round, gentle bass",
+        "instruments": "plucked strings, warm electric piano, soft pads",
+        "vocals": "soft, close {gender} vocal",
+        "production": "airy mix, layers added slowly, steady tempo"
+      },
+      "chill_house": {
+        "track_types": ["warmup", "recovery", "cooldown"],
+        "bpm": [98, 116],
+        "genre": "chill house",
+        "mood": "easy, sunny, calm",
+        "drums": "soft kick, light claps and gentle hi-hats",
+        "bass": "smooth, simple bass",
+        "instruments": "muted guitar, mellow synth chords",
+        "vocals": "relaxed {gender} vocal",
+        "production": "clean, warm mix with plenty of space, steady tempo"
+      },
+      "downtempo_electronica": {
+        "track_types": ["cooldown"],
+        "bpm": [84, 102],
+        "genre": "downtempo electronica",
+        "mood": "peaceful, grateful",
+        "drums": "slow, soft beat with brushed percussion that fades towards the end",
+        "bass": "soft sub bass",
+        "instruments": "felt piano, slow pads, gentle plucks",
+        "vocals": "breathy, intimate {gender} vocal",
+        "production": "spacious, warm mix, energy that slowly goes down, soft ending"
+      }
+    }
+  }
+}

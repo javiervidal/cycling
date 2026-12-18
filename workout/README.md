@@ -56,10 +56,10 @@ Track:
 
 | Key | Values |
 |---|---|
-| `name` | shown in the HUD |
+| `name` | generic, shown in the HUD: `Warm-up`, `Track 1`, `Track 2`…, `Recovery` (then `Recovery 2`…), `Cool Down`. Tracks count from the first one after the warm-up, skipping recoveries (checked) |
 | `type` | `warmup` (first), `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` (last) |
 | `work_method` | short text for the HUD ("30/30 intervals") |
-| `music` | `bpm` (60-180), `energy` (1-5); `"mood": "chill"` on the warm-up and cool down only |
+| `music` | `bpm` (60-180), `energy` (1-5); `"mood": "chill"` on the warm-up and cool down only; `song`: the accepted song, `<book>/<song>` in `music/songs/`, of the class's music style; `"on_beat": true`: the track is [ridden on the beat](#riding-on-the-beat), needed in climbs |
 | `segments` | what the rider does; the track lasts as long as its segments |
 
 Segment:
@@ -68,10 +68,47 @@ Segment:
 |---|---|
 | `duration_s` | whole seconds |
 | `position` | `seated` or `standing` |
-| `cadence_rpm` | 70-110 seated, 60-90 standing |
-| `zone` | effort 1-5: 1 very easy, 2 easy, 3 moderate, 4 hard, 5 maximum (HUD colours) |
+| `cadence_rpm` | 70-110 seated (from 60 in climbs), 60-90 standing; on the beat, half the BPM |
+| `zone` | effort 1-5: 1 very easy, 2 easy, 3 moderate, 4 hard, 5 maximum. Colours: lime, yellow, orange, red, purple (`ZONE_COLOURS` in `validate.py`) |
 | `grade_pct` | resistance 0-10, shown as a hill in the background; standing needs 3 or more |
 | `cue` | optional: what the instructor says or asks for ("Add resistance") |
+
+## Riding on the beat
+
+A track with `"on_beat": true` in its `music` is ridden on the beat: one pedal stroke, right or left, on every beat. One
+turn of the pedals is two strokes, so the cadence is **half the BPM** (rounded, halves up) in all its segments: 126 BPM is
+63 rpm. The effort changes with the resistance and the position, not with the cadence.
+
+- **Climbs are always on the beat.** Their music is 120-150 BPM, which is 60-75 rpm, a natural climbing cadence. Ask for at
+  least 124 BPM: Suno misses the tempo by a few BPM, and under 120 the cadence would be too low.
+- The other tracks have a free cadence. Riding a flat at 85-90 rpm on the beat would need music at 170-180 BPM.
+- **The instructor announces it** at the start of the track ("we match the beat in this song"). The flag is what tells the
+  spoken script which songs to announce; it does not have to be written in a `cue`.
+- `fit.py` takes the cadence from the tempo measured in the song. `validate.py` rejects a climb without the flag and any
+  segment that is off the beat.
+
+## Adapting a track to its song
+
+The script is written first and says what music it needs. The real song never matches it exactly, so once a song is
+accepted the track is adapted to it:
+
+1. Set the track's `"song"`: `"music": {"bpm": 124, "energy": 3, "song": "gatsby/green_light"}`.
+2. Measure the song: `python3 music/analyze.py gatsby/green_light` (see [music/README.md](../music/README.md)).
+3. Adapt: `python3 workout/fit.py workout/classes/<class>.json --track "Track 1"`, and again with `--apply` to write it.
+
+Or do 2 and 3 in the [studio](../studio/README.md), which shows the song and both scripts together.
+
+The script always follows the song, whatever the type of track: one segment per phase, where loud phases get the
+track's harder efforts and quiet ones the easier. So the structure has to be in the music: an interval track needs a
+song with several drops, and a song with the same energy throughout gives a single block.
+
+The track then lasts exactly as long as the song (in whole seconds) and `bpm` is the measured one (on the beat, the
+cadence follows it). Efforts come from
+the track itself, so no moment is harder than its hardest one, but the time spent at each effort changes with the
+song; runs over the level's limits are cut. If the class
+leaves its level's duration, the difference comes out of tracks without a song, at most 20% of a segment, warm-up
+and cool down last. When every track has a song there is nothing left to adjust: a class over the limit is
+reported and not written.
 
 ## Rules per level
 
@@ -90,8 +127,17 @@ when the first classes of those levels are written.
 |---|---|
 | `classes/beginner_norway_electronic_30.json` | First class: 8 tracks, Z1-Z4, 1:45 standing in stretches of 30-45 s, peak at minute 20-26 |
 
+## Tried and dropped
+
+- **Choosing how a track adapts** (`fit.py --mode`: follow the song, or keep the script's segments stretched to it):
+  the script always follows the song, so there is nothing to choose.
+
 ## Next
 
 Exporters from the class to each piece: a background config per track (speed from cadence and grade, `start_m`
 chaining the tracks along one route), the avatar timeline (cadence, seated/standing for `avatar/web/ride.js`), the
-HUD timeline and the music plan for Suno.
+HUD timeline and the first brief of each song (`song.json`).
+
+In tracks on the beat, the avatar timeline has to take every pedal stroke from the beats of the audio, not from
+`cadence_rpm`: that is a whole number for the HUD, and songs drift by a few BPM, so the legs would lose the beat within
+seconds. `analysis.json` has the tempo along the song but not yet the time of each beat.

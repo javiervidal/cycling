@@ -12,7 +12,7 @@ a HUD, and a realistic landscape background ridden at the pace of the class.
 ### Tech Stack
 - **Godot 4.7** (GDScript, Movie Maker mode) for the background landscapes.
 - **Python 3** (standard library only) for CLI wrappers: rendering, asset fetching, previews.
-- **Blender** (headless, `blender -b --python`) for asset conversion (animation FBX to GLB).
+- **Blender** (headless, `blender -b --python`) for preparing avatar assets (spin bike clean-up, animation FBX to GLB).
 - **three.js** (from the jsDelivr CDN, no build step) for the avatar (Alicia) viewer and renderer.
 - **ffmpeg** for encoding (H.264 MP4, ProRes 4444 with alpha) and compositing.
 
@@ -31,8 +31,12 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
 | `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up). |
 | `avatar/characters/` | Character brief and Meshy prompts (`alicia.md`). |
+| `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
+| `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
+| `.claude/skills/cycling-suno/` | Skill: makes a whole song from a `song.json` with just the category: brief (sound from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. |
+| `studio/` | Local page (`serve.py` + `web/`) over the JSON of `workout/` and `music/`: classes, tracks, songs, and the control to analyze a song and adapt the script. |
 
-Planned subprojects (`script/`, `voice/`, `music/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
+Planned subprojects (`script/`, `voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
 Create the directory only when that subproject starts.
 
 ## Setup
@@ -53,8 +57,10 @@ Avatar assets (Alicia's Meshy exports, Quaternius animations) are downloaded by 
 | Variable | Default | Use |
 |---|---|---|
 | `GODOT_BIN` | `/Applications/Godot.app/Contents/MacOS/Godot` | Godot executable used by the render scripts |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | none | Cloudflare R2 bucket for the music audio (`music/sync.py`); can also go in the git-ignored `music/r2.env` |
 
 ### Local Services and Dependencies
+- Class studio: `studio/serve.py` on port 8766 (`studio` in `.claude/launch.json`). Local only, no internet needed.
 - Avatar viewer: static server on port 8765 (`toon-viewer` in `.claude/launch.json`). It needs internet for the CDN.
 
 ## Common Commands
@@ -80,6 +86,18 @@ python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 2
 python3 workout/validate.py workout/classes/<class>.json   # check a class, summary + out/<id>/profile.svg
 ```
 
+### Music
+```bash
+python3 music/sync.py          # new WAVs in song dirs -> audio.flac, upload to R2, record in song.json
+python3 music/sync.py check    # validate every song.json, lyrics.txt and lyrics.es.txt
+python3 music/analyze.py <book>/<song>   # real duration, tempo and phases of the song
+python3 workout/fit.py workout/classes/<class>.json --track "Track 1" [--apply]   # adapt a track to its song
+python3 studio/serve.py        # the same on a page: http://localhost:8766
+```
+Making a song (category, `/cycling-suno <path>`, Suno, analysis, sync): see the workflow in
+[music/README.md](music/README.md#workflow-making-a-song). When the fields of `song.json` change, update together its
+tables in that README, `problems()` in `music/sync.py`, the two skills and the studio.
+
 ### Offline Tools
 ```bash
 /Applications/Godot.app/Contents/MacOS/Godot --path backgrounds/godot -s tools/bake_impostors.gd   # after changing the tree model
@@ -92,7 +110,8 @@ None set up yet. See **Testing**.
 ## Code Conventions
 
 ### Language and Style
-- **Everything committed is in English**: code, comments, READMEs, commit messages, config keys.
+- **Everything committed is in English**: code, comments, READMEs, commit messages, config keys. The only
+  exception is `lyrics.es.txt`, the Spanish translation of a song.
 - Python: standard library only, `argparse` CLIs with a module docstring showing example invocations,
   `pathlib` for paths, `ROOT = pathlib.Path(__file__).resolve().parent`.
 - GDScript: Godot 4 typed syntax where practical; the generator lives in a single `main.gd` per project.
@@ -124,6 +143,7 @@ No automated tests yet. Verification is visual: render a short clip or a still a
 
 ### Verifying a Change
 - Workout: run `validate.py` on the class and look at `profile.png`.
+- Studio: load it via the `studio` preview and check the console. Test *Adapt script* on a copy of a class.
 - Backgrounds: render a short clip (≈10–15 s), or use `--map` for route/layout changes.
 - Avatar: load the viewer via the `toon-viewer` preview, check the console for errors and look at Alicia.
 
@@ -139,6 +159,8 @@ No automated tests yet. Verification is visual: render a short clip or a still a
 - **Class format**: levels (keys `beginner`, `intermediate`, `advanced`, with their duration ranges), mandatory
   warm-up and cool down tracks with chill music, and the four music styles (`electronic`, `rock_metal`, `latin`,
   `funk_disco`) are defined in [README.md](README.md#classes). Validate against them; ask before changing them.
+- **On the beat**: climbs are ridden with one pedal stroke per beat (`music.on_beat`, cadence = half the BPM) and the
+  instructor announces it. Rules in [workout/README.md](workout/README.md#riding-on-the-beat).
 - **Track**: one segment of a class. One background clip per track; no landscape continuity between tracks is required.
 - **Route**: a continuous path (~18 km for a 40-minute class); each track starts at `start_m` along it.
 - **Variants**: level, landscape, music style, language, avatar. Every published video must be unique.
@@ -148,8 +170,9 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 
 ### External Integrations and APIs
 - Poly Haven (CC0 assets, fetched by script)
+- Suno (Pro plan, manual generation and WAV download), Cloudflare R2 (music audio storage, S3 API)
 - Quaternius Universal Animation Library (CC0 clips), Meshy (paid image-to-3D and rigging, manual export)
-- Planned: ElevenLabs (voice), Suno (music), YouTube (multi-language audio tracks)
+- Planned: ElevenLabs (voice), YouTube (multi-language audio tracks)
 
 ### Known Gotchas
 - **The Godot window must stay visible while rendering.** If another window covers it, macOS stops drawing it
