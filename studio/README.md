@@ -1,11 +1,11 @@
 # Cycling Studio
 
-The app for making the classes, from the script to the finished video. It is a local page over the files of the other
+The app for making the workouts, from the script to the finished video. It is a local page over the files of the other
 subprojects, and each of them gets its place here as it is built.
 
 | Part | Status |
 |---|---|
-| Classes and their scripts | Done |
+| Workouts and their scripts | Done |
 | Music: songs, lyrics, Suno prompts, analysis, adapting the script | Done |
 | Videos: backgrounds, avatar, voice, HUD, assembly, publishing | Not started |
 
@@ -25,20 +25,25 @@ If the port is taken, the studio is probably running already (Claude Code starts
 
 ## How it works
 
-It reads the JSON files in `workout/classes/` and `music/songs/` and keeps no data of its own. Edit the files or run
+It reads the JSON files in `workout/workouts/`, `music/songs/`, `music/books/` and `music/sounds.json` and keeps no data of its own. Edit the files or run
 the scripts as usual: the page notices within 2 seconds. Standard-library Python and plain JavaScript, no build step.
 
 ## What it shows
 
-The sidebar on the left has the main sections. Today there is one, **Sessions**: the classes of `workout/classes/`, one
-session per file. A new section is one more entry in `SECTIONS` of `web/app.js`, plus its page.
+The studio shows names, never the ids of the files. A music category is always a pink pill (*Electronic*) and a genre a blue
+one (*Hard Dance*); their names come from `workout/validate.py` and `music/sounds.json`. File paths only show up in the notes
+that tell you what to run or edit.
 
-### The list of sessions
+The sidebar on the left has the main sections. **Workouts** has the workouts of `workout/workouts/`, one
+workout per file, **Books** the books the songs are about, and **Music** the library of genres. A new section is one more entry in `SECTIONS` of `web/app.js`, plus
+its page.
 
-A table with the length of each session, how many of its tracks have a song and are adapted to it, and its status. It
-shows 50 sessions per page, sorted by title. Click a row to open the session.
+### The list of workouts
 
-- **Search**: finds the sessions with all the words in the title or the file name.
+A table with the length of each workout, how many of its tracks have a song and are adapted to it, and its status. It
+shows 50 workouts per page, sorted by title. Click a row to open the workout.
+
+- **Search**: finds the workouts with all the words in the title.
 - **Filters**: level, music, landscape and status. They add up with the search. The search, the filters and the page are
   in the URL, so *Back* and bookmarks keep them.
 - **Status**, worked out from the files:
@@ -47,15 +52,16 @@ shows 50 sessions per page, sorted by title. Click a row to open the session.
   |---|---|
   | Not started | no track has a song |
   | In progress | some tracks have a song |
-  | Music ready | every track has a song, the script is adapted to all of them and the class passes `validate.py` |
-  | Cannot be read | the JSON is broken; open the session to see the error |
+  | Music ready | every track has a song, the script is adapted to all of them and the workout passes `validate.py` |
+  | Cannot be read | the JSON is broken; open the workout to see the error |
 
-  A red *Breaks its rules* pill marks the classes that do not pass `validate.py`. There is no "finished" status yet: it
+  A red *Breaks its rules* pill marks the workouts that do not pass `validate.py`. There is no "finished" status yet: it
   needs the subprojects that do not exist (voice, HUD, assembly).
 
-### A session
+### A workout
 
-- **The whole class**: zones over time, one column per track. Click a track to open it.
+- **The header**: level, landscape, music category, avatar, languages and seed, and the length against the allowed range.
+- **The whole workout**: zones over time, one column per track. Click a track to open it.
   Above each one is its status; point at it to see the detail:
 
   | Status | Meaning |
@@ -67,28 +73,54 @@ shows 50 sessions per page, sorted by title. Click a row to open the session.
 - **A track**: the song's phases, level and tempo above the script, on the same time axis, so it is easy to see
   whether an effort lands on a change in the music. Press *Play song* (or the space bar) to hear it with a playhead;
   click the song to jump. Tracks [ridden on the beat](../workout/README.md#riding-on-the-beat) have an *On the beat* pill.
+- **A track without a song** shows what it needs and the `/cycling-suno` command that makes it, with a button to copy it. Paste
+  it in Claude Code: the skill creates the song and links it to the track, and the page shows it.
 - **Song and Script**: in the chart and in the tables, *Song* is the script the song asks for and *Script* is the one in
-  the class file. When they are the same, *Script* is not repeated: it shows a green check.
+  the workout file. When they are the same, *Script* is not repeated: it shows a green check.
 - **The song**, in two blocks:
-  - *Brief*: what the song must be (category, book and chapter, with a link to the book if it has `reference.url`, the track it is written for, sound, what to avoid,
-    structure). Suno never sees it.
-  - *For Suno*: what `/cycling-suno` wrote from the brief. The options to set are blue pills (vocal gender, from
-    `sound.vocal_gender`, and duration, from `target_duration_s`); the styles and the exclude styles have a copy button.
+  - *Brief*: what the song must be (category, genre, book and chapter, with a link to the
+    page of the book and another to Project Gutenberg, the track it is written for, structure). Suno never sees it.
+  - *For Suno*: what `/cycling-suno` wrote from the brief and the recipe of the genre, which is on the *Music* page. The
+    options to set are blue pills (vocal gender, from `vocals`, and duration, from `target_duration_s`); the styles and
+    the exclude styles have a copy button.
 - **The lyrics**, in English and Spanish side by side: one block per section, each line next to its translation. *Copy
   lyrics* copies the English ones with their section tags.
+
+### Books
+
+The books of `music/books/`, with their cover, how many chapters they have and how many already have a song.
+
+- **Add a book** with its Project Gutenberg link, nothing else. The studio stores its information, cover and chapters, and
+  Claude writes a summary of each chapter in the background; the page shows them as they arrive. This needs internet and the
+  `claude` command line [signed in](../music/README.md#the-books). If something stops it, the page of the book says why and
+  has a button to write the missing ones.
+- **The page of a book** has its information and its chapters: the summary, and the songs that use it, with a link to their
+  track, or *Not used*.
+- **Delete book** only works if no song uses the book.
+
+### Music
+
+For information only: how `/cycling-suno` goes from a category to a Suno prompt, in five steps, and then each music category
+with the genres it can choose from, read from [`music/sounds.json`](../music/README.md#the-library-of-genres). Genres for
+intense tracks and for chill tracks are apart, each with what their songs always avoid. A row shows the types of track a
+genre suits, its BPM range and the songs that use it; click it to see its recipe, in the order it goes in the prompt.
+Categories without genres say so. The steps are a summary of the
+[`cycling-suno`](../.claude/skills/cycling-suno/SKILL.md) skill, written in `STEPS` of `web/app.js`: if the skill changes, change them too.
 
 ## Controls
 
 | Control | Does | Same as |
 |---|---|---|
+| Add book | stores the book and has its summaries written | `python3 music/books.py add <link>` |
+| Delete book | deletes the book, after asking, if no song uses it | `python3 music/books.py remove <book>` |
 | Analyze song | if there is a new WAV in the song's directory, converts it and records it in `song.json` as the song's audio; then measures the song (about 10 s) and writes `analysis.json` ([what it does](../music/README.md#analyzepy)) | `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>` |
-| Adapt script | writes the previewed script to the class file | `python3 workout/fit.py … --apply` |
+| Adapt script | writes the previewed script to the workout file | `python3 workout/fit.py … --apply` |
 | Cloud button of an adapted track | uploads the song to R2 and records it in `song.json`. If R2 has another audio for the song, it asks before replacing it for good | `python3 music/sync.py push <song>`, with `--replace` if you accept |
 
 **To change the audio of a song**, replace the WAV in its directory: the page says there is new audio and offers to analyze
 it. Analyzing does not upload anything: for that, use the cloud button. Uploading needs internet and the [R2 credentials](../music/README.md#r2-setup-once). Errors are shown as red pills.
 
-*Adapt script* is refused when the result breaks a class rule, or when the file changed after the preview. To undo
+*Adapt script* is refused when the result breaks a workout rule, or when the file changed after the preview. To undo
 it, use git.
 
 The server only listens on this computer and only answers its own page, because its calls write files.

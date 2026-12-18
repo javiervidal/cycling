@@ -6,8 +6,8 @@ overview; this file covers how to work here.
 ## Project Overview
 
 ### Purpose
-Generate AI indoor cycling classes for a YouTube channel: an instructor avatar pedalling and talking, music,
-a HUD, and a realistic landscape background ridden at the pace of the class.
+Generate AI indoor cycling workouts for a YouTube channel: an instructor avatar pedalling and talking, music,
+a HUD, and a realistic landscape background ridden at the pace of the workout.
 
 ### Tech Stack
 - **Godot 4.7** (GDScript, Movie Maker mode) for the background landscapes.
@@ -26,15 +26,15 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `backgrounds/` | Landscape clip generator. `godot/main.gd` is the generator, `render.py` the CLI. |
 | `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
-| `workout/` | Workout scripts: class JSON files (`classes/`) and `validate.py` (rules, summary, profile chart). |
+| `workout/` | Workout scripts: one JSON file per workout (`workouts/`) and `validate.py` (rules, summary, profile chart). |
 | `avatar/` | The instructor, Alicia, and her spin bike. |
 | `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
 | `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up). |
 | `avatar/characters/` | Character brief and Meshy prompts (`alicia.md`). |
-| `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
+| `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `books/<book>/book.json` holds each book and its chapters (`books.py`); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
 | `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
-| `.claude/skills/cycling-suno/` | Skill: makes a whole song from a `song.json` with just the category: brief (sound from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. |
-| `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: classes, tracks and songs, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
+| `.claude/skills/cycling-suno/` | Skill: makes a whole song for a track of a workout, and links it to the track: brief (genre from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. |
+| `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: workouts, tracks and songs, the books, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
 
 Planned subprojects (`script/`, `voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
 Create the directory only when that subproject starts.
@@ -60,7 +60,7 @@ Avatar assets (Alicia's Meshy exports, Quaternius animations) are downloaded by 
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | none | Cloudflare R2 bucket for the music audio (`music/sync.py`); can also go in the git-ignored `music/r2.env` |
 
 ### Local Services and Dependencies
-- Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to upload songs to R2.
+- Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to add books and to upload songs to R2, and the `claude` command line signed in for the summaries of a new book.
 - Avatar viewer: static server on port 8765 (`toon-viewer` in `.claude/launch.json`). It needs internet for the CDN.
 
 ## Common Commands
@@ -84,18 +84,19 @@ python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 2
 
 ### Workout scripts
 ```bash
-python3 workout/validate.py workout/classes/<class>.json   # check a class, summary + out/<id>/profile.svg
+python3 workout/validate.py workout/workouts/<workout>.json   # check a workout, summary + out/<id>/profile.svg
 ```
 
 ### Music
 ```bash
 python3 music/sync.py          # new WAVs in song dirs -> audio.flac, upload to R2, record in song.json
 python3 music/sync.py check    # validate every song.json, lyrics.txt and lyrics.es.txt
+python3 music/books.py add <Project Gutenberg link>   # store a book and the summaries of its chapters
 python3 music/analyze.py <book>/<song>   # real duration, tempo and phases of the song
-python3 workout/fit.py workout/classes/<class>.json --track "Track 1" [--apply]   # adapt a track to its song
+python3 workout/fit.py workout/workouts/<workout>.json --track "Track 1" [--apply]   # adapt a track to its song
 python3 studio/serve.py        # the same on a page: http://localhost:8766
 ```
-Making a song (category, `/cycling-suno <path>`, Suno, analysis, sync): see the workflow in
+Making a song (`/cycling-suno <workout> "<track>"`, Suno, analysis, sync): see the workflow in
 [music/README.md](music/README.md#workflow-making-a-song). When the fields of `song.json` change, update together its
 tables in that README, `problems()` in `music/sync.py`, the two skills and the studio.
 
@@ -143,8 +144,8 @@ than produce a broken video.
 No automated tests yet. Verification is visual: render a short clip or a still and look at it.
 
 ### Verifying a Change
-- Workout: run `validate.py` on the class and look at `profile.png`.
-- Studio: load it via the `studio` preview and check the console. Test *Adapt script* on a copy of a class.
+- Workout: run `validate.py` on the workout and look at `profile.png`.
+- Studio: load it via the `studio` preview and check the console. Test *Adapt script* on a copy of a workout.
 - Backgrounds: render a short clip (≈10–15 s), or use `--map` for route/layout changes.
 - Avatar: load the viewer via the `toon-viewer` preview, check the console for errors and look at Alicia.
 
@@ -155,15 +156,15 @@ No automated tests yet. Verification is visual: render a short clip or a still a
 ## Architecture Notes
 
 ### Core Domain Concepts
-- **Workout script**: a class JSON (header, tracks, segments with position, cadence, zone and grade). Format and
+- **Workout script**: a workout JSON (header, tracks, segments with position, cadence, zone and grade). Format and
   rules in [workout/README.md](workout/README.md).
-- **Class format**: levels (keys `beginner`, `intermediate`, `advanced`, with their duration ranges), mandatory
+- **Workout format**: levels (keys `beginner`, `intermediate`, `advanced`, with their duration ranges), mandatory
   warm-up and cool down tracks with chill music, and the four music styles (`electronic`, `rock_metal`, `latin`,
-  `funk_disco`) are defined in [README.md](README.md#classes). Validate against them; ask before changing them.
+  `funk_disco`) are defined in [README.md](README.md#workouts). Validate against them; ask before changing them.
 - **On the beat**: climbs are ridden with one pedal stroke per beat (`music.on_beat`, cadence = half the BPM) and the
   instructor announces it. Rules in [workout/README.md](workout/README.md#riding-on-the-beat).
-- **Track**: one segment of a class. One background clip per track; no landscape continuity between tracks is required.
-- **Route**: a continuous path (~18 km for a 40-minute class); each track starts at `start_m` along it.
+- **Track**: one segment of a workout. One background clip per track; no landscape continuity between tracks is required.
+- **Route**: a continuous path (~18 km for a 40-minute workout); each track starts at `start_m` along it.
 - **Variants**: level, landscape, music style, language, avatar. Every published video must be unique.
 
 ### Data Flow
@@ -171,6 +172,7 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 
 ### External Integrations and APIs
 - Poly Haven (CC0 assets, fetched by script)
+- Project Gutenberg (books: information, text and cover), `claude` command line (summaries of the chapters)
 - Suno (Pro plan, manual generation and WAV download), Cloudflare R2 (music audio storage, S3 API)
 - Quaternius Universal Animation Library (CC0 clips), Meshy (paid image-to-3D and rigging, manual export)
 - Planned: ElevenLabs (voice), YouTube (multi-language audio tracks)
@@ -247,7 +249,7 @@ None.
 - Avatar rendering: alpha frames from the viewer, then ffmpeg compositing.
 
 ### Known Constraints
-Target output is 1920x1080 at 30 fps. Renders happen on a single Mac, so keep 40-minute classes feasible overnight.
+Target output is 1920x1080 at 30 fps. Renders happen on a single Mac, so keep 40-minute workouts feasible overnight.
 
 ## Dependencies
 

@@ -1,8 +1,8 @@
 # Cycling
 
-A YouTube channel of AI-generated indoor cycling classes: an avatar instructor who talks and pedals,
+A YouTube channel of AI-generated indoor cycling workouts: an avatar instructor who talks and pedals,
 music, a HUD with zones and timers, and a realistic landscape in the background (Norwegian fjords,
-Monument Valley…) that you ride through at the pace of the class. Format reference: Peloton.
+Monument Valley…) that you ride through at the pace of the workout. Format reference: Peloton.
 
 ## Pipeline
 
@@ -26,13 +26,13 @@ python3 studio/serve.py     # then open http://localhost:8766; stop it with Ctrl
 
 Today it covers the scripts and the music; the videos come next (see [studio/README.md](studio/README.md)).
 
-How a class gets made, with what exists today:
+How a workout gets made, with what exists today:
 
-1. **Write the class** in `workout/classes/<class>.json`: tracks and segments, and the music each track needs (BPM and
+1. **Write the workout** in `workout/workouts/<workout>.json`: tracks and segments, and the music each track needs (BPM and
    energy). Check it with `python3 workout/validate.py`.
-2. **Make a song per track**: a `music/songs/<book>/<song>/song.json` with its category, then in Claude Code
-   `/cycling-suno <path>` for everything that Suno needs (`/cycling-lyrics <path>` changes only the words), then Suno (by hand), and
-   `python3 music/sync.py` to store the audio. Every step is in [music/README.md](music/README.md#workflow-making-a-song).
+2. **Make a song per track**: in Claude Code, `/cycling-suno <workout> "<track>"` writes everything that Suno needs and links the
+   song to the track (`/cycling-lyrics <path>` changes only the words). Then Suno, by hand, and `python3 music/sync.py` to
+   store the audio. Every step is in [music/README.md](music/README.md#workflow-making-a-song).
 3. **Measure the song** with `python3 music/analyze.py <book>/<song>`: its exact length, its tempo and where its energy
    changes ([what it does](music/README.md#analyzepy)).
 4. **Adapt the track to the song** with `python3 workout/fit.py`: the script always follows the real song, because Suno
@@ -45,11 +45,11 @@ How a class gets made, with what exists today:
 | Subproject | Directory | Status |
 |---|---|---|
 | Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | Presets `norway` and `monument_valley`, both approved |
-| Workout script | [`workout/`](workout/README.md) | Class format, validator and `fit.py` (adapts a track to its real song); first class: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
-| Studio | [`studio/`](studio/README.md) | The app for making the classes: scripts and songs today, videos next. Start it with `python3 studio/serve.py` |
+| Workout script | [`workout/`](workout/README.md) | Workout format, validator and `fit.py` (adapts a track to its real song); first workout: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
+| Studio | [`studio/`](studio/README.md) | The app for making the workouts: scripts and songs today, videos next. Start it with `python3 studio/serve.py` |
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |
-| Music | [`music/`](music/README.md) | One song per book chapter (public domain): brief, lyrics and Suno prompt in git (the `cycling-lyrics` and `cycling-suno` skills write them), audio (FLAC) in Cloudflare R2 via `sync.py`; first song: Green Light (Gatsby, ch. 1) |
+| Music | [`music/`](music/README.md) | The books (public domain, from Project Gutenberg) with a summary of each chapter, and the songs about their chapters: brief, lyrics and Suno prompt in git (the `cycling-lyrics` and `cycling-suno` skills write them), audio (FLAC) in Cloudflare R2 via `sync.py`; first song: Green Light (Gatsby, ch. 1) |
 | Avatar | [`avatar/`](avatar/README.md) | Alicia (Meshy, chibi toon) pedals on her spin bike in a three.js viewer; gestures and JSON timeline next |
 | HUD | `hud/` | Pending |
 | Assembly | `assembly/` | Pending |
@@ -57,7 +57,7 @@ How a class gets made, with what exists today:
 
 Directories for pending subprojects don't exist yet; each one is created when its subproject starts.
 
-## Classes
+## Workouts
 
 | Level | Key | Duration |
 |---|---|---|
@@ -65,9 +65,9 @@ Directories for pending subprojects don't exist yet; each one is created when it
 | Intermediate | `intermediate` | 30–40 min |
 | Advanced | `advanced` | 40–50 min |
 
-Every class starts with a **warm-up** track and ends with a **cool down** track.
+Every workout starts with a **warm-up** track and ends with a **cool down** track.
 
-Music styles (one per class):
+Music styles (one per workout):
 
 | Style | Key |
 |---|---|
@@ -76,7 +76,7 @@ Music styles (one per class):
 | Latin | `latin` |
 | Funk & Disco | `funk_disco` |
 
-The warm-up and cool down use **chill** music in the class's style (chill electronic, chill rock, latin chill,
+The warm-up and cool down use **chill** music in the workout's style (chill electronic, chill rock, latin chill,
 chill funk / nu-disco); the other tracks use the style itself.
 
 **Climbs are ridden on the beat**: one pedal stroke, right or left, on every beat of the song, and the instructor says so
@@ -85,7 +85,7 @@ chill funk / nu-disco); the other tracks use the style itself.
 
 ## Variants
 
-Each class combines several axes: level, landscape, music style, language and avatar. Not every combination is uploaded: **every video must be unique**, to stay clear of
+Each workout combines several axes: level, landscape, music style, language and avatar. Not every combination is uploaded: **every video must be unique**, to stay clear of
 YouTube's repetitive-content policy. Languages are published as multiple audio tracks of the same video.
 
 ## Principles

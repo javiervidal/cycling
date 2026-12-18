@@ -43,10 +43,10 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 python3 render.py --preset monument_valley --duration 2400 --speed 27 --seed 7 --map --out out/map_monument_valley
 ```
 
-With `--duration 2400` it covers a 40-minute class (~18 km at 27 km/h). It produces:
+With `--duration 2400` it covers a 40-minute workout (~18 km at 27 km/h). It produces:
 `_satellite.png` (realistic top-down view of the whole route, with km and ids), `_aerial_kmNN.png` and
 `_aerial_kmNN_ids.png` (drone view every 3 km), `_view.png` (the rider at the start) and `_formations.json`.
-Each track of the class is a stretch of the same route: `--start 4500` (meters) starts the clip at km 4.5.
+Each track of the workout is a stretch of the same route: `--start 4500` (meters) starts the clip at km 4.5.
 The drone camera can be adjusted with `"aerial": [x_rel, height, z_rel, look_z_rel]`. To edit formations:
 
 ```json

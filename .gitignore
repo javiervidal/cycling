@@ -10,4 +10,5 @@ music/songs/**/*.flac
 music/songs/**/*.mp3
 music/songs/**/*.m4a
 music/songs/**/*.part
+music/books/*/cover.jpg
 music/r2.env

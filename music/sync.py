@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Keep the song audio in a Cloudflare R2 bucket and the song metadata in git.
 
-Each song is a directory songs/<collection>/<song>/ with song.json (the brief: what the song must be; and the Suno
+Each song is a directory songs/<book>/<song>/ with song.json (the brief: what the song must be; and the Suno
 style and excluded styles written from it), lyrics.txt, its Spanish translation lyrics.es.txt and one audio. Drop the WAV downloaded from Suno into that directory and run this script: it
-converts the file to audio.flac, uploads it to the bucket at music/<collection>/<song>/audio.flac and records its
+converts the file to audio.flac, uploads it to the bucket at music/<book>/<song>/audio.flac and records its
 sha256 in song.json. Audio files are git-ignored. To change a song's audio, put the new WAV in place of the old one.
 
 Examples:
@@ -38,17 +38,19 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import books
+
 ROOT = pathlib.Path(__file__).resolve().parent
 SONGS = ROOT / "songs"
-SOUNDS = ROOT / "sounds.json"     # library of sounds per category, for the briefs
+SOUNDS = ROOT / "sounds.json"     # library of genres per category, with their recipes, for the Suno prompts
 ENV_FILE = ROOT / "r2.env"
 KEY_PREFIX = "music"
 CLIMB_BPM = (120, 150)      # climbs are ridden on the beat at half the BPM, workout/README.md, "Riding on the beat"
 CLIMB_BPM_ASKED = (124, 140)     # what the brief asks for, with room for Suno missing the tempo
-SOUND_FIELDS = ("track_types", "bpm", "genre", "mood", "drums", "bass", "instruments", "vocals", "production")
-VOCAL_GENDERS = {"male", "female"}     # the values of Suno's Vocal Gender option
+SOUND_FIELDS = ("name", "track_types", "bpm", "mood", "drums", "bass", "instruments", "vocals", "production")
+VOCALS = {"male", "female", "instrumental"}     # who sings: the values of Suno's Vocal Gender option, or nobody
 TRANSLATION = "lyrics.es.txt"     # Spanish, to read next to lyrics.txt; never sung
-CATEGORIES = {"electronic", "rock_metal", "latin", "funk_disco"}   # music styles, README.md (repo root), "Classes"
+CATEGORIES = {"electronic", "rock_metal", "latin", "funk_disco"}   # music styles, README.md (repo root), "Workouts"
 TRACK_TYPES = {"warmup", "flat", "climb", "intervals", "sprint", "recovery", "cooldown"}   # as in workout/validate.py
 SUNO_LIMITS = {"style": 1000, "exclude_styles": 1000, "lyrics.txt": 5000}   # characters, Suno v4.5 and later
 AUDIO = {".wav", ".flac", ".aiff", ".aif", ".mp3", ".m4a", ".aac", ".ogg", ".opus"}
@@ -176,7 +178,7 @@ def song_dir(name: str) -> pathlib.Path:
     for cand in (pathlib.Path(name), SONGS / name, ROOT / name):
         if (cand / "song.json").exists():
             return cand.resolve()
-    die(f"no song.json for '{name}' (expected {SONGS.relative_to(ROOT.parent)}/<collection>/<song>/song.json)")
+    die(f"no song.json for '{name}' (expected {SONGS.relative_to(ROOT.parent)}/<book>/<song>/song.json)")
 
 
 def song_id(d: pathlib.Path) -> str:
@@ -253,7 +255,7 @@ def problems(d: pathlib.Path, song: dict) -> list[str]:
             out.append(f"{field} {v!r} is not between {low} and {high}")
 
     # The brief: what the song must be.
-    need(song, "", "title", "category", "track_type", "bpm", "energy", "target_duration_s", "structure")
+    need(song, "", "title", "category", "genre", "track_type", "bpm", "energy", "target_duration_s", "vocals", "structure")
     if song.get("category") and song["category"] not in CATEGORIES:
         out.append(f"category '{song['category']}' is not one of {', '.join(sorted(CATEGORIES))}")
     if song.get("track_type") and song["track_type"] not in TRACK_TYPES:
@@ -263,21 +265,24 @@ def problems(d: pathlib.Path, song: dict) -> list[str]:
     if song.get("track_type") == "climb":
         within("bpm", *CLIMB_BPM)
     within("target_duration_s", 30, 480)
-    need(song.get("reference") or {}, "reference.", "book", "author", "chapter", "focus")
-    sound = song.get("sound") or {}
-    instrumental = str(sound.get("vocals") or "").strip().lower() == "instrumental"
-    need(song.get("lyrics") or {}, "lyrics.", "language", *(() if instrumental else ("point_of_view", "feeling", "hook")))
-    preset = sound.get("preset")
-    if preset and preset not in json.loads(SOUNDS.read_text())["sounds"].get(song.get("category"), {}):
-        out.append(f"sound.preset '{preset}' is not a sound of '{song.get('category')}' in {SOUNDS.name}")
-    need(sound, "sound.", "genre", "drums", "vocals")
-    gender = sound.get("vocal_gender")
-    if instrumental:
-        if gender:
-            out.append("'sound.vocal_gender' is set, but the song is instrumental")
-    elif gender not in VOCAL_GENDERS:
-        out.append(f"sound.vocal_gender '{gender}' is not one of {', '.join(sorted(VOCAL_GENDERS))}" if gender
-                   else "missing 'sound.vocal_gender'")
+    ref = song.get("reference") or {}
+    need(ref, "reference.", "book", "chapter", "focus")
+    out.extend(f"'reference.{f}' is not a field of a song: it is in the book" for f in ref if f not in ("book", "chapter", "focus"))
+    if ref.get("book") and ref["book"] not in books.book_ids():
+        out.append(f"there is no book '{ref['book']}' in {books.BOOKS.name}/ (add it in the studio, or with books.py)")
+    elif ref.get("book") and ref.get("chapter") and ref["chapter"] not in [c["number"] for c in books.load(ref["book"])["chapters"]]:
+        out.append(f"book '{ref['book']}' has no chapter {ref['chapter']!r}")
+    if ref.get("book") and ref["book"] != d.parent.name:
+        out.append(f"the song is in {d.parent.name}/, but its book is '{ref['book']}'")
+    need(song.get("lyrics") or {}, "lyrics.", "language",
+         *(() if song.get("vocals") == "instrumental" else ("point_of_view", "feeling", "hook")))
+    if song.get("vocals") and song["vocals"] not in VOCALS:
+        out.append(f"vocals '{song['vocals']}' is not one of {', '.join(sorted(VOCALS))}")
+    genres = json.loads(SOUNDS.read_text())["sounds"].get(song.get("category"), {})
+    if song.get("genre") and song["genre"] not in genres:
+        out.append(f"genre '{song['genre']}' is not in the '{song.get('category')}' library of {SOUNDS.name}")
+    if "sound" in song:
+        out.append(f"'sound' is not a field of a song: its recipe is the one of its genre in {SOUNDS.name}")
     for i, part in enumerate(song.get("structure") or [], 1):
         need(part, f"structure[{i}].", "section", "direction")
 
@@ -303,9 +308,9 @@ def problems(d: pathlib.Path, song: dict) -> list[str]:
 
 
 def library_problems() -> list[str]:
-    """The library of sounds: every sound complete, and at least one for each type of track in every category."""
+    """The library of genres: every genre complete."""
     out, library = [], json.loads(SOUNDS.read_text())
-    out += [f"missing avoid.{k}" for k in ("workout", "chill") if not library.get("avoid", {}).get(k)]
+    out += [f"missing avoid.{k}" for k in ("intense", "chill") if not library.get("avoid", {}).get(k)]
     for category, sounds in library["sounds"].items():
         if category not in CATEGORIES:
             out.append(f"unknown category '{category}'")
@@ -320,9 +325,13 @@ def library_problems() -> list[str]:
                 out.append(f"{where}: a climb needs {CLIMB_BPM_ASKED[0]}-{CLIMB_BPM_ASKED[1]} bpm")
             if "{gender}" not in s.get("vocals", ""):
                 out.append(f"{where}: vocals needs {{gender}}")
-        covered = {t for s in sounds.values() for t in s.get("track_types", [])}
-        out += [f"{category}: no sound for '{t}' tracks" for t in sorted(TRACK_TYPES - covered)]
     return out
+
+
+def library_gaps() -> list[str]:
+    """The types of track without a genre yet. Not an error: a library grows with the songs of its category."""
+    return [f"{category}: no genre yet for {', '.join(gap)}" for category, genres in json.loads(SOUNDS.read_text())["sounds"].items()
+            if (gap := sorted(TRACK_TYPES - {t for g in genres.values() for t in g.get("track_types", [])}))]
 
 
 def validate(dirs: list[pathlib.Path]):
@@ -508,6 +517,8 @@ def cmd_check(args):
     if bad := library_problems():
         die(f"{SOUNDS.name}:\n" + "\n".join(f"  {p}" for p in bad))
     validate(dirs)
+    for gap in library_gaps():
+        print(gap)
     print(f"{len(dirs)} song(s) OK")
 
 
@@ -527,19 +538,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd")
     s = sub.add_parser("push", help="convert new audio and upload it (the default command)")
-    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.add_argument("songs", nargs="*", help="book/song (default: all)")
     s.add_argument("--no-upload", action="store_true", help="convert only")
     s.add_argument("--replace", action="store_true", help="overwrite a different audio in the bucket, for good")
     s.set_defaults(func=cmd_push)
     s = sub.add_parser("pull", help="download the audio missing here")
-    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.add_argument("songs", nargs="*", help="book/song (default: all)")
     s.set_defaults(func=cmd_pull)
     s = sub.add_parser("status", help="list songs and their audio")
-    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.add_argument("songs", nargs="*", help="book/song (default: all)")
     s.add_argument("--remote", action="store_true", help="also check the bucket")
     s.set_defaults(func=cmd_status)
     s = sub.add_parser("check", help="validate song.json, lyrics.txt and lyrics.es.txt")
-    s.add_argument("songs", nargs="*", help="collection/song (default: all)")
+    s.add_argument("songs", nargs="*", help="book/song (default: all)")
     s.set_defaults(func=cmd_check)
     sub.add_parser("selftest", help="check request signing").set_defaults(func=cmd_selftest)
     args = p.parse_args()

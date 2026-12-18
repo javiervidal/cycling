@@ -1,12 +1,12 @@
 ---
 name: cycling-lyrics
-description: Write or rewrite only the words of a class song whose song.json is already complete - the lyrics in English (lyrics.txt, with Suno section tags) and their Spanish translation (lyrics.es.txt), from its book reference. Use when the user asks to write, redo, improve, change or translate a line, a section or all of the lyrics of a song in music/songs/. For a new song, or one with data missing, use the cycling-suno skill, which makes everything and calls this one.
+description: Write or rewrite only the words of a workout song whose song.json is already complete - the lyrics in English (lyrics.txt, with Suno section tags) and their Spanish translation (lyrics.es.txt), from its book reference. Use when the user asks to write, redo, improve, change or translate a line, a section or all of the lyrics of a song in music/songs/. For a new song, or one with data missing, use the cycling-suno skill, which makes everything and calls this one.
 argument-hint: <path to the song, e.g. music/songs/gatsby/green_light> [what to change]
 ---
 
 # Lyrics from a song's JSON
 
-Arguments: `$ARGUMENTS`. First the song (its directory, its `song.json`, or `<collection>/<song>`); anything after it is
+Arguments: `$ARGUMENTS`. First the song (its directory, its `song.json`, or `<book>/<song>`); anything after it is
 what the user wants from the lyrics.
 
 This skill writes two files: `lyrics.txt`, always in English, which is what Suno sings, and `lyrics.es.txt`, its Spanish
@@ -15,7 +15,7 @@ are the work of the `cycling-suno` skill, which calls this one when a song has n
 
 ## 1. Read the brief
 
-Read `song.json`, and `lyrics.txt` if it exists. Then run `python3 music/sync.py check <collection>/<song>`.
+Read `song.json`, and `lyrics.txt` if it exists. Then run `python3 music/sync.py check <book>/<song>`.
 
 **If the brief is not complete, stop**: there is no `song.json`, or the check reports anything about its fields ("missing
 'reference.chapter'"…). Do not write or fill in anything. Tell the user what is missing and to run
@@ -24,22 +24,22 @@ Read `song.json`, and `lyrics.txt` if it exists. Then run `python3 music/sync.py
 
 | Field | What it decides |
 |---|---|
-| `reference` | The moment the song is about. `focus` is the scene; the rest of the chapter is context |
+| `reference` | `book` is the directory in `music/books/`, whose `book.json` has the title, author and `url` of the book. The moment the song is about. `focus` is the scene; the rest of the chapter is context |
 | `lyrics` | `point_of_view` (who sings), `feeling`, `hook` (opens the chorus), `language` |
 | `structure` | The sections, in order. Only the sung ones get words |
 | `bpm`, `target_duration_s` | How many lines fit |
-| `track_type`, `energy`, `sound.mood` | How much push the words need |
+| `track_type`, `energy`, and the `mood` of its `genre` in `music/sounds.json` | How much push the words need |
 
-If `sound` says the song is instrumental, write only the tags.
+If `vocals` is `instrumental`, write only the tags.
 
 ## 2. Read the scene
 
 Lyrics written from a summary of the book come out generic. Read the passage itself:
 
-- With a Gutenberg `reference.url` (`.../ebooks/<id>`), the plain text is at
+- With the `gutenberg_id` of `music/books/<book>/book.json`, the plain text is at
   `https://www.gutenberg.org/cache/epub/<id>/pg<id>.txt`. Fetch it once, find the chapter headings, then read that
   chapter: the scene closely, the rest for facts. Do not save the book in the repo.
-- Without a `url`, or if it cannot be read, work from what you know of the chapter and say so in the answer.
+- If it cannot be read, work from what you know of the chapter and say so in the answer.
 
 Note for yourself, before writing:
 
@@ -94,7 +94,7 @@ in an earlier one. Nothing from later chapters:
 
 - One tag per entry of `structure`, in the same order and alone on its line: `[<section>: <direction>]`, or
   `[<section>: <direction>, <bars> bars]` when it has `bars`. A blank line between sections.
-- The tags are also instructions for Suno. On a workout track, the tag of every chorus, drop and other intense section
+- The tags are also instructions for Suno. On an intense track, the tag of every chorus, drop and other intense section
   starts with the drums ("loud punchy drums up front, hard kick…"). If the `direction` in `structure` does not say it,
   say so in the answer: `/cycling-suno <path>` corrects it.
 - Everything outside the tags gets sung: no notes. Text in parentheses is sung as backing vocals. Write numbers as words.
@@ -138,7 +138,7 @@ it and leave the English as it is.
 
 Write `lyrics.txt` and `lyrics.es.txt`, also when the song already has `audio`: the next audio is generated from the new files. If the old
 English lyrics are not committed in git, put them at the end of the answer, because the file was their only copy. Then run
-`python3 music/sync.py check <collection>/<song>` and fix what it reports. Do not commit.
+`python3 music/sync.py check <book>/<song>` and fix what it reports. Do not commit.
 
 If the `cycling-suno` skill called this one, do not answer yet: go back to it. Otherwise, answer with:
 

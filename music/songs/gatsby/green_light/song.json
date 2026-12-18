@@ -1,34 +1,22 @@
 {
   "title": "Green Light",
   "category": "electronic",
+  "genre": "melodic_house",
   "reference": {
-    "book": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald",
+    "book": "gatsby",
     "chapter": 1,
-    "url": "https://www.gutenberg.org/ebooks/64317",
     "focus": "Gatsby alone on his lawn at night, arms stretched toward the green light at the end of Daisy's dock"
   },
   "track_type": "flat",
   "bpm": 126,
   "energy": 4,
   "target_duration_s": 240,
+  "vocals": "male",
   "lyrics": {
     "language": "en",
     "point_of_view": "Gatsby, in the first person",
     "feeling": "longing for something close that he cannot reach",
     "hook": "Green light, green light"
-  },
-  "sound": {
-    "preset": "melodic_house",
-    "genre": "melodic house",
-    "mood": "driving, energetic",
-    "drums": "four-on-the-floor kick from the first bar to the last, loud and punchy up front in every chorus and drop, with big claps and driving hi-hats",
-    "bass": "punchy sidechained bass",
-    "instruments": "bright plucky arpeggio",
-    "vocals": "clear male vocal",
-    "vocal_gender": "male",
-    "production": "festival club mix, constant groove, steady tempo",
-    "avoid": "breakdowns, ambient intro, half-time, slow or acoustic parts"
   },
   "structure": [
     {"section": "Intro", "direction": "full kick and bass from the first beat", "bars": 4},

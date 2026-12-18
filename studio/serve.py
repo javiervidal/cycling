@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cycling Studio: the local app for making the classes. Today it covers the scripts and the music; the videos come next.
+"""Cycling Studio: the local app for making the workouts. Today it covers the scripts and the music; the videos come next.
 
 Reads the JSON files of workout/ and music/ on every request, so edits made by hand or by scripts show up at once.
 
@@ -24,27 +24,30 @@ REPO = ROOT.parent
 sys.path[:0] = [str(REPO / "workout"), str(REPO / "music")]
 
 import analyze   # noqa: E402  (music/)
+import books     # noqa: E402  (music/)
 import fit       # noqa: E402  (workout/)
 import sync      # noqa: E402  (music/)
 import validate  # noqa: E402  (workout/)
 
-CLASSES = REPO / "workout" / "classes"
+WORKOUTS = REPO / "workout" / "workouts"
 WEB = ROOT / "web"
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8")}
 AUDIO_RE = re.compile(r"^/audio/([\w-]+/[\w-]+)$")
+COVER_RE = re.compile(r"^/cover/([\w-]+)$")
 LOCK = threading.Lock()     # one analysis or write at a time
 DIGESTS: dict = {}          # path -> (its stat, its sha256)
+SUMMARIES: dict = {}        # book -> "writing", or the error that stopped the summaries of its chapters
 
 
 class ApiError(Exception):
     pass
 
 
-def class_file(cid: str) -> pathlib.Path:
-    if not re.fullmatch(r"[\w-]+", cid or "") or not (CLASSES / f"{cid}.json").exists():
-        raise ApiError(f"no class '{cid}'")
-    return CLASSES / f"{cid}.json"
+def workout_file(cid: str) -> pathlib.Path:
+    if not re.fullmatch(r"[\w-]+", cid or "") or not (WORKOUTS / f"{cid}.json").exists():
+        raise ApiError(f"no workout '{cid}'")
+    return WORKOUTS / f"{cid}.json"
 
 
 def revision(path: pathlib.Path) -> str:
@@ -54,10 +57,11 @@ def revision(path: pathlib.Path) -> str:
 def library_revision() -> str:
     """Changes whenever a file the page shows changes."""
     h = hashlib.sha256()
-    files = [*CLASSES.glob("*.json"), *sync.SONGS.glob("*/*/*")]
+    files = [sync.SOUNDS, *WORKOUTS.glob("*.json"), *sync.SONGS.glob("*/*/*"), *books.BOOKS.glob("*/book.json")]
     for f in sorted(files):
         st = f.stat()
         h.update(f"{f}{st.st_mtime_ns}{st.st_size}".encode())
+    h.update(repr(sorted(SUMMARIES.items())).encode())
     return h.hexdigest()[:16]
 
 
@@ -68,6 +72,11 @@ def digest(path: pathlib.Path) -> str:
     if DIGESTS.get(path, (None,))[0] != key:
         DIGESTS[path] = (key, sync.sha256_file(path))
     return DIGESTS[path][1]
+
+
+def book_names() -> dict:
+    """{book: {id, title, author, url}}"""
+    return {b: {"id": b, **{k: d.get(k) for k in ("title", "author", "url")}} for b in books.book_ids() for d in [books.load(b)]}
 
 
 def song_view(track: dict) -> dict | None:
@@ -84,7 +93,7 @@ def song_view(track: dict) -> dict | None:
     new = files[0].name if len(files) == 1 and sync.to_convert(d, song, files[0], digest) else None
     if new:     # what is known about the old audio does not describe this one
         state, data, local = "new_audio", None, False
-    return {"id": sid, "state": state, "song": song, "analysis": data, "local": local, "new_file": new,
+    return {"id": sid, "state": state, "song": song, "book": book_names().get((song.get("reference") or {}).get("book")), "analysis": data, "local": local, "new_file": new,
             "error": sync.several_sources(d, files) if len(files) > 1 else None,
             "lyrics": lyrics, "sections": sync.lyrics_sections(lyrics),
             "translation": sync.lyrics_sections(sync.lyrics_text(d, sync.TRANSLATION)),
@@ -106,7 +115,7 @@ def track_view(track: dict, start: int) -> dict:
     return {**track, "start_s": start, "length_s": seconds, "state": state, "song": song}
 
 
-def session_view(path: pathlib.Path) -> dict:
+def workout_view(path: pathlib.Path) -> dict:
     base = {"id": path.stem, "file": str(path.relative_to(REPO)), "revision": revision(path)}
     try:
         c = json.loads(path.read_text())
@@ -125,20 +134,95 @@ def session_view(path: pathlib.Path) -> dict:
 
 
 def summary(path: pathlib.Path) -> dict:
-    """What the list of sessions needs. The tracks, with their songs and lyrics, are only sent for the open session."""
-    s = session_view(path)
+    """What the list of workouts needs. The tracks, with their songs and lyrics, are only sent for the open workout."""
+    s = workout_view(path)
     return {k: v for k, v in s.items() if k != "tracks"} | {"track_count": len(s["tracks"])}
+
+
+def genre_names() -> dict:
+    """{category: {genre: name}}. Without them the workouts can still be shown; the Music page says what is wrong."""
+    try:
+        return {c: {key: g.get("name", key) for key, g in genres.items()}
+                for c, genres in json.loads(sync.SOUNDS.read_text())["sounds"].items()}
+    except (OSError, ValueError, KeyError, AttributeError):
+        return {}
 
 
 def library() -> dict:
     return {"revision": library_revision(), "levels": validate.LEVELS, "level_names": validate.LEVEL_NAMES,
-            "styles": validate.MUSIC_STYLES, "landscapes": validate.LANDSCAPES,
+            "styles": validate.MUSIC_STYLES, "genres": genre_names(), "landscapes": validate.LANDSCAPES,
             "zone_colours": validate.ZONE_COLOURS,
-            "sessions": [summary(p) for p in sorted(CLASSES.glob("*.json"))]}
+            "workouts": [summary(p) for p in sorted(WORKOUTS.glob("*.json"))]}
+
+
+def music() -> dict:
+    """The library of genres that /cycling-suno chooses from (music/sounds.json), and the songs that use each one."""
+    songs = [(sync.song_id(d), sync.load(d)) for d in sync.all_songs([])]
+    return {**json.loads(sync.SOUNDS.read_text()), "file": str(sync.SOUNDS.relative_to(REPO)),
+            "problems": sync.library_problems(),
+            "songs": [{"id": sid, "title": s.get("title") or sid, "category": s.get("category"),
+                       "genre": s.get("genre")} for sid, s in songs]}
+
+
+def book_list() -> dict:
+    used = books.uses()
+    return {"books": [{"id": b, "title": d["title"], "author": d["author"], "language": d["language"],
+                       "chapters": len(d["chapters"]), "used": len(used.get(b, {})), "writing": SUMMARIES.get(b) == "writing"}
+                      for b in books.book_ids() for d in [books.load(b)]]}
+
+
+def book_view(book: str) -> dict:
+    """A book, with the songs about each chapter and where each song is played."""
+    data, used, played = books.load(book), books.uses().get(book, {}), {}
+    for path in sorted(WORKOUTS.glob("*.json")):
+        try:
+            for i, t in enumerate(json.loads(path.read_text())["tracks"], 1):
+                if sid := t["music"].get("song"):
+                    played.setdefault(sid, f"{path.stem}/{i}")
+        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
+            continue        # its own page says what is wrong
+
+    def songs(number) -> list[dict]:
+        found = [(sid, sync.load(sync.SONGS / sid)) for sid in used.get(number, [])]
+        return [{"id": sid, "title": s.get("title") or sid, "track": played.get(sid)} for sid, s in found]
+
+    state = SUMMARIES.get(book)
+    return {**data, "id": book, "chapters": [{**c, "songs": songs(c["number"])} for c in data["chapters"]],
+            "in_use": bool(used), "writing": state == "writing", "error": None if state == "writing" else state}
+
+
+def write_summaries(q: dict) -> dict:
+    """Starts writing the summaries that a book is missing. The page shows them as they arrive."""
+    book = q.get("book")
+    books.book_dir(book)
+    if SUMMARIES.get(book) != "writing":
+        SUMMARIES[book] = "writing"
+        threading.Thread(target=summarize, args=(book,), daemon=True).start()
+    return {"id": book}
+
+
+def summarize(book: str):
+    try:
+        books.write_summaries(book)
+        SUMMARIES.pop(book, None)
+    except Exception as e:      # shown on the page of the book, with a button to try again
+        SUMMARIES[book] = str(e) if isinstance(e, books.BookError) else f"{type(e).__name__}: {e}"
+
+
+def add_book(q: dict) -> dict:
+    return write_summaries({"book": books.add(q.get("link"))})
+
+
+def delete_book(q: dict) -> dict:
+    if SUMMARIES.get(q.get("book")) == "writing":
+        raise ApiError("its summaries are being written; delete it when they are done")
+    books.remove(q.get("book"))
+    SUMMARIES.pop(q.get("book"), None)
+    return {"ok": True}
 
 
 def propose(q: dict) -> dict:
-    path = class_file(q.get("class"))
+    path = workout_file(q.get("workout"))
     rev, c = revision(path), json.loads(path.read_text())
     result = fit.fit(c, int(q.get("track", -1)))
     return {"revision": rev, **result}
@@ -147,10 +231,10 @@ def propose(q: dict) -> dict:
 def apply(q: dict) -> dict:
     result = propose(q)
     if q.get("revision") != result["revision"]:
-        raise ApiError("the class file changed since this preview; look at the new one and apply again")
+        raise ApiError("the workout file changed since this preview; look at the new one and apply again")
     if result["errors"]:
-        raise ApiError("the adapted class breaks a rule: " + "; ".join(result["errors"]))
-    class_file(q["class"]).write_text(fit.dump(result["class"]))
+        raise ApiError("the adapted workout breaks a rule: " + "; ".join(result["errors"]))
+    workout_file(q["workout"]).write_text(fit.dump(result["workout"]))
     return {"ok": True}
 
 
@@ -208,7 +292,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def answer(self, call, *args):
         try:
             self.send_json(call(*args))
-        except (ApiError, fit.FitError) as e:
+        except (ApiError, fit.FitError, books.BookError) as e:
             self.send_json({"error": str(e)}, 400)
         except SystemExit as e:     # sync.die()
             self.send_json({"error": str(e.code).removeprefix("error: ")}, 400)
@@ -225,14 +309,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(200, (WEB / name).read_bytes(), kind)
         if url.path == "/api/library":
             return self.answer(library)
-        if url.path == "/api/session":
-            return self.answer(lambda: session_view(class_file(dict(urllib.parse.parse_qsl(url.query)).get("id"))))
+        if url.path == "/api/music":
+            return self.answer(music)
+        if url.path == "/api/books":
+            return self.answer(book_list)
+        if url.path == "/api/book":
+            return self.answer(book_view, dict(urllib.parse.parse_qsl(url.query)).get("id"))
+        if url.path == "/api/workout":
+            return self.answer(lambda: workout_view(workout_file(dict(urllib.parse.parse_qsl(url.query)).get("id"))))
         if url.path == "/api/revision":
             return self.answer(lambda: {"revision": library_revision()})
         if url.path == "/api/fit":
             return self.answer(propose, dict(urllib.parse.parse_qsl(url.query)))
         if m := AUDIO_RE.match(url.path):
             return self.audio(sync.SONGS / m.group(1) / sync.AUDIO_FILE)
+        if m := COVER_RE.match(url.path):
+            try:
+                return self.send(200, books.cover(m.group(1)).read_bytes(), "image/jpeg")
+            except books.BookError as e:
+                return self.send_json({"error": str(e)}, 404)
         self.send_json({"error": "not found"}, 404)
 
     do_HEAD = do_GET
@@ -241,7 +336,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if not self.local() or self.headers.get("Content-Type") != "application/json":
             return self.send_json({"error": "forbidden"}, 403)
-        calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song}
+        calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song,
+                 "/api/books/add": add_book, "/api/books/summaries": write_summaries, "/api/books/delete": delete_book}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)
         with LOCK:

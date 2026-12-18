@@ -1,15 +1,15 @@
 # Workout scripts
 
-A class is one JSON file in `classes/`: the source every other piece of the video is generated from (backgrounds,
+A workout is one JSON file in `workouts/`: the source every other piece of the video is generated from (backgrounds,
 avatar, HUD, spoken script, music, assembly). Levels, durations, warm-up / cool down and music styles are set in
-the [root README](../README.md#classes).
+the [root README](../README.md#workouts).
 
 ```bash
-python3 validate.py classes/beginner_norway_electronic_30.json
+python3 validate.py workouts/beginner_norway_electronic_30.json
 ```
 
-It checks the class against the rules below, prints a summary per track (times, zones, cadence, standing, music)
-and draws the class profile in `out/<id>/profile.svg` (zones over time, hatched when standing, cadence line, track
+It checks the workout against the rules below, prints a summary per track (times, zones, cadence, standing, music)
+and draws the workout profile in `out/<id>/profile.svg` (zones over time, hatched when standing, cadence line, track
 boundaries); also `profile.png` when `rsvg-convert` is installed. It exits 1 and lists every problem when a rule is
 broken.
 
@@ -39,7 +39,7 @@ broken.
 }
 ```
 
-Class:
+Workout:
 
 | Key | Values |
 |---|---|
@@ -59,7 +59,7 @@ Track:
 | `name` | generic, shown in the HUD: `Warm-up`, `Track 1`, `Track 2`…, `Recovery` (then `Recovery 2`…), `Cool Down`. Tracks count from the first one after the warm-up, skipping recoveries (checked) |
 | `type` | `warmup` (first), `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` (last) |
 | `work_method` | short text for the HUD ("30/30 intervals") |
-| `music` | `bpm` (60-180), `energy` (1-5); `"mood": "chill"` on the warm-up and cool down only; `song`: the accepted song, `<book>/<song>` in `music/songs/`, of the class's music style; `"on_beat": true`: the track is [ridden on the beat](#riding-on-the-beat), needed in climbs |
+| `music` | `bpm` (60-180), `energy` (1-5); `"mood": "chill"` on the warm-up and cool down only; `song`: the accepted song, `<book>/<song>` in `music/songs/`, of the workout's music style, about a book and chapter that no other song of the workout uses; `"on_beat": true`: the track is [ridden on the beat](#riding-on-the-beat), needed in climbs |
 | `segments` | what the rider does; the track lasts as long as its segments |
 
 Segment:
@@ -92,9 +92,10 @@ turn of the pedals is two strokes, so the cadence is **half the BPM** (rounded, 
 The script is written first and says what music it needs. The real song never matches it exactly, so once a song is
 accepted the track is adapted to it:
 
-1. Set the track's `"song"`: `"music": {"bpm": 124, "energy": 3, "song": "gatsby/green_light"}`.
+1. Link the song to the track: `"music": {"bpm": 124, "energy": 3, "song": "gatsby/green_light"}`. `/cycling-suno` does it when
+   it makes the song ([how](../music/README.md#workflow-making-a-song)).
 2. Measure the song: `python3 music/analyze.py gatsby/green_light` (see [music/README.md](../music/README.md)).
-3. Adapt: `python3 workout/fit.py workout/classes/<class>.json --track "Track 1"`, and again with `--apply` to write it.
+3. Adapt: `python3 workout/fit.py workout/workouts/<workout>.json --track "Track 1"`, and again with `--apply` to write it.
 
 Or do 2 and 3 in the [studio](../studio/README.md), which shows the song and both scripts together.
 
@@ -105,9 +106,9 @@ song with several drops, and a song with the same energy throughout gives a sing
 The track then lasts exactly as long as the song (in whole seconds) and `bpm` is the measured one (on the beat, the
 cadence follows it). Efforts come from
 the track itself, so no moment is harder than its hardest one, but the time spent at each effort changes with the
-song; runs over the level's limits are cut. If the class
+song; runs over the level's limits are cut. If the workout
 leaves its level's duration, the difference comes out of tracks without a song, at most 20% of a segment, warm-up
-and cool down last. When every track has a song there is nothing left to adjust: a class over the limit is
+and cool down last. When every track has a song there is nothing left to adjust: a workout over the limit is
 reported and not written.
 
 ## Rules per level
@@ -119,13 +120,13 @@ reported and not written.
 | Advanced | 40–50 min | 1-5 | 60 s at zone 5 | 180 s |
 
 Runs count across segments and tracks. The intermediate and advanced limits are a first guess, to be checked
-when the first classes of those levels are written.
+when the first workouts of those levels are written.
 
-## Classes
+## Workouts
 
 | File | Notes |
 |---|---|
-| `classes/beginner_norway_electronic_30.json` | First class: 8 tracks, Z1-Z4, 1:45 standing in stretches of 30-45 s, peak at minute 20-26 |
+| `workouts/beginner_norway_electronic_30.json` | First workout: 8 tracks, Z1-Z4, 1:45 standing in stretches of 30-45 s, peak at minute 20-26 |
 
 ## Tried and dropped
 
@@ -134,7 +135,7 @@ when the first classes of those levels are written.
 
 ## Next
 
-Exporters from the class to each piece: a background config per track (speed from cadence and grade, `start_m`
+Exporters from the workout to each piece: a background config per track (speed from cadence and grade, `start_m`
 chaining the tracks along one route), the avatar timeline (cadence, seated/standing for `avatar/web/ride.js`), the
 HUD timeline and the first brief of each song (`song.json`).
 

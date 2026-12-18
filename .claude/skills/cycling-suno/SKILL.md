@@ -1,44 +1,67 @@
 ---
 name: cycling-suno
-description: Make a whole class song ready for Suno from its song.json, even when it only has the category - completes the brief (scene of the book, sound, structure…), gets the lyrics with the cycling-lyrics skill and writes the style and the excluded styles. Use when the user passes the path of a song in music/songs/ and wants the song or its Suno prompt, or asks to write, redo or improve the prompt, the sound or the style of a song. To change only the words of a finished song, use the cycling-lyrics skill.
-argument-hint: <path to the song, e.g. music/songs/gatsby/green_light> [what you want]
+description: Make a whole workout song ready for Suno, from a track of a workout or from the path of a song - creates the song and links it to the track, completes the brief (scene of the book, genre, structure…), gets the lyrics with the cycling-lyrics skill and writes the style and the excluded styles. Use when the user passes a workout and a track that needs a song (beginner_norway_electronic_30 "Track 2"), or the path of a song in music/songs/, and wants the song or its Suno prompt, or asks to write, redo or improve the prompt, the genre or the style of a song. To change only the words of a finished song, use the cycling-lyrics skill.
+argument-hint: <workout> "<track>" | <path to the song, e.g. music/songs/gatsby/green_light> [what you want]
 ---
 
-# A song ready for Suno from its JSON
+# A song ready for Suno
 
-Arguments: `$ARGUMENTS`. First the song (its directory, its `song.json`, or `<collection>/<song>`); anything after it is
-what the user wants from the song.
+Arguments: `$ARGUMENTS`. First, what to make the song for; anything after it is what the user wants from the song (the book,
+the scene, the genre, who sings…). It can be:
 
-The user only has to set `category`. This skill does the rest, in this order: the brief (what the song must be), the
-lyrics (through the `cycling-lyrics` skill) and the two texts for Suno, `style` and `exclude_styles`. The fields are
-described in `music/README.md`, "How a song is stored".
+- **A workout and a track**: `beginner_norway_electronic_30 "Track 2"` is the track with that `name` in
+  `workout/workouts/beginner_norway_electronic_30.json`. If the track already has a `song` in its `music`, work on that song.
+  Otherwise make a new one: see "A new song for a track".
+- **A song**: its directory, its `song.json`, or `<book>/<song>`. It may not exist yet, or only have some fields.
 
-Never replace what is already there unless the user asks for it: fields the user wrote, a sound, lyrics.
+The user never edits a JSON file by hand: this skill writes `song.json` and links the song to its track. It works
+in this order: the brief (what the song must be), the lyrics (through the `cycling-lyrics` skill) and the two texts for
+Suno, `style` and `exclude_styles`. The fields are described in `music/README.md`, "How a song is stored".
+
+Never replace what is already there unless the user asks for it: fields the user wrote, a genre, lyrics.
 
 ## 1. Read
 
 - `song.json`, and `lyrics.txt` if it exists.
-- `music/sounds.json`, the library of sounds.
-- The `song.json` of the other songs, to know which scenes and sounds are taken:
-  `grep -H '"preset"\|"focus"\|"category"\|"chapter"' music/songs/*/*/song.json`
-- The classes in `workout/classes/`: which track has this song, if any.
+- `music/sounds.json`, the library of genres.
+- The `song.json` of the other songs, to know which scenes and genres are taken:
+  `grep -H '"genre"\|"focus"\|"category"\|"chapter"' music/songs/*/*/song.json`
+- The workouts in `workout/workouts/`: which track has this song, if any.
+- The books: `python3 music/books.py list` says which ones there are and which chapters are used;
+  `music/books/<book>/book.json` has the summary of every chapter.
 - If there is an `analysis.json`, what the last audio really did, without its long curves:
   `grep -v '"level": \[\|"sub": \[\|"t_s"' <song>/analysis.json`
 
 ## 2. Complete the brief
+
+### A new song for a track
+
+1. **The book and the chapter**. What the user names; otherwise choose, so that the workout is not boring:
+   - Every song of a workout has a different reference (book and chapter). Never repeat one: `validate.py` refuses it.
+   - The book: the one with the fewest songs in this workout, then the one with the fewest songs in all.
+   - The chapter: one that no song uses yet, whose summary suits what the track asks of the rider. If all of them are used,
+     one that this workout does not use, with another moment of it.
+   - The user names a book that is not there: if they give its Project Gutenberg link, add it with
+     `python3 music/books.py add <link>`; otherwise ask for the link. No books at all: ask for one too.
+2. **The scene**: the one the user describes, or one of that chapter that no other song uses and whose feeling suits the track.
+3. **The title**: two or three words of that scene, easy to sing. The directory is the title in snake_case
+   and goes in the directory of its book (`music/songs/gatsby/green_light/`). It must not exist yet.
+
+### The fields
 
 Fill in what is missing, write it to `song.json` (no `song.json`: create it) and list it in the answer as your choice.
 Ask only for what this table says.
 
 | Field | Where it comes from |
 |---|---|
-| `category` | The user. Missing: the music style of the class that has the song; otherwise ask |
-| `title` | The name of the directory: `green_light` is "Green Light" |
-| `reference.book`, `author`, `url` | Another song of the collection. If it is the first one: the book the collection is named after, if there is no doubt; otherwise ask. The author must have died more than 70 years ago; if not, stop and say so |
-| `reference.chapter`, `focus` | One concrete moment that suits the title and that no other song uses. Read it in the book (`url`) to be sure that it happens, in that chapter. `focus` says nothing that the book only tells later |
-| `track_type` | The track that has this song in a class, or the one the user names. Otherwise, the first track without a song, in a class of this category. No such track: ask |
-| `bpm`, `energy`, `target_duration_s` | That track (`music` and the length of its segments). Without a track, the table below. `bpm` must be in the range of the sound: if not, the nearest value in it |
-| `sound` | The library: see "The sound" |
+| `category` | The `music_style` of the workout; otherwise, the user. If neither says it, ask |
+| `title` | The one chosen above, or the name of the directory: `green_light` is "Green Light" |
+| `reference.book` | The name of the directory of the book in `music/books/`, the same as the directory of the song in `music/songs/` |
+| `reference.chapter`, `focus` | The number of the chapter in `book.json`, and one concrete moment of it that suits the title and that no other song uses. Read it in the book (the `url` of `book.json`) to be sure that it happens, in that chapter: the summary is only to choose. `focus` says nothing that the book only tells later |
+| `track_type` | The track of the arguments, or the one that has this song in a workout. Otherwise, the first track without a song, in a workout of this category. No such track: ask |
+| `bpm`, `energy`, `target_duration_s` | That track (`music` and the length of its segments). Without a track, the table below. `bpm` must be in the range of the genre: if not, the nearest value in it |
+| `genre` | The library: see "The genre" |
+| `vocals` | `male` or `female`: whoever sings in `lyrics.point_of_view`, unless the user wants another voice; if the singer has no clear gender, choose one and say so. `instrumental` only if the user asks for it |
 | `lyrics` | `language` is `en`. `point_of_view`, `feeling` and `hook` from the scene; the hook is short and easy to sing, usually with the title |
 | `structure` | The table below and the two rules after it. Green Light is an example |
 
@@ -52,36 +75,32 @@ Ask only for what this table says.
 | `recovery` | light, soft beat, no peaks | 115 | 2 | 2:00 |
 | `cooldown` | chill, energy that goes down, a soft ending | 100 | 1 | 4:00 |
 
-The class script follows the song: loud sections become the hard efforts and quiet ones the easy efforts. So the contrast
+The workout script follows the song: loud sections become the hard efforts and quiet ones the easy efforts. So the contrast
 the track needs has to be in `structure`. A song with the same energy throughout gives the rider one long block.
 
-### The sound
+### The genre
 
-`music/sounds.json` has recipes per category, so that sounds are chosen, not invented.
+`music/sounds.json` has the genres of each category, each with its recipe: how it sounds and what to avoid. The song only
+stores which one it is; the recipe is never copied to `song.json`.
 
-1. Take the sounds of the category that have the `track_type` in `track_types`. In a `climb`, also with part of their `bpm`
+1. Take the genres of the category that have the `track_type` in `track_types`. In a `climb`, also with part of their `bpm`
    range between 124 and 140.
-2. Leave out those already used in the same class, then keep those used by the fewest songs of the category. If several are
+2. Leave out those already used in the same workout, then keep those used by the fewest songs of the category. If several are
    left, prefer the ones whose `bpm` range has the BPM of the track, and then the first in the file. If the user asks for a
-   sound, use that one.
-3. Copy its fields to `sound` (all but `track_types`, `bpm` and `avoid`) and write its name in `sound.preset`. In `vocals`,
-   `{gender}` is the `vocal_gender`.
-4. Adjust only `mood`, if the scene needs it. If another field does not work in Suno, correct it in the library, so that
-   every song gets the better recipe.
-5. `sound.avoid` is the library's `avoid.workout` (`flat`, `climb`, `intervals`, `sprint`) or `avoid.chill` (`warmup`,
-   `recovery`, `cooldown`), plus the `avoid` of the sound if it has one.
+   genre, use that one.
+3. Write its key (like `tech_house`) in `genre`.
 
-`sound.vocal_gender` (`male` or `female`) is the gender of whoever sings in `lyrics.point_of_view`, unless the user wants
-another voice; if the singer has no clear gender, choose one and say so. An instrumental song (`sound.vocals` is
-`instrumental`) does not have it.
+**If there is none** (the category has no library yet, no genre suits the track, or the user asks for one that is not
+there), add it to the library first, with all the fields of the others, described in `music/README.md`, "The library of
+genres", and say so in the answer. It is for every song of the genre: nothing in it is about this song, nor about an artist.
 
-If the library has nothing for the category or the track, write a `sound` with the same fields, without `preset`, and say so
-in the answer.
+If something in a recipe does not work in Suno, correct it in the library, so that every song gets the better one. Finished
+songs keep the prompt they were made with.
 
 ### Drums in the intense sections
 
 In `flat`, `climb`, `intervals` and `sprint` tracks, the `direction` of every chorus, drop and other loud section **starts
-with the drums** and says what they do, in words of the sound: "loud punchy drums up front, hard kick, big claps, driving
+with the drums** and says what they do, in words of the recipe: "loud punchy drums up front, hard kick, big claps, driving
 hi-hats" in melodic house. The last peak asks for the loudest drums of the song. "Full energy" alone is not enough: it does
 not mention the drums. Correct the `structure` of a brief that does not do this. `warmup`, `recovery` and `cooldown` tracks
 keep their soft beat.
@@ -89,13 +108,13 @@ keep their soft beat.
 ### Songs ridden on the beat
 
 In a `climb` the rider puts a pedal stroke on every beat and the instructor says so, so the pulse matters more than anything
-else ("Riding on the beat" in `workout/README.md`). A track of another type with `"on_beat": true` in its class follows the
+else ("Riding on the beat" in `workout/README.md`). A track of another type with `"on_beat": true` in its workout follows the
 same rules, with the BPM of that track.
 
 - `bpm` between 124 and 140. Suno misses the tempo by a few BPM and under 120 the song cannot be used.
 - The `direction` of **every** section, also the intro and the quiet ones, has a clear beat: "steady kick on every beat". The
   quiet sections lose layers, not the beat.
-- `sound.drums` and the style say "clear kick on every beat, same tempo from start to end". In styles without a constant
+- The style says "clear kick on every beat, same tempo from start to end". In styles without a constant
   kick (rock, latin), name what marks the beat: kick and snare, claps, cowbell.
 - `exclude_styles` has half-time, double-time, breakdown, tempo changes, swing and rubato.
 
@@ -112,22 +131,26 @@ Save `song.json` first: the `cycling-lyrics` skill stops if the brief is not com
 
 ## 4. Write the style and the excluded styles
 
-Both come from `sound`: they are what Suno reads.
+They are what Suno reads. Write them from the recipe of the `genre` in `music/sounds.json` and the brief of the song: `bpm`,
+`track_type`, `energy`, `vocals` and `structure`.
 
 **Style** (`style`, at most 1000 characters), in English, comma-separated, the most important first:
-genre with its mood, BPM, drums, bass, instruments, vocals, production, then the energy over the song.
+`character` if there is one and the `name` of the genre in lower case ("melodic hard dance"), mood, BPM, drums, bass,
+instruments, vocals, production, then the energy over the song.
 
+- In the `vocals` of the recipe, `{gender}` is the `vocals` of the song. An instrumental song says "instrumental" instead.
 - Say what must be there, never what must not: "no …" in this field is unreliable (Green Light asked for "no
   breakdowns" and has them). Write "kick in every section" instead.
 - Say here too that the drums are up front in every chorus and drop, right after the beat, when the track has intense
   sections.
 - No names of artists, bands or songs.
-- No words that contradict the brief. On a workout track, *deep*, *nocturnal*, *emotional* or *atmospheric* bring slow
+- No words that contradict the brief. On an intense track, *deep*, *nocturnal*, *emotional* or *atmospheric* bring slow
   parts.
 
-**Excluded styles** (`exclude_styles`, at most 1000 characters): `sound.avoid` as short names separated by commas, without
-"no", plus the neighbouring styles that would break the track. For workout tracks: ambient, downtempo, ballad, acoustic,
-half-time. Nothing here may also be in `style`.
+**Excluded styles** (`exclude_styles`, at most 1000 characters): what the library avoids, as short names separated by
+commas, without "no": `avoid.intense` (`flat`, `climb`, `intervals`, `sprint`) or `avoid.chill` (`warmup`, `recovery`,
+`cooldown`), and the `avoid` of the genre if it has one. Add the neighbouring styles that would break the track. For
+intense tracks: ambient, downtempo, ballad, acoustic, half-time. Nothing here may also be in `style`.
 
 **When there is an analysis**, compare it with the brief (tempo, length, where the `kick` is, where the `drop` phases
 fall) and correct what Suno ignored. Example: the kick is missing in the verses, so the verses' direction becomes "full
@@ -140,7 +163,12 @@ In a song ridden on the beat, say clearly in the answer if the audio cannot be u
 Write `style` and `exclude_styles` in `song.json`, and the tags of `lyrics.txt` and `lyrics.es.txt` if they changed. Do it
 also when the song already has `audio`: the next audio is generated from the new files. Say what changed and why.
 
-Then run `python3 music/sync.py check <collection>/<song>` and fix what it reports. Do not commit.
+**Link the song to its track**: in the workout file, add `"song": "<book>/<song>"` at the end of the `music` of the track
+the song is for, and change nothing else. Do it unless the track already has another song, or the user names no workout or
+track and the song was written without one. Never replace the song of a track unless the user asks for it.
+
+Then run `python3 music/sync.py check <book>/<song>` and `python3 workout/validate.py workout/workouts/<workout>.json`, and
+fix what they report about the song. Do not commit.
 
 ## 6. Answer
 
@@ -151,10 +179,10 @@ Give the texts ready to paste, each in its own code block, under the name of its
 3. **Style of Music**
 4. **Exclude Styles** (in *Advanced Options*)
 
-Then the two options to set by hand, on one line: **Vocal Gender** (`sound.vocal_gender`) and **duration**
+Then the two options to set by hand, on one line: **Vocal Gender** (`vocals`; or *Instrumental*) and **duration**
 (`target_duration_s`, as m:ss). If the lyrics are new, also their Spanish translation, marked as not for Suno.
 
 After them, in a few lines: the scene and the idea of the song, what you filled in yourself (the track it is for and the
-sound chosen from the library first), what you corrected because of the analysis, and the next step: generate in Suno, copy
-the WAV into the song directory and press *Analyze song* in the studio. If no class track has the song, say which one to
-put it in (`"song"` in its `music`).
+genre chosen from the library first), what you corrected because of the analysis, and the next step: generate in Suno, copy
+the WAV into the song directory and press *Analyze song* on the page of the track in the studio. Say which track the song is
+linked to; if none, give the command that would link it (`/cycling-suno <workout> "<track>" use <book>/<song>`).

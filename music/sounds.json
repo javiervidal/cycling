@@ -1,6 +1,6 @@
 {
   "avoid": {
-    "workout": "breakdowns, ambient intro, half-time, slow or acoustic parts",
+    "intense": "breakdowns, ambient intro, half-time, slow or acoustic parts",
     "chill": "hard drops, loud drums, distorted or aggressive synths, sudden changes, fast builds"
   },
   "sounds": {
@@ -8,7 +8,7 @@
       "melodic_house": {
         "track_types": ["flat", "climb"],
         "bpm": [122, 128],
-        "genre": "melodic house",
+        "name": "Melodic House",
         "mood": "driving, energetic",
         "drums": "four-on-the-floor kick from the first bar to the last, loud and punchy up front in every chorus and drop, with big claps and driving hi-hats",
         "bass": "punchy sidechained bass",
@@ -19,7 +19,7 @@
       "tech_house": {
         "track_types": ["flat", "climb", "intervals"],
         "bpm": [124, 130],
-        "genre": "tech house",
+        "name": "Tech House",
         "mood": "groovy, confident",
         "drums": "tight four-on-the-floor kick from the first bar to the last, loud and dry up front in every chorus and drop, with crisp claps, shuffling hi-hats and congas",
         "bass": "rolling, bouncy bassline that leads the groove",
@@ -30,7 +30,7 @@
       "afro_house": {
         "track_types": ["climb", "flat"],
         "bpm": [120, 126],
-        "genre": "afro house",
+        "name": "Afro House",
         "mood": "uplifting, hypnotic",
         "drums": "steady kick on every beat from the first bar to the last, loud up front in every chorus and drop, with layered congas, shakers and wooden percussion",
         "bass": "warm, round bass locked to the kick",
@@ -41,7 +41,7 @@
       "french_house": {
         "track_types": ["flat", "intervals"],
         "bpm": [120, 128],
-        "genre": "french house",
+        "name": "French House",
         "mood": "euphoric, sunny",
         "drums": "four-on-the-floor kick from the first bar to the last, loud and pumping up front in every chorus and drop, with disco claps and open hi-hats",
         "bass": "funky, melodic disco bassline",
@@ -52,7 +52,7 @@
       "speed_garage": {
         "track_types": ["intervals", "sprint"],
         "bpm": [130, 138],
-        "genre": "speed garage",
+        "name": "Speed Garage",
         "mood": "bouncy, cheeky, high-energy",
         "drums": "four-on-the-floor kick with swung hi-hats, loud and punchy up front in every chorus and drop, with snappy snares and skipping percussion",
         "bass": "big warped bassline with pitch slides",
@@ -63,7 +63,7 @@
       "uplifting_trance": {
         "track_types": ["climb", "sprint"],
         "bpm": [132, 140],
-        "genre": "uplifting trance",
+        "name": "Uplifting Trance",
         "mood": "soaring, determined",
         "drums": "hard four-on-the-floor kick from the first bar to the last, loud up front in every chorus and drop, with bright open hi-hats, claps and snare rolls",
         "bass": "rolling offbeat bass",
@@ -75,7 +75,8 @@
       "eurodance": {
         "track_types": ["intervals", "sprint"],
         "bpm": [130, 142],
-        "genre": "modern eurodance",
+        "name": "Eurodance",
+        "character": "modern",
         "mood": "joyful, unstoppable",
         "drums": "pounding four-on-the-floor kick from the first bar to the last, loud up front in every chorus and drop, with big claps and offbeat open hi-hats",
         "bass": "bouncing offbeat bass",
@@ -86,7 +87,8 @@
       "drum_and_bass": {
         "track_types": ["flat", "sprint"],
         "bpm": [170, 176],
-        "genre": "melodic dancefloor drum and bass",
+        "name": "Drum and Bass",
+        "character": "melodic dancefloor",
         "mood": "fast, euphoric",
         "drums": "full-speed two-step breakbeat from the first bar to the last, loud up front in every chorus and drop, with a cracking snare and fast rides",
         "bass": "rolling reese bass with solid sub",
@@ -98,7 +100,8 @@
       "hard_dance": {
         "track_types": ["sprint"],
         "bpm": [142, 150],
-        "genre": "melodic hard dance",
+        "name": "Hard Dance",
+        "character": "melodic",
         "mood": "fierce, euphoric",
         "drums": "hard pounding kick on every beat from the first bar to the last, loudest up front in every chorus and drop, with sharp claps and driving rides",
         "bass": "driving offbeat bass",
@@ -110,7 +113,7 @@
       "organic_house": {
         "track_types": ["warmup", "recovery"],
         "bpm": [108, 118],
-        "genre": "organic house",
+        "name": "Organic House",
         "mood": "warm, relaxed, optimistic",
         "drums": "soft steady kick with light shakers and hand percussion",
         "bass": "round, gentle bass",
@@ -121,7 +124,7 @@
       "chill_house": {
         "track_types": ["warmup", "recovery", "cooldown"],
         "bpm": [98, 116],
-        "genre": "chill house",
+        "name": "Chill House",
         "mood": "easy, sunny, calm",
         "drums": "soft kick, light claps and gentle hi-hats",
         "bass": "smooth, simple bass",
@@ -132,7 +135,7 @@
       "downtempo_electronica": {
         "track_types": ["cooldown"],
         "bpm": [84, 102],
-        "genre": "downtempo electronica",
+        "name": "Downtempo Electronica",
         "mood": "peaceful, grateful",
         "drums": "slow, soft beat with brushed percussion that fades towards the end",
         "bass": "soft sub bass",

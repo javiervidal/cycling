@@ -2,7 +2,7 @@
 """Measure a real song: exact duration, tempo over time and its phases (where the energy changes).
 
 Suno does not follow the prompt to the letter, so the workout is adapted to what the song really does. Writes
-songs/<collection>/<song>/analysis.json, which is committed: the audio is not, and the workout tools need it.
+songs/<book>/<song>/analysis.json, which is committed: the audio is not, and the workout tools need it.
 
 Examples:
   python3 analyze.py gatsby/green_light   # one song
@@ -280,7 +280,7 @@ def summary(sid: str, data: dict) -> str:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("songs", nargs="*", help="collection/song (default: every song that needs it)")
+    p.add_argument("songs", nargs="*", help="book/song (default: every song that needs it)")
     args = p.parse_args()
     done = 0
     for d in sync.all_songs(args.songs):

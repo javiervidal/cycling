@@ -1,16 +1,19 @@
 // Cycling Studio: draws what the server reads from the JSON files. The page keeps no state of its own beyond where you
 // are, which lives in the URL:
-//   #sessions?q=fjords&level=beginner&page=2    the list of sessions, from /api/library
-//   #sessions/<class>/<track>                   one session, from /api/session
+//   #workouts?q=fjords&level=beginner&page=2    the list of workouts, from /api/library
+//   #workouts/<workout>/<track>                   one workout, from /api/workout
+//   #books                                      the books of the songs, from /api/books
+//   #books/<book>/<chapter>                     one book, from /api/book
+//   #music                                      the library of genres, from /api/music
 
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 const view = {
-  lib: null, query: {}, session: null, track: 0, proposal: null, problem: null, missing: null, busy: false, drawn: 0,
-  list: { hash: '#sessions', scroll: 0 },     // the list as it was left, to go back to it
+  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, refused: null, workout: null, track: 0, proposal: null, problem: null, missing: null, busy: false, drawn: 0,
+  list: { hash: '#workouts', scroll: 0 },     // the list as it was left, to go back to it
 };
 
-const SECTIONS = [['sessions', 'Sessions']];    // the sidebar
+const SECTIONS = [['workouts', 'Workouts'], ['books', 'Books'], ['music', 'Music']];    // the sidebar
 const PAGE_SIZE = 50;
 
 const STAGES = [['progress', 'In progress'], ['new', 'Not started'], ['ready', 'Music ready'], ['broken', 'Cannot be read']];
@@ -30,6 +33,12 @@ const ICONS = {
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const total = (segments) => segments.reduce((sum, s) => sum + s.duration_s, 0);
+const TRACK_NAMES = { warmup: 'Warm-up', cooldown: 'Cool down' };
+const trackName = (type) => TRACK_NAMES[type] ?? capital(type);
+const language = (code) => new Intl.DisplayNames(['en'], { type: 'language' }).of(code);
+// The page shows names, never the ids of the files: a category always in a pink pill, and a genre in a blue one.
+const categoryPill = (id) => id && el('span.pill.category-pill', {}, view.lib.styles[id] ?? capital(id));
+const genrePill = (category, id) => id && el('span.pill', {}, view.lib.genres?.[category]?.[id] ?? capital(id.replaceAll('_', ' ')));
 const onBeat = (t) => Boolean(t.music?.on_beat);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -92,8 +101,8 @@ async function api(path, body) {
 // ---------------------------------------------------------------------------------------------------------------
 // State
 
-const session = () => view.session;
-const track = () => session()?.tracks[view.track];
+const workout = () => view.workout;
+const track = () => workout()?.tracks[view.track];
 
 async function load() {
   view.lib = await api('/api/library');
@@ -101,34 +110,44 @@ async function load() {
   await open();
 }
 
-/** The session and track of the URL, or the search and filters of the list. */
+/** The section of the URL; in Workouts, also the workout and track, or the search and filters of the list. */
 function route() {
   const [path, search] = location.hash.slice(1).split('?');
   const [section, id, n] = path.split('/');
-  return section === 'sessions' && id ? { id, n } : { query: Object.fromEntries(new URLSearchParams(search)) };
+  if (section === 'music') return { section };
+  if (section === 'books') return { section, id, n };
+  return section === 'workouts' && id ? { section, id, n } : { section: 'workouts', query: Object.fromEntries(new URLSearchParams(search)) };
 }
 
 /** Reads what the URL asks for and draws it. */
 async function open() {
   const ticket = ++view.drawn;
-  const { id, n, query } = route();
-  const next = { session: null, track: 0, proposal: null, problem: null, missing: null };
-  if (id) {
+  const { section, id, n, query } = route();
+  const next = { section, music: null, books: null, book: null, workout: null, track: 0, proposal: null, problem: null, missing: null };
+  if (section === 'music') {
     try {
-      next.session = await api(`/api/session?${new URLSearchParams({ id })}`);
-      const { tracks } = next.session;
+      next.music = await api('/api/music');
+    } catch (e) { next.problem = e.message; }
+  } else if (section === 'books') {
+    try {
+      if (id) next.book = await api(`/api/book?${new URLSearchParams({ id })}`); else next.books = (await api('/api/books')).books;
+    } catch (e) { next.missing = e.message; }
+  } else if (id) {
+    try {
+      next.workout = await api(`/api/workout?${new URLSearchParams({ id })}`);
+      const { tracks } = next.workout;
       // without a track in the URL, open the first one that has a song
       next.track = n ? Math.min(Math.max(0, Number(n) - 1 || 0), Math.max(0, tracks.length - 1))
         : Math.max(0, tracks.findIndex((t) => t.song));
     } catch (e) { next.missing = e.message; }
-    if (next.session?.tracks[next.track]?.song?.state === 'analyzed') {
+    if (next.workout?.tracks[next.track]?.song?.state === 'analyzed') {
       try {
-        next.proposal = await api(`/api/fit?${new URLSearchParams({ class: id, track: next.track })}`);
+        next.proposal = await api(`/api/fit?${new URLSearchParams({ workout: id, track: next.track })}`);
       } catch (e) { next.problem = e.message; }
     }
   } else {
     view.query = query;
-    view.list.hash = location.hash || '#sessions';
+    view.list.hash = location.hash || '#workouts';
   }
   if (ticket !== view.drawn) return;    // something else was opened meanwhile
   Object.assign(view, next);
@@ -171,15 +190,19 @@ const upload = ({ id, song }) => act(`sync ${id}`, async () => {
 function draw() {
   $('tip').hidden = true;
   drawSidebar();
-  const s = session();
-  document.title = `${s ? s.title : 'Sessions'} · Cycling Studio`;
-  if (s) {
+  const s = workout();
+  document.title = `${(s ?? view.book)?.title ?? Object.fromEntries(SECTIONS)[view.section]} · Cycling Studio`;
+  if (view.section === 'music') {
+    drawMusic();
+  } else if (view.section === 'books') {
+    if (view.book) drawBook(view.book); else drawBooks();
+  } else if (s) {
     const scroll = document.querySelector('.overview')?.scrollLeft ?? 0;
-    $('main').replaceChildren(...[back(), header(s), overview(s), s.tracks.length ? trackPanel(s, track()) : '']);
+    $('main').replaceChildren(...[back(view.list.hash, 'Workouts'), header(s), overview(s), s.tracks.length ? trackPanel(s, track()) : '']);
     const strip = document.querySelector('.overview');
     if (strip) strip.scrollLeft = scroll;
   } else if (view.missing) {
-    $('main').replaceChildren(back(), el('h1', {}, 'Cannot open this session'), el('p.note', {}, view.missing));
+    $('main').replaceChildren(back(view.list.hash, 'Workouts'), el('h1', {}, 'Cannot open this workout'), el('p.note', {}, view.missing));
   } else {
     drawList();
   }
@@ -188,17 +211,17 @@ function draw() {
 }
 
 function drawSidebar() {
-  const inList = !session() && !view.missing;
+  const current = (key) => (key !== view.section ? {} : { 'aria-current': workout() || view.book || view.missing ? 'true' : 'page' });
   $('sidebar').replaceChildren(el('p.brand', {}, 'Cycling Studio'), el('ul', {}, SECTIONS.map(([key, name]) => el('li', {},
-    el('a', { href: `#${key}`, 'aria-current': inList ? 'page' : 'true' }, name)))));
+    el('a', { href: `#${key}`, ...current(key) }, name)))));
 }
 
-const back = () => el('a.back', { href: view.list.hash }, svg(16, 16, ['path', { d: 'M10 3L5 8l5 5' }]), 'Sessions');
+const back = (href, name) => el('a.back', { href }, svg(16, 16, ['path', { d: 'M10 3L5 8l5 5' }]), name);
 
 // ---------------------------------------------------------------------------------------------------------------
-// List of sessions
+// List of workouts
 
-// The filters: name in the URL, label, field of the session, and its choices as {key: name}
+// The filters: name in the URL, label, field of the workout, and its choices as {key: name}
 const FILTERS = [
   ['level', 'All levels', 'level', () => view.lib.level_names],
   ['music', 'All music', 'music_style', () => view.lib.styles],
@@ -208,7 +231,7 @@ const FILTERS = [
 const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const listHash = (query) => {
   const search = new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString();
-  return `#sessions${search ? `?${search}` : ''}`;
+  return `#workouts${search ? `?${search}` : ''}`;
 };
 
 /** Changes the search or a filter. It starts again at page 1, and typing does not fill the browser's history. */
@@ -223,17 +246,17 @@ const activeFilters = () => FILTERS.filter(([key, , , choices]) => Object.hasOwn
 
 function matches() {
   const words = plain(view.query.q ?? '').split(/\s+/).filter(Boolean), filters = activeFilters();
-  return view.lib.sessions.filter((s) => filters.every(([field, value]) => s[field] === value)
-    && words.every((w) => plain(`${s.title} ${s.id}`).includes(w)))
+  return view.lib.workouts.filter((s) => filters.every(([field, value]) => s[field] === value)
+    && words.every((w) => plain(s.title).includes(w)))
     .sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }) || a.id.localeCompare(b.id));
 }
 
 function drawList() {
   // the search box stays in place between draws, so that it keeps the focus and the cursor while typing
   if (!$('results')) {
-    $('main').replaceChildren(el('h1', {}, 'Sessions'),
+    $('main').replaceChildren(el('h1', {}, 'Workouts'),
       el('div.filters', { role: 'search' },
-        el('input', { id: 'q', type: 'search', placeholder: 'Search sessions', 'aria-label': 'Search sessions', autocomplete: 'off',
+        el('input', { id: 'q', type: 'search', placeholder: 'Search workouts', 'aria-label': 'Search workouts', autocomplete: 'off',
           oninput: (e) => refine({ q: e.target.value }) }),
         FILTERS.map(([key, all, , choices]) => el('select', { id: `f-${key}`, 'aria-label': capital(key),
           onchange: (e) => refine({ [key]: e.target.value }) },
@@ -253,20 +276,20 @@ function drawList() {
   const page = Math.min(Math.max(1, Math.floor(Number(view.query.page)) || 1), pages), first = (page - 1) * PAGE_SIZE;
   const shown = found.slice(first, first + PAGE_SIZE);
   $('results').replaceChildren(...(shown.length ? [
-    el('p.meta', { role: 'status' }, pages > 1 ? `${first + 1}–${first + shown.length} of ${found.length} sessions`
-      : `${found.length} session${found.length === 1 ? '' : 's'}`),
-    sessionsTable(shown), pages > 1 ? pager(page, pages) : '',
-  ] : view.lib.sessions.length ? [el('p.note', { role: 'status' }, 'No session matches the search and the filters.')]
-    : [el('p.note', {}, 'No sessions yet. Add a class file to ', el('code', {}, 'workout/classes/'), ' and it shows up here.')]));
+    el('p.meta', { role: 'status' }, pages > 1 ? `${first + 1}–${first + shown.length} of ${found.length} workouts`
+      : `${found.length} workout${found.length === 1 ? '' : 's'}`),
+    workoutsTable(shown), pages > 1 ? pager(page, pages) : '',
+  ] : view.lib.workouts.length ? [el('p.note', { role: 'status' }, 'No workout matches the search and the filters.')]
+    : [el('p.note', {}, 'No workouts yet. Add a file to ', el('code', {}, 'workout/workouts/'), ' and it shows up here.')]));
 }
 
-function sessionsTable(sessions) {
+function workoutsTable(workouts) {
   const stages = Object.fromEntries(STAGES);
   const count = (s, n) => (s.track_count ? `${n} of ${s.track_count}` : '–');
-  return el('div.scroll', {}, el('table.sessions', {},
-    el('thead', {}, el('tr', {}, ['Session', 'Length', 'Songs', 'Adapted', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
-    el('tbody', {}, sessions.map((s) => el('tr', {},
-      el('td', {}, el('a', { href: `#sessions/${s.id}` }, s.title), s.title === s.id ? null : el('small', {}, s.id)),
+  return el('div.scroll', {}, el('table.workouts', {},
+    el('thead', {}, el('tr', {}, ['Workout', 'Length', 'Songs', 'Adapted', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
+    el('tbody', {}, workouts.map((s) => el('tr', {},
+      el('td', {}, el('a', { href: `#workouts/${s.id}` }, s.title)),
       [s.length_s ? mmss(s.length_s) : '–', count(s, s.songs), count(s, s.adapted)].map((v) => el('td', {}, v)),
       el('td', {}, s.stage === 'broken' ? el('span.pill.bad', {}, stages.broken)
         : [stages[s.stage], s.errors.length ? el('span.pill.bad.after', {}, 'Breaks its rules') : null]))))));
@@ -279,19 +302,19 @@ function pager(page, pages) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// One session
+// One workout
 
 function header(s) {
   const lib = view.lib;
-  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape], lib.styles[s.music_style], s.avatar && capital(s.avatar),
-    s.languages?.join(', '), s.seed !== undefined && `seed ${s.seed}`].filter(Boolean);
+  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape], categoryPill(s.music_style), s.avatar && capital(s.avatar),
+    s.languages?.map(language).join(', '), s.seed !== undefined && `seed ${s.seed}`].filter(Boolean);
   const range = lib.levels[s.level]?.duration;
   return el('header', {},
     el('h1', {}, s.title),
-    el('p.meta', {}, bits.join(' · ')),
+    el('p.meta', {}, bits.flatMap((b, i) => (i ? [' · ', b] : [b]))),
     s.length_s ? el('p.meta', {}, `${mmss(s.length_s)} long${range ? ` (allowed ${mmss(range[0])}–${mmss(range[1])})` : ''}, `
-      + `${s.tracks.length} tracks, ${s.songs} with a song, ${s.adapted} adapted. `, el('code', {}, s.file)) : null,
-    s.errors.length ? el('div.errors', {}, el('b', {}, 'This class breaks its rules'),
+      + `${s.tracks.length} tracks, ${s.songs} with a song, ${s.adapted} adapted`) : null,
+    s.errors.length ? el('div.errors', {}, el('b', {}, 'This workout breaks its rules'),
       el('ul', {}, s.errors.map((e) => el('li', {}, e)))) : null);
 }
 
@@ -301,14 +324,14 @@ function overview(s) {
   if (!s.tracks.length) return '';
   const columns = s.tracks.map((t, i) => el('div.ov-column', { style: { flexGrow: t.length_s } }, status(t), el('button.ov-track', {
     'aria-pressed': i === view.track,
-    onclick: () => { location.hash = `sessions/${s.id}/${i + 1}`; },
+    onclick: () => { location.hash = `workouts/${s.id}/${i + 1}`; },
     tip: `${t.name}\n${mmss(t.start_s)}–${mmss(t.start_s + t.length_s)} (${mmss(t.length_s)})\n${t.work_method}\n${onBeat(t) ? 'Ridden on the beat\n' : ''}${STATES[t.state]}`,
   },
   el('span.ov-bars', {}, t.segments.map((g) => el(`span.z${g.zone}${g.position === 'standing' ? '.standing' : ''}`,
     { style: { flex: `${g.duration_s} 1 0`, height: `${g.zone * 20}%` } }))),
   el('span.ov-text', {}, el('span.ov-name', {}, el('b', {}, t.name), onBeat(t) ? el('span.pill', {}, 'On the beat') : null), el('span', {}, mmss(t.length_s)),
     el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title ?? STATES[t.state])))));
-  return el('section', { 'aria-label': 'Whole class' },
+  return el('section', { 'aria-label': 'Whole workout' },
     el('div.overview', {}, el('div.overview-in', {}, columns)),
     el('div.legend', {}, [1, 2, 3, 4, 5].filter((z) => z <= (view.lib.levels[s.level]?.max_zone ?? 5))
       .map((z) => el('span', {}, el(`i.z${z}`), `Zone ${z}`)), el('span', {}, el('i.standing'), 'Standing')));
@@ -334,7 +357,7 @@ function trackPanel(s, t) {
   return el('section.track', {},
     el('div.track-head', {}, el('div', {}, el('h2', {}, t.name,
       onBeat(t) ? el('span.pill', { tip: 'The instructor announces it: one pedal stroke, right or left, on every beat' }, 'On the beat') : null),
-      el('p.meta', {}, `${capital(t.type)} · ${t.work_method} · starts at ${mmss(t.start_s)}`))),
+      el('p.meta', {}, [...new Set([trackName(t.type), t.work_method]), `starts at ${mmss(t.start_s)}`].join(' · ')))),
     facts(t),
     lanes(t, p?.segments),
     t.song ? controls(s, t, changed) : null,
@@ -451,23 +474,28 @@ function controls(s, t, changed) {
     }, view.busy === 'song' ? 'Working…' : ready ? 'Analyze again' : 'Analyze song') : null,
     ready ? el('button.main', {
       disabled: Boolean(view.busy) || !changed || p.errors.length > 0,
-      onclick: () => act('script', () => api('/api/apply', { class: s.id, track: view.track, revision: p.revision }),
-        `${t.name} adapted in ${s.file}`),
+      onclick: () => act('script', () => api('/api/apply', { workout: s.id, track: view.track, revision: p.revision }),
+        `${t.name} adapted to its song`),
     }, 'Adapt script') : null);
 }
 
 function notes(s, t, changed) {
   const song = t.song, p = view.proposal, out = [];
+  const command = (text) => out.push(el('div.copyable.command', {}, el('code', {}, text), copyButton('Copy command', text, 'Command copied: paste it in Claude Code')));
   const say = (...text) => out.push(el('p.note', {}, ...text));
   const fail = (...text) => out.push(el('p.note.bad', {}, ...text));
   if (song?.error) fail(song.error);
   if (!song) {
-    say(`No song yet. It needs about ${mmss(t.length_s)} of ${t.music.mood ? `${t.music.mood} ` : ''}${(view.lib.styles[s.music_style] ?? '').toLowerCase()} music at ${t.music.bpm} BPM${onBeat(t) ? ', with a clear, steady beat to pedal on' : ''}. `
-      + 'Make it with the workflow in music/README.md, then add ', el('code', {}, `"song": "<book>/<song>"`), ' to this track’s music in ', el('code', {}, s.file), '.');
+    say(`No song yet. It needs about ${mmss(t.length_s)} of ${t.music.mood ? `${t.music.mood} ` : ''}`, categoryPill(s.music_style), ` music at ${t.music.bpm} BPM${onBeat(t) ? ', with a clear, steady beat to pedal on' : ''}. `,
+      'To make it, run this in Claude Code:');
+    command(`/cycling-suno ${s.id} "${t.name}"`);
+    say('It picks a chapter of one of your ', el('a', { href: '#books' }, 'books'), ' that no other song of this workout uses, writes the lyrics and the Suno prompt, ',
+      'and links the song to this track. If you have something in mind (the book, the chapter, the genre, who sings), write it after the command.');
   } else if (song.state === 'missing') {
-    fail('There is no ', el('code', {}, `music/songs/${song.id}/song.json`), '.');
+    fail('The song of this track is not in ', el('code', {}, `music/songs/${song.id}/`), '. To make it, run this in Claude Code:');
+    command(`/cycling-suno music/songs/${song.id}`);
   } else if (song.state === 'no_audio') {
-    say('The song has no audio yet. Copy the WAV from Suno into ', el('code', {}, `music/songs/${song.id}/`), ' and it shows up here.');
+    say('The song has no audio yet. Generate it in Suno with the texts below, copy the WAV into ', el('code', {}, `music/songs/${song.id}/`), ' and it shows up here.');
   } else if (song.state === 'new_audio') {
     say(el('b', {}, `New audio: ${song.new_file}. `), 'Analyze it to make it the song’s audio and adapt the script to it.');
   } else if (!song.local && !song.error) {
@@ -478,8 +506,8 @@ function notes(s, t, changed) {
     const other = p.balance.map((b) => `${b.track} goes from ${b.from_s} to ${b.to_s} s`).join(', ');
     say('Loud phases get this track’s harder efforts and quiet ones the easier efforts. ',
     el('b', {}, `The track goes from ${mmss(p.from_s)} to ${mmss(p.to_s)}. `),
-    other ? `To keep the class within its limits, ${other}. ` : '',
-    `The class is ${mmss(p.class_to_s)} long.`);
+    other ? `To keep the workout within its limits, ${other}. ` : '',
+    `The workout is ${mmss(p.workout_to_s)} long.`);
     if (p.errors.length) fail(`It cannot be applied: ${p.errors.join('; ')}`);
   }
   return el('div', {}, out);
@@ -502,26 +530,21 @@ const copyButton = (label, text, done) => el('button.copy', {
   onclick: () => navigator.clipboard.writeText(text).then(() => toast(done), (e) => toast(`Cannot copy: ${e.message}`, true)),
 }, label);
 
-function songCard({ id, song }) {
+function songCard({ song, book }) {
   const ref = song.reference ?? {};
   const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
-  const source = [ref.book, ref.author, ref.chapter !== undefined && `chapter ${ref.chapter}`].filter(Boolean).join(', ');
   return el('section.song', {}, el('h3', {}, `Song: ${song.title}`),
     el('h4', {}, 'Brief'), el('p.meta', {}, 'What the song must be'),
-    el('dl', {}, row('Category', view.lib.styles[song.category] ?? song.category),
-      row('Based on', source && /^https?:\/\//.test(ref.url ?? '')
-        ? el('a', { href: ref.url, target: '_blank', rel: 'noopener', title: `Open the book: ${ref.url}` }, source) : source),
+    el('dl', {}, row('Category', categoryPill(song.category)), row('Genre', genrePill(song.category, song.genre)),
+      row('Based on', book && [el('a', { href: `#books/${book.id}/${ref.chapter}` }, `${book.title}, ${book.author}, chapter ${ref.chapter}`), ' · ', gutenberg(book)]),
       row('Moment', ref.focus),
-      row('Written for', [[song.track_type && `${song.track_type} track`, song.bpm && `${song.bpm} BPM`, song.energy && `energy ${song.energy} of 5`].filter(Boolean).join(', '),
+      row('Written for', [[song.track_type && `${trackName(song.track_type)} track`, song.bpm && `${song.bpm} BPM`, song.energy && `energy ${song.energy} of 5`].filter(Boolean).join(', '),
         song.track_type === 'climb' ? el('span.pill.after', {}, 'On the beat') : '']),
       row('Lyrics', [song.lyrics?.point_of_view, song.lyrics?.feeling].filter(Boolean).join('; ')),
-      row('Sound', ['genre', 'mood', 'drums', 'bass', 'instruments', 'vocals', 'production'].map((k) => song.sound?.[k]).filter(Boolean).join('; ')),
-      row('Avoid', song.sound?.avoid),
-      row('Structure', song.structure?.map((p) => p.section).join(' → ')),
-      row('Folder', el('code', {}, `music/songs/${id}/`))),
+      row('Structure', song.structure?.map((p) => p.section).join(' → '))),
     el('h4', {}, 'For Suno'), el('p.meta', {}, 'What to set and paste, with the lyrics below'),
     el('dl', {},
-      row('Vocal gender', song.sound?.vocal_gender && el('span.pill', {}, capital(song.sound.vocal_gender))),
+      row(song.vocals === 'instrumental' ? 'Vocals' : 'Vocal gender', song.vocals && el('span.pill', {}, capital(song.vocals))),
       row('Duration', song.target_duration_s && el('span.pill', {}, mmss(song.target_duration_s))),
       row('Styles', song.style && el('div.copyable', {}, el('p', {}, song.style), copyButton('Copy styles', song.style, 'Styles copied'))),
       row('Exclude styles', song.exclude_styles && el('div.copyable', {}, el('p', {}, song.exclude_styles),
@@ -547,6 +570,139 @@ function lyricsCard({ id, lyrics, sections, translation }) {
       'Run ', el('code', {}, `/cycling-lyrics music/songs/${id}`), ' and ask for the translation.'),
     el('div.verse.languages', {}, el('span'), el('div.pair', {}, el('p', {}, 'English'), el('p', {}, 'Spanish'))),
     sections.map(verse));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Books: what the songs are about
+
+const gutenberg = (book) => el('a', { href: book.url, target: '_blank', rel: 'noopener' }, 'Project Gutenberg');
+const count = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`;
+const cover = (id) => el('img.cover', { src: `/cover/${id}`, alt: '', width: 200, height: 285, loading: 'lazy' });
+
+function addBook(event) {
+  event.preventDefault();
+  const link = $('link').value.trim();
+  view.refused = null;
+  act('add book', async () => {
+    try {
+      const { id } = await api('/api/books/add', { link });
+      $('link').value = '';
+      location.hash = `books/${id}`;
+    } catch (e) {     // stays next to the link, to have time to read it
+      view.refused = e.message;
+      return false;
+    }
+    return true;
+  }, 'Book added');
+}
+
+function drawBooks() {
+  // the form stays in place between draws, so that it keeps the link while typing
+  if (!$('books')) {
+    $('main').replaceChildren(el('h1', {}, 'Books'), el('p.meta', {}, 'Every song is about a chapter of one of these books.'),
+      el('form.add', { onsubmit: addBook },
+        el('input', { id: 'link', type: 'text', inputmode: 'url', required: true, autocomplete: 'off', 'aria-label': 'Link of the book in Project Gutenberg', placeholder: 'https://www.gutenberg.org/ebooks/…' }),
+        el('button.main', { id: 'add' })),
+      el('p.note', {}, 'Paste the link of a book in ', el('a', { href: 'https://www.gutenberg.org/', target: '_blank', rel: 'noopener' }, 'Project Gutenberg'), '. Its author must have died more than 70 years ago.'),
+      el('div', { id: 'refused' }), el('div', { id: 'books' }));
+  }
+  const adding = view.busy === 'add book';
+  $('add').textContent = adding ? 'Adding…' : 'Add book';
+  $('add').disabled = $('link').disabled = Boolean(view.busy);
+  $('refused').replaceChildren(view.refused ? el('p.note.bad', { role: 'alert' }, `${capital(view.refused)}.`) : '');
+  const books = [...view.books ?? []].sort((a, b) => a.title.localeCompare(b.title, 'en'));
+  $('books').replaceChildren(view.missing ? el('p.note.bad', {}, view.missing) : books.length ? el('ul.shelf', {}, books.map((b) => el('li', {},
+    cover(b.id), el('div', {}, el('h2', {}, el('a', { href: `#books/${b.id}` }, b.title)), el('p.meta', {}, b.author),
+      el('p.meta', {}, `${count(b.chapters, 'chapter')}, ${b.used} used`), b.writing ? el('p.meta', {}, 'Writing summaries…') : null))))
+    : el('p.note', {}, 'No books yet.'));
+}
+
+function drawBook(b) {
+  const missing = b.chapters.filter((c) => !c.summary).length, used = b.chapters.filter((c) => c.songs.length).length;
+  const remove = async () => {
+    if (!await ask(`Delete “${b.title}”?`, 'Its information and the summaries of its chapters are deleted. You can add it again with its link.', 'Delete book')) return;
+    act('delete book', async () => { await api('/api/books/delete', { book: b.id }); location.hash = 'books'; }, `${b.title} deleted`);
+  };
+  $('main').replaceChildren(back('#books', 'Books'),
+    el('header.book', {}, cover(b.id), el('div', {}, el('h1', {}, b.title),
+      el('p.meta', {}, [b.author, b.author_died && ` (died in ${b.author_died})`, b.translator && `, translated by ${b.translator}`, ' · ', language(b.language), ' · ', gutenberg(b)]),
+      el('p.meta', {}, `${count(b.chapters.length, 'chapter')}, ${used} used`),
+      b.summary ? el('p.about', {}, b.summary) : null,
+      b.check_rights ? el('p.note.bad', {}, `${b.check_rights}. Check that it was more than 70 years ago before using the book.`) : null,
+      el('div.controls', {}, el('button', { disabled: b.in_use || b.writing || Boolean(view.busy), onclick: remove }, 'Delete book'),
+        b.in_use ? el('span.now', {}, 'It cannot be deleted: there are songs about it.') : null))),
+    b.error ? el('p.note.bad', { role: 'alert' }, b.error) : '',
+    b.writing ? el('p.note', { role: 'status' }, `Claude is writing the summaries: ${b.chapters.length - missing} of ${b.chapters.length}. You can leave this page.`)
+      : missing ? el('div.controls', {}, el('button.main', { disabled: Boolean(view.busy),
+        onclick: () => act('summaries', () => api('/api/books/summaries', { book: b.id }), 'Claude is writing the summaries') }, `Write ${count(missing, 'missing summary').replace('summarys', 'summaries')}`)) : '',
+    el('ol.chapters', {}, b.chapters.map((c) => el('li', { id: `chapter-${c.number}` },
+      el('div', {}, el('h3', {}, `Chapter ${c.number}`), c.songs.length ? el('p.used', {}, 'Used by ', c.songs.flatMap((s, i) => [i ? ', ' : '', s.track ? el('a', { href: `#workouts/${s.track}` }, s.title) : s.title]))
+        : el('p.unused', {}, 'Not used')),
+      el('div', {}, c.title ? el('h4', {}, c.title) : null, el(c.summary ? 'p' : 'p.unused', {}, c.summary ?? 'No summary yet'))))));
+}
+
+/** Shows the chapter of the URL. */
+function showChapter() {
+  const { section, n } = route();
+  const chapter = section === 'books' && n ? $(`chapter-${n}`) : null;
+  document.querySelector('.chapters .shown')?.classList.remove('shown');
+  chapter?.classList.add('shown');
+  chapter?.scrollIntoView({ block: 'center' });
+  return Boolean(chapter);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Music: how /cycling-suno gets from a category to a prompt. The rules are in .claude/skills/cycling-suno/SKILL.md
+
+const CHILL = ['warmup', 'recovery', 'cooldown'];
+const STEPS = () => [
+  ['Category', 'It is the one of the workout. Each track without a song shows the ', el('code', {}, '/cycling-suno'), ' command that makes it.'],
+  ['Track', 'The song is for one track of a workout. Its type, BPM, energy and length say what the music has to do.'],
+  ['Genre', 'One from the library below that suits the type of track and is not in the same workout yet, starting with the least used. If there is none, it is added.'],
+  ['Lyrics', 'A chapter of one of your ', el('a', { href: '#books' }, 'books'), ', different for every song of a workout, gives the theme, who sings and the words.'],
+  ['Suno prompt', 'The recipe of the genre, with the BPM, voice and structure of the song, becomes the style. What to avoid becomes the excluded styles.'],
+];
+// The recipe of a genre, in the order it goes in the prompt, next to its name
+const RECIPE = ['character', 'mood', 'drums', 'bass', 'instruments', 'vocals', 'production'];
+
+function drawMusic() {
+  const m = view.music;
+  if (!m) {
+    $('main').replaceChildren(el('h1', {}, 'Music'), el('p.note.bad', {}, `Cannot read the library of genres: ${view.problem}`));
+    return;
+  }
+  const unfolded = new Set([...document.querySelectorAll('.genre[open]')].map((d) => d.dataset.genre));
+  $('main').replaceChildren(el('h1', {}, 'Music'),
+    el('p.meta', {}, 'The music categories, and the library of genres that turns a category into a Suno prompt. ', el('code', {}, m.file)),
+    m.problems.length ? el('div.errors', {}, el('b', {}, 'The library has problems'), el('ul', {}, m.problems.map((p) => el('li', {}, p)))) : '',
+    el('section.steps', {}, el('h2', {}, 'From a category to a prompt'),
+      el('ol', {}, STEPS().map(([name, ...text]) => el('li', {}, el('h3', {}, name), el('p', {}, ...text))))),
+    ...Object.keys(view.lib.styles).map((key) => category(m, key, unfolded)));
+}
+
+function category(m, key, unfolded) {
+  const genres = Object.entries(m.sounds[key] ?? {}), songs = m.songs.filter((s) => s.category === key);
+  const group = (title, avoid, list) => (list.length ? [
+    el('h3', {}, title), el('p.meta', {}, `Always avoided: ${avoid}`),
+    el('div.genres', {}, el('div.genre-row.genre-head', { 'aria-hidden': true }, ['Genre', 'Tracks', 'BPM', 'Used by'].map((h) => el('span', {}, h))),
+      list.map(([id, s]) => genre(key, id, s, songs.filter((x) => x.genre === id), unfolded)))] : []);
+  const chill = ([, s]) => s.track_types.every((t) => CHILL.includes(t));
+  return el('section.category', {},
+    el('h2', {}, categoryPill(key)), el('p.meta', {}, [genres.length ? count(genres.length, 'genre') : 'No library yet', count(songs.length, 'song')].join(' · ')),
+    genres.length ? [group('Intense tracks', m.avoid.intense, genres.filter((g) => !chill(g))), group('Chill tracks', m.avoid.chill, genres.filter(chill))]
+      .flat() : el('p.note', {}, el('code', {}, '/cycling-suno'), ' adds its genres here as it makes the first songs.'));
+}
+
+function genre(key, id, s, songs, unfolded) {
+  const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
+  return el('details.genre', { 'data-genre': `${key}/${id}`, open: unfolded.has(`${key}/${id}`) },
+    el('summary.genre-row', {},
+      el('span.genre-name', {}, svg(16, 16, ['path', { d: 'M6 3l5 5-5 5' }]), el('span', {}, genrePill(key, id), el('small', {}, capital(s.mood)))),
+      el('span', {}, s.track_types.map(trackName).join(', ')),
+      el('span', {}, s.bpm.join('–')),
+      el('span', {}, songs.map((x) => x.title).join(', ') || '–')),
+    el('dl', {}, RECIPE.flatMap((f) => row(capital(f), s[f]?.replaceAll('{gender}', 'male or female'))),
+      row('Also avoided', s.avoid)));
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -585,14 +741,16 @@ audio.onpause = audio.onseeked = audio.onended = tick;
 // ---------------------------------------------------------------------------------------------------------------
 
 history.scrollRestoration = 'manual';
-const place = () => session()?.id ?? view.missing;      // nothing on the list
+const place = () => (view.section === 'music' ? '#music' : view.section === 'books' ? `#books/${view.book?.id ?? ''}` : workout()?.id ?? view.missing);      // nothing on the list
 addEventListener('hashchange', async () => {
   if (!view.lib) return;
   const from = place(), { hash } = view.list;
   if (!from) view.list.scroll = scrollY;
+  view.refused = null;
   await open();
   const to = place();
-  if (to && to === from) return;      // another track of the same session: stay where you are
+  if (showChapter()) return;
+  if (to && to === from) return;      // another track of the same workout: stay where you are
   scrollTo(0, from && !to && location.hash === hash ? view.list.scroll : 0);
   if (!from && !to) $('results').focus({ preventScroll: true });
 });
@@ -609,4 +767,4 @@ setInterval(async () => {
   } catch { /* the server is stopped or restarting: try again later */ }
 }, 2000);
 
-load().catch((e) => { $('main').replaceChildren(el('h1', {}, 'Cannot load the sessions'), el('p.note', {}, e.message)); });
+load().then(showChapter).catch((e) => { $('main').replaceChildren(el('h1', {}, 'Cannot load the studio'), el('p.note', {}, e.message)); });

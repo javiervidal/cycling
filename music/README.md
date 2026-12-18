@@ -1,43 +1,47 @@
 # Music
 
-Songs for the classes, generated with Suno (Pro plan: commercial use allowed for songs generated while
-subscribed). Each song is based on a chapter of a public-domain book and belongs to one of the class music styles.
+Songs for the workouts, generated with Suno (Pro plan: commercial use allowed for songs generated while
+subscribed). Each song is based on a chapter of a public-domain book and belongs to one of the workout music styles.
 
-Lyrics and metadata live in git. The audio lives in a Cloudflare R2 bucket, because a class is hundreds of MB and
+Lyrics and metadata live in git. The audio lives in a Cloudflare R2 bucket, because a workout is hundreds of MB and
 the library will grow past what a git repository should hold.
 
 ## Workflow: making a song
 
 ```
- song.json (category) ─► /cycling-suno ─► brief, lyrics, style, excluded styles ─► Suno ─► WAV
+ workout and track ──────► /cycling-suno ─► brief, lyrics, style, excluded styles ─► Suno ─► WAV
                             ▲                                                              │
                             │ not what the track needs                    Analyze song ─► audio.flac, analysis.json
                             │                                                              │
                             └──────────────────────────────────────────────────────────────┤
                                                                                            │ good
-                                                              Adapt script ─► the track in the class ─► sync.py ─► R2
+                                                              Adapt script ─► the track in the workout ─► sync.py ─► R2
 ```
 
-1. **Look at the track** in the class: its type, BPM, energy and length say what the song has to do. The category is the
-   class's music style (see [README.md](../README.md#classes)): `electronic`, `rock_metal`, `latin` or `funk_disco`.
-2. **Pick a book**, from [Project Gutenberg](https://www.gutenberg.org/), if it is a new collection. The author must have
-   died more than 70 years ago, so the book is public domain in the EU too, not only in the US.
-3. **Create the song**: `songs/<collection>/<song>/song.json`, where the collection is the book (e.g. `gatsby`) and the song
-   a snake_case title (e.g. `green_light`). The category is enough; any other field you write is kept:
+1. **Choose the track** that needs a song. Its type, BPM, energy and length say what the song has to do, and the category is
+   the music style of its workout (see [README.md](../README.md#workouts)).
+2. **Make the song** with the [`cycling-suno`](../.claude/skills/cycling-suno/SKILL.md) skill, in Claude Code. Give it the workout
+   and the track; the [studio](../studio/README.md) shows the command, ready to copy, on every track without a song:
 
-   ```json
-   {"category": "electronic"}
    ```
-4. **Make the song**: in Claude Code, pass its path to the [`cycling-suno`](../.claude/skills/cycling-suno/SKILL.md) skill:
+   /cycling-suno beginner_norway_electronic_30 "Track 2"
+   ```
+
+   It picks a chapter of one of the [books](#the-books) that no other song of the workout uses, the scene and the title, creates the song in `songs/<book>/<song>/`, completes the brief (with a genre
+   from the [library](#the-library-of-genres)), gets the lyrics through the `cycling-lyrics` skill, writes the style and the
+   excluded styles, and links the song to the track. You do not edit any JSON. Everything is then in the studio, ready to
+   paste. If you have something in mind, write it after the command:
+
+   ```
+   /cycling-suno beginner_norway_electronic_30 "Track 2" the party scene, sung by a woman
+   ```
+
+3. **Make it again** or change something of it with the path of the song. What is already there is kept, unless you ask:
 
    ```
    /cycling-suno music/songs/gatsby/green_light
    ```
-
-   It completes the brief (the scene of the book, the track it is for, the sound, from the [library](#the-library-of-sounds)),
-   gets the lyrics through the `cycling-lyrics` skill, and writes the style and the excluded styles. Everything is then in
-   the [studio](../studio/README.md), ready to paste.
-5. **Change the words**, if you want to, with the [`cycling-lyrics`](../.claude/skills/cycling-lyrics/SKILL.md) skill. Alone it
+4. **Change the words**, if you want to, with the [`cycling-lyrics`](../.claude/skills/cycling-lyrics/SKILL.md) skill. Alone it
    writes new lyrics about the same scene; after the path, say what you want:
 
    ```
@@ -46,25 +50,53 @@ the library will grow past what a git repository should hold.
 
    It only touches `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation). If the song has data missing, it
    stops and asks for `/cycling-suno` first.
-6. **Generate in Suno** (custom mode): paste the title, the lyrics, *Style of Music*, and *Exclude Styles* (in *Advanced
-   Options*), and set *Vocal Gender* to `sound.vocal_gender` and the duration to `target_duration_s`. The
+5. **Generate in Suno** (custom mode): paste the title, the lyrics, *Style of Music*, and *Exclude Styles* (in *Advanced
+   Options*), and set *Vocal Gender* to `vocals` and the duration to `target_duration_s`. The
    [studio](../studio/README.md) shows both and has copy buttons for the texts. If you change a text there, change the file too: the files must describe the song you keep.
-7. **Download the WAV** and copy it into the song directory, under any name. Keep only the one to use: each song has a
+6. **Download the WAV** and copy it into the song directory, under any name. Keep only the one to use: each song has a
    single audio.
-8. **Measure it**: *Analyze song* in the [studio](../studio/README.md), which also converts the WAV to `audio.flac` (or
+7. **Measure it**: *Analyze song* in the [studio](../studio/README.md), which also converts the WAV to `audio.flac` (or
    `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>`). If the song does not do what the
    track needs, run `/cycling-suno` again: with an analysis it corrects what Suno ignored. It updates the files for the next
    audio.
-9. **Use it in a class**: set the track's `song` and adapt the script to it (see
+8. **Adapt the script** of the track to the song, with *Adapt script* in the studio (see
    [workout/README.md](../workout/README.md#adapting-a-track-to-its-song)).
-10. **Upload it**: the cloud button of the track in the studio, or `python3 music/sync.py`, keeps the audio in R2.
-11. **Commit** `song.json`, `lyrics.txt`, `lyrics.es.txt` and `analysis.json`.
+9. **Upload it**: the cloud button of the track in the studio, or `python3 music/sync.py`, keeps the audio in R2.
+10. **Commit** the workout file, `song.json`, `lyrics.txt`, `lyrics.es.txt` and `analysis.json`.
 
 The WAV can be deleted after the sync: `audio.flac` holds the same audio, without loss, and is in the bucket.
 
 **To change a song's audio**, replace the WAV with the new one, press *Analyze song* in the [studio](../studio/README.md) (it
 converts and measures it, without uploading it) and, when you are sure, upload it from the studio, which asks before
 replacing, or sync with `--replace`: it overwrites the audio in the bucket for good.
+
+## The books
+
+Every song is about a chapter of one of the books in `books/`. They are added and deleted on the *Books* page of the
+[studio](../studio/README.md#books), or with `books.py`:
+
+```bash
+python3 music/books.py add https://www.gutenberg.org/ebooks/345   # store a book and write its summaries
+python3 music/books.py summaries dracula                          # write the summaries that are missing
+python3 music/books.py list                                       # books, and the chapters with songs
+python3 music/books.py remove dracula                             # only if no song uses it
+```
+
+Adding one only takes its [Project Gutenberg](https://www.gutenberg.org/) link. The rest comes from there:
+
+| In `books/<book>/` | What it is |
+|---|---|
+| `book.json` | `title`, `author`, `author_died`, `translator`, `language`, `url`, `gutenberg_id`, `summary` (of the book, from Project Gutenberg) and `chapters`: `number`, `title` if it has one, and `summary` |
+| `cover.jpg` | The cover. Not in git, downloaded again when it is missing. It is only for the studio: the art of a cover can have its own copyright, so do not use it in a video |
+
+- **Public domain in the EU**, not only in the US: the author, and the translator if there is one, must have died more than
+  70 years ago. `books.py` refuses the book if not. When Project Gutenberg does not know the year, it adds the book with a note
+  (`check_rights`) to check it by hand.
+- **The summaries** are one paragraph per chapter. Claude writes them from the text of the chapter, through the `claude`
+  command line with the Haiku model, so it has to be signed in (`claude`, then `/login`) and they count towards your
+  Claude usage. Without it the book is added all the same, and the summaries can be written later. They are only for
+  choosing a chapter: the lyrics are always written from the text.
+- The text of the book is not stored.
 
 ## How a song is stored
 
@@ -80,43 +112,47 @@ songs/gatsby/green_light/
   audio.flac       the song (here and in R2, at music/gatsby/green_light/audio.flac)
 ```
 
-The directory is the song's id: `gatsby/green_light` is what the scripts take and what a class track has in `song`.
+The directory is the song's id: `gatsby/green_light` is what the scripts take and what a workout track has in `song`.
 
 `song.json` ([example](songs/gatsby/green_light/song.json)) has three parts.
 
-**1. The brief**: what the song must be. You write the `category`, and whatever else you want to decide; the `cycling-suno`
-skill completes the rest.
+**1. The brief**: what the song must be. The `cycling-suno` skill writes it, with what you asked for.
 
 | Field | Content |
 |---|---|
 | `title` | Song title |
 | `category` | `electronic`, `rock_metal`, `latin` or `funk_disco` |
-| `reference` | `book`, `author`, `chapter`, `focus` (the moment of the chapter the song is about); `url` (optional) |
-| `track_type` | Kind of track it is written for, as in the [class format](../workout/README.md): `warmup`, `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` |
+| `genre` | Its key in the [library](#the-library-of-genres), like `tech_house`. How it sounds and what to avoid are there, not in the song |
+| `reference` | `book` (its directory in [`books/`](#the-books), the same as the one of the song in `songs/`), `chapter` (its number in `book.json`), `focus` (the moment of the chapter the song is about). Two songs of a workout never have the same book and chapter |
+| `track_type` | Kind of track it is written for, as in the [workout format](../workout/README.md): `warmup`, `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` |
 | `bpm`, `energy` | Intended tempo (60-180; 120-150 in a climb, which is [ridden on the beat](../workout/README.md#riding-on-the-beat)) and energy (1-5), on the workout scale |
 | `target_duration_s` | Length wanted, in seconds. Suno only follows it roughly |
-| `lyrics` | `language`, `point_of_view`, `feeling`, `hook` (an instrumental song only needs `language`) |
-| `sound` | `genre`, `drums`, `vocals` (or `instrumental`), `vocal_gender` (`male` or `female`, not in an instrumental song; Suno's *Vocal Gender* option); `preset` (its name in the [library](#the-library-of-sounds)), `mood`, `bass`, `instruments`, `production`, `avoid` (optional) |
+| `lyrics` | `language`, `point_of_view`, `feeling`, `hook` (only `language` if `vocals` is `instrumental`) |
+| `vocals` | Who sings: `male` or `female` (Suno's *Vocal Gender* option), or `instrumental` |
 | `structure` | The sections in order, each with `section`, `direction` (what the music does there) and, if it matters, `bars` |
 
-### The library of sounds
+### The library of genres
 
-[`sounds.json`](sounds.json) has the sounds that `/cycling-suno` chooses from, so they are not invented for every song. It
-takes one that suits the type of track and is not in the same class yet, starting with the least used.
+[`sounds.json`](sounds.json) has the genres of each category, each with its recipe. `/cycling-suno` writes the
+Suno prompt from the recipe of the genre and the brief of the song. It takes a genre that suits the type of track and is not in the same workout yet,
+starting with the least used.
 
 | In the file | Content |
 |---|---|
-| `avoid` | What every song avoids: `workout` (flat, climb, intervals, sprint) and `chill` (warm-up, recovery, cool down) |
-| `sounds.<category>.<name>` | `track_types` it suits, its `bpm` range, and the fields of `sound`. `{gender}` in `vocals` becomes the singer's. `avoid` (optional) is added to the common one |
+| `avoid` | What every song avoids: `intense` (flat, climb, intervals, sprint) and `chill` (warm-up, recovery, cool down) |
+| `sounds.<category>.<genre>` | `name` (what the studio shows), `track_types` it suits, its `bpm` range, and the recipe: `character` (optional, words that narrow the genre down, like "melodic"), `mood`, `drums`, `bass`, `instruments`, `vocals` and `production`. `{gender}` in `vocals` becomes the singer's. `avoid` (optional) is added to the common one |
 
-- **Categories**: `electronic` (12 sounds). The others are still to be made; meanwhile the skill writes their sounds itself.
+- **Categories**: `electronic` (12 genres). The others are still to be made: they grow with their songs.
+- **A genre that is missing**: the skill adds it here before using it. `sync.py check` rejects a song whose genre is not here.
+- **Correcting a recipe** does not change the songs already made: they keep the styles in their `song.json`. Run
+  `/cycling-suno` on a song to write them again.
 - **Where they come from**: the styles that sold and grew the most in 2026 (Beatport, Billboard and Splice reports: house, tech
   house, melodic house, afro house, French house, speed garage, eurodance), plus trance, drum and bass and hard dance for the
-  fast tracks, and three calm ones. They describe genres: never an artist or a song, nor a copy of one.
-- **Tried in Suno so far**: only `melodic_house` (Green Light). When a sound does not work, correct it here.
-- `sync.py check` also checks this file: complete sounds, and at least one for every type of track.
+  fast tracks, and three calm ones. They describe the music: never an artist or a song, nor a copy of one.
+- **Tried in Suno so far**: only `melodic_house` (Green Light). When a genre does not work, correct it here.
+- `sync.py check` also checks that every genre here is complete, and says which types of track have none yet.
 
-**2. The Suno prompt**: written from the brief by the `cycling-suno` skill. The lyrics that go with it are in `lyrics.txt`.
+**2. The Suno prompt**: written from the brief and the recipe of its genre by the `cycling-suno` skill. The lyrics that go with it are in `lyrics.txt`.
 
 | Field | Content |
 |---|---|
@@ -133,7 +169,7 @@ takes one that suits the type of track and is not in the same class yet, startin
 of `structure`, and that `lyrics.es.txt` has the same sections with the same number of lines. A song with only the brief, or the brief and the lyrics, is valid: the rest is still to be written. The character limits are those
 [measured by HookGenius](https://hookgenius.app/learn/suno-character-limits/); Suno does not publish them.
 
-What the song *should* do is in `song.json` and what it *does* is in `analysis.json`. The class script follows the second.
+What the song *should* do is in `song.json` and what it *does* is in `analysis.json`. The workout script follows the second.
 
 ## sync.py
 
@@ -164,7 +200,7 @@ python3 music/analyze.py gatsby/green_light   # one song
 python3 music/analyze.py                      # every song without an up-to-date analysis
 ```
 
-It needs the audio on this computer, takes about 10 s per song, and only writes `analysis.json`: the song and the classes
+It needs the audio on this computer, takes about 10 s per song, and only writes `analysis.json`: the song and the workouts
 stay as they are. The same audio always gives the same result.
 
 **What it does**
@@ -239,10 +275,10 @@ The `cycling-lyrics` and `cycling-suno` skills follow these rules.
 - Lyrics only use what the book has told by the end of that chapter, never facts from later ones.
 - Lyrics are in English (languages are published as separate audio tracks for the voice, not the music), with a Spanish
   translation to read next to them. The translation is never sung.
-- For workout tracks, keep the beat constant: state the kick in the style ("four-on-the-floor kick from the first bar to
+- For intense tracks, keep the beat constant: state the kick in the style ("four-on-the-floor kick from the first bar to
   the last"), add instructions to the section tags (`[Verse 1: full beat]`), and fill the excluded styles (`ambient,
   downtempo, slow, ballad, breakdown, half-time, chill`).
-- Make the drums explicit in the intense sections: the tag of every chorus and drop of a workout track starts with them
+- Make the drums explicit in the intense sections: the tag of every chorus and drop of an intense track starts with them
   (`[Chorus: loud punchy drums up front, hard kick, big claps, driving hi-hats, full energy]`), and the style repeats it.
   `[Chorus: full energy]` alone does not mention the drums.
 - Songs for climbs are ridden on the beat, so the pulse must be clear and steady in every section, also the quiet ones: the

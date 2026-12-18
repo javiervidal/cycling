@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Adapt a track of a class to its real song.
+"""Adapt a track of a workout to its real song.
 
-The track names its accepted song in "music": {"song": "<collection>/<song>"}. The song must have been
-measured with music/analyze.py. Prints the proposed segments; --apply writes them to the class file.
+The track names its accepted song in "music": {"song": "<book>/<song>"}. The song must have been
+measured with music/analyze.py. Prints the proposed segments; --apply writes them to the workout file.
 
 Examples:
-  python3 fit.py classes/beginner_norway_electronic_30.json --track "Track 1"
-  python3 fit.py classes/beginner_norway_electronic_30.json --track "Track 1" --apply
+  python3 fit.py workouts/beginner_norway_electronic_30.json --track "Track 1"
+  python3 fit.py workouts/beginner_norway_electronic_30.json --track "Track 1" --apply
 
 The script always follows the song: one segment per phase, loud phases get the hardest efforts the track already has,
 quiet phases the easiest. The track keeps its vocabulary (zones, cadence, grade, cues), not its timings. A track ridden
 on the beat (music.on_beat) takes its cadence from the measured tempo instead.
 
-The track ends up exactly as long as the song, in whole seconds. When that takes the class out of the duration of
+The track ends up exactly as long as the song, in whole seconds. When that takes the workout out of the duration of
 its level, the difference is taken from (or given to) tracks that have no song yet, whose length is provisional.
 """
 from __future__ import annotations
@@ -130,7 +130,7 @@ def limit(seg: dict, segments: list[dict], level: dict) -> list[dict]:
 
 
 def balance(c: dict, skip: int, level: dict) -> list[dict]:
-    """Bring the class back into its level's duration using tracks without a song. Returns the changes made."""
+    """Bring the workout back into its level's duration using tracks without a song. Returns the changes made."""
     lo, hi = level["duration"]
     total = sum(length(t) for t in c["tracks"])
     diff = min(0, hi - total) or max(0, lo - total)
@@ -152,12 +152,12 @@ def balance(c: dict, skip: int, level: dict) -> list[dict]:
 
 
 def fit(c: dict, index: int) -> dict:
-    """Propose a class with track `index` (from 0) adapted to its song. Does not change `c`."""
+    """Propose a workout with track `index` (from 0) adapted to its song. Does not change `c`."""
     if not 0 <= index < len(c["tracks"]):
         raise FitError("no such track")
     track = c["tracks"][index]
     if not track["music"].get("song"):
-        raise FitError(f"{track['name']} has no accepted song (set music.song in the class file)")
+        raise FitError(f"{track['name']} has no song yet (make one with /cycling-suno)")
     d, song, data = linked_song(track)
     if d is None:
         raise FitError(f"song {track['music']['song']} does not exist")
@@ -175,13 +175,13 @@ def fit(c: dict, index: int) -> dict:
     new["tracks"][index]["segments"] = segments
     new["tracks"][index]["music"]["bpm"] = bpm
     changes = balance(new, index, level)
-    return {"class": new, "segments": segments, "balance": changes, "errors": validate.validate(new),
+    return {"workout": new, "segments": segments, "balance": changes, "errors": validate.validate(new),
             "from_s": length(track), "to_s": length(new["tracks"][index]),
-            "class_from_s": sum(length(t) for t in c["tracks"]), "class_to_s": sum(length(t) for t in new["tracks"])}
+            "workout_from_s": sum(length(t) for t in c["tracks"]), "workout_to_s": sum(length(t) for t in new["tracks"])}
 
 
 def dump(c: dict) -> str:
-    """Class JSON in the style of classes/: one segment per line."""
+    """Workout JSON in the style of workouts/: one segment per line."""
     one = lambda x: json.dumps(x, ensure_ascii=False)     # noqa: E731
     lines = ["{"]
     lines += [f"  {one(k)}: {one(v)}," for k, v in c.items() if k != "tracks"]
@@ -205,17 +205,17 @@ def report(result: dict, track: dict) -> str:
         t += s["duration_s"]
     for b in result["balance"]:
         rows.append(f"  balance: {b['track']}, segment {b['segment']}: {b['from_s']} s -> {b['to_s']} s")
-    rows.append(f"class {validate.mmss(result['class_from_s'])} -> {validate.mmss(result['class_to_s'])}")
+    rows.append(f"workout {validate.mmss(result['workout_from_s'])} -> {validate.mmss(result['workout_to_s'])}")
     return "\n".join(rows)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("klass", help="class JSON")
+    ap.add_argument("workout", help="workout JSON")
     ap.add_argument("--track", required=True, help="track name, e.g. \"Track 1\"")
-    ap.add_argument("--apply", action="store_true", help="write the result to the class file")
+    ap.add_argument("--apply", action="store_true", help="write the result to the workout file")
     a = ap.parse_args()
-    path = pathlib.Path(a.klass)
+    path = pathlib.Path(a.workout)
     c = json.loads(path.read_text())
     names = [t["name"] for t in c["tracks"]]
     index = next((i for i, n in enumerate(names) if n.lower() == a.track.lower()), None)
@@ -232,7 +232,7 @@ def main() -> int:
         print("\n".join("ERROR " + e for e in result["errors"]), file=sys.stderr)
         return 1
     if a.apply:
-        path.write_text(dump(result["class"]))
+        path.write_text(dump(result["workout"]))
         print("OK ->", path)
     return 0
 

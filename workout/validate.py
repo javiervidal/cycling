@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Validate a class (workout script), print a per-track summary and draw its profile.
+"""Validate a workout script, print a per-track summary and draw its profile.
 
 Examples:
-  python3 validate.py classes/beginner_norway_electronic_30.json
-  python3 validate.py classes/beginner_norway_electronic_30.json --out out/beginner_norway_electronic_30
+  python3 validate.py workouts/beginner_norway_electronic_30.json
+  python3 validate.py workouts/beginner_norway_electronic_30.json --out out/beginner_norway_electronic_30
 
 Writes <out>/profile.svg (zones over time, standing stretches, cadence, track boundaries), and profile.png when
-rsvg-convert is installed. Exits 1 if the class breaks a rule; every problem is listed.
+rsvg-convert is installed. Exits 1 if the workout breaks a rule; every problem is listed.
 """
 import argparse
 import html
@@ -19,7 +19,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 SONGS = ROOT.parent / "music" / "songs"
 
-# Class format: README.md (repo root), section "Classes".
+# Workout format: README.md (repo root), section "Workouts".
 LEVELS = {
     #               duration range (s)  top zone  longest run at the top zone (s)  longest standing run (s)
     "beginner":     {"duration": (1500, 1800), "max_zone": 4, "max_top_run": 60, "max_standing_run": 60},
@@ -75,31 +75,31 @@ def validate(c: dict) -> list:
         return True
 
     for k in ("id", "title", "level", "landscape", "music_style", "avatar", "languages", "seed", "tracks"):
-        need(c, k, "class")
+        need(c, k, "workout")
     if err:
         return err
     level = LEVELS.get(c["level"])
     if level is None:
-        return [f"class: unknown level '{c['level']}' ({', '.join(LEVELS)})"]
+        return [f"workout: unknown level '{c['level']}' ({', '.join(LEVELS)})"]
     if c["music_style"] not in MUSIC_STYLES:
-        err.append(f"class: unknown music_style '{c['music_style']}' ({', '.join(MUSIC_STYLES)})")
+        err.append(f"workout: unknown music_style '{c['music_style']}' ({', '.join(MUSIC_STYLES)})")
     if c["landscape"] not in LANDSCAPES:
-        err.append(f"class: unknown landscape '{c['landscape']}' ({', '.join(LANDSCAPES)})")
+        err.append(f"workout: unknown landscape '{c['landscape']}' ({', '.join(LANDSCAPES)})")
     if c["avatar"] not in AVATARS:
-        err.append(f"class: unknown avatar '{c['avatar']}' ({', '.join(sorted(AVATARS))})")
+        err.append(f"workout: unknown avatar '{c['avatar']}' ({', '.join(sorted(AVATARS))})")
     if not isinstance(c["seed"], int):
-        err.append("class: seed must be an integer")
+        err.append("workout: seed must be an integer")
 
     tracks = c["tracks"]
     if not tracks:
-        return err + ["class: no tracks"]
+        return err + ["workout: no tracks"]
     if tracks[0].get("type") != "warmup":
-        err.append("class: the first track must be the warm-up (type 'warmup')")
+        err.append("workout: the first track must be the warm-up (type 'warmup')")
     if tracks[-1].get("type") != "cooldown":
-        err.append("class: the last track must be the cool down (type 'cooldown')")
+        err.append("workout: the last track must be the cool down (type 'cooldown')")
 
     # flatten into segments, checking each one
-    segs = []
+    segs, references = [], {}
     for ti, (t, name) in enumerate(zip(tracks, track_names(tracks)), 1):
         where = t.get("name", name)
         if t.get("name", name) != name:
@@ -131,8 +131,14 @@ def validate(c: dict) -> list:
             song_file = SONGS / str(music["song"]) / "song.json"
             if not song_file.exists():
                 err.append(f"{where}: song '{music['song']}' does not exist (music/songs/{music['song']}/song.json)")
-            elif (category := json.loads(song_file.read_text()).get("category")) != c["music_style"]:
-                err.append(f"{where}: song '{music['song']}' is {category}, the class is {c['music_style']}")
+            else:
+                song = json.loads(song_file.read_text())
+                if song.get("category") != c["music_style"]:
+                    err.append(f"{where}: song '{music['song']}' is {song.get('category')}, the workout is {c['music_style']}")
+                ref = tuple((song.get("reference") or {}).get(k) for k in ("book", "chapter"))
+                if None not in ref and references.setdefault(ref, where) != where:
+                    err.append(f"{where}: its song is about chapter {ref[1]} of '{ref[0]}', like the one of {references[ref]} "
+                               "(every song of a workout has a different reference)")
         for si, s in enumerate(t.get("segments", []), 1):
             sw = f"{where}, segment {si}"
             if not all(need(s, k, sw) for k in ("duration_s", "position", "cadence_rpm", "zone", "grade_pct")):
@@ -168,19 +174,19 @@ def validate(c: dict) -> list:
 
     top = longest(lambda s: s.get("zone") == level["max_zone"])
     if top > level["max_top_run"]:
-        err.append(f"class: {top} s in a row at zone {level['max_zone']} (max {level['max_top_run']} s for {c['level']})")
+        err.append(f"workout: {top} s in a row at zone {level['max_zone']} (max {level['max_top_run']} s for {c['level']})")
     stand = longest(lambda s: s.get("position") == "standing")
     if stand > level["max_standing_run"]:
-        err.append(f"class: {stand} s standing in a row (max {level['max_standing_run']} s for {c['level']})")
+        err.append(f"workout: {stand} s standing in a row (max {level['max_standing_run']} s for {c['level']})")
 
     total = sum(s.get("duration_s", 0) for _, s in segs)
     lo, hi = level["duration"]
     if not (lo <= total <= hi):
-        err.append(f"class: {mmss(total)} long, {c['level']} classes are {lo // 60}-{hi // 60} min")
+        err.append(f"workout: {mmss(total)} long, {c['level']} workouts are {lo // 60}-{hi // 60} min")
     if total % 60 == 0 and c["level"] in LEVEL_NAMES and c["landscape"] in LANDSCAPES and c["music_style"] in MUSIC_STYLES:
         want = f"{LEVEL_NAMES[c['level']]} · {LANDSCAPES[c['landscape']]} · {MUSIC_STYLES[c['music_style']]} · {total // 60} min"
         if c["title"] != want:
-            err.append(f"class: title should be \"{want}\"")
+            err.append(f"workout: title should be \"{want}\"")
     return err
 
 
@@ -255,10 +261,10 @@ def profile_svg(c: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("klass", help="class JSON")
-    ap.add_argument("--out", help="output folder (default: out/<class id>)")
+    ap.add_argument("workout", help="workout JSON")
+    ap.add_argument("--out", help="output folder (default: out/<workout id>)")
     a = ap.parse_args()
-    c = json.loads(pathlib.Path(a.klass).read_text())
+    c = json.loads(pathlib.Path(a.workout).read_text())
     err = validate(c)
     if err:
         print("\n".join("ERROR " + e for e in err), file=sys.stderr)
