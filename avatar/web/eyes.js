@@ -4,10 +4,6 @@
 // of the eye, so the eyelids stay where they are. To blink, they draw an upper eyelid coming down inside the opening.
 import * as THREE from 'three';
 
-// Irises in the rest pose, in the mesh's own coordinates (metres, x = the character's left), per model file.
-const IRISES = {
-  'alicia_rigged.glb': { left: [0.0807, 1.3881], right: [-0.0807, 1.3876], radius: 0.0287, minZ: 0.12 },
-};
 const WIDTH = 1024;   // of the copy, pixels
 const REACH = 1.9;    // half-width of the area searched for each eye, in iris radii
 
@@ -157,12 +153,13 @@ function splitEye(px, iris, white, width, height, cx, cy, r) {
   }
 }
 
-export function setupEyes(renderer, url, meshes) {
+// e: the irises in the rest pose, in the mesh's own coordinates (metres, x = the character's left): left and right (x, y),
+// radius and min_z. They are measured by hand for each model (`irises` in its characters/*.json). Without them, the eyes stay still.
+export function setupEyes(renderer, e, meshes) {
   const U = eyeUniforms;
   for (const k of ['uEyeWhite', 'uEyeIris']) if (U[k].value) { U[k].value.dispose(); U[k].value = null; }
   U.uGaze.value.set(0, 0);
   U.uIris.value.set(0, 0);
-  const e = IRISES[url.split('/').pop().split('?')[0]];
   const mesh = meshes.find((m) => m.isSkinnedMesh && m.userData.originalMaterial.map);
   if (!e || !mesh) return;
   const padX = e.radius * REACH * 1.05, padY = e.radius * 1.4;
@@ -193,21 +190,47 @@ export function setupEyes(renderer, url, meshes) {
   U.uLid.value.setRGB(...skin, THREE.SRGBColorSpace);
   U.uEyeBox.value.set(x0, y0, x1 - x0, y1 - y0);
   U.uIrises.value.set(...e.left, ...e.right);
-  U.uIris.value.set(e.radius, e.minZ);
+  U.uIris.value.set(e.radius, e.min_z);
+}
+
+// Reshapes the eyes: moves the skin around them in the rest pose, and the openings with it. The irises stay round, partly
+// covered by the eyelids. e: the irises, as above. shape (`eye_shape` in characters/*.json), all optional: `narrow`, how much lower
+// the opening is (0.2 = 20%); `lengthen`, how much longer; `tilt`, how much the outer corners go up, degrees.
+// Call it after setupEyes, which copies the eyes as they are in the model.
+export function shapeEyes(e, shape, meshes) {
+  const { narrow = 0, lengthen = 0, tilt = 0 } = shape || {}, slope = Math.tan(THREE.MathUtils.degToRad(tilt));
+  for (const { geometry } of meshes) {
+    const now = geometry.attributes.position;
+    if (!geometry.attributes.modelPosition) geometry.setAttribute('modelPosition', now.clone());
+    const model = geometry.attributes.modelPosition;
+    now.copy(model);
+    for (let i = 0; e && i < model.count; i++) {
+      const x = model.getX(i), y = model.getY(i), side = x > 0 ? 1 : -1, [cx, cy] = x > 0 ? e.left : e.right;
+      const u = (x - cx) * side / e.radius, v = (y - cy) / e.radius;   // u towards the ear
+      // Whole over the opening, fading out before the eyebrows, the nose and the ears.
+      const far = Math.hypot(u / (u > 0 ? 3.4 : 2.6), v / 2.5);
+      const w = (1 - THREE.MathUtils.smoothstep(far, 0.45, 1)) * THREE.MathUtils.smoothstep(model.getZ(i), e.min_z - 0.03, e.min_z);
+      if (w <= 0) continue;
+      now.setX(i, x + side * e.radius * u * lengthen * w);
+      now.setY(i, y + e.radius * (u * slope - v * narrow) * w);
+    }
+    now.needsUpdate = true;
+  }
 }
 
 const EYES_GLSL = `
-varying vec3 vRestPos;
+varying vec3 vRestPos;   // in the model as it came: the eyelids
+varying vec3 vShapedPos; // with the eyes reshaped: the irises
 uniform sampler2D uEyeWhite; uniform sampler2D uEyeIris;
 uniform vec4 uEyeBox; uniform vec4 uIrises; uniform vec2 uIris; uniform vec2 uGaze; uniform float uBlink; uniform vec3 uLid;
 float eyeOpening = 0.0;   // 1 inside the opening of an eye
 vec3 moveEyes( vec3 c, float bias ) {
   vec2 uvW = ( vRestPos.xy - uEyeBox.xy ) / uEyeBox.zw;
   vec4 white = texture( uEyeWhite, uvW, bias );
-  vec3 iris = texture( uEyeIris, uvW - uGaze / uEyeBox.zw, bias ).rgb;
+  vec3 iris = texture( uEyeIris, ( vShapedPos.xy - uGaze - uEyeBox.xy ) / uEyeBox.zw, bias ).rgb;
   float h = ( texture( uEyeIris, uvW ).a - 0.1 ) / 0.8;
   float inner = white.a - 0.5, edge = max( fwidth( inner ) * 0.7, 0.01 );
-  vec2 d = vRestPos.xy - uGaze - ( vRestPos.x > 0.0 ? uIrises.xy : uIrises.zw );
+  vec2 d = vShapedPos.xy - uGaze - ( vRestPos.x > 0.0 ? uIrises.xy : uIrises.zw );
   float r = length( d ), soft = max( fwidth( r ), uIris.x * 0.02 );
   if ( uIris.x <= 0.0 || vRestPos.z < uIris.y || any( greaterThan( abs( uvW - 0.5 ), vec2( 0.5 ) ) ) ) return c;
   eyeOpening = smoothstep( -edge, edge, inner );
@@ -234,8 +257,8 @@ vec3 moveEyes( vec3 c, float bias ) {
 export function addEyes(shader) {
   Object.assign(shader.uniforms, eyeUniforms);
   shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', '#include <common>\nvarying vec3 vRestPos;')
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRestPos = position;');
+    .replace('#include <common>', '#include <common>\nattribute vec3 modelPosition;\nvarying vec3 vRestPos;\nvarying vec3 vShapedPos;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRestPos = modelPosition;\nvShapedPos = position;');
   // The iris is also baked into the normal, roughness and metalness maps: leave them out inside the eyes.
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <common>', '#include <common>\n' + EYES_GLSL)

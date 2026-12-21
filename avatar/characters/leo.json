@@ -1,0 +1,14 @@
+{
+  "name": "Leo",
+  "description": "Short sandy blond hair, blue eyes, royal blue top",
+  "colour": "#1d4ed8",
+  "look": {
+    "age": "Around 30",
+    "skin": "Fair, with a light tan",
+    "eyes": "Blue",
+    "hair": "Short sandy blond, swept up and to one side in a few big chunky locks",
+    "outfit": "Fitted sleeveless royal blue sports top, black knee-length cycling shorts, chunky white sneakers"
+  },
+  "height_m": 1.7,
+  "skin_lighten": 0
+}

@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const BIKE = '../assets/meshy/spin_bike.glb';
+const TEAL = [0x25, 0xb5, 0xad];   // the accents in its texture, the only saturated colour (COLOURS in blender/prepare_spin_bike.py)
+const ACCENT = '#9aa1a8';         // what they are painted in, for every avatar: the grey of the flywheel (also in COLOURS)
 const SIDES = [['L', 1], ['R', -1]];   // the character's left is +X
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 const rad = THREE.MathUtils.degToRad;
@@ -23,6 +25,11 @@ const HAND = { knuckle: 0.56, middle: 0.76, barAlong: 0.53, barDepth: 0.23, barA
 // When each hand moves between the horizontal bar and the horns, as fractions of the way up.
 const HAND_CHANGE = { L: [0.1, 0.55], R: [0.45, 0.9] };
 
+const LEAST_KNEE_BEND = 18;   // when standing, degrees
+// How far the foot folds up towards the shin, degrees from square to it: free up to the first, never over the second.
+const ANKLE_FOLD = [8, 24];
+const GRIP_SLANT = 24;        // how far from square to the bar a hand can hold it, to follow the forearm, degrees
+
 export const RIDE_DEFAULTS = {
   cadence: 85,        // rpm
   crank: 0.13,        // crank length, m
@@ -31,19 +38,19 @@ export const RIDE_DEFAULTS = {
   seatBack: 0.01,     // hip joints behind the saddle node, m
   standing: false,    // get up or sit down, taking `rise` seconds
   rise: 1.2,          // s
-  standLean: 16,      // torso lean when standing, degrees
+  standLean: 26,      // torso lean when standing, degrees
   standUp: 0.61,      // hip joints above the crank axis when standing, m
-  standForward: 0.02, // hip joints in front of the crank axis when standing, m
-  standToes: 22,      // toes down when standing, degrees: average...
-  standAnkling: 10,   // ...and how much more at the bottom and less at the top
+  standForward: -0.04, // hip joints in front of the crank axis when standing, m
+  standToes: 20,      // toes down when standing, degrees: average...
+  standAnkling: 5,    // ...and how much more at the bottom and less at the top
   standShoulders: 5,  // shoulders turned forward when standing, degrees
   standGrip: 0.04,    // hands above the grip nodes, along the horns, m
-  barTilt: 25,        // hands tilted forward over the horizontal bar when seated, degrees
   look: 1,            // looking around with the head and the eyes, 0 = still
   headTurn: 5,        // how far the head turns to each side, degrees
   eyeShift: 0.005,    // how far the irises move to each side, m
   sway: 1,            // upper body movement, 0 = still
   curl: 72,           // finger curl per joint, degrees
+  tipCurl: 40,        // curl of the last joint, in rigs that have it, degrees
   thumb: 20,          // thumb curl, degrees
   thumbDown: 45,      // thumb turned down along the bar, degrees
 };
@@ -99,24 +106,28 @@ function solveLimb(upper, lower, end, target, pole) {
 // ---------------------------------------------------------------------------------------------- finger bones
 const smooth = THREE.MathUtils.smoothstep;
 
-// Meshy's rig stops at the wrist. Add three bones per hand (knuckles, middle joints, thumb) and share the hand's skin
-// weights among them, so the hands can close around the handlebar. At rest they change nothing.
+// The bones that close each hand around the handlebar, and the hand's measurements. A rig with its own fingers uses them.
+// One that stops at the wrist (Alicia's) gets three bones per hand (knuckles, middle joints, thumb), which share the hand's
+// skin weights. At rest they change nothing.
 // Call it once per model, in its rest pose and before anything else binds to its skeleton.
-export function addGripBones(model, meshes, bones) {
+const JOINTS = { knuckle: /(index|middle|ring|pinky)_?0?1/i, middle: /(index|middle|ring|pinky)_?0?2/i, tip: /(index|middle|ring|pinky)_?0?3/i, thumb: /thumb_?0?1/i };
+export function setupGrips(model, meshes, bones) {
   const grips = {};
   model.updateMatrixWorld(true);
   for (const [s, sign] of SIDES) {
     const fore = bones['lowerarm' + s];
     const hand = fore && fore.children.find((c) => c.isBone);
     const mesh = meshes.find((m) => m.isSkinnedMesh && m.skeleton.bones.includes(hand));
-    if (!hand || !mesh || hand.children.some((c) => c.isBone)) continue;   // the rig has its own fingers
+    if (!hand || !mesh) continue;
+    const own = new Set();   // the hand with its fingers, if it has them
+    hand.traverse((b) => own.add(mesh.skeleton.bones.indexOf(b)));
     const { position, skinIndex, skinWeight } = mesh.geometry.attributes;
     const index = mesh.skeleton.bones.indexOf(hand);
     const wrist = worldPos(hand), verts = [];
     const mid = V();
     for (let i = 0; i < position.count; i++) {
       let w = 0;
-      for (let j = 0; j < 4; j++) if (skinIndex.getComponent(i, j) === index) w += skinWeight.getComponent(i, j);
+      for (let j = 0; j < 4; j++) if (own.has(skinIndex.getComponent(i, j))) w += skinWeight.getComponent(i, j);
       if (w <= 0) continue;
       const p = mesh.localToWorld(mesh.getVertexPosition(i, V())).sub(wrist);
       verts.push([i, p, w]);
@@ -128,6 +139,18 @@ export function addGripBones(model, meshes, bones) {
     const back = V().crossVectors(across, along).multiplyScalar(sign);
     const len = Math.max(...verts.map(([, p]) => p.dot(along)));
     const basis = new THREE.Matrix4().makeBasis(along, across, V().crossVectors(along, across));
+    const toLocal = worldQuat(hand).invert();
+    const grip = grips[s] = {
+      hand, len, along: along.clone().applyQuaternion(toLocal), across: across.clone().applyQuaternion(toLocal), back: back.clone().applyQuaternion(toLocal),
+      modelScale: hand.getWorldScale(V()).x,
+    };
+    if (own.size > 1) {
+      for (const [joint, name] of Object.entries(JOINTS)) {
+        grip[joint] = [];
+        hand.traverse((b) => { if (b !== hand && name.test(b.name)) grip[joint].push(b); });
+      }
+      continue;
+    }
     const addBone = (name, f, n, parent) => {
       const at = wrist.clone().addScaledVector(along, f * len).addScaledVector(back, n * len);
       const b = new THREE.Bone();
@@ -162,12 +185,7 @@ export function addGripBones(model, meshes, bones) {
       }
     }
     skinIndex.needsUpdate = skinWeight.needsUpdate = true;
-    const toLocal = worldQuat(hand).invert();
-    grips[s] = {
-      hand, knuckle, middle, thumb, len,
-      along: along.clone().applyQuaternion(toLocal), across: across.clone().applyQuaternion(toLocal), back: back.clone().applyQuaternion(toLocal),
-      modelScale: hand.getWorldScale(V()).x,
-    };
+    Object.assign(grip, { knuckle: [knuckle], middle: [middle], tip: [], thumb: [thumb] });
   }
   for (const m of meshes) if (m.isSkinnedMesh) m.skeleton.init();
   return grips;
@@ -217,6 +235,24 @@ function crankArm(length, material) {
   return new THREE.Mesh(g, material);
 }
 
+// Paints the teal accents of the bike in another colour. At their edges the texture mixes teal with black or grey, so each
+// pixel swaps only its share of teal, which is how much green it has over red.
+function repaint(texture, colour) {
+  const to = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
+  const { width, height } = texture.image;
+  const canvas = Object.assign(document.createElement('canvas'), { width, height });
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  g.drawImage(texture.image, 0, 0);
+  const data = g.getImageData(0, 0, width, height), px = data.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const teal = Math.min(1, (px[i + 1] - px[i] - 8) / (TEAL[1] - TEAL[0] - 8));
+    if (teal > 0) for (let j = 0; j < 3; j++) px[i + j] += teal * (to[j] - TEAL[j]);
+  }
+  g.putImageData(data, 0, 0);
+  texture.image = canvas;
+  texture.needsUpdate = true;
+}
+
 export class Ride {
   constructor(scene) {
     this.group = new THREE.Group();
@@ -224,6 +260,7 @@ export class Ride {
     scene.add(this.group);
     this.on = false;
     this.angle = Math.PI / 2;   // left crank from the top, forward; pi/2 = cranks level, left foot in front
+    this.lower = 0;             // how much lower the hips go when standing, for this avatar's legs, m
     this.up = 0;                // 0 = seated, 1 = standing; moves towards params.standing
     this.params = { ...RIDE_DEFAULTS };
     this.meshes = [];
@@ -231,8 +268,10 @@ export class Ride {
     this.gaze = 0;              // how far the irises are shifted towards her left, m
   }
 
-  async load(loader) {
+  // colour: of the accents of the bike, '#rrggbb'; null keeps its teal.
+  async load(loader, colour = ACCENT) {
     const bike = (await loader.loadAsync(BIKE)).scene;
+    if (colour) bike.traverse((o) => { if (o.isMesh && o.material.map) repaint(o.material.map, colour); });
     this.group.add(bike);
     bike.updateMatrixWorld(true);
     const at = (n) => {
@@ -242,7 +281,7 @@ export class Ride {
     };
     this.nodes = { saddle: at('saddle'), axis: { L: at('crank_axis_l'), R: at('crank_axis_r') }, bar: { L: at('bar_l'), R: at('bar_r') }, grip: { L: at('grip_l'), R: at('grip_r') } };
     const mat = (color, roughness = 0.6) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0 });
-    this.mats = { arm: mat('#c2c7cc', 0.45), pedal: mat('#1b1c1e'), accent: mat('#25b5ad') };
+    this.mats = { arm: mat('#c2c7cc', 0.45), pedal: mat('#1b1c1e'), accent: mat(colour ?? '#25b5ad') };
     this.buildCranks();
     this.ready = true;
   }
@@ -295,6 +334,23 @@ export class Ride {
       SIDES.every(([s]) => ['thigh', 'calf', 'foot', 'upperarm', 'lowerarm'].every((k) => B[k + s])));
   }
 
+  // standUp is for Alicia's legs. Lowers the standing hips for shorter ones, until the knees keep some bend all the way round.
+  fitLegs(t, ch) {
+    const { angle, up } = this, straightest = () => {
+      let bend = 180;
+      for (let i = 0; i < 24; i++) {
+        this.angle = i / 24 * 2 * Math.PI;
+        this.update(0, t, ch);
+        bend = Math.min(bend, this.report.kneeL.bend, this.report.kneeR.bend);
+      }
+      return bend;
+    };
+    this.up = 1;
+    this.lower = 0;
+    while (straightest() < LEAST_KNEE_BEND && this.lower < 0.1) this.lower += 0.0025;
+    Object.assign(this, { angle, up });
+  }
+
   update(dt, t, ch) {
     const P = this.params, B = ch.bones, N = this.nodes;
     if (P.crank !== this.builtCrank) this.buildCranks();
@@ -308,6 +364,9 @@ export class Ride {
     if (this.measured !== ch.model || this.measuredHeight !== ch.height) {
       this.soles = measureSoles(ch.meshes, B);
       this.measured = ch.model; this.measuredHeight = ch.height;
+      this.fitLegs(t, ch);
+      for (const [b, p, q] of ch.restPose) { b.position.copy(p); b.quaternion.copy(q); }
+      ch.model.updateMatrixWorld(true);
     }
     const restHead = worldQuat(B.head);
     const rest = {};
@@ -322,7 +381,7 @@ export class Ride {
     turn(B.hips, rot(Z, rad(mix(-1.6, -5, up)) * push).multiply(rot(Y, rad(mix(-1.2, 3, up)) * push)).multiply(rot(X, lean * 0.45)));
     // Seated, the hips rest on the saddle. Standing, they hang over the pushing leg and rise as it straightens.
     const seated = N.saddle.clone().add(V(0.004 * push, P.seat, -P.seatBack));
-    const standing = V(0.04 * push, N.axis.L.y + P.standUp + 0.012 * P.sway * Math.cos(2 * this.angle), N.axis.L.z + P.standForward);
+    const standing = V(0.04 * push, N.axis.L.y + P.standUp - this.lower + 0.012 * P.sway * Math.cos(2 * this.angle), N.axis.L.z + P.standForward);
     // The pushing side of the pelvis turns back when standing, which keeps the knee off the handlebar.
     // Up first and then forward (the other way round to sit down), to clear the saddle.
     const lift = ease(this.up / 0.85), slide = ease((this.up - 0.08) / 0.92);
@@ -360,15 +419,38 @@ export class Ride {
     const P = this.params;
     const a = this.angle + (s === 'L' ? 0 : Math.PI);    // 0 = top, pi/2 = front
     // Toes down: seated, most on the way up; standing, most at the bottom.
-    const pitch = rad(mix(15 - 9 * Math.sin(a), P.standToes - P.standAnkling * Math.cos(a), this.stand));
+    const wanted = rad(mix(15 - 9 * Math.sin(a), P.standToes - P.standAnkling * Math.cos(a), this.stand));
     const x = outer + 0.004 + sole.half;
     pedal.position.x = sign * x;
+    pedal.updateWorldMatrix(true, false);
+    const at = worldPos(pedal), thigh = B['thigh' + s], calf = B['calf' + s], foot = B['foot' + s];
+    const start = [thigh.quaternion.clone(), calf.quaternion.clone()];
+    let r, footTurn;
+    // Puts the foot on the pedal, pitched; returns how far it folds up towards the shin.
+    const place = (pitch) => {
+      thigh.quaternion.copy(start[0]); calf.quaternion.copy(start[1]);
+      thigh.updateMatrixWorld(true);
+      footTurn = rot(X, pitch).multiply(rot(Y, sign * rad(3) - sole.yaw));
+      const ankle = at.clone().add(V(0, PEDAL.height / 2, 0).applyQuaternion(rot(X, pitch))).add(sole.toAnkle.clone().applyQuaternion(footTurn));
+      r = solveLimb(thigh, calf, foot, ankle, V(sign * 0.12, 0.25, 1));
+      return Math.asin(THREE.MathUtils.clamp(worldPos(calf).sub(worldPos(foot)).normalize().dot(V(0, 0, 1).applyQuaternion(rot(X, pitch))), -1, 1));
+    };
+    // Ankles only fold so far: past that, the heel comes up instead.
+    const fold = place(wanted), [free, most] = ANKLE_FOLD.map(rad);
+    let pitch = wanted;
+    if (fold > free) {
+      const allowed = free + (most - free) * (1 - Math.exp(-(fold - free) / (most - free)));
+      let low = wanted, high = wanted + rad(60);
+      for (let i = 0; i < 12; i++) {
+        pitch = (low + high) / 2;
+        if (place(pitch) > allowed) low = pitch; else high = pitch;
+      }
+    }
+    r.ankle = THREE.MathUtils.radToDeg(place(pitch));
+    r.toes = THREE.MathUtils.radToDeg(pitch);
     pedal.quaternion.copy(worldQuat(side).invert().multiply(rot(X, pitch)));
     pedal.updateMatrixWorld(true);
-    const footTurn = rot(X, pitch).multiply(rot(Y, sign * rad(3) - sole.yaw));
-    const ankle = worldPos(pedal).add(V(0, PEDAL.height / 2, 0).applyQuaternion(rot(X, pitch))).add(sole.toAnkle.clone().applyQuaternion(footTurn));
-    const r = solveLimb(B['thigh' + s], B['calf' + s], B['foot' + s], ankle, V(sign * 0.12, 0.25, 1));
-    setWorldQuat(B['foot' + s], footTurn.multiply(rest.foot));
+    setWorldQuat(foot, footTurn.multiply(rest.foot));
     return r;
   }
 
@@ -389,9 +471,14 @@ export class Ride {
     if (!grip) return solveLimb(upper, fore, hand, N.bar[s].clone().lerp(hornAt, change).add(detour), pole);
     const from = new THREE.Matrix4().makeBasis(grip.along, grip.across, V().crossVectors(grip.along, grip.across)).transpose();
     const len = grip.len * (hand.getWorldScale(V()).x / grip.modelScale);
-    // Hand around a bar at a point: `thumb` is the direction of the bar on the thumb's side, `back` the back of the hand.
-    const hold = (at, thumb, back) => {
-      const along = V().crossVectors(back, thumb).multiplyScalar(sign);
+    // Hand around a bar at a point: `bar` is the direction of the bar on the thumb's side. The hand follows the forearm: it
+    // turns around the bar as much as it needs, and slants on it up to GRIP_SLANT.
+    const hold = (at, bar, forearm) => {
+      const square = forearm.clone().addScaledVector(bar, -forearm.dot(bar)).normalize();
+      const back = V().crossVectors(bar, square).multiplyScalar(sign);
+      const slant = rad(GRIP_SLANT) * Math.tanh(Math.asin(THREE.MathUtils.clamp(forearm.dot(bar), -1, 1)) / rad(GRIP_SLANT));
+      const along = square.clone().multiplyScalar(Math.cos(slant)).addScaledVector(bar, Math.sin(slant));
+      const thumb = bar.clone().multiplyScalar(Math.cos(slant)).addScaledVector(square, -Math.sin(slant));
       const to = new THREE.Matrix4().makeBasis(along, thumb, V().crossVectors(along, thumb));
       return {
         q: new THREE.Quaternion().setFromRotationMatrix(to.multiply(from)),
@@ -399,14 +486,19 @@ export class Ride {
       };
     };
     // Seated: overhand on the horizontal bar, thumbs inwards. Standing: thumb up along the horn, back of the hand out.
-    const tilt = rad(P.barTilt);
-    const low = hold(N.bar[s], V(-sign, 0, 0), V(0, Math.cos(tilt), Math.sin(tilt)));
-    const high = hold(hornAt, horn, V(sign, 0, 0));
-    const q = low.q.clone().slerp(high.q, change);
-    const wrist = low.wrist.clone().lerp(high.wrist, change).add(detour);
+    // The wrist's place depends on the forearm and the forearm on the wrist's: a few rounds settle both.
+    const relRest = hand.quaternion.clone(), unposed = [upper.quaternion.clone(), fore.quaternion.clone()];
+    const forearm = V(0, -0.4, 1).normalize();
+    let q, r;
+    for (let i = 0; i < 10; i++) {
+      const low = hold(N.bar[s], V(-sign, 0, 0), forearm), high = hold(hornAt, horn, forearm);
+      q = low.q.slerp(high.q, change);
+      upper.quaternion.copy(unposed[0]); fore.quaternion.copy(unposed[1]);
+      upper.updateMatrixWorld(true);
+      r = solveLimb(upper, fore, hand, low.wrist.lerp(high.wrist, change).add(detour), pole);
+      forearm.lerp(worldPos(hand).sub(worldPos(fore)).normalize(), 0.5).normalize();
+    }
     const along = grip.along.clone().applyQuaternion(q);
-    const relRest = hand.quaternion.clone();
-    const r = solveLimb(upper, fore, hand, wrist, pole);
     // Share the wrist's twist with the forearm, so the skin does not wring at the wrist.
     const rel = worldQuat(fore).invert().multiply(q).multiply(relRest.invert());
     const axis = hand.position.clone().normalize();
@@ -415,12 +507,15 @@ export class Ride {
     fore.updateMatrixWorld(true);
     setWorldQuat(hand, q);
     r.wrist = Math.abs(THREE.MathUtils.radToDeg(Math.acos(THREE.MathUtils.clamp(worldPos(hand).sub(worldPos(fore)).normalize().dot(along), -1, 1))));
-    // The finger bones' Y axis goes across the hand: curl towards the palm.
-    const curl = (b, deg) => { b.quaternion.multiply(rot(Y, -sign * rad(deg))); };
-    curl(grip.knuckle, P.curl * (1 - 0.6 * off));
-    curl(grip.middle, P.curl * (1 - 0.6 * off));
-    curl(grip.thumb, P.thumb);
-    grip.thumb.quaternion.multiply(rot(Z, -rad(P.thumbDown)));   // and down, along the bar
+    // In the hand's axes (along, across and out of it): curl towards the palm, around the one across.
+    const axes = q.clone().multiply(new THREE.Quaternion().setFromRotationMatrix(from).invert());
+    const bend = (bones, local) => { for (const b of bones) turn(b, axes.clone().multiply(local).multiply(axes.clone().invert())); };
+    const curl = (deg) => rot(Y, -sign * rad(deg));
+    const closed = 1 - 0.6 * off;
+    bend(grip.knuckle, curl(P.curl * closed));
+    bend(grip.middle, curl(P.curl * closed));
+    bend(grip.tip, curl(P.tipCurl * closed));
+    bend(grip.thumb, curl(P.thumb).multiply(rot(Z, -rad(P.thumbDown))));   // and down, along the bar
     hand.updateMatrixWorld(true);
     return r;
   }

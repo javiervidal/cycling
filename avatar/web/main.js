@@ -1,4 +1,4 @@
-// Character viewer for Alicia, the instructor: loads a rigged GLB, renders it (own textures or toon shader with a
+// Character viewer for the avatars, the instructors: loads a rigged GLB, renders it (own textures or toon shader with a
 // wobbly ink outline) over a transparent background, and lets you drive it like a game character (walk, run, jump, crouch).
 // Procedural layers on top of the clips: lean into turns, forward lean with acceleration, crouch with two-bone
 // leg IK, and a procedural walk cycle when the model has no walk clip. On the spin bike (ride.js) the whole pose is
@@ -7,18 +7,14 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Retargeter, humanoidMap } from './retarget.js';
-import { Ride, RIDE_DEFAULTS, addGripBones } from './ride.js';
-import { addEyes, blinkAt, eyeUniforms, setupEyes } from './eyes.js';
+import { Ride, RIDE_DEFAULTS, setupGrips } from './ride.js';
+import { addEyes, blinkAt, eyeUniforms, setupEyes, shapeEyes } from './eyes.js';
 
 // Quaternius Universal Animation Library 1 + 2 (CC0), made for its female mannequin. They play directly on
 // characters with the mannequin's skeleton and are retargeted (retarget.js) onto other humanoid rigs, such as
 // Meshy's or Mixamo's auto-rigs (Alicia). The mannequin is only loaded as the retargeting source.
 const MANNEQUIN = '../assets/quaternius/ual2/Mannequin_F.glb';
 const UAL = ['../assets/quaternius/ual1/UAL1_Standard_UE.glb', '../assets/quaternius/ual2/UAL2_Standard.glb'];
-const PRESETS = [
-  ['Alicia', '../assets/meshy/alicia_rigged.glb', UAL],
-];
-
 // Animation roles: [id, panel label, name patterns tried in order].
 const ROLES = [
   ['idle', 'Idle', [/^idle_loop$/i, /idle/i]],
@@ -147,16 +143,29 @@ vec3 skinTone( vec3 c ) {
   return toLin( s );
 }`;
 
+// Reads the texture from sharper mip levels, as the average of 16 points within the pixel. In the small levels, the pieces of
+// Meshy's textures mix with their neighbours, which drew thin light lines along the seams: skin on black hair.
+const MAP_GLSL = `
+vec4 readMap( sampler2D t, vec2 uv ) {
+  vec2 dx = dFdx( uv ), dy = dFdy( uv );
+  vec4 sum = vec4( 0.0 );
+  for ( int i = 0; i < 16; i ++ ) {
+    vec2 o = ( vec2( i % 4, i / 4 ) + 0.5 ) / 4.0 - 0.5;
+    sum += textureGrad( t, uv + o.x * dx + o.y * dy, dx / 4.0, dy / 4.0 );
+  }
+  return sum / 16.0;
+}`;
+
 // The original (Meshy) material gets the skin tone control too.
 function addSkinTone(m) {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uSkin = U.uSkin;
     addEyes(shader);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + SKIN_GLSL)
+      .replace('#include <common>', '#include <common>\n' + SKIN_GLSL + MAP_GLSL)
       .replace('#include <map_fragment>', `
 #ifdef USE_MAP
-  vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+  vec4 sampledDiffuseColor = readMap( map, vMapUv );
   sampledDiffuseColor.rgb = moveEyes( sampledDiffuseColor.rgb, 0.0 );
   sampledDiffuseColor.rgb = skinTone( sampledDiffuseColor.rgb );
   diffuseColor *= sampledDiffuseColor;
@@ -241,7 +250,10 @@ const ch = {
 const loader = new GLTFLoader();
 const ride = new Ride(scene);
 const statusEl = document.getElementById('status');
-const setStatus = (t) => { statusEl.textContent = t; };
+const loadingEl = document.getElementById('loading');    // the status of an embedded viewer, which has no panel
+const setStatus = (t) => { statusEl.textContent = loadingEl.textContent = t; };
+// Tells the page around an embedded viewer that the model, the bike or the position changed.
+const changed = () => window.dispatchEvent(new Event('viewerchange'));
 
 function clean(name) {
   return name.toLowerCase().replace(/mixamorig\d*[:_]?/, '').replace(/^bip0?1[\s_]?/, '').trim();
@@ -285,7 +297,8 @@ function disposeModel() {
   Object.assign(ch, { model: null, meshes: [], outlines: [], bones: {}, grips: null, restPose: [], animPose: null, mixer: null, clips: [], actions: {}, retargeted: false });
 }
 
-async function loadModel(url, label, clipUrls = []) {
+async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = null) {
+  loadingEl.classList.remove('done');
   setStatus(`Loading ${label}…`);
   let gltf;
   try { gltf = await loader.loadAsync(url); } catch (e) { setStatus(`Could not load ${label}: ${e.message || e}`); return; }
@@ -303,10 +316,11 @@ async function loadModel(url, label, clipUrls = []) {
     o.userData.toonMaterial = makeToonMaterial(src);
     ch.meshes.push(o);
   });
-  setupEyes(renderer, url, ch.meshes);
+  setupEyes(renderer, irises, ch.meshes);
+  shapeEyes(irises, eyeShape, ch.meshes);
   fit.add(model);
   ch.bones = findBones(model);
-  ch.grips = addGripBones(model, ch.meshes, ch.bones);
+  ch.grips = setupGrips(model, ch.meshes, ch.bones);
   model.traverse((o) => { if (o.isBone) ch.restPose.push([o, o.position.clone(), o.quaternion.clone()]); });
 
   // Ink outline: a back-face hull per mesh, sharing the skeleton of skinned meshes.
@@ -342,7 +356,11 @@ async function loadModel(url, label, clipUrls = []) {
   setRange('armsDown', !ch.actions.walk && !ch.actions.idle && ch.restPose.length ? 55 : 0);
   setRange('armsFwd', ch.retargeted ? 10 : 0);
   setRange('headUp', ch.retargeted ? 10 : 0);
+  loadingEl.classList.add('done');
+  changed();
 }
+
+function restPose() { for (const [b, p, q] of ch.restPose) { b.position.copy(p); b.quaternion.copy(q); } }
 
 const ueRig = (m) => !!(m && m.getObjectByName('pelvis') && m.getObjectByName('upperarm_l'));
 const humanoid = (m) => { const h = m && humanoidMap(m); return !!(h && h.thighL && h.thighR && h.upperarmL && h.upperarmR); };
@@ -355,6 +373,7 @@ async function addLibrary(urls) {
     if (!humanoid(ch.model)) { setStatus('Skeleton not recognised: no clips added'); return; }
     setStatus('Retargeting clips…');
     const src = (await loader.loadAsync(MANNEQUIN)).scene;
+    restPose();     // she may be riding already, and the clips are measured from the rest pose
     rt = new Retargeter(src, ch.model);
     ch.retargeted = true;
     console.info(`retarget: ${rt.mapped} bones mapped`, rt.pairs.map(([t, s]) => `${t.name}<-${s.name}`).join(', '));
@@ -427,6 +446,7 @@ function measureSpeed(clip, stanceFraction) {
 }
 
 function addClips(clips, label) {
+  restPose();
   for (const c of clips) {
     prepareClip(c);
     if (label) c.userData.label += ` (${label})`;
@@ -449,13 +469,13 @@ function autoAssign() {
   for (const [role, , patterns] of ROLES) {
     const el = document.getElementById('clip_' + role);
     el.innerHTML = opts;
-    let want = ch.actions[role] ? ch.clips.indexOf(ch.actions[role].getClip()) : -1;
+    let want = ch.actions[role] ? ch.clips.indexOf(ch.actions[role].userData.clip) : -1;
     for (const re of patterns) {
       if (want >= 0) break;
       want = ch.clips.findIndex((c) => re.test(c.userData.label));
     }
     el.value = want >= 0 ? String(want) : '';
-    if (!ch.actions[role] || ch.clips.indexOf(ch.actions[role].getClip()) !== want) setRole(role, el.value);
+    if (!ch.actions[role] || ch.clips.indexOf(ch.actions[role].userData.clip) !== want) setRole(role, el.value);
   }
 }
 
@@ -465,13 +485,15 @@ function setRole(role, value) {
   delete ch.actions[role];
   if (value === '') { updateSpeeds(); return; }
   const clip = ch.clips[Number(value)];
-  const a = ch.mixer.clipAction(clip);
+  // The mixer has one action per clip: a clip that another role already plays needs a copy, to have its own weight.
+  const taken = Object.values(ch.actions).some((x) => x.userData.clip === clip);
+  const a = ch.mixer.clipAction(taken ? clip.clone() : clip);
   const once = ONE_SHOT.has(role) || (role === 'emote' && !/loop/i.test(clip.userData.label));
   a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity);
   a.clampWhenFinished = once;
   a.reset().play();
   a.setEffectiveWeight(0);
-  a.userData = { w: 0 };
+  a.userData = { w: 0, clip };
   ch.actions[role] = a;
   if (role in SPEED) {
     const s = measureSpeed(clip, role === 'run' ? 0.38 : 0.6);
@@ -501,7 +523,7 @@ function applyFit() {
   root.position.set(0, 0, 0); root.quaternion.identity(); pivot.quaternion.identity();
   root.updateMatrixWorld(true);
   fit.scale.setScalar(1); fit.position.set(0, 0, 0); fit.rotation.set(0, ch.flip ? Math.PI : 0, 0);
-  for (const [b, p, q] of ch.restPose) { b.position.copy(p); b.quaternion.copy(q); }
+  restPose();
   fit.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(ch.model, true);
   const h = Math.max(box.max.y - box.min.y, 1e-3);
@@ -535,6 +557,15 @@ ride.onMeshes = applyShader;
 function setStanding(on) {
   ride.params.standing = on;
   document.getElementById('standing').checked = on;
+  changed();
+}
+
+// Play any clip, by its position in ch.clips, as the emote. She gets off the bike.
+function playClip(i) {
+  if (ride.on) setRiding(false);
+  document.getElementById('clip_emote').value = String(i);
+  setRole('emote', i);
+  state.emote = true;
 }
 
 // Get on or off the bike. The bike stands at the origin.
@@ -947,10 +978,6 @@ document.getElementById('btnPng').addEventListener('click', () => {
   grid.visible = g;
 });
 
-const presetEl = document.getElementById('preset');
-presetEl.innerHTML = PRESETS.map(([l, u], i) => `<option value="${i}">${escapeHtml(l)}</option>`).join('');
-presetEl.addEventListener('change', () => { const [l, u, c] = PRESETS[presetEl.value]; loadModel(u, l, c); });
-
 async function loadFiles(files, asClips) {
   files = [...files].filter((f) => /\.(glb|gltf)$/i.test(f.name));
   if (!files.length) return;
@@ -994,9 +1021,32 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-window.viewer = { THREE, ch, root, fit, state, keys, camera, controls, sun, scene, renderer, U, grid, ground, capture, step: captureStep, ride, setRiding, setStanding };  // for debugging from the console
+// Embedded, the wheel scrolls the page around the viewer until you click the character.
+if (document.documentElement.classList.contains('embed')) {
+  controls.enableZoom = false;
+  controls.target.y = 0.85;
+  camera.position.set(1.8, 1.35, 3.3);      // closer: the view is small
+  window.addEventListener('focus', () => { controls.enableZoom = true; });
+  window.addEventListener('blur', () => { controls.enableZoom = false; });
+}
+
+window.viewer = { THREE, ch, root, fit, state, keys, camera, controls, sun, scene, renderer, U, grid, ground, capture, step: captureStep, ride, setRiding, setStanding, playClip };  // for debugging from the console
 for (const [id, v] of [['cadence', RIDE_DEFAULTS.cadence], ['rideLean', RIDE_DEFAULTS.lean], ['standLean', RIDE_DEFAULTS.standLean], ['rideSeat', RIDE_DEFAULTS.seat * 100],
   ['crank', RIDE_DEFAULTS.crank * 100], ['sway', RIDE_DEFAULTS.sway], ['look', RIDE_DEFAULTS.look]]) setRange(id, v);
-ride.load(loader).then(() => setRiding(true)).catch((e) => { console.error(e); setStatus(`Could not load the bike: ${e.message || e}`); });
-loadModel(PRESETS[0][1], PRESETS[0][0], PRESETS[0][2]);
+
+// The avatar of the URL (?avatar=leo): its facts are in characters/<id>.json and its model in assets/meshy/<id>_rigged.glb.
+async function loadAvatar(id) {
+  let facts;
+  try {
+    const r = await fetch(`../characters/${encodeURIComponent(id)}.json`);
+    if (!r.ok) throw new Error(r.status);
+    facts = await r.json();
+  } catch (e) { setStatus(`Could not read the facts of the avatar “${id}”: ${e.message}`); return; }
+  document.title = `${facts.name} viewer`;
+  ride.load(loader).then(() => setRiding(true)).catch((e) => { console.error(e); setStatus(`Could not load the bike: ${e.message || e}`); });
+  setRange('height', facts.height_m ?? 1.7);
+  setRange('skin', facts.skin_lighten ?? 0);
+  await loadModel(`../assets/meshy/${id}_rigged.glb`, facts.name, UAL, facts.irises, facts.eye_shape);
+}
+loadAvatar(new URLSearchParams(location.search).get('avatar') || 'alicia');
 frame();

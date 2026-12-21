@@ -1,10 +1,21 @@
 # Avatar
 
-The instructor: Alicia, a stylized 3D character rendered with an alpha channel to be composited over the
-background. In the browser viewer she pedals on her spin bike at any cadence, seated or standing, and also walks, runs, jumps and
-dances; the goal is to animate her on the bike from a JSON timeline (cadence, seated/standing, gestures, speech).
+The instructors: six stylized 3D characters of the same family, rendered with an alpha channel to be composited over the
+background. In the browser viewer they pedal on the spin bike at any cadence, seated or standing, and also walk, run, jump and
+dance; the goal is to animate them on the bike from a JSON timeline (cadence, seated/standing, gestures, speech).
 
-- `characters/alicia.md`: who she is, how she was made (Meshy prompts and settings) and her files.
+| | Women | Men |
+|---|---|---|
+| White | Alicia (teal) | Leo (royal blue) |
+| Black | Zoe (yellow) | Max (orange) |
+| Asian | Naomi (purple) | Ken (red) |
+
+The colour is the one of the top; the rest of the outfit is the same for all: black mid-calf leggings (women) or knee-length
+shorts (men) and white sneakers. Only Alicia and Ken have a model so far. The names are short, common and easy to say in English and in Spanish.
+
+- `characters/`: one avatar each. `<id>.json` has the facts (look, colour, height, rig), `<id>_prompt.txt` the prompt of the
+  turnaround picture, and `alicia.md` how Alicia was made. The [studio](../studio/README.md#avatars) shows them with their
+  3D view, or with the steps to make the model.
 - `web/`: browser viewer (three.js) that loads her, plays the animations and renders her over a transparent
   background. `web/ride.js` is the bike and the pedalling, `web/eyes.js` the eye movement and blinking. See [web/README.md](web/README.md).
 - `blender/anim_fbx_to_glb.py`: converts an FBX animation library to GLB clips.
@@ -12,14 +23,30 @@ dances; the goal is to animate her on the bike from a JSON timeline (cadence, se
 
 Next: hand gestures off the handlebar, and the JSON timeline.
 
+## Adding an avatar
+
+1. `characters/<id>.json`, with the fields of `leo.json`, and `characters/<id>_prompt.txt`, with 800 characters at most
+   (the limit of Meshy's *Image* page). From then on it is on the *Avatars* page of the studio and workouts can use it.
+2. Follow the steps of its page, with every setting of Meshy: a picture from the front, with `assets/reference/cast_style.png`
+   (Alicia in the viewer) as the style reference; then the 3D model, with the other views made by Meshy from that picture, the
+   remesh to 30,000 triangles and the rig, saved as `assets/meshy/<id>.glb` and
+   `assets/meshy/<id>_rigged.glb`. The viewer finds them by name. Keep Alicia's proportions and height: the bike
+   is built for them.
+3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)), and
+   `skin_lighten` if the skin comes out too dark (0.5 for Alicia, 0.7 for Ken, 0 for the rest). Dark skin must stay at 0.
+   If the eyes are not the right shape, `eye_shape` changes them (see [web/README.md](web/README.md#riding-ridejs)).
+   Then look at the hands and the feet over a full turn, seated and standing: `miss` must be 0 in `viewer.ride.report`.
+4. Save a portrait for its card, 800x600 on a light tint of its colour, as `out/<id>/<id>_portrait.png`.
+
 ## Assets (not in git)
 
 | Path | What |
 |---|---|
-| `assets/meshy/alicia.glb`, `alicia_rigged.glb` | Alicia from Meshy, unrigged and rigged (Mixamo-style skeleton) |
+| `assets/meshy/alicia.glb`, `alicia_rigged.glb` | Alicia from Meshy, unrigged and rigged (Mixamo-style skeleton). 10,000 triangles and no finger bones: the rest have 30,000 and fingers |
+| `assets/meshy/ken.glb`, `ken_rigged.glb` | Ken, the same |
 | `assets/meshy/spin_bike_meshy.glb`, `spin_bike.glb` | Spin bike: Meshy export and the cleaned-up version |
 | `assets/quaternius/` | Quaternius Universal Animation Library 1 + 2 (CC0) and its female mannequin |
-| `assets/reference/` | Third-party style and face references used in the prompts (not to be published) |
+| `assets/reference/` | `cast_style.png`, the style reference of the cast, and third-party style and face references used in Alicia's prompt (not to be published) |
 
 ## Spin bike
 
@@ -34,6 +61,9 @@ Takes about 20 s. Options: `--reach` (saddle to crank axis in metres before lowe
 Alicia. It carries empty nodes for the next steps: `crank_axis_l`, `crank_axis_r`, `saddle`,
 `bar_l` and `bar_r` (horizontal part of the handlebar), `grip_l` and `grip_r` (horns).
 The paint fixes use coordinates measured on this model, so another Meshy export needs its own.
+
+There is one bike for all the avatars, black with grey accents. Its texture has them in teal; the viewer repaints them in the grey of the
+flywheel when it loads (`ACCENT` and `repaint()` in `web/ride.js`), so another colour needs no Blender. If the teal of `COLOURS` in the script changes, change `TEAL` there too.
 
 ## Animations: Quaternius Universal Animation Library (CC0)
 
@@ -56,6 +86,9 @@ blender -b --python blender/anim_fbx_to_glb.py -- assets/quaternius/ual1/AL_Stan
 
 Dec 2026 clean-up: the code, models and renders of these attempts were deleted; this list keeps the lessons.
 
+- Each bike in the colour of its avatar's top (`bike_colour`): too much of one colour, the user preferred a neutral bike. All are grey now.
+- Front, side and back in one picture from Meshy's *Image* page, for Ken: right style, but the figures overlapped or came out too
+  small for the detail of the face. It came from *Pose: A-Pose*; with *None* it draws only the front.
 - Godot rider on a primitive spin bike with two-bone IK (Mesh2Motion characters, `godot/`, `render.py`,
   `preview.py`): worked, but the characters looked poor. The pedalling IK will be redone for Alicia.
 - MPFB (MakeHuman) characters: faces too generic.

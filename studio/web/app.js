@@ -5,15 +5,17 @@
 //   #books                                      the books of the songs, from /api/books
 //   #books/<book>/<chapter>                     one book, from /api/book
 //   #music                                      the library of genres, from /api/music
+//   #avatars                                    the avatars, from /api/avatars
+//   #avatars/<avatar>                           one avatar
 
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 const view = {
-  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, refused: null, workout: null, track: 0, proposal: null, problem: null, missing: null, pick: null, busy: false, drawn: 0,
+  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, avatar: null, avatars: null, refused: null, workout: null, track: 0, proposal: null, problem: null, missing: null, pick: null, busy: false, drawn: 0,
   list: { hash: '#workouts', scroll: 0 },     // the list as it was left, to go back to it
 };
 
-const SECTIONS = [['workouts', 'Workouts'], ['books', 'Books'], ['music', 'Music']];    // the sidebar
+const SECTIONS = [['workouts', 'Workouts'], ['books', 'Books'], ['music', 'Music'], ['avatars', 'Avatars']];    // the sidebar
 const PAGE_SIZE = 50;
 
 const STAGES = [['progress', 'In progress'], ['new', 'Not started'], ['ready', 'Music ready'], ['broken', 'Cannot be read']];
@@ -116,6 +118,7 @@ function route() {
   const [section, id, n] = path.split('/');
   if (section === 'music') return { section };
   if (section === 'books') return { section, id, n };
+  if (section === 'avatars') return { section, id };
   return section === 'workouts' && id ? { section, id, n } : { section: 'workouts', query: Object.fromEntries(new URLSearchParams(search)) };
 }
 
@@ -123,7 +126,7 @@ function route() {
 async function open() {
   const ticket = ++view.drawn;
   const { section, id, n, query } = route();
-  const next = { section, music: null, books: null, book: null, workout: null, track: 0, proposal: null, problem: null, missing: null };
+  const next = { section, music: null, books: null, book: null, avatar: null, avatars: null, workout: null, track: 0, proposal: null, problem: null, missing: null };
   if (section === 'music') {
     try {
       next.music = await api('/api/music');
@@ -131,6 +134,12 @@ async function open() {
   } else if (section === 'books') {
     try {
       if (id) next.book = await api(`/api/book?${new URLSearchParams({ id })}`); else next.books = (await api('/api/books')).books;
+    } catch (e) { next.missing = e.message; }
+  } else if (section === 'avatars') {
+    try {
+      next.avatars = await api('/api/avatars');
+      next.avatar = id && next.avatars.avatars.find((a) => a.id === id);
+      if (id && !next.avatar) next.missing = `There is no avatar “${id}”.`;
     } catch (e) { next.missing = e.message; }
   } else if (id) {
     try {
@@ -200,11 +209,13 @@ function draw() {
   $('tip').hidden = true;
   drawSidebar();
   const s = workout();
-  document.title = `${(s ?? view.book)?.title ?? Object.fromEntries(SECTIONS)[view.section]} · Cycling Studio`;
+  document.title = `${(s ?? view.book)?.title ?? view.avatar?.name ?? Object.fromEntries(SECTIONS)[view.section]} · Cycling Studio`;
   if (view.section === 'music') {
     drawMusic();
   } else if (view.section === 'books') {
     if (view.book) drawBook(view.book); else drawBooks();
+  } else if (view.section === 'avatars') {
+    if (view.avatar) drawAvatar(view.avatar); else drawAvatars();
   } else if (s) {
     const scroll = document.querySelector('.overview')?.scrollLeft ?? 0;
     $('main').replaceChildren(...[back(view.list.hash, 'Workouts'), header(s), overview(s), s.tracks.length ? trackPanel(s, track()) : '']);
@@ -220,7 +231,7 @@ function draw() {
 }
 
 function drawSidebar() {
-  const current = (key) => (key !== view.section ? {} : { 'aria-current': workout() || view.book || view.missing ? 'true' : 'page' });
+  const current = (key) => (key !== view.section ? {} : { 'aria-current': workout() || view.book || view.avatar || view.missing ? 'true' : 'page' });
   $('sidebar').replaceChildren(el('p.brand', {}, 'Cycling Studio'), el('ul', {}, SECTIONS.map(([key, name]) => el('li', {},
     el('a', { href: `#${key}`, ...current(key) }, name)))));
 }
@@ -315,7 +326,7 @@ function pager(page, pages) {
 
 function header(s) {
   const lib = view.lib;
-  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape], categoryPill(s.music_style), s.avatar && capital(s.avatar),
+  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape], categoryPill(s.music_style), s.avatar && el('a', { href: `#avatars/${s.avatar}` }, capital(s.avatar)),
     s.languages?.map(language).join(', '), s.seed !== undefined && `seed ${s.seed}`].filter(Boolean);
   const range = lib.levels[s.level]?.duration;
   return el('header', {},
@@ -490,7 +501,7 @@ function controls(s, t, changed) {
 
 function notes(s, t, changed) {
   const song = t.song, p = view.proposal, out = [];
-  const command = (text) => out.push(el('div.copyable.command', {}, el('code', {}, text), copyButton('Copy command', text, 'Command copied: paste it in Claude Code')));
+  const command = (text) => out.push(el('div.copyable.command', {}, el('code', {}, text), copyButton('Copy command', text)));
   const say = (...text) => out.push(el('p.note', {}, ...text));
   const fail = (...text) => out.push(el('p.note.bad', {}, ...text));
   if (song?.error) fail(song.error);
@@ -608,10 +619,19 @@ function table(name, segments) {
     })))));
 }
 
-/** A button that copies a text to paste in Suno. */
-const copyButton = (label, text, done) => el('button.copy', {
-  onclick: () => navigator.clipboard.writeText(text).then(() => toast(done), (e) => toast(`Cannot copy: ${e.message}`, true)),
-}, label);
+/** A button that copies a text to paste somewhere else. A green tick on it says it is copied, for 10 seconds. */
+function copyButton(label, text) {
+  const tick = el('span.tick', { role: 'status' });
+  let timer;
+  return el('button.copy', { type: 'button', onclick: async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) { toast(`Cannot copy: ${e.message}`, true); return; }
+    tick.replaceChildren(svg(16, 16, ['path', { d: ICONS.adapted }]), el('span.hidden', {}, 'Copied'));
+    clearTimeout(timer);
+    timer = setTimeout(() => tick.replaceChildren(), 10000);
+  } }, label, tick);
+}
 
 function songCard({ song, book, state, only_started: started }) {
   const ref = song.reference ?? {};
@@ -631,9 +651,9 @@ function songCard({ song, book, state, only_started: started }) {
     el('dl', {},
       row(song.vocals === 'instrumental' ? 'Vocals' : 'Vocal gender', song.vocals && el('span.pill', {}, capital(song.vocals))),
       row('Duration', song.target_duration_s && el('span.pill', {}, mmss(song.target_duration_s))),
-      row('Styles', song.style && el('div.copyable', {}, el('p', {}, song.style), copyButton('Copy styles', song.style, 'Styles copied'))),
+      row('Styles', song.style && el('div.copyable', {}, el('p', {}, song.style), copyButton('Copy styles', song.style))),
       row('Exclude styles', song.exclude_styles && el('div.copyable', {}, el('p', {}, song.exclude_styles),
-        copyButton('Copy exclude styles', song.exclude_styles, 'Exclude styles copied'))))]);
+        copyButton('Copy exclude styles', song.exclude_styles))))]);
 }
 
 // English and Spanish side by side, section by section: each row holds a line and its translation.
@@ -650,7 +670,7 @@ function lyricsCard({ id, lyrics, sections, translation }) {
       rows.length ? el('div', {}, rows) : null);
   };
   return el('section.lyrics', {},
-    el('div.lyrics-head', {}, el('h3', {}, 'Lyrics'), copyButton('Copy lyrics', lyrics, 'English lyrics copied, with the section tags for Suno')),
+    el('div.lyrics-head', {}, el('h3', {}, 'Lyrics'), copyButton('Copy lyrics', lyrics)),
     aligned ? null : el('p.note.bad', {}, translation.length ? 'The translation does not match the lyrics line by line. ' : 'No Spanish translation yet. ',
       'Run ', el('code', {}, `/cycling-lyrics music/songs/${id}`), ' and ask for the translation.'),
     el('div.verse.languages', {}, el('span'), el('div.pair', {}, el('p', {}, 'English'), el('p', {}, 'Spanish'))),
@@ -791,6 +811,147 @@ function genre(key, id, s, songs, unfolded) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Avatars: the 3D view is the viewer of avatar/web/, embedded; the server serves it, so its `viewer` can be used from here
+
+const viewer = () => $('avatar-viewer')?.contentWindow?.viewer;
+
+// How far each avatar is, worked out by the server from its files
+const AVATAR_STATES = { to_generate: 'To generate', to_rig: 'To rig', eyes: 'Eyes to set', ready: 'Ready', missing: 'Not on this computer' };
+const avatarStatus = (a) => el(`span.pill${{ ready: '.done', missing: '.bad' }[a.state] ?? ''}`, {}, AVATAR_STATES[a.state]);
+const portrait = (a) => (a.portrait ? el('div.portrait', {}, el('img', { src: a.portrait, alt: '' }))
+  : el('div.portrait', { 'aria-hidden': true, style: { background: `color-mix(in srgb, ${a.colour} 24%, white)` } }, a.name[0]));
+
+function drawAvatars() {
+  const list = view.avatars?.avatars ?? [], ready = list.filter((a) => a.state === 'ready').length;
+  $('main').replaceChildren(...(view.missing ? [route().id ? back('#avatars', 'Avatars') : '', el('h1', {}, 'Avatars'), el('p.note.bad', {}, view.missing)] : [
+    el('h1', {}, 'Avatars'), el('p.meta', {}, `The instructors of the workouts. ${ready} of ${list.length} ready.`),
+    el('ul.cast', {}, list.map((a) => el('li', {}, portrait(a), el('div', {}, el('h2', {}, el('a', { href: `#avatars/${a.id}` }, a.name)),
+      el('p.meta', {}, a.description), avatarStatus(a)))))]));
+}
+
+function drawAvatar(a) {
+  // the 3D view stays in place between draws, until its model changes: loading it again takes seconds and loses the camera
+  const key = `${a.id} ${a.model}`;
+  if ($('avatar')?.dataset.avatar !== key) {
+    $('main').replaceChildren(back('#avatars', 'Avatars'), el('div', { id: 'avatar-head' }), el('div.avatar', { id: 'avatar', 'data-avatar': key },
+      a.model ? el('section', { 'aria-label': '3D view' },
+        el('iframe', { id: 'avatar-viewer', title: `${a.name} in 3D`, src: `/avatar/web/?${new URLSearchParams({ embed: '', avatar: a.id })}`,
+          onload: () => { $('avatar-viewer').contentWindow.addEventListener('viewerchange', drawStage); drawStage(); } }),
+        el('div', { id: 'stage' })) : el('section', { id: 'making' }),
+      el('div', { id: 'avatar-info' })), el('div', { id: 'avatar-more' }));
+  }
+  const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
+  $('avatar-head').replaceChildren(el('h1', {}, a.name, ' ', avatarStatus(a)), el('p.meta', {}, a.description));
+  $('making')?.replaceChildren(...making(a));
+  $('avatar-info').replaceChildren(
+    el('h2', {}, 'Look'), el('dl', {}, Object.entries(a.look ?? {}).flatMap(([k, v]) => row(capital(k), v)), row('Height', a.height_m && `${a.height_m.toFixed(2)} m`)),
+    ...(a.made_with || a.rig || a.movement ? [el('h2', {}, 'Model'),
+      el('dl', {}, row('Made with', a.made_with), row('Rig', a.rig), row('Movement', a.movement))] : []),
+    el('h2', {}, 'Workouts'), a.workouts.length ? el('ul.plain', {}, a.workouts.map((s) => el('li', {}, el('a', { href: `#workouts/${s.id}` }, s.title))))
+      : el('p.note', {}, 'No workout uses this avatar yet.'));
+  const size = (f) => (f.size === null ? el('span.unused', {}, 'Not on this computer') : `${(f.size / 1e6).toFixed(1)} MB`);
+  $('avatar-more').replaceChildren(
+    a.state === 'eyes' ? el('section', {}, el('h2', {}, 'Eyes'), ...askForEyes(a)) : '',
+    a.model && a.prompt ? el('section', {}, el('h2', {}, 'Prompt'), el('p.meta', {}, 'For the picture that the 3D model was made from'), ...promptBox(a)) : '',
+    a.model ? el('section', {}, el('h2', {}, 'Files'), el('div.scroll', {}, el('table', {},
+      el('thead', {}, el('tr', {}, ['File', 'Size'].map((h) => el('th', { scope: 'col' }, h)))),
+      el('tbody', {}, a.files.map((f) => el('tr', {}, el('td', {}, f.what), el('td', {}, size(f)))))))) : '');
+}
+
+const promptBox = (a) => [el('div.controls', {}, copyButton('Copy prompt', a.prompt)), el('p.prompt', {}, a.prompt)];
+const askForEyes = (a) => {
+  const text = `Set the eyes of ${a.name} in the avatar viewer, and take the portrait`;
+  return [el('p.note', {}, 'The eyes are painted on the model, so somebody has to measure where the irises are before they can move and blink. Ask Claude Code for it:'),
+    el('div.copyable.command', {}, el('code', {}, text), copyButton('Copy request', text))];
+};
+
+// for a good character that Meshy drew more than once, with that picture as the only reference
+const ONLY_FRONT = `Keep only the character seen from the front in image 1, exactly as it is: same face, smile, hair, body, clothes and pose. Remove the other figures. Show the whole body, centred, with both hands whole. One character only, front view. Plain light grey background, no text.`;
+const PROMPT_LIMIT = 800;     // characters, in the Image page of Meshy
+
+/** What to do in Meshy to get the model of an avatar, with the names of its pages and settings (checked in December 2026).
+    The page moves on by itself when the files arrive. */
+function making(a) {
+  const [rigged, plain] = a.files, { style } = view.avatars, modelled = plain.size !== null;
+  if (a.state === 'missing') return [el('p.note.bad', {}, `The model of ${a.name} is not on this computer. Copy it to ${rigged.path}.`)];
+  const step = (name, done, ...content) => el('li', {}, el('details', { open: !done }, el('summary', {}, el('h3', {}, name), done ? el('span.used', {}, 'Done') : null), ...content));
+  const say = (...text) => el('p', {}, ...text);
+  const list = (...items) => el('ul', {}, items.map((x) => el('li', {}, x)));
+  // [setting, value, why]: the value is what to choose in Meshy
+  const settings = (...rows) => el('dl', {}, rows.flatMap(([name, value, why]) => [el('dt', {}, name), el('dd', {}, el('span.pill', {}, value), why ? el('small', {}, why) : null)]));
+  const save = (f) => el('div.copyable.command', {}, el('span', {}, 'Save it as ', el('code', {}, f.path)), copyButton('Copy name', f.path.split('/').pop()));
+  const long = (a.prompt?.length ?? 0) > PROMPT_LIMIT;
+  return [el('h2', {}, 'How to make the model in Meshy'),
+    el('p.meta', {}, 'It needs the Pro plan. The 3D model costs about 30 credits with its texture, and each picture 9, so get the picture right first.'),
+    el('ol.making', {},
+      step('Make the picture', modelled,
+        say('In Meshy, open ', el('b', {}, 'Image'), ' in the sidebar. Add this picture of Alicia as the reference and paste the prompt.'),
+        el('div.reference', {}, style ? el('figure', {}, el('img', { src: style, alt: 'Alicia from the front, arms away from the body' }),
+          el('a', { href: style, download: 'cast_style.png' }, 'Download the picture')) : el('p.note.bad', {}, 'The style picture is not on this computer.'),
+        settings(['AI Model', 'Nano Banana Pro'], ['Prompt', 'Paste it', 'the one below'],
+          ['Refine Prompt', 'Off', 'the wand in the prompt box: on by default, it rewrites the prompt'], ['Image References', 'cast_style.png'],
+          ['Styles', 'Default', 'the prompt and the picture give the style'], ['Aspect Ratio', '3:4', 'a tall figure, with room for the arms'], ['Number of images', '2', 'to have a choice'],
+          ['Multi-view', 'Off', 'step 3 makes the other views'], ['Pose', 'None', 'the prompt already asks for it; with A-Pose, Meshy drew the character three times'])),
+        ...(a.prompt ? [...promptBox(a), el(`p${long ? '.note.bad' : '.meta'}`, {}, `${a.prompt.length} characters of the ${PROMPT_LIMIT} that Meshy allows`)] : [el('p.note.bad', {}, 'This avatar has no prompt yet.')]),
+        say('Only the front is needed. Choose the best picture and download it.')),
+      step('Check the picture', modelled,
+        list('The head, arms and legs are as big and as long as Alicia’s (the bike is built for them), and the eyes as large.', 'There is one figure, from the front, with both hands and both feet whole.',
+          'Both irises are whole and look straight ahead. Without that, the eyes cannot move later.', 'The arms are away from the body and there is a gap between the legs.',
+          'No hair touches the shoulders.', 'The mouth is closed, and there are no logos, jewellery or glasses.',
+          'The skin, eyes, hair and outfit are the ones under Look, on this page.'),
+        say('If something is wrong, generate again. It is much cheaper than another 3D model.'),
+        say('If you like the character but it is drawn more than once, use that picture as the only reference, with the same settings and this prompt:'),
+        el('div.controls', {}, copyButton('Copy prompt', ONLY_FRONT)), el('p.prompt', {}, ONLY_FRONT)),
+      step('Make the 3D model', modelled,
+        say('Open ', el('b', {}, 'Model'), ' in the sidebar, then the ', el('b', {}, 'Image to 3D'), ' tab, the one on the left (they only have icons). Upload the picture as the main image.'),
+        settings(['Model Type', 'High Detail'], ['Model', 'Meshy 7.5 - Flagship'], ['Multi-view', 'On'],
+          ['Left, Back, Right', 'Generate', 'the link next to the slots makes them from the front. The hair, the clothes and the arms must match it, and the face must look to the left in Left and to the right in Right. Make a wrong one again, or leave it empty. Look at the cost before you click'],
+          ['Resolution', 'Standard', 'it starts in Ultra 2K, which costs 5 credits more; the model is simplified later anyway'], ['Add Low-Poly, Split', 'Off'], ['Texture', 'On'], ['Texture model', 'Meshy 7', 'Meshy N1 has only 2K'], ['Texture Resolution', '4K', 'like Alicia: the eyes are painted on it'], ['Image Enhancement', 'Off', 'on by default; it can change the face'],
+          ['Pose', 'None', 'the picture already has it'], ['License', 'Private'], ['PBR', 'Off', 'if you see it'], ['Symmetry', 'On', 'if you see it']),
+        say('Turn the model around. In grey, look at the shape: separate fingers, smooth eyes with nothing carved in them, solid hair without holes, and a gap between the legs. In colour, look at the irises, round and whole, and at the edges of the clothes. Do not make it again for thin light lines on the hair and the clothes, which only show in Meshy, or for a reddish patch under the chin, which does not show on the bike. If something bigger is wrong, use the free retry before paying for another. Then ', el('b', {}, 'Download'), ' it as GLB.'), save(plain)),
+      step('Simplify it', false,
+        say('Select the model and click ', el('b', {}, 'Remesh'), ' in the toolbar of the viewer. It is free, and it cannot be skipped: Meshy does not rig models of more than 300,000 faces, and Ken came with 821,000.'),
+        settings(['Target Polycount', 'Fixed, 30K', 'Alicia has 10K, and her outline looks angular up close'], ['Topology', 'Triangle']),
+        say('It makes a new model and keeps the first one. The new one keeps the colours: check the face from the front. There is no need to download it.')),
+      step('Rig it', false,
+        say('Open ', el('b', {}, 'Animate'), ' in the sidebar and select the simplified model: the panel over the 3D view must say 30,000 faces. Click ', el('b', {}, 'Rig'), ', at the top left or under the model.'),
+        settings(['Character type', 'Humanoid'], ['Rotate, Offset', '0', 'if the character faces you and the green line goes through the middle of the body'], ['Height', `${(a.height_m ?? 1.7).toFixed(2)} m`, 'scroll down in the panel']),
+        say('Confirm: Meshy finds the joints by itself. Play a walking motion to see that the knees and the elbows bend in their place, but do not add it: the viewer has its own. Then click ', el('b', {}, 'Download'), '.'),
+        settings(['Format', 'GLB'], ['Skeleton template', 'Mixamo', 'the viewer needs its bone names']), save(rigged), say('This page then shows the 3D view.')),
+      step('Set the eyes', false, say('With the model in the 3D view, this page gives you the request for Claude Code, which measures the eyes so that they move and blink.'))),
+    el('p.note', {}, 'Meshy changes often. If a setting has another name, look for the closest one.')];
+}
+
+/** The controls under the 3D view. Its keys change the same things, so it says when to draw them again. */
+function drawStage() {
+  const v = viewer(), box = $('stage');
+  if (!box) return;
+  if (!v?.ch.model) { box.replaceChildren(); return; }
+  const focused = document.activeElement?.id;
+  // the keys work once the 3D view has the focus
+  const play = (clip) => { v.playClip(Number(clip)); $('avatar-viewer').contentWindow.focus(); };
+  const choice = (name, options) => el('div.choice', { role: 'group', 'aria-label': name }, options.map(([id, text, on, choose]) => el('button', {
+    id, 'aria-pressed': on, onclick: choose }, text)));
+  const { on: riding, params } = v.ride;
+  const clips = v.ch.clips.map((c, i) => [i, c.userData.label.replaceAll('_', ' ')]).sort((a, b) => a[1].localeCompare(b[1], 'en'));
+  const chosen = v.ch.clips.indexOf(v.ch.actions.emote?.userData.clip);
+  const rpm = el('output', {}, `${params.cadence} rpm`);
+  box.replaceChildren(el('div.controls', {},
+    v.ride.ready ? choice('Bike', [['on-bike', 'On the bike', riding, () => v.setRiding(true)],
+      ['off-bike', 'Off the bike', !riding, () => { v.setRiding(false); $('avatar-viewer').contentWindow.focus(); }]]) : null,
+    riding ? [choice('Position', [['seated', 'Seated', !params.standing, () => v.setStanding(false)], ['standing', 'Standing', params.standing, () => v.setStanding(true)]]),
+      el('label', {}, 'Cadence', el('input', { id: 'cadence', type: 'range', min: 0, max: 130, value: params.cadence,
+        oninput: (e) => { params.cadence = Number(e.target.value); rpm.textContent = `${params.cadence} rpm`; } }), rpm)]
+      : clips.length ? [el('label', {}, 'Animation', el('select', { id: 'clip', onchange: (e) => play(e.target.value) },
+        clips.map(([i, name]) => { const o = el('option', { value: i }, name); o.selected = i === chosen; return o; }))),
+      el('button', { onclick: () => play($('clip').value) }, 'Play')] : null),
+  el('p.note', {}, 'Drag to rotate. Click the view to zoom with the wheel and to use the keys: ',
+    riding ? 'Space stands up or sits down, B gets off the bike.' : 'WASD or the arrows walk, Shift runs, Space jumps, C crouches, B gets on the bike.',
+    ' ', el('a', { href: `/avatar/web/?${new URLSearchParams({ avatar: view.avatar.id })}`, target: '_blank', rel: 'noopener' }, 'Open the full viewer'), ' for every setting.'));
+  if (focused) $(focused)?.focus();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Playback
 
 function setAudio() {
@@ -826,7 +987,7 @@ audio.onpause = audio.onseeked = audio.onended = tick;
 // ---------------------------------------------------------------------------------------------------------------
 
 history.scrollRestoration = 'manual';
-const place = () => (view.section === 'music' ? '#music' : view.section === 'books' ? `#books/${view.book?.id ?? ''}` : workout()?.id ?? view.missing);      // nothing on the list
+const place = () => (view.section === 'music' ? '#music' : view.section === 'avatars' ? `#avatars/${view.avatar?.id ?? ''}` : view.section === 'books' ? `#books/${view.book?.id ?? ''}` : workout()?.id ?? view.missing);      // nothing on the list
 addEventListener('hashchange', async () => {
   if (!view.lib) return;
   const from = place(), { hash } = view.list;

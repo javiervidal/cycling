@@ -1,0 +1,24 @@
+{
+  "name": "Ken",
+  "description": "Spiky black hair, dark eyes, red top",
+  "colour": "#dc2626",
+  "look": {
+    "age": "Around 28",
+    "skin": "Fair, warm tone",
+    "eyes": "Dark brown, almond-shaped",
+    "hair": "Black, short at the sides, with big chunky spikes swept up on top",
+    "outfit": "Fitted sleeveless bright red sports top, black knee-length cycling shorts, chunky white sneakers"
+  },
+  "height_m": 1.7,
+  "made_with": "Meshy: a picture from the front, image to 3D with the other views made from it, remesh to 30,000 triangles, and its automatic rig",
+  "rig": "Mixamo-style skeleton with finger bones, and no face shapes: the eyes move and blink in the viewer, the mouth does not move yet",
+  "movement": "Pedals seated or standing at any cadence, and plays the clips of the Quaternius Universal Animation Library (CC0)",
+  "skin_lighten": 0.7,
+  "irises": {
+    "left": [0.0708, 1.3917],
+    "right": [-0.0708, 1.3912],
+    "radius": 0.0234,
+    "min_z": 0.1
+  },
+  "eye_shape": { "narrow": 0.25, "lengthen": 0.1, "tilt": 8 }
+}

@@ -48,7 +48,7 @@ Workout:
 | `level` | `beginner`, `intermediate`, `advanced` |
 | `landscape` | a backgrounds preset: `norway` (Norwegian Fjords), `monument_valley` (Monument Valley) |
 | `music_style` | `electronic`, `rock_metal`, `latin`, `funk_disco` |
-| `avatar` | `alicia` |
+| `avatar` | an avatar of [`avatar/characters/`](../avatar/characters/): `alicia`, `zoe`, `naomi`, `leo`, `max`, `ken` |
 | `languages` | audio tracks of the video (`es`, `en`…) |
 | `seed` | used by every generator (landscape, variations) |
 

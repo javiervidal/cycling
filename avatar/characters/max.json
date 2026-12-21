@@ -1,0 +1,15 @@
+{
+  "name": "Max",
+  "description": "Short black hair and beard, orange top",
+  "colour": "#ea580c",
+  "look": {
+    "age": "Around 35",
+    "skin": "Deep brown",
+    "eyes": "Dark brown",
+    "hair": "Short black fade, flat on top",
+    "beard": "Short and neat, one solid shape",
+    "outfit": "Fitted sleeveless orange sports top, black knee-length cycling shorts, chunky white sneakers"
+  },
+  "height_m": 1.7,
+  "skin_lighten": 0
+}

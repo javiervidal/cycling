@@ -7,7 +7,8 @@ subprojects, and each of them gets its place here as it is built.
 |---|---|
 | Workouts and their scripts | Done |
 | Music: songs, lyrics, Suno prompts, analysis, adapting the script | Done |
-| Videos: backgrounds, avatar, voice, HUD, assembly, publishing | Not started |
+| Avatars: their facts and 3D view | Done |
+| Videos: backgrounds, avatar timeline, voice, HUD, assembly, publishing | Not started |
 
 ## Start it
 
@@ -25,7 +26,7 @@ If the port is taken, the studio is probably running already (Claude Code starts
 
 ## How it works
 
-It reads the JSON files in `workout/workouts/`, `music/songs/`, `music/books/` and `music/sounds.json` and keeps no data of its own. Edit the files or run
+It reads the JSON files in `workout/workouts/`, `music/songs/`, `music/books/`, `music/sounds.json` and `avatar/characters/` and keeps no data of its own. Edit the files or run
 the scripts as usual: the page notices within 2 seconds. Standard-library Python and plain JavaScript, no build step.
 
 ## What it shows
@@ -35,7 +36,7 @@ one (*Hard Dance*); their names come from `workout/validate.py` and `music/sound
 that tell you what to run or edit.
 
 The sidebar on the left has the main sections. **Workouts** has the workouts of `workout/workouts/`, one
-workout per file, **Books** the books the songs are about, and **Music** the library of genres. A new section is one more entry in `SECTIONS` of `web/app.js`, plus
+workout per file, **Books** the books the songs are about, **Music** the library of genres, and **Avatars** the instructors. A new section is one more entry in `SECTIONS` of `web/app.js`, plus
 its page.
 
 ### The list of workouts
@@ -117,6 +118,33 @@ intense tracks and for chill tracks are apart, each with what their songs always
 genre suits, its BPM range and the songs that use it; click it to see its recipe, in the order it goes in the prompt.
 Categories without genres say so. The steps are a summary of the
 [`cycling-suno`](../.claude/skills/cycling-suno/SKILL.md) skill, written in `STEPS` of `web/app.js`: if the skill changes, change them too.
+
+### Avatars
+
+The cast, from `avatar/characters/`: a card for each avatar with its status, worked out from its files:
+
+| Status | Meaning |
+|---|---|
+| To generate | it has its look and prompt, but no model |
+| To rig | `avatar/assets/meshy/<avatar>.glb` is there |
+| Eyes to set | the rigged model (`<avatar>_rigged.glb`) is there and in the 3D view, but its eyes do not move yet |
+| Ready | it also has its `irises` |
+| Not on this computer | it was finished, but its rigged model is missing here |
+
+The page of an avatar without a rigged model has everything needed to make it in Meshy, step by step: the style picture,
+the prompt (800 characters at most, Meshy's limit), the value of each setting, what to check before paying for the next step, and the
+name to save each file with. The steps that are done fold up by themselves when the files arrive. They are written in `making()` of
+`web/app.js`, with the names Meshy used in December 2026: if Meshy changes, change them too. The page of the others, which the header of a workout links to, has:
+
+- **3D view**: the [viewer of `avatar/web/`](../avatar/web/README.md), embedded. Drag to rotate. Click it to zoom with the wheel
+  and to use its keys. The controls under it put the avatar on or off the bike, seated or standing, at any cadence, and off
+  the bike play any animation clip. *Open the full viewer* has every setting (shading, lean, saving a PNG…). It needs internet
+  for three.js.
+- **Facts**: look, height, how the model was made, rig, and the workouts that use the avatar.
+- **Prompt** of the picture the model was made from, with a copy button, and the **files**, with their size.
+
+The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_prompt.txt`:
+[how to add an avatar](../avatar/README.md#adding-an-avatar).
 
 ## Controls
 

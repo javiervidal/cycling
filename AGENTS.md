@@ -27,14 +27,14 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
 | `workout/` | Workout scripts: one JSON file per workout (`workouts/`) and `validate.py` (rules, summary, profile chart). |
-| `avatar/` | The instructor, Alicia, and her spin bike. |
+| `avatar/` | The instructors (Alicia, Zoe, Naomi, Leo, Max and Ken; only Alicia and Ken have a model so far) and their spin bike. |
 | `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
 | `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up). |
-| `avatar/characters/` | Character brief and Meshy prompts (`alicia.md`). |
+| `avatar/characters/` | One avatar each: facts (`<id>.json`) and prompt (`<id>_prompt.txt`), and how Alicia was made (`alicia.md`). |
 | `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `books/<book>/book.json` holds each book and its chapters (`books.py`); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
 | `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
 | `.claude/skills/cycling-suno/` | Skill: makes a whole song for a track of a workout, and links it to the track: brief (genre from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. |
-| `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: workouts, tracks and songs, the books, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
+| `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: workouts, tracks and songs, the books, the avatars with their 3D view, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
 
 Planned subprojects (`script/`, `voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
 Create the directory only when that subproject starts.
@@ -287,7 +287,7 @@ N/A.
 ### Internal Docs
 - [README.md](README.md), [workout/README.md](workout/README.md), [backgrounds/README.md](backgrounds/README.md), [avatar/README.md](avatar/README.md),
   [avatar/web/README.md](avatar/web/README.md)
-- Character brief: `avatar/characters/alicia.md`
+- Character brief: `avatar/characters/alicia.md`, `alicia.json`
 
 ### External Docs
 - Godot Movie Maker: https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html

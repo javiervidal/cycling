@@ -227,6 +227,9 @@ h2 .pill { padding: 2px 14px; }
 .copy { flex: none; border: 1px solid var(--line); background: var(--raised); border-radius: var(--radius); padding: 4px 12px; cursor: pointer; }
 .copy:hover { border-color: var(--ink-3); }
 .copy.after { margin-left: 12px; }
+.tick svg { width: 16px; height: 16px; margin-left: 6px; vertical-align: -3px; }
+.tick path { fill: none; stroke: var(--ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* only for screen readers */
 .verse { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .verse.silent { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
 .verse.silent .verse-name { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
@@ -288,6 +291,57 @@ summary.genre-row:hover { background: var(--panel); }
 .genre dl { display: grid; grid-template-columns: 110px minmax(0, 80ch); gap: 6px 12px; padding: 4px 8px 18px 30px; }
 .genre dt { color: var(--ink-2); }
 
+/* avatars: the cast, and for each one the 3D view with its controls (or how to make the model) and the facts */
+.cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; max-width: 1040px; }
+.cast li { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; }
+.cast li:hover { border-color: var(--ink-3); }
+.cast a { color: var(--ink); text-decoration: none; }
+.cast a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }      /* the whole card opens the avatar */
+.cast a:focus-visible { outline: 0; }
+.cast a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: -2px; }
+.cast .pill { margin-top: 6px; font-size: 13px; }
+.portrait { position: relative; flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: var(--panel); font-size: 32px; font-weight: 600; color: var(--ink-2); }
+.portrait img { position: absolute; width: 200%; left: -50%; top: -9%; }      /* the head, from a 4:3 picture down to the waist */
+.pill.done { background: #dcf5e3; color: #14622f; }
+#avatar-head .pill { margin-left: 8px; font-size: 13px; vertical-align: 4px; }
+.making { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.making > li { counter-increment: step; border-top: 1px solid var(--line); }
+.making details { padding-bottom: 18px; }
+.making details:not([open]) { padding-bottom: 0; }
+.making summary { display: flex; align-items: baseline; gap: 10px; padding: 14px 0 6px; cursor: pointer; list-style: none; }
+.making summary::-webkit-details-marker { display: none; }
+.making details:not([open]) summary { padding-bottom: 14px; }
+.making h3::before { content: counter(step) ". "; }
+.making p { margin-top: 6px; }
+.making ul { margin: 6px 0 0; padding-left: 18px; }
+.making dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 12px; margin-top: 12px; align-content: start; }
+.making dt { color: var(--ink-2); }
+.making dd small { display: block; margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+.making .command { background: var(--panel); }
+.reference { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 12px; }
+.reference figure { flex: 0 0 200px; margin: 0; }
+.reference dl { flex: 1 1 340px; margin-top: 0; }      /* below the picture when it does not fit */
+.reference img { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 6px; }
+.avatar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; margin-top: 20px; align-items: start; }
+#avatar-viewer { display: block; width: 100%; height: clamp(360px, 66vh, 760px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+#stage { min-height: 110px; }
+#stage label { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+#stage output { color: var(--ink); min-width: 58px; }
+#stage input { accent-color: var(--ink); }
+#stage select { font: inherit; color: var(--ink); min-height: 36px; max-width: 240px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); cursor: pointer; }
+#stage select:hover { border-color: var(--ink-3); }
+.choice { display: inline-flex; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); }
+.choice button { min-height: 32px; padding: 5px 12px; border: 0; border-radius: 4px; background: none; color: var(--ink-2); cursor: pointer; }
+.choice button:hover { color: var(--ink); }
+.choice [aria-pressed="true"] { background: var(--bg); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+#avatar-info h2 { margin-top: 24px; }
+#avatar-info h2:first-child { margin-top: 0; }
+#avatar-info dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px 12px; margin-top: 10px; }
+#avatar-info dt { color: var(--ink-2); }
+.plain { margin: 10px 0 0; padding: 0; list-style: none; }
+#avatar-more section { margin-top: 36px; max-width: 960px; }
+.prompt { margin-top: 10px; padding: 14px 18px; background: var(--panel); border-radius: var(--radius); white-space: pre-line; }
+
 #tip { position: fixed; z-index: 5; max-width: 280px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; pointer-events: none; font-size: 13px; white-space: pre-line; }
 #toast { position: fixed; z-index: 6; right: 24px; bottom: 24px; max-width: min(440px, calc(100vw - 32px)); background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 10px 14px; }
 
@@ -314,6 +368,8 @@ summary.genre-row:hover { background: var(--panel); }
   .pair { padding: 2px 0; gap: 0 16px; }
   .copyable { flex-direction: column; }
   .genre-head { display: none; }
+  .avatar { grid-template-columns: minmax(0, 1fr); }
+  .making dl { grid-template-columns: 112px minmax(0, 1fr); }
   .genre-row { grid-template-columns: minmax(0, 1fr) auto; }
   .genre-row > span:nth-child(2) { order: 1; padding-left: 22px; color: var(--ink-2); }
   .genre-row > span:nth-child(4) { order: 2; color: var(--ink-2); }

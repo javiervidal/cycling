@@ -1,17 +1,12 @@
 # Alicia
 
-The channel's instructor: a chibi / toy-like toon character (big head, chunky shapes, soft toon shading), made in
-Meshy (paid plan) and animated with the Quaternius clips retargeted in the viewer.
+The channel's instructor: a chibi / toy-like toon character, made in Meshy (paid plan) and animated with the Quaternius
+clips retargeted in the viewer. Her facts (look, height, rig, files) are in [alicia.json](alicia.json), which the studio
+shows on its *Avatars* page with her 3D view. This file covers how she was made.
 
-- Look: around 30, warm tan skin (lightened in the viewer, "Skin lighten" 0.5), green eyes, wavy brown hair in
-  big chunky locks above the shoulders, fitted sleeveless teal sports top, black mid-calf leggings, chunky white
-  sneakers.
-- Files (not in git, `assets/`):
-  - `meshy/alicia.glb`: Meshy model, unrigged (A-pose).
-  - `meshy/alicia_rigged.glb`: rigged in Meshy ("Rig character": Mixamo-style skeleton, no fingers). This is the
-    one the viewer loads.
-  - `reference/style_skater.jpg` (style), `reference/comic_woman.jpg` (face and hair): third-party
-    images used only as references for the prompt; do not publish them.
+- Her skin is lightened in the viewer ("Skin lighten" 0.5).
+- `assets/reference/style_skater.jpg` (style) and `comic_woman.jpg` (face and hair) are third-party images used only as
+  references for the prompt; do not publish them.
 - Turnaround of the Meshy model: `out/alicia/alicia_{front,side,back,sheet}.png`.
 
 ## How she was made
@@ -24,27 +19,11 @@ Meshy (paid plan) and animated with the Quaternius clips retargeted in the viewe
 4. Viewer (`web/`): the 88 Quaternius clips are retargeted onto her skeleton (`web/retarget.js`), with "Arms
    forward" and "Head up" at 10° to suit the deep toon torso and big head.
 
-### Prompt: turnaround sheet
-
-```
-Character turnaround sheet: front view, side view and back view, side by side, same character in all three.
-Create an original stylized 3D game character in the exact art style of image 1: chunky toy-like proportions,
-big head (about 1/4 of the body height), large expressive eyes, small simple nose and mouth, slightly oversized
-hands and chunky sneakers, thick simple shapes, clean smooth surfaces, flat bold colours with soft toon shading,
-no realistic detail, no fine wrinkles.
-Face and hair of the woman in image 2, reinterpreted in that style: around 30, warm tan skin, green eyes,
-confident friendly smile, wavy brown hair sculpted as a few big solid chunky locks ending above the shoulders
-(not touching the neck or shoulders).
-Outfit of the indoor-cycling instructor in image 3: fitted sleeveless teal sports top, black mid-calf cycling
-leggings, chunky white sneakers. Sporty and athletic, everything close-fitting, no logos, no accessories.
-Pose: strict T-pose, arms straight and horizontal at shoulder height, palms down, fingers straight and slightly
-apart, legs straight and slightly apart (a clear gap between the thighs), feet flat, looking forward.
-Plain light grey background, even flat lighting, no shadows, no text, no labels.
-```
+The prompt of the turnaround sheet is in [alicia_prompt.txt](alicia_prompt.txt).
 
 ## Her spin bike
 
-Same toy-like style, black with teal accents. It has no cranks or pedals: `web/ride.js` adds them and turns them
+Same toy-like style, black with teal accents, which the viewer paints grey. Every avatar rides the same one. It has no cranks or pedals: `web/ride.js` adds them and turns them
 with the cadence.
 
 - `assets/meshy/spin_bike_meshy.glb`: Meshy export, untouched.

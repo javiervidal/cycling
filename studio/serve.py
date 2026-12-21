@@ -31,10 +31,19 @@ import sync      # noqa: E402  (music/)
 import validate  # noqa: E402  (workout/)
 
 WORKOUTS = REPO / "workout" / "workouts"
+AVATAR = REPO / "avatar"
+CHARACTERS = AVATAR / "characters"
 WEB = ROOT / "web"
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8")}
 AUDIO_RE = re.compile(r"^/audio/([\w-]+/[\w-]+)$")
+AVATAR_FILE_RE = re.compile(r"^/avatar/((?:web|assets|characters|out)/[\w./-]*)$")     # the 3D viewer, what it loads, and pictures
+AVATAR_KINDS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".glb": "model/gltf-binary",
+                ".json": "application/json; charset=utf-8", ".png": "image/png"}
+STYLE_PICTURE = "assets/reference/cast_style.png"      # Alicia from the front: the style of the rest of the avatars
+SHARED_FILES = [("assets/meshy/spin_bike.glb", "Spin bike"), ("assets/quaternius/ual1/UAL1_Standard_UE.glb", "Animation clips, library 1"),
+                ("assets/quaternius/ual2/UAL2_Standard.glb", "Animation clips, library 2"),
+                ("assets/quaternius/ual2/Mannequin_F.glb", "Mannequin the clips were made for")]
 COVER_RE = re.compile(r"^/cover/([\w-]+)$")
 LOCK = threading.Lock()     # one analysis or write at a time
 DIGESTS: dict = {}          # path -> (its stat, its sha256)
@@ -58,7 +67,8 @@ def revision(path: pathlib.Path) -> str:
 def library_revision() -> str:
     """Changes whenever a file the page shows changes."""
     h = hashlib.sha256()
-    files = [sync.SOUNDS, *WORKOUTS.glob("*.json"), *sync.SONGS.glob("*/*/*"), *books.BOOKS.glob("*/book.json")]
+    files = [sync.SOUNDS, *WORKOUTS.glob("*.json"), *sync.SONGS.glob("*/*/*"), *books.BOOKS.glob("*/book.json"),
+             *CHARACTERS.iterdir(), *AVATAR.glob("assets/meshy/*.glb"), *AVATAR.glob("out/*/*_portrait.png"), *AVATAR.glob(STYLE_PICTURE)]
     for f in sorted(files):
         st = f.stat()
         h.update(f"{f}{st.st_mtime_ns}{st.st_size}".encode())
@@ -192,6 +202,41 @@ def book_view(book: str) -> dict:
     state = SUMMARIES.get(book)
     return {**data, "id": book, "chapters": [{**c, "songs": songs(c["number"])} for c in data["chapters"]],
             "in_use": bool(used), "writing": state == "writing", "error": None if state == "writing" else state}
+
+
+def avatar_list() -> dict:
+    """The avatars of avatar/characters/ (one JSON each, and the prompt of its picture), how far each one is, worked out
+    from its files, and the workouts that use it."""
+    used = {}
+    for path in sorted(WORKOUTS.glob("*.json")):
+        try:
+            c = json.loads(path.read_text())
+            used.setdefault(c["avatar"], []).append({"id": path.stem, "title": c.get("title") or path.stem})
+        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
+            continue        # its own page says what is wrong
+
+    def file(path: str, what: str) -> dict:
+        f = AVATAR / path
+        return {"path": f"avatar/{path}", "what": what, "size": f.stat().st_size if f.exists() else None}
+
+    def url(path: str) -> str | None:
+        f = AVATAR / path
+        return f"/avatar/{path}?{f.stat().st_mtime_ns}" if f.exists() else None
+
+    def view(path: pathlib.Path) -> dict:
+        data, who, prompt = json.loads(path.read_text()), path.stem, path.with_name(f"{path.stem}_prompt.txt")
+        rigged, plain = file(f"assets/meshy/{who}_rigged.glb", "Rigged model, the one in the 3D view"), file(f"assets/meshy/{who}.glb", "Model without rig")
+        if rigged["size"] is not None:
+            state = "ready" if data.get("irises") else "eyes"
+        elif data.get("irises"):        # it was finished, so its files are only missing here
+            state = "missing"
+        else:
+            state = "to_rig" if plain["size"] is not None else "to_generate"
+        return {**data, "id": who, "state": state, "model": url(f"assets/meshy/{who}_rigged.glb"),
+                "portrait": url(f"out/{who}/{who}_portrait.png"), "files": [rigged, plain, *(file(*f) for f in SHARED_FILES)],
+                "workouts": used.get(who, []), "prompt": prompt.read_text().strip() if prompt.exists() else None}
+
+    return {"avatars": [view(p) for p in sorted(CHARACTERS.glob("*.json"))], "style": url(STYLE_PICTURE)}
 
 
 def write_summaries(q: dict) -> dict:
@@ -356,6 +401,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.answer(book_list)
         if url.path == "/api/book":
             return self.answer(book_view, dict(urllib.parse.parse_qsl(url.query)).get("id"))
+        if url.path == "/api/avatars":
+            return self.answer(avatar_list)
         if url.path == "/api/workout":
             return self.answer(lambda: workout_view(workout_file(dict(urllib.parse.parse_qsl(url.query)).get("id"))))
         if url.path == "/api/revision":
@@ -364,6 +411,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.answer(propose, dict(urllib.parse.parse_qsl(url.query)))
         if m := AUDIO_RE.match(url.path):
             return self.audio(sync.SONGS / m.group(1) / sync.AUDIO_FILE)
+        if m := AVATAR_FILE_RE.match(url.path):
+            return self.avatar_file(m.group(1))
         if m := COVER_RE.match(url.path):
             try:
                 return self.send(200, books.cover(m.group(1)).read_bytes(), "image/jpeg")
@@ -383,6 +432,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send_json({"error": "not found"}, 404)
         with LOCK:
             self.answer(lambda: calls[self.path](json.loads(body)))
+
+    def avatar_file(self, name: str):
+        path = (AVATAR / name / "index.html" if name.endswith("/") else AVATAR / name).resolve()
+        inside = any(path.is_relative_to(AVATAR / d) for d in ("web", "assets", "characters", "out"))
+        if not inside or path.suffix not in AVATAR_KINDS or not path.is_file():
+            return self.send_json({"error": "not found"}, 404)
+        self.send(200, path.read_bytes(), AVATAR_KINDS[path.suffix])
 
     def audio(self, path: pathlib.Path):
         """Serve a song with byte ranges, which browsers need to seek."""
