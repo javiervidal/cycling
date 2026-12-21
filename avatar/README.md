@@ -33,16 +33,20 @@ Next: hand gestures off the handlebar, and the JSON timeline.
    `assets/meshy/<id>_rigged.glb`. The viewer finds them by name. Save the approved picture too, as
    `assets/reference/<id>.png`, `.jpg` or `.webp`: it is the reference for any later picture or retexture of that avatar. Keep Alicia's proportions and height: the bike
    is built for them.
-3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)), and
-   `skin_lighten` if the skin comes out too dark (0.7 for Alicia and Ken, 0.35 for Leo). Dark skin also needs `skin_min_brightness`
+3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)):
+   on a front map of the face drawn from the texture, the row where the iris is widest gives its centre and its radius (that
+   gave the hand-measured irises of Ken's first model again, within 0.5 mm). Then `skin_lighten` if the skin comes out too dark
+   (0.7 for Alicia, 0.35 for Leo; Ken's first model had 0.7, his second, made with lighter skin, needs none). Dark skin also needs `skin_min_brightness`
    (0.2 for Max, with `skin_lighten` 0.35; see [web/README.md](web/README.md#shading)).
    If the eyes are not the right shape, `eye_shape` changes them (see [web/README.md](web/README.md#riding-ridejs)).
    Then look at the hands and the feet over a full turn, seated and standing: `miss` must be 0 in `viewer.ride.report`.
-   If the feet do not reach the pedals, compare the legs and the head with Alicia's and Ken's: `proportions` lengthens the
-   legs and scales the head (see [web/README.md](web/README.md#riding-ridejs)). Max came with legs 14% shorter and a head with
+   If the feet do not reach the pedals, or the hands the handlebar, compare the legs, the arms and the head with Alicia's and
+   Ken's: `proportions` lengthens the legs and the arms and scales the head (see [web/README.md](web/README.md#riding-ridejs)). Max came with legs 14% shorter and a head with
    its hair 17% bigger, and has `{ "legs": 1.15, "head": 0.85 }`: seated knee 28-117° and elbows 62-67°, like Ken.
-   Leo's picture had the proportions right, but his foot still missed the pedal by 1 cm with the knee straight (5°): legs
-   1.05 give a seated knee of 18-114°, like Ken's 20-114°.
+   Leo's second model (December 2026, made again for his sky blue top) has a torso 7 mm longer, shins 7 mm shorter and
+   upper arms 3 mm shorter than his first: seated, the knee went straight (5°), the foot missed the pedal by 4 mm and the
+   hands the bar by 9 mm, with the elbows straight. `{ "legs": 1.1, "arms": 1.08 }` give a seated knee of 23-113° and
+   elbows of 38-47°, standing 19-114° and 14-36°, as his first model had with legs 1.05.
    To change the colour of the top, `top` (see [web/README.md](web/README.md#shading)).
 4. Save a portrait for its card, 800x600 on a light tint of its colour, as `out/<id>/<id>_portrait.png`.
 
@@ -67,7 +71,7 @@ It uses the credentials of `music/sync.py` (`music/r2.env`); the R2 token needs 
 | `assets/meshy/<id>.glb`, `<id>_rigged.glb` | The avatar from Meshy, as it came out of *Image to 3D* (hundreds of thousands of triangles), and remeshed to 30,000 and rigged (Mixamo-style skeleton with finger bones) |
 | `assets/meshy/spin_bike_meshy.glb`, `spin_bike.glb` | Spin bike: Meshy export and the cleaned-up version |
 | `assets/quaternius/` | Quaternius Universal Animation Library 1 + 2 (CC0) and its female mannequin |
-| `assets/reference/<id>.*` | The approved picture of each avatar, the one Meshy made its model from (Leo's with the sky blue top, made for his retexture) |
+| `assets/reference/<id>.*` | The approved picture of each avatar, the one Meshy made its model from (Leo's with the sky blue top) |
 | `assets/reference/` | `cast_style.png`, the style reference of the cast, and third-party style and face references used in Alicia's prompt (not to be published) |
 
 ## Spin bike

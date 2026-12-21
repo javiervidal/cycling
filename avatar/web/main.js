@@ -370,12 +370,17 @@ async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = nu
 }
 
 // Corrects a model that Meshy did not make in Alicia's proportions (`proportions` in characters/<id>.json): `legs` lengthens
-// the thighs and the shins (the knees and ankles move away along the bones, and the skin stretches with them), `head` scales
-// the head with its hair. Changed in the rest pose, before the model is fitted to its height, so the feet stay on the floor.
+// the thighs and the shins (the knees and ankles move away along the bones, and the skin stretches with them), `arms` the
+// upper arms and the forearms in the same way, `head` scales the head with its hair. Changed in the rest pose, before the
+// model is fitted to its height, so the feet stay on the floor.
 function reshapeBody(p) {
   if (!p) return;
   const B = ch.bones, legs = [B.calfL, B.calfR, B.footL, B.footR];
-  for (const [b, position] of ch.restPose) if (legs.includes(b)) position.multiplyScalar(p.legs ?? 1);
+  const arms = [B.lowerarmL, B.lowerarmR].filter(Boolean).flatMap((b) => [b, b.children.find((c) => c.isBone)]);
+  for (const [b, position] of ch.restPose) {
+    if (legs.includes(b)) position.multiplyScalar(p.legs ?? 1);
+    if (arms.includes(b)) position.multiplyScalar(p.arms ?? 1);
+  }
   if (B.head) B.head.scale.setScalar(p.head ?? 1);
   restPose();
 }

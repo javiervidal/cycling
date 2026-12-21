@@ -64,6 +64,11 @@ function convexHull(pts) {
 // Paints one iris out of `white` and writes to its alpha the distance to the outline of the opening (0.5 = on it, more
 // inside; in iris radii), and to the alpha of `iris` the height within the opening (0.1 = lower eyelid, 0.9 = upper).
 // Everything in pixels.
+// Most saturation of a pixel of the white of the eye (most are 0.01-0.04; Alicia's cream whites need more than 0.16).
+const WHITE_SATURATION = 0.24;
+// Least saturation of the warm skin that ends a column of the eye inside the iris's circle (Ken's light skin: about 0.28).
+const SKIN_SATURATION = 0.22;
+
 function splitEye(px, iris, white, width, height, cx, cy, r) {
   const at = (x, y) => (y * width + x) * 4;
   const x0 = Math.max(0, Math.floor(cx - r * REACH)), x1 = Math.min(width - 1, Math.ceil(cx + r * REACH));
@@ -71,21 +76,28 @@ function splitEye(px, iris, white, width, height, cx, cy, r) {
   const dist = (x, y) => Math.hypot(x - cx, y - cy) / r;
   const isWhite = (x, y) => {
     const i = at(x, y), mx = Math.max(px[i], px[i + 1], px[i + 2]), mn = Math.min(px[i], px[i + 1], px[i + 2]);
-    return mx > 150 && (mx - mn) / mx < 0.24;
+    return mx > 150 && (mx - mn) / mx < WHITE_SATURATION;
   };
   // White of the eye: pale pixels connected to the iris, between the lash lines. Each column ends at the first dark pixel
-  // above and below the iris, or the middle row: pale skin beyond the lashes is not part of the eye.
+  // above and below the iris, or the middle row: pale skin beyond the lashes is not part of the eye. Where an eyelid covers
+  // part of the iris (Ken's almond eyes), the column ends at the skin, even inside the iris's circle.
   const isDark = (x, y) => { const i = at(x, y); return Math.max(px[i], px[i + 1], px[i + 2]) < 90; };
+  const isSkin = (x, y) => {
+    const i = at(x, y), [R, G, B] = [px[i], px[i + 1], px[i + 2]], mx = Math.max(R, G, B);
+    return mx >= 150 && R >= G && R > B && (mx - Math.min(R, G, B)) / mx >= SKIN_SATURATION;
+  };
   const limits = [];
   for (let x = x0; x <= x1; x++) {
     const reach = Math.sqrt(Math.max(0, 1.1 ** 2 - ((x - cx) / r) ** 2)) * r;
     const lash = (dir) => {
-      let y = Math.round(cy + dir * reach);
+      let y = Math.round(cy);
+      for (; y >= y0 && y <= y1 && Math.abs(y - cy) <= reach; y += dir) if (isSkin(x, y)) return y;
       while (y >= y0 && y <= y1 && !isDark(x, y)) y += dir;
       return y;
     };
     limits.push([lash(-1), lash(1)]);
   }
+  const between = (x, y) => { const k = Math.round(x) - x0; return k < 0 || k >= limits.length || (y > limits[k][0] && y < limits[k][1]); };
   const seen = new Set(), queue = [];
   const visit = (x, y) => {
     const k = y * width + x;
@@ -101,7 +113,10 @@ function splitEye(px, iris, white, width, height, cx, cy, r) {
   }
   // The opening is the convex outline around the white and the iris.
   const outline = queue.slice();
-  for (let a = 0; a < 360; a += 3) outline.push([cx + Math.cos(a * Math.PI / 180) * r * 0.98, cy + Math.sin(a * Math.PI / 180) * r * 0.98]);
+  for (let a = 0; a < 360; a += 3) {
+    const p = [cx + Math.cos(a * Math.PI / 180) * r * 0.98, cy + Math.sin(a * Math.PI / 180) * r * 0.98];
+    if (between(...p)) outline.push(p);
+  }
   const hull = convexHull(outline);
   const inside = (x, y) => {
     let d = Infinity;
