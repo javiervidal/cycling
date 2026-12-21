@@ -52,9 +52,11 @@ she is (`viewer.ride.up`, 0 = seated, 1 = standing) and the settings.
 - Shape of the eyes (`shapeEyes` in `eyes.js`, `eye_shape` in the JSON, optional): moves the skin around the eyes when the model loads.
   `narrow` lowers the opening (0.25 = 25%), `lengthen` makes it longer and `tilt` lifts the outer corners, in degrees. The irises stay
   round, partly covered by the eyelids. `irises` is still measured on the model as it came. Ken's: 0.25, 0.1 and 8.
+- Opening of each eye (`splitEye` in `eyes.js`): the white is the pale pixels next to the iris, but only between the lash lines.
+  Alicia's 30,000-triangle texture has pale skin beyond the outer corner, which made the eyelid too tall when blinking.
 - Blinking (`blinkAt` in `eyes.js`): every 2-5 seconds, sometimes twice in a row, on and off the bike. The shaders draw
   an upper eyelid in her skin colour coming down, and fade out the painted upper lashes meanwhile.
-- Hands (`setupGrips`): a rig with finger bones (Ken's) closes them around the bar. Alicia's has none, so it gets three bones per
+- Hands (`setupGrips`): the finger bones of the rig close around the bar. A rig without them (Alicia's first one) gets three bones per
   hand when it loads (knuckles, middle joints, thumb), which share the hand's skin weights and only move on the bike.
 - Legs of another length: `standUp` is for Alicia's. When a model loads, `fitLegs` lowers the standing hips until the knees keep at
   least 18° of bend (3.75 cm for Ken, whose legs are 6 cm shorter). Without it, his foot came 3 cm off the pedal.

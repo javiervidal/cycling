@@ -69,7 +69,7 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
   |---|---|
   | Pending | something is missing before the script follows a real song: the song, its lyrics and prompt, its audio, the analysis or the adaptation |
   | Adapted | the song is on this computer, analyzed, and the script is adapted to it. The cloud button uploads it to R2 |
-  | Synced | adapted, and the song is in R2 (`audio.uploaded` in its `song.json`) |
+  | Synced | adapted, and the song is in R2 in the folder of every workout that uses it (`audio.keys` in its `song.json`) |
 
 - **A track**: the song's phases, level and tempo above the script, on the same time axis, so it is easy to see
   whether an effort lands on a change in the music. Press *Play song* (or the space bar) to hear it with a playhead;
@@ -155,7 +155,7 @@ The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_p
 | Initialize | creates the song of the track, from the book and chapter chosen, and links it to the track | |
 | Analyze song | if there is a new WAV in the song's directory, converts it and records it in `song.json` as the song's audio; then measures the song (about 10 s) and writes `analysis.json` ([what it does](../music/README.md#analyzepy)) | `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>` |
 | Adapt script | writes the previewed script to the workout file | `python3 workout/fit.py … --apply` |
-| Cloud button of an adapted track | uploads the song to R2 and records it in `song.json`. If R2 has another audio for the song, it asks before replacing it for good | `python3 music/sync.py push <song>`, with `--replace` if you accept |
+| Cloud button of an adapted track | uploads the song to R2, in the folder of its workout, and records it in `song.json`. If R2 has another audio for the song, it asks before replacing it for good | `python3 music/sync.py push <song>`, with `--replace` if you accept |
 
 **To change the audio of a song**, replace the WAV in its directory: the page says there is new audio and offers to analyze
 it. Analyzing does not upload anything: for that, use the cloud button. Uploading needs internet and the [R2 credentials](../music/README.md#r2-setup-once). Errors are shown as red pills.

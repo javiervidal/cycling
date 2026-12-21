@@ -910,7 +910,7 @@ function making(a) {
           ['Pose', 'None', 'the picture already has it'], ['License', 'Private'], ['PBR', 'Off', 'if you see it'], ['Symmetry', 'On', 'if you see it']),
         say('Turn the model around. In grey, look at the shape: separate fingers, smooth eyes with nothing carved in them, solid hair without holes, and a gap between the legs. In colour, look at the irises, round and whole, and at the edges of the clothes. Do not make it again for thin light lines on the hair and the clothes, which only show in Meshy, or for a reddish patch under the chin, which does not show on the bike. If something bigger is wrong, use the free retry before paying for another. Then ', el('b', {}, 'Download'), ' it as GLB.'), save(plain)),
       step('Simplify it', false,
-        say('Select the model and click ', el('b', {}, 'Remesh'), ' in the toolbar of the viewer. It is free, and it cannot be skipped: Meshy does not rig models of more than 300,000 faces, and Ken came with 821,000.'),
+        say('Select the model and click ', el('b', {}, 'Remesh'), ' in the bar of icons under the model (they show their names when the mouse is over them). It is free, and it cannot be skipped: Meshy does not rig models of more than 300,000 faces, and Ken came with 821,000.'),
         settings(['Target Polycount', 'Fixed, 30K', 'Alicia has 10K, and her outline looks angular up close'], ['Topology', 'Triangle']),
         say('It makes a new model and keeps the first one. The new one keeps the colours: check the face from the front. There is no need to download it.')),
       step('Rig it', false,

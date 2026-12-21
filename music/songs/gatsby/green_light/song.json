@@ -38,6 +38,8 @@
     "sha256": "16b0db42556d314638d50e56f103bd1e39475d444c5321bd6bdfb5bb813bee31",
     "bytes": 26967807,
     "duration_s": 238.4,
-    "uploaded": true
+    "keys": [
+      "beginner_norway_electronic_30/02_flat_green-light_129bpm.flac"
+    ]
   }
 }

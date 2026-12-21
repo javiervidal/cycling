@@ -3,8 +3,12 @@
 
 Each song is a directory songs/<book>/<song>/ with song.json (the brief: what the song must be; and the Suno
 style and excluded styles written from it), lyrics.txt, its Spanish translation lyrics.es.txt and one audio. Drop the WAV downloaded from Suno into that directory and run this script: it
-converts the file to audio.flac, uploads it to the bucket at music/<book>/<song>/audio.flac and records its
-sha256 in song.json. Audio files are git-ignored. To change a song's audio, put the new WAV in place of the old one.
+converts the file to audio.flac and records its sha256 in song.json. Once the song is linked to a track of a workout,
+it uploads it to the bucket, ordered by workout: <workout>/<NN>_<track type>_<title>_<bpm>bpm.flac, with NN the
+position of the track in the workout (01 = the warm-up), and records those keys in song.json. A song used by two
+workouts is in both folders; a song with no track is not uploaded. When a track moves, changes its bpm or takes
+another song, the next push moves the audio to its new key. Audio files are git-ignored. To change a song's audio,
+put the new WAV in place of the old one.
 
 Examples:
   python3 sync.py                                   # validate every song, convert new audio, upload
@@ -42,9 +46,9 @@ import books
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SONGS = ROOT / "songs"
+WORKOUTS = ROOT.parent / "workout" / "workouts"
 SOUNDS = ROOT / "sounds.json"     # library of genres per category, with their recipes, for the Suno prompts
 ENV_FILE = ROOT / "r2.env"
-KEY_PREFIX = "music"
 CLIMB_BPM = (120, 150)      # climbs are ridden on the beat at half the BPM, workout/README.md, "Riding on the beat"
 CLIMB_BPM_ASKED = (124, 140)     # what the brief asks for, with room for Suno missing the tempo
 SOUND_FIELDS = ("name", "track_types", "bpm", "mood", "drums", "bass", "instruments", "vocals", "production")
@@ -110,13 +114,14 @@ class Bucket:
         self.region = "auto"   # R2 accepts "auto"; any S3 region name also works
 
     def _request(self, method: str, key: str, body: bytes = b"", payload_sha256: str = EMPTY_SHA256,
-                 extra: dict | None = None):
+                 extra: dict | None = None, query: dict | None = None):
         path = f"/{self.bucket}/{key}"
         amz_date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         headers = {"x-amz-date": amz_date, "x-amz-content-sha256": payload_sha256, **(extra or {})}
+        qs = "&".join(f"{urllib.parse.quote(k, safe='~')}={urllib.parse.quote(str(v), safe='~')}" for k, v in sorted((query or {}).items()))
         headers["Authorization"] = sign_v4(method, self.host, path, headers, payload_sha256, self.access_key,
-                                           self.secret_key, self.region, amz_date)
-        url = f"{self.scheme}://{self.host}{urllib.parse.quote(path, safe='/~')}"
+                                           self.secret_key, self.region, amz_date, qs)
+        url = f"{self.scheme}://{self.host}{urllib.parse.quote(path, safe='/~')}" + (f"?{qs}" if qs else "")
         req = urllib.request.Request(url, data=body if method == "PUT" else None, headers=headers, method=method)
         return urllib.request.urlopen(req, timeout=300)
 
@@ -131,11 +136,11 @@ class Bucket:
         except urllib.error.URLError as e:
             die(f"cannot reach the bucket: {e.reason}")
 
-    def put(self, key: str, path: pathlib.Path, sha256: str):
+    def put(self, key: str, path: pathlib.Path, sha256: str, content_type: str = "audio/flac"):
         body = path.read_bytes()
         try:
             with self._request("PUT", key, body, sha256,
-                               {"content-type": "audio/flac", "x-amz-meta-sha256": sha256}):
+                               {"content-type": content_type, "x-amz-meta-sha256": sha256}):
                 pass
         except urllib.error.HTTPError as e:
             die(f"PUT {key}: HTTP {e.code} {e.reason}\n{e.read().decode(errors='replace')}")
@@ -155,8 +160,48 @@ class Bucket:
             die(f"GET {key}: HTTP {e.code} {e.reason}")
         if h.hexdigest() != sha256:
             tmp.unlink()
-            die(f"GET {key}: sha256 mismatch (got {h.hexdigest()}, song.json says {sha256})")
+            die(f"GET {key}: sha256 mismatch (got {h.hexdigest()}, expected {sha256})")
         tmp.replace(dest)
+
+    def keys(self, prefix: str = "") -> list[str]:
+        """Every key in the bucket that starts with prefix. The XML answer is read with regular expressions: some Python
+        builds have a broken XML parser (pyexpat)."""
+        import html
+        found, token = [], None
+        while True:
+            query = {"list-type": 2, "prefix": prefix, **({"continuation-token": token} if token else {})}
+            with self._request("GET", "", query=query) as r:
+                text = r.read().decode()
+            found += [html.unescape(k) for k in re.findall(r"<Key>(.*?)</Key>", text, re.S)]
+            more = re.search(r"<NextContinuationToken>(.*?)</NextContinuationToken>", text, re.S)
+            if not more:
+                return found
+            token = html.unescape(more.group(1))
+
+    def copy(self, old: str, new: str):
+        """Copy an object to another key, with its metadata, and check the copy."""
+        before = self.head(old)
+        try:
+            with self._request("PUT", new, extra={"x-amz-copy-source": urllib.parse.quote(f"/{self.bucket}/{old}", safe="/~")}):
+                pass
+        except urllib.error.HTTPError as e:
+            die(f"COPY {old} -> {new}: HTTP {e.code} {e.reason}")
+        after = self.head(new)
+        if not after or after.get("content-length") != before.get("content-length") or after.get("x-amz-meta-sha256") != before.get("x-amz-meta-sha256"):
+            die(f"COPY {old} -> {new}: the copy does not match")
+
+    def delete(self, key: str):
+        try:
+            with self._request("DELETE", key):
+                pass
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                die(f"DELETE {key}: HTTP {e.code} {e.reason}")
+
+    def move(self, old: str, new: str):
+        """Copy an object to another key, check the copy and delete the old one."""
+        self.copy(old, new)
+        self.delete(old)
 
 
 def load_env_file():
@@ -345,8 +390,23 @@ def validate(dirs: list[pathlib.Path]):
         die("invalid songs:\n" + "\n".join(f"  {sid}: {p}" for sid, p in bad))
 
 
-def audio_key(sid: str) -> str:
-    return f"{KEY_PREFIX}/{sid}/{AUDIO_FILE}"
+def slug(text: str) -> str:
+    import unicodedata
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")
+
+
+def places(sid: str) -> list[str]:
+    """The keys of a song in the bucket: one per track of a workout that uses it, in its workout's folder."""
+    title, keys = load(SONGS / sid).get("title") or sid.split("/")[-1], []
+    for path in sorted(WORKOUTS.glob("*.json")):
+        workout = json.loads(path.read_text())
+        for i, track in enumerate(workout.get("tracks", []), 1):
+            music = track.get("music") or {}
+            if music.get("song") == sid:
+                keys.append(f"{workout.get('id', path.stem)}/{i:02d}_{track.get('type', 'track')}_{slug(title)}_"
+                            f"{round(music.get('bpm', 0))}bpm.flac")
+    return keys
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -412,7 +472,7 @@ def ingest(d: pathlib.Path, song: dict) -> bool:
         print(f"warning: {src.name} is lossy; download the WAV from Suno when you can", file=sys.stderr)
     to_flac(src, dest)
     song["audio"] = {"source_sha256": src_sha, "sha256": sha256_file(dest), "bytes": dest.stat().st_size,
-                     "duration_s": probe_duration(dest)}
+                     "duration_s": probe_duration(dest), **({"keys": old["keys"]} if old and old.get("keys") else {})}
     print(f"{sid}: {src.name} -> {AUDIO_FILE} ({describe(song['audio'])}){', replaces the old one' if old and old.get('source_sha256') != src_sha else ''}")
     return True
 
@@ -429,27 +489,39 @@ def mmss(s: float) -> str:
 # Commands
 
 def upload(d: pathlib.Path, bucket: Bucket, replace: bool = False) -> str:
-    """Put the audio of a song in the bucket and note it in song.json (`audio.uploaded`). Returns what happened:
-    'uploaded', 'same' (it was there), 'other' (the bucket has another audio; only `replace` overwrites it) or
-    'missing' (the audio is neither here nor in the bucket)."""
+    """Put the audio of a song at its places in the bucket (`places`), remove it from the old ones, and note them in
+    song.json (`audio.keys`). Returns what happened: 'uploaded' (something changed in the bucket), 'same' (it was all
+    there), 'other' (the bucket has another audio at one of them; only `replace` overwrites it), 'missing' (the audio is
+    neither here nor in the bucket) or 'no_track' (no workout uses the song: it is not uploaded)."""
     sid, audio, path = song_id(d), load(d)["audio"], d / AUDIO_FILE
-    remote = bucket.head(audio_key(sid))
-    if remote is not None and remote.get("x-amz-meta-sha256", audio["sha256"]) == audio["sha256"]:
-        result = "same"
-    elif remote is not None and not replace:
-        return "other"
-    elif not path.exists():
-        return "missing"
-    elif sha256_file(path) != audio["sha256"]:
+    keys, old = places(sid), [k for k in audio.get("keys", []) if k not in places(sid)]
+    if not keys:
+        return "no_track"
+    if path.exists() and sha256_file(path) != audio["sha256"]:
         die(f"{path} does not match its sha256 in song.json")
-    else:
-        bucket.put(audio_key(sid), path, audio["sha256"])
-        result = "uploaded"
+    same = lambda head: head is not None and head.get("x-amz-meta-sha256") == audio["sha256"]
+    heads = {k: bucket.head(k) for k in keys}
+    if not replace and any(h is not None and not same(h) for h in heads.values()):
+        return "other"
+    copy_from = next((k for k in [*keys, *old] if same(heads.get(k) if k in heads else bucket.head(k))), None)
+    missing = [k for k, h in heads.items() if not same(h)]
+    if missing and not path.exists() and copy_from is None:
+        return "missing"
+    for k in missing:
+        if path.exists():
+            bucket.put(k, path, audio["sha256"])
+        else:
+            bucket.copy(copy_from, k)
+        print(f"uploaded {k}")
+    for k in old:
+        bucket.delete(k)
+        print(f"removed {k}")
     song = load(d)      # again: the file may have been edited during the upload
-    if song["audio"]["sha256"] == audio["sha256"] and not song["audio"].get("uploaded"):
-        song["audio"]["uploaded"] = True
+    if song["audio"]["sha256"] == audio["sha256"] and song["audio"].get("keys") != keys:
+        song["audio"].pop("uploaded", None)
+        song["audio"]["keys"] = keys
         save(d, song)
-    return result
+    return "uploaded" if missing or old else "same"
 
 
 def named_or_written(names: list[str]) -> list[pathlib.Path]:
@@ -475,8 +547,9 @@ def cmd_push(args):
                 f"python3 music/sync.py push {sid} --replace")
         if result == "missing":
             print(f"warning: the audio of {sid} is neither here nor in the bucket", file=sys.stderr)
+        if result == "no_track":
+            print(f"{sid}: no track of a workout uses it, not uploaded")
         if result == "uploaded":
-            print(f"uploaded {audio_key(sid)}")
             uploaded += 1
     print(f"{len(dirs)} song(s), {converted} converted, {uploaded} uploaded")
 
@@ -491,8 +564,11 @@ def cmd_pull(args):
             if sha256_file(path) == audio["sha256"]:
                 continue
             die(f"{path} does not match its sha256 in song.json; move it away to re-download")
+        if not audio.get("keys"):
+            print(f"{sid}: not in the bucket")
+            continue
         bucket = bucket or Bucket()
-        bucket.get(audio_key(sid), path, audio["sha256"])
+        bucket.get(audio["keys"][0], path, audio["sha256"])
         print(f"downloaded {path.relative_to(ROOT)}")
         n += 1
     print(f"{n} song(s) downloaded")
@@ -513,13 +589,15 @@ def cmd_status(args):
             continue
         local = "not here" if not path.exists() else \
                 "local" if sha256_file(path) == audio["sha256"] else "LOCAL CHANGED"
-        remote = ""
+        print(f"  {describe(audio)}, {local}" + ("" if places(sid) else ", no track: not uploaded"))
+        for key in places(sid) if bucket else []:
+            head = bucket.head(key)
+            state = "NOT IN BUCKET" if head is None else "in the bucket" if head.get("x-amz-meta-sha256") == audio["sha256"] \
+                else "BUCKET HAS ANOTHER AUDIO"
+            print(f"    {key}: {state}")
         if bucket:
-            head = bucket.head(audio_key(sid))
-            remote = ", NOT IN BUCKET" if head is None else \
-                     ", bucket" if head.get("x-amz-meta-sha256", audio["sha256"]) == audio["sha256"] else \
-                     ", BUCKET HAS ANOTHER AUDIO"
-        print(f"  {describe(audio)}, {local}{remote}")
+            for key in [k for k in audio.get("keys", []) if k not in places(sid)]:
+                print(f"    {key}: old place, removed on the next push")
 
 
 def cmd_check(args):

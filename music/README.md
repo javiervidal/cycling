@@ -114,7 +114,7 @@ songs/gatsby/green_light/
   lyrics.es.txt    Spanish translation, line by line, only to read
   analysis.json    what the audio really does, written by analyze.py
   *.wav            download from Suno (only on this computer)
-  audio.flac       the song (here and in R2, at music/gatsby/green_light/audio.flac)
+  audio.flac       the song (here, and in R2 in the folder of each workout that uses it)
 ```
 
 The directory is the song's id: `gatsby/green_light` is what the scripts take and what a workout track has in `song`.
@@ -171,7 +171,7 @@ starting with the least used.
 
 | Field | Content |
 |---|---|
-| `audio` | `source_sha256` (the WAV), `sha256`, `bytes` and `duration_s` (`audio.flac`); `uploaded`: `true` once this audio is in R2 |
+| `audio` | `source_sha256` (the WAV), `sha256`, `bytes` and `duration_s` (`audio.flac`); `keys`: where this audio is in R2, one per track that uses it |
 
 `sync.py check` validates all of it, including that the section tags of `lyrics.txt` (at most 5000 characters) are those
 of `structure`, and that `lyrics.es.txt` has the same sections with the same number of lines. A song with only the brief, or the brief and the lyrics, is valid: the rest is still to be written. The character limits are those
@@ -196,7 +196,13 @@ python3 music/sync.py selftest                          # check request signing 
   size, and read directly by ffmpeg for assembly. MP3 and M4A are accepted with a warning (lossy).
 - **Safety:** files are tracked by sha256. A source file already converted is skipped, a download that does not
   match fails, and the audio in the bucket is only overwritten with `--replace`.
-- **No dependencies:** the client is standard-library Python (S3 API with Signature V4).
+- **In the bucket, by workout:** `<workout>/<NN>_<track type>_<title>_<bpm>bpm.flac`, with `NN` the position of the track
+  in the workout (01 = the warm-up) and the bpm of the track. Green Light, Track 1 of the first workout:
+  `beginner_norway_electronic_30/02_flat_green-light_129bpm.flac`. A song used by two workouts is in both folders; a
+  song that no track uses is not uploaded. When a track moves, changes its bpm or takes another song, the next push puts
+  the audio at its new key (copied inside the bucket if it is not on this computer) and removes it from the old one.
+- **No dependencies:** the client is standard-library Python (S3 API with Signature V4). It reads the bucket's XML
+  answers with regular expressions, because some Python builds have a broken XML parser (`pyexpat`).
 
 ## analyze.py
 

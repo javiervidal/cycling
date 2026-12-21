@@ -40,10 +40,21 @@ Next: hand gestures off the handlebar, and the JSON timeline.
 
 ## Assets (not in git)
 
+No GLB is in git (`*.glb` in `.gitignore`): they are in the `cycling-glb` R2 bucket, at their path inside `assets/` (`meshy/ken.glb`), and
+`glb.json` records the sha256 and size of each, so every commit says which version of each model it uses. After saving
+or changing a model, upload it; on a new machine, download them:
+
+```bash
+python3 avatar/sync.py          # upload the new or changed GLBs and update glb.json (= push; --dry-run to see what)
+python3 avatar/sync.py pull     # download the GLBs of glb.json missing here (--replace also overwrites changed ones)
+python3 avatar/sync.py status   # local files, glb.json and the bucket
+```
+
+It uses the credentials of `music/sync.py` (`music/r2.env`); the R2 token needs access to both buckets.
+
 | Path | What |
 |---|---|
-| `assets/meshy/alicia.glb`, `alicia_rigged.glb` | Alicia from Meshy, unrigged and rigged (Mixamo-style skeleton). 10,000 triangles and no finger bones: the rest have 30,000 and fingers |
-| `assets/meshy/ken.glb`, `ken_rigged.glb` | Ken, the same |
+| `assets/meshy/<id>.glb`, `<id>_rigged.glb` | The avatar from Meshy, as it came out of *Image to 3D* (hundreds of thousands of triangles), and remeshed to 30,000 and rigged (Mixamo-style skeleton with finger bones) |
 | `assets/meshy/spin_bike_meshy.glb`, `spin_bike.glb` | Spin bike: Meshy export and the cleaned-up version |
 | `assets/quaternius/` | Quaternius Universal Animation Library 1 + 2 (CC0) and its female mannequin |
 | `assets/reference/` | `cast_style.png`, the style reference of the cast, and third-party style and face references used in Alicia's prompt (not to be published) |

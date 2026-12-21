@@ -1,0 +1,38 @@
+{
+  "meshy/alicia.glb": {
+    "sha256": "c8ca79f5115e733870534ec71139dcde75896fe4770b55312d0b993dd79c5d68",
+    "bytes": 24123908
+  },
+  "meshy/alicia_rigged.glb": {
+    "sha256": "a1a87ac959ebd135e952d8d8e6fe9c1936b18ad633d42288f3c7943e74af8334",
+    "bytes": 26834372
+  },
+  "meshy/ken.glb": {
+    "sha256": "90f1dfed1a665fde52fe3573f1455b58b5b633572b24fe4a73f34dbc1d8783c4",
+    "bytes": 42170184
+  },
+  "meshy/ken_rigged.glb": {
+    "sha256": "5782e21e5178db0897e042dce0004d992341f6fe629dd00dd3a85e7f90909fda",
+    "bytes": 30500504
+  },
+  "meshy/spin_bike.glb": {
+    "sha256": "35273dcd3f740554fe5d2c66c44d0a646dbcb740e986d2b816b8453404eb93f8",
+    "bytes": 4115324
+  },
+  "meshy/spin_bike_meshy.glb": {
+    "sha256": "7338b876dd6deb4edc6211102c2dd407e3844ee6d74d59f3a6fe69ed04457527",
+    "bytes": 27801824
+  },
+  "quaternius/ual1/UAL1_Standard_UE.glb": {
+    "sha256": "12e24d29b8953552e900812e6b6a71872f4235c03923aa627ebe92ade5c666d7",
+    "bytes": 3503084
+  },
+  "quaternius/ual2/Mannequin_F.glb": {
+    "sha256": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6",
+    "bytes": 1442824
+  },
+  "quaternius/ual2/UAL2_Standard.glb": {
+    "sha256": "0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43",
+    "bytes": 8061600
+  }
+}

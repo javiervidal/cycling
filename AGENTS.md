@@ -50,14 +50,15 @@ Create the directory only when that subproject starts.
 ```bash
 python3 backgrounds/fetch_assets.py   # CC0 Poly Haven assets, Godot import and distant-tree impostors
 ```
-Avatar assets (Alicia's Meshy exports, Quaternius animations) are downloaded by hand into `avatar/assets/`. See
-[avatar/README.md](avatar/README.md).
+The avatars' GLB models (Meshy exports, the spin bike, the Quaternius clips) are not in git: `python3 avatar/sync.py pull`
+downloads them from the `cycling-glb` R2 bucket. See [avatar/README.md](avatar/README.md#assets-not-in-git).
 
 ### Environment Variables
 | Variable | Default | Use |
 |---|---|---|
 | `GODOT_BIN` | `/Applications/Godot.app/Contents/MacOS/Godot` | Godot executable used by the render scripts |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | none | Cloudflare R2 bucket for the music audio (`music/sync.py`); can also go in the git-ignored `music/r2.env` |
+| `GLB_BUCKET` | `cycling-glb` | R2 bucket for the avatars' GLB models (`avatar/sync.py`, with the same credentials) |
 
 ### Local Services and Dependencies
 - Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to add books and to upload songs to R2, and the `claude` command line signed in for the summaries of a new book.
@@ -85,6 +86,12 @@ python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 2
 ### Workout scripts
 ```bash
 python3 workout/validate.py workout/workouts/<workout>.json   # check a workout, summary + out/<id>/profile.svg
+```
+
+### Avatar models
+```bash
+python3 avatar/sync.py         # new or changed GLBs -> cycling-glb bucket, versions in avatar/glb.json
+python3 avatar/sync.py pull    # download the GLBs missing here
 ```
 
 ### Music
@@ -187,8 +194,8 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 - Formation ids in Monument Valley maps depend on `seed`.
 - Quaternius clips are made for Quaternius' mannequin; Alicia (Meshy/Mixamo-style rig, A-pose, chibi
   proportions) gets them through `avatar/web/retarget.js`, which needs `Mannequin_F.glb` as the source.
-- Alicia's rig has no finger bones (`avatar/web/ride.js` adds simple grip bones at load time) and no face shape keys.
-  Her eyes are painted into the texture; `avatar/web/eyes.js` moves the irises and blinks in the shader.
+- The avatars' rigs have no face shape keys. Their eyes are painted into the texture; `avatar/web/eyes.js` moves the irises and blinks
+  in the shader, from the irises measured by hand in `characters/<id>.json`: a new export of a model needs them measured again.
 - The browser caches the viewer's modules: after editing them, reload without cache.
 
 ## Workflow

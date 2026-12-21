@@ -15,7 +15,9 @@ shows on its *Avatars* page with her 3D view. This file covers how she was made.
    (image 2) and the outfit of an earlier instructor (image 3).
 2. Meshy: Image to 3D, multi-view (front, side, back cut from the sheet), symmetry on, texture on, no PBR.
    Meshy returned an A-pose although the prompt asked for a T-pose; the retargeter does not care.
-3. Meshy: "Rig character" on the same model, no animations. Download the rigged base character as GLB.
+3. Meshy: "Rig character" on the same model, no animations. Download the rigged base character as GLB. That first rig came
+   with 10,000 triangles and no finger bones. In December 2026 the same model was remeshed to 30,000 triangles and rigged again,
+   like the rest of the cast: smoother outline, and fingers that close around the handlebar.
 4. Viewer (`web/`): the 88 Quaternius clips are retargeted onto her skeleton (`web/retarget.js`), with "Arms
    forward" and "Head up" at 10° to suit the deep toon torso and big head.
 

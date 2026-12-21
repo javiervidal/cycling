@@ -73,11 +73,25 @@ function splitEye(px, iris, white, width, height, cx, cy, r) {
     const i = at(x, y), mx = Math.max(px[i], px[i + 1], px[i + 2]), mn = Math.min(px[i], px[i + 1], px[i + 2]);
     return mx > 150 && (mx - mn) / mx < 0.24;
   };
-  // White of the eye: pale pixels connected to the iris.
+  // White of the eye: pale pixels connected to the iris, between the lash lines. Each column ends at the first dark pixel
+  // above and below the iris, or the middle row: pale skin beyond the lashes is not part of the eye.
+  const isDark = (x, y) => { const i = at(x, y); return Math.max(px[i], px[i + 1], px[i + 2]) < 90; };
+  const limits = [];
+  for (let x = x0; x <= x1; x++) {
+    const reach = Math.sqrt(Math.max(0, 1.1 ** 2 - ((x - cx) / r) ** 2)) * r;
+    const lash = (dir) => {
+      let y = Math.round(cy + dir * reach);
+      while (y >= y0 && y <= y1 && !isDark(x, y)) y += dir;
+      return y;
+    };
+    limits.push([lash(-1), lash(1)]);
+  }
   const seen = new Set(), queue = [];
   const visit = (x, y) => {
     const k = y * width + x;
     if (x < x0 || x > x1 || y < y0 || y > y1 || seen.has(k) || dist(x, y) < 1.05 || !isWhite(x, y)) return;
+    const [low, high] = limits[x - x0];
+    if (y <= low || y >= high) return;
     seen.add(k); queue.push([x, y]);
   };
   for (let a = 0; a < 360; a++) visit(Math.round(cx + Math.cos(a * Math.PI / 180) * r * 1.1), Math.round(cy + Math.sin(a * Math.PI / 180) * r * 1.1));

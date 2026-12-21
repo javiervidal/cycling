@@ -120,7 +120,7 @@ def track_view(track: dict, start: int) -> dict:
         state = song["state"]
     elif seconds != round(song["analysis"]["duration_s"]):
         state = "to_adapt"
-    elif song["song"]["audio"].get("uploaded"):
+    elif set(sync.places(song["id"])) <= set(song["song"]["audio"].get("keys", [])):
         state = "synced"
     else:
         state = "adapted" if song["local"] else "not_local"
@@ -339,6 +339,8 @@ def sync_song(q: dict) -> dict:
     result = sync.upload(d, sync.Bucket(), q.get("replace") is True)
     if result == "missing":
         raise ApiError("the audio is neither on this computer nor in R2")
+    if result == "no_track":
+        raise ApiError("no track of a workout uses this song yet")
     return {"result": result}
 
 

@@ -107,7 +107,7 @@ function solveLimb(upper, lower, end, target, pole) {
 const smooth = THREE.MathUtils.smoothstep;
 
 // The bones that close each hand around the handlebar, and the hand's measurements. A rig with its own fingers uses them.
-// One that stops at the wrist (Alicia's) gets three bones per hand (knuckles, middle joints, thumb), which share the hand's
+// One that stops at the wrist (Alicia's first one) gets three bones per hand (knuckles, middle joints, thumb), which share the hand's
 // skin weights. At rest they change nothing.
 // Call it once per model, in its rest pose and before anything else binds to its skeleton.
 const JOINTS = { knuckle: /(index|middle|ring|pinky)_?0?1/i, middle: /(index|middle|ring|pinky)_?0?2/i, tip: /(index|middle|ring|pinky)_?0?3/i, thumb: /thumb_?0?1/i };
