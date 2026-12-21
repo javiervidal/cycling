@@ -77,7 +77,7 @@ scene.add(grid);
 
 // ---------------------------------------------------------------------------------------------- shared uniforms
 const U = {
-  uFlatten: { value: 0 }, uPoster: { value: 0 }, uSkin: { value: 0.5 },
+  uFlatten: { value: 0 }, uPoster: { value: 0 }, uSkin: { value: 0.5 }, uSkinLow: { value: 0.45 },
   uThick: { value: 0.0025 }, uWobble: { value: 0.6 }, uTime: { value: 0 },
   uFadeNear: { value: 8 }, uFadeFar: { value: 14 }, uInk: { value: new THREE.Color('#1c1512') },
 };
@@ -113,20 +113,24 @@ function makeToonMaterial(src) {
 #ifdef USE_MAP
   // Sample a blurrier mip level: detail painted into the texture melts into flat colour blocks.
   vec4 sampledDiffuseColor = texture( map, vMapUv, uFlatten );
-  sampledDiffuseColor.rgb = moveEyes( sampledDiffuseColor.rgb, uFlatten );
+  sampledDiffuseColor.rgb = moveEyes( skinTone( sampledDiffuseColor.rgb ), uFlatten );
   if ( uPoster > 0.5 ) sampledDiffuseColor.rgb = floor( sampledDiffuseColor.rgb * uPoster + 0.5 ) / uPoster;
-  sampledDiffuseColor.rgb = skinTone( sampledDiffuseColor.rgb );
   diffuseColor *= sampledDiffuseColor;
 #endif`);
     shader.uniforms.uSkin = U.uSkin;
+    shader.uniforms.uSkinLow = U.uSkinLow;
   };
   return m;
 }
 
 // Skin tone: lightens texels whose colour looks like skin (orange hue, medium saturation, bright), leaving the
-// darker brown hair, the clothes and the eyes alone. uSkin > 0 lightens, < 0 darkens.
+// darker brown hair and the clothes alone. uSkin > 0 lightens, < 0 darkens. uSkinLow: how bright a texel must start to be
+// skin (0.45; lower for dark skin, `skin_min_brightness` in characters/<id>.json). It runs before the eyes are drawn,
+// which keeps the irises as they are, and eyes.js lightens the eyelids with it.
+
 const SKIN_GLSL = `
 uniform float uSkin;
+uniform float uSkinLow;
 vec3 toSrgb( vec3 c ) { return pow( max( c, 0.0 ), vec3( 1.0 / 2.2 ) ); }
 vec3 toLin( vec3 c ) { return pow( max( c, 0.0 ), vec3( 2.2 ) ); }
 vec3 skinTone( vec3 c ) {
@@ -134,11 +138,15 @@ vec3 skinTone( vec3 c ) {
   vec3 s = toSrgb( c );
   float mx = max( s.r, max( s.g, s.b ) ), mn = min( s.r, min( s.g, s.b ) );
   float sat = mx > 0.0 ? ( mx - mn ) / mx : 0.0;
+  // Dark skin (a low uSkinLow) is redder, and is brightened instead, which keeps its warm brown: the mix below turns it grey.
+  float dark = 1.0 - smoothstep( 0.3, 0.45, uSkinLow );
   // orange-ish hue: red highest, blue lowest, green in between
-  float hueOk = step( s.b, s.g ) * step( s.g, s.r ) * smoothstep( 0.25, 0.45, ( s.g - s.b ) / max( mx - mn, 1e-4 ) );
-  float w = hueOk * smoothstep( 0.15, 0.25, sat ) * ( 1.0 - smoothstep( 0.75, 0.9, sat ) ) * smoothstep( 0.45, 0.62, mx );
+  float hueOk = step( s.b, s.g ) * step( s.g, s.r ) * smoothstep( mix( 0.25, 0.1, dark ), mix( 0.45, 0.25, dark ), ( s.g - s.b ) / max( mx - mn, 1e-4 ) );
+  float w = hueOk * smoothstep( 0.15, 0.25, sat ) * ( 1.0 - smoothstep( 0.75, 0.9, sat ) ) * smoothstep( uSkinLow, uSkinLow + 0.17, mx )
+    * ( 1.0 - dark * smoothstep( uSkinLow + 0.35, uSkinLow + 0.5, mx ) );   // dark skin: not the bright clothes
   vec3 lighter = uSkin > 0.0 ? mix( s, vec3( 1.0, 0.93, 0.86 ) * mx, 0.55 * uSkin ) + ( 1.0 - mx ) * 0.6 * uSkin
                              : s * ( 1.0 + 0.6 * uSkin );
+  if ( uSkin > 0.0 ) lighter = mix( lighter, s * ( 1.0 + 1.5 * uSkin ), dark );
   s = mix( s, clamp( lighter, 0.0, 1.0 ), w );
   return toLin( s );
 }`;
@@ -160,14 +168,14 @@ vec4 readMap( sampler2D t, vec2 uv ) {
 function addSkinTone(m) {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uSkin = U.uSkin;
+    shader.uniforms.uSkinLow = U.uSkinLow;
     addEyes(shader);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + SKIN_GLSL + MAP_GLSL)
       .replace('#include <map_fragment>', `
 #ifdef USE_MAP
   vec4 sampledDiffuseColor = readMap( map, vMapUv );
-  sampledDiffuseColor.rgb = moveEyes( sampledDiffuseColor.rgb, 0.0 );
-  sampledDiffuseColor.rgb = skinTone( sampledDiffuseColor.rgb );
+  sampledDiffuseColor.rgb = moveEyes( skinTone( sampledDiffuseColor.rgb ), 0.0 );
   diffuseColor *= sampledDiffuseColor;
 #endif`);
   };
@@ -297,7 +305,7 @@ function disposeModel() {
   Object.assign(ch, { model: null, meshes: [], outlines: [], bones: {}, grips: null, restPose: [], animPose: null, mixer: null, clips: [], actions: {}, retargeted: false });
 }
 
-async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = null) {
+async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = null, proportions = null) {
   loadingEl.classList.remove('done');
   setStatus(`Loading ${label}…`);
   let gltf;
@@ -322,6 +330,7 @@ async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = nu
   ch.bones = findBones(model);
   ch.grips = setupGrips(model, ch.meshes, ch.bones);
   model.traverse((o) => { if (o.isBone) ch.restPose.push([o, o.position.clone(), o.quaternion.clone()]); });
+  reshapeBody(proportions);
 
   // Ink outline: a back-face hull per mesh, sharing the skeleton of skinned meshes.
   for (const m of ch.meshes) {
@@ -358,6 +367,17 @@ async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = nu
   setRange('headUp', ch.retargeted ? 10 : 0);
   loadingEl.classList.add('done');
   changed();
+}
+
+// Corrects a model that Meshy did not make in Alicia's proportions (`proportions` in characters/<id>.json): `legs` lengthens
+// the thighs and the shins (the knees and ankles move away along the bones, and the skin stretches with them), `head` scales
+// the head with its hair. Changed in the rest pose, before the model is fitted to its height, so the feet stay on the floor.
+function reshapeBody(p) {
+  if (!p) return;
+  const B = ch.bones, legs = [B.calfL, B.calfR, B.footL, B.footR];
+  for (const [b, position] of ch.restPose) if (legs.includes(b)) position.multiplyScalar(p.legs ?? 1);
+  if (B.head) B.head.scale.setScalar(p.head ?? 1);
+  restPose();
 }
 
 function restPose() { for (const [b, p, q] of ch.restPose) { b.position.copy(p); b.quaternion.copy(q); } }
@@ -1046,7 +1066,8 @@ async function loadAvatar(id) {
   ride.load(loader).then(() => setRiding(true)).catch((e) => { console.error(e); setStatus(`Could not load the bike: ${e.message || e}`); });
   setRange('height', facts.height_m ?? 1.7);
   setRange('skin', facts.skin_lighten ?? 0);
-  await loadModel(`../assets/meshy/${id}_rigged.glb`, facts.name, UAL, facts.irises, facts.eye_shape);
+  U.uSkinLow.value = facts.skin_min_brightness ?? 0.45;
+  await loadModel(`../assets/meshy/${id}_rigged.glb`, facts.name, UAL, facts.irises, facts.eye_shape, facts.proportions);
 }
 loadAvatar(new URLSearchParams(location.search).get('avatar') || 'alicia');
 frame();

@@ -11,7 +11,7 @@ dance; the goal is to animate them on the bike from a JSON timeline (cadence, se
 | Asian | Naomi (purple) | Ken (red) |
 
 The colour is the one of the top; the rest of the outfit is the same for all: black mid-calf leggings (women) or knee-length
-shorts (men) and white sneakers. Only Alicia and Ken have a model so far. The names are short, common and easy to say in English and in Spanish.
+shorts (men) and white sneakers. Only Alicia, Ken and Max have a model so far. The names are short, common and easy to say in English and in Spanish.
 
 - `characters/`: one avatar each. `<id>.json` has the facts (look, colour, height, rig), `<id>_prompt.txt` the prompt of the
   turnaround picture, and `alicia.md` how Alicia was made. The [studio](../studio/README.md#avatars) shows them with their
@@ -33,9 +33,13 @@ Next: hand gestures off the handlebar, and the JSON timeline.
    `assets/meshy/<id>_rigged.glb`. The viewer finds them by name. Keep Alicia's proportions and height: the bike
    is built for them.
 3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)), and
-   `skin_lighten` if the skin comes out too dark (0.5 for Alicia, 0.7 for Ken, 0 for the rest). Dark skin must stay at 0.
+   `skin_lighten` if the skin comes out too dark (0.5 for Alicia, 0.7 for Ken). Dark skin also needs `skin_min_brightness`
+   (0.2 for Max, with `skin_lighten` 0.35; see [web/README.md](web/README.md#look)).
    If the eyes are not the right shape, `eye_shape` changes them (see [web/README.md](web/README.md#riding-ridejs)).
    Then look at the hands and the feet over a full turn, seated and standing: `miss` must be 0 in `viewer.ride.report`.
+   If the feet do not reach the pedals, compare the legs and the head with Alicia's and Ken's: `proportions` lengthens the
+   legs and scales the head (see [web/README.md](web/README.md#riding-ridejs)). Max came with legs 14% shorter and a head with
+   its hair 17% bigger, and has `{ "legs": 1.15, "head": 0.85 }`: seated knee 28-117° and elbows 62-67°, like Ken.
 4. Save a portrait for its card, 800x600 on a light tint of its colour, as `out/<id>/<id>_portrait.png`.
 
 ## Assets (not in git)
@@ -97,6 +101,9 @@ blender -b --python blender/anim_fbx_to_glb.py -- assets/quaternius/ual1/AL_Stan
 
 Dec 2026 clean-up: the code, models and renders of these attempts were deleted; this list keeps the lessons.
 
+- A taller Max (1.90 m) for his short legs: the feet reached the pedals, but his head and body were too big for the bike.
+- A lower saddle for Max's short legs: the feet reached the pedals 6 cm lower, but the elbows bent to 90-100°, because the
+  handlebar would have to come down too. His legs are longer and his head smaller instead (`proportions`).
 - Each bike in the colour of its avatar's top (`bike_colour`): too much of one colour, the user preferred a neutral bike. All are grey now.
 - Front, side and back in one picture from Meshy's *Image* page, for Ken: right style, but the figures overlapped or came out too
   small for the detail of the face. It came from *Pose: A-Pose*; with *None* it draws only the front.

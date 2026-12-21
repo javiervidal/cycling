@@ -59,7 +59,11 @@ she is (`viewer.ride.up`, 0 = seated, 1 = standing) and the settings.
 - Hands (`setupGrips`): the finger bones of the rig close around the bar. A rig without them (Alicia's first one) gets three bones per
   hand when it loads (knuckles, middle joints, thumb), which share the hand's skin weights and only move on the bike.
 - Legs of another length: `standUp` is for Alicia's. When a model loads, `fitLegs` lowers the standing hips until the knees keep at
-  least 18° of bend (3.75 cm for Ken, whose legs are 6 cm shorter). Without it, his foot came 3 cm off the pedal.
+  least 18° of bend (3.75 cm for Ken, whose legs are 6 cm shorter). Without it, his foot came 3 cm off the pedal. Seated it
+  cannot help: legs too short for the saddle, as `miss` shows, need `proportions` in the avatar's JSON. `legs` lengthens the
+  thighs and the shins (the knees and ankles move away along the bones and the skin stretches with them) and `head` scales the
+  head with its hair, in the rest pose and before the model is fitted to its height, so the feet stay on the floor. Max: legs
+  1.15 and head 0.85, for a model that Meshy made with short legs and a big head.
 - `viewer.ride.report` has the knee and elbow bend, how far the ankle folds (`ankle`) and the wrist bends (`wrist`) in the last frame, and `miss`: how far a hand or foot was from its
   target (0 = reached).
 
@@ -81,7 +85,7 @@ pixel from sharper levels instead.
 
 ## Avatars and clips
 
-The avatar of the URL is `../characters/<id>.json` (height, colour of the bike, skin lighten, irises, shape of the eyes) and `assets/meshy/<id>_rigged.glb`. It loads the Quaternius animation libraries
+The avatar of the URL is `../characters/<id>.json` (height, proportions, skin lighten, irises, shape of the eyes) and `assets/meshy/<id>_rigged.glb`. It loads the Quaternius animation libraries
 (`../README.md`, "Animations"), retargeted onto its Meshy skeleton (see below); a model with the mannequin's own
 skeleton would play them directly. Roles are picked by clip name and can be changed in the panel: idle, walk,
 run (Shift), crouch idle / walk (C), jump start / air / land (Space) and an emote (E, dance by default; any of the
@@ -127,8 +131,12 @@ looks stiff and is only a fallback.
 - Toon: `MeshToonMaterial` with 2-5 hard bands; "Flatten texture" samples a blurrier mip level so detail painted
   into the texture melts into flat colour blocks (off by default: it blurs already-stylized textures such as
   Alicia's); optional posterize.
-- Skin lighten (both shaders, `skin_lighten` of each avatar, 0.5 for Alicia): lightens texels that look like skin (orange hue, medium saturation,
-  bright) and leaves hair, clothes and eyes alone; negative values darken.
+- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.5 for Alicia, 0.7 for Ken, 0.35 for Max): lightens texels that look
+  like skin (orange hue, medium saturation, bright) and leaves hair and clothes alone; negative values darken. It runs before the
+  eyes are drawn, so the irises keep their colour, and the eyelids get it too when blinking. Skin starts at 45% brightness, which
+  leaves Alicia's brown hair out; dark skin needs its own start (`skin_min_brightness`, 0.2 for Max, whose skin is at 36%). Then
+  redder hues count as skin too, clothes much brighter than the skin are left out (his orange top), and the skin is brightened
+  keeping its warm brown: the mix towards a pale tone used for light skin turned his grey.
 - Ink outline: back-face hull pushed along smoothed normals, roughly constant on screen, with a noisy width that
   is re-rolled a few times per second ("boiling" hand-drawn line) and fades with distance.
 - Hard shadow from one sun that follows the character.

@@ -15,6 +15,14 @@
     "sha256": "5782e21e5178db0897e042dce0004d992341f6fe629dd00dd3a85e7f90909fda",
     "bytes": 30500504
   },
+  "meshy/max.glb": {
+    "sha256": "04b73908981de562b4549d0040ef7eee64452e6551c27fff04d2ea56c98ab40e",
+    "bytes": 34087276
+  },
+  "meshy/max_rigged.glb": {
+    "sha256": "f882ca41d51502e2cd652c8954cc6211d37b06be2067635854f7c3fae16dbf6d",
+    "bytes": 26179692
+  },
   "meshy/spin_bike.glb": {
     "sha256": "35273dcd3f740554fe5d2c66c44d0a646dbcb740e986d2b816b8453404eb93f8",
     "bytes": 4115324

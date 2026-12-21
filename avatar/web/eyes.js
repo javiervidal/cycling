@@ -252,13 +252,14 @@ vec3 moveEyes( vec3 c, float bias ) {
   if ( uBlink > 0.0 ) {
     // Upper eyelid, a little darker towards the brow, with the lashes along its edge.
     float above = h - ( 1.03 - 1.06 * uBlink );
-    vec3 skin = uLid * mix( 1.0, 0.75, clamp( h, 0.0, 1.0 ) );
+    vec3 lidColour = skinTone( uLid );   // skinTone: in main.js, included before these functions
+    vec3 skin = lidColour * mix( 1.0, 0.75, clamp( h, 0.0, 1.0 ) );
     vec3 lid = mix( vec3( 0.012, 0.008, 0.006 ), skin, smoothstep( 0.10, 0.15, above ) );
     eye = mix( eye, lid, smoothstep( -0.015, 0.015, above ) );
     float closed = smoothstep( 0.8, 1.0, uBlink );
-    eye = mix( eye, uLid, closed * ( 1.0 - smoothstep( -0.05, -0.02, h ) ) );
+    eye = mix( eye, lidColour, closed * ( 1.0 - smoothstep( -0.05, -0.02, h ) ) );
     // The painted upper lashes go down with the eyelid: fade them out, leaving a faint crease.
-    float dark = 1.0 - smoothstep( 0.15, 0.6, dot( c, vec3( 1.0 ) ) / max( dot( uLid, vec3( 1.0 ) ), 1e-4 ) );
+    float dark = 1.0 - smoothstep( 0.15, 0.6, dot( c, vec3( 1.0 ) ) / max( dot( lidColour, vec3( 1.0 ) ), 1e-4 ) );
     float lashes = smoothstep( 0.45, 0.8, h ) * smoothstep( -0.45, -0.3, inner );
     c = mix( c, skin, 0.88 * dark * lashes * smoothstep( 0.1, 0.6, uBlink ) );
     // Cover the pale rim of the eye too.
