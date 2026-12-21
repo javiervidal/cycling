@@ -15,6 +15,14 @@
     "sha256": "5782e21e5178db0897e042dce0004d992341f6fe629dd00dd3a85e7f90909fda",
     "bytes": 30500504
   },
+  "meshy/leo.glb": {
+    "sha256": "d5ee0e4f7c21636c37ef2b6bd672c5862197c0e0aeb31d06c3ac384e9790e359",
+    "bytes": 43030316
+  },
+  "meshy/leo_rigged.glb": {
+    "sha256": "bd64c46aa08456052ea7c50be3aa9ee023db9164507608fe3ebbde9fbfe52133",
+    "bytes": 30059200
+  },
   "meshy/max.glb": {
     "sha256": "04b73908981de562b4549d0040ef7eee64452e6551c27fff04d2ea56c98ab40e",
     "bytes": 34087276

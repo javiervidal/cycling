@@ -63,7 +63,8 @@ she is (`viewer.ride.up`, 0 = seated, 1 = standing) and the settings.
   cannot help: legs too short for the saddle, as `miss` shows, need `proportions` in the avatar's JSON. `legs` lengthens the
   thighs and the shins (the knees and ankles move away along the bones and the skin stretches with them) and `head` scales the
   head with its hair, in the rest pose and before the model is fitted to its height, so the feet stay on the floor. Max: legs
-  1.15 and head 0.85, for a model that Meshy made with short legs and a big head.
+  1.15 and head 0.85, for a model that Meshy made with short legs and a big head; Leo: legs 1.05, which his foot
+  needed to reach the pedal seated.
 - `viewer.ride.report` has the knee and elbow bend, how far the ankle folds (`ankle`) and the wrist bends (`wrist`) in the last frame, and `miss`: how far a hand or foot was from its
   target (0 = reached).
 
@@ -131,7 +132,7 @@ looks stiff and is only a fallback.
 - Toon: `MeshToonMaterial` with 2-5 hard bands; "Flatten texture" samples a blurrier mip level so detail painted
   into the texture melts into flat colour blocks (off by default: it blurs already-stylized textures such as
   Alicia's); optional posterize.
-- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.5 for Alicia, 0.7 for Ken, 0.35 for Max): lightens texels that look
+- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.5 for Alicia, 0.7 for Ken, 0.35 for Max and Leo): lightens texels that look
   like skin (orange hue, medium saturation, bright) and leaves hair and clothes alone; negative values darken. It runs before the
   eyes are drawn, so the irises keep their colour, and the eyelids get it too when blinking. Skin starts at 45% brightness, which
   leaves Alicia's brown hair out; dark skin needs its own start (`skin_min_brightness`, 0.2 for Max, whose skin is at 36%). Then
