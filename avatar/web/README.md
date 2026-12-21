@@ -156,7 +156,7 @@ looks stiff and is only a fallback.
 - Toon: `MeshToonMaterial` with 2-5 hard bands; "Flatten texture" samples a blurrier mip level so detail painted
   into the texture melts into flat colour blocks (off by default: it blurs already-stylized textures such as
   Alicia's); optional posterize.
-- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.7 for Alicia, 0.35 for Max and Leo, 0 for Ken's second model): lightens texels that look
+- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.7 for Alicia, 0.35 for Max, Leo and Zoe, 0 for Ken's second model): lightens texels that look
   like skin (orange hue, medium saturation, bright) and leaves hair and clothes alone; negative values darken. It runs before the
   eyes are drawn, so the irises keep their colour, and the eyelids get it too when blinking. Skin starts at 45% brightness, which
   leaves Alicia's brown hair out; dark skin needs its own start (`skin_min_brightness`, 0.2 for Max, whose skin is at 36%). Then

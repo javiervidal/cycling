@@ -39,6 +39,14 @@
     "sha256": "7338b876dd6deb4edc6211102c2dd407e3844ee6d74d59f3a6fe69ed04457527",
     "bytes": 27801824
   },
+  "meshy/zoe.glb": {
+    "sha256": "e3139dbb754081b957c11e20c46d7e11b0f50ded4ba5e875e18e62166d4a2376",
+    "bytes": 86959400
+  },
+  "meshy/zoe_rigged.glb": {
+    "sha256": "4ba62d985a14df86fd24676a9d48ff8baa2ba2e45768fd0ff9006b094996f0dd",
+    "bytes": 36647148
+  },
   "quaternius/ual1/UAL1_Standard_UE.glb": {
     "sha256": "12e24d29b8953552e900812e6b6a71872f4235c03923aa627ebe92ade5c666d7",
     "bytes": 3503084

@@ -10,5 +10,11 @@
     "outfit": "Fitted sleeveless pastel yellow (#FBE38E) sports top, black mid-calf leggings, chunky white sneakers"
   },
   "height_m": 1.7,
-  "skin_lighten": 0
+  "skin_lighten": 0.35,
+  "irises": {
+    "left": [0.0824, 1.416],
+    "right": [-0.0802, 1.416],
+    "radius": 0.0305,
+    "min_z": 0.13
+  }
 }

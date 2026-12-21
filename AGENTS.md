@@ -27,7 +27,7 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
 | `workout/` | Workout scripts: one JSON file per workout (`workouts/`) and `validate.py` (rules, summary, profile chart). |
-| `avatar/` | The instructors (Alicia, Zoe, Naomi, Leo, Max and Ken; only Alicia, Ken, Max and Leo have a model so far) and their spin bike. |
+| `avatar/` | The instructors (Alicia, Zoe, Naomi, Leo, Max and Ken; only Alicia, Ken, Max, Leo and Zoe have a model so far) and their spin bike. |
 | `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
 | `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up). |
 | `avatar/characters/` | One avatar each: facts (`<id>.json`) and prompt (`<id>_prompt.txt`), and how Alicia was made (`alicia.md`). |
