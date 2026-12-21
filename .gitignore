@@ -13,5 +13,7 @@ music/songs/**/*.part
 music/books/*/cover.jpg
 music/r2.env
 
-# GLB models: in the cycling-glb bucket (avatar/sync.py), their versions in avatar/glb.json
+# GLB models and the pictures they were made from: in the cycling-glb bucket (avatar/sync.py), their versions in avatar/glb.json
 *.glb
+avatar/assets/reference/*
+!avatar/assets/reference/cast_style.png

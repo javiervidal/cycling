@@ -1068,6 +1068,142 @@ async function loadAvatar(id) {
   setRange('skin', facts.skin_lighten ?? 0);
   U.uSkinLow.value = facts.skin_min_brightness ?? 0.45;
   await loadModel(`../assets/meshy/${id}_rigged.glb`, facts.name, UAL, facts.irises, facts.eye_shape, facts.proportions);
+  setTop(facts.top);
+}
+
+// The colour of the top (`top` in characters/<id>.json: `from`, as measured on the texture, and `to`, '#rrggbb'). It changes
+// the texture once, when the model loads: in the shader, the texels where the top meets the skin, a mix of both, kept the old
+// colour, and the darker trims painted along the edges stayed almost black on a much lighter top.
+// - The top: texels of its hue and saturation, whatever their brightness, on the triangles below 76% of the height of the
+//   model, which leaves out the irises (Leo's are blue like his top), the lips and the hair.
+// - Each one moves by the same step from `from` to `to`, which keeps the folds and turns the trims into a darker shade of the
+//   new colour.
+// - The texels around it, up to 8 away, are a mix of the top and what is next to it: they move by the part that is top. Meshy
+//   paints a dark outline up to 8 texels wide between the top and the skin: it moves with the top.
+function setTop(top) {
+  if (!top) return;
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const from = hex(top.from), to = hex(top.to), step = to.map((v, k) => v - from[k]);
+  const sum0 = from[0] + from[1] + from[2], chroma0 = from.map((v) => v / sum0);
+  const done = new Set();
+  for (const mesh of ch.meshes) {
+    const map = mesh.userData.originalMaterial.map;
+    if (!map || done.has(map)) continue;
+    done.add(map);
+    const { width: W, height: H } = map.image;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const g = canvas.getContext('2d', { willReadFrequently: true });
+    g.drawImage(map.image, 0, 0);
+    const img = g.getImageData(0, 0, W, H), px = img.data;
+    const body = bodyMask(mesh.geometry, W, H);
+    // weight of the top in each texel: 1 for its colour, 0 for others
+    const core = new Float32Array(W * H);
+    for (let i = 0; i < W * H; i++) {
+      if (!body[i * 4]) continue;
+      const r = px[i * 4], gr = px[i * 4 + 1], b = px[i * 4 + 2], sum = r + gr + b;
+      const mx = Math.max(r, gr, b), sat = mx ? (mx - Math.min(r, gr, b)) / mx : 0;
+      if (sum < 0.15 * sum0 || sat < 0.1) continue;   // much darker: Alicia's black leggings, a little teal, turned teal
+      const d = Math.hypot(r / sum - chroma0[0], gr / sum - chroma0[1], b / sum - chroma0[2]);
+      core[i] = (1 - THREE.MathUtils.smoothstep(d, 0.1, 0.16)) * THREE.MathUtils.smoothstep(sat, 0.1, 0.2)
+        * THREE.MathUtils.smoothstep(sum, 0.15 * sum0, 0.3 * sum0);
+    }
+    const out = new Uint8ClampedArray(px), R = 8, near = nearTop(core, W, H, R);
+    // the hue of each texel near the top: its colour over its brightness; -1 for the much darker ones
+    const hue = new Float32Array(W * H * 3).fill(-1);
+    for (let i = 0; i < W * H; i++) {
+      const t = px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2];
+      if (near[i] && t >= 0.15 * sum0) for (let k = 0; k < 3; k++) hue[i * 3 + k] = px[i * 4 + k] / t;
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      let a = core[i];
+      if (a < 0.99 && near[i] && body[i * 4]) {
+        // A mix of the top and what is next to it: by hue alone, how far it is from the rest (O, of the texels around, the one
+        // farthest in hue from the top) towards the top (C, the average hue of its texels around). Meshy paints an outline
+        // between the two that goes from one hue to the other, and is darker than a mix: as a mix of colours, it stayed almost
+        // black on a lighter top. Texels much darker than the top (the black gaps between the pieces) take no part.
+        const C = [0, 0, 0];
+        let nc = 0, O = -1, far = -1;
+        if (hue[i * 3] >= 0) {
+          for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+            const xx = x + dx, yy = y + dy;
+            if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+            const j = yy * W + xx;
+            if (core[j] > 0.99 && hue[j * 3] >= 0) { for (let k = 0; k < 3; k++) C[k] += hue[j * 3 + k]; nc++; }
+          }
+        }
+        if (nc) {
+          for (let k = 0; k < 3; k++) C[k] /= nc;
+          for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+            const xx = x + dx, yy = y + dy;
+            if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+            const j = yy * W + xx;
+            if (core[j] > 0.01 || hue[j * 3] < 0) continue;
+            const dist = (hue[j * 3] - C[0]) ** 2 + (hue[j * 3 + 1] - C[1]) ** 2 + (hue[j * 3 + 2] - C[2]) ** 2;
+            if (dist > far) { far = dist; O = j; }
+          }
+        }
+        if (O >= 0) {
+          let num = 0, den = 0;
+          for (let k = 0; k < 3; k++) { const o = hue[O * 3 + k]; num += (hue[i * 3 + k] - o) * (C[k] - o); den += (C[k] - o) ** 2; }
+          if (den > 1e-4) a = Math.max(a, THREE.MathUtils.clamp(num / den, 0, 1));
+        }
+      }
+      if (a > 0) for (let k = 0; k < 3; k++) out[i * 4 + k] = px[i * 4 + k] + a * step[k];
+    }
+    g.putImageData(new ImageData(out, W, H), 0, 0);
+    map.image = canvas;
+    map.needsUpdate = true;
+  }
+}
+
+// 1 where a texel of the top (core 1) is at most R texels away: a square max filter, along the rows and then the columns.
+function nearTop(core, W, H, R) {
+  const rows = new Uint8Array(W * H), near = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) {
+    let last = -1e9;
+    for (let x = 0; x < W; x++) { if (core[y * W + x] > 0.99) last = x; if (x - last <= R) rows[y * W + x] = 1; }
+    last = 1e9;
+    for (let x = W - 1; x >= 0; x--) { if (core[y * W + x] > 0.99) last = x; if (last - x <= R) rows[y * W + x] = 1; }
+  }
+  for (let x = 0; x < W; x++) {
+    let last = -1e9;
+    for (let y = 0; y < H; y++) { if (rows[y * W + x]) last = y; if (y - last <= R) near[y * W + x] = 1; }
+    last = 1e9;
+    for (let y = H - 1; y >= 0; y--) { if (rows[y * W + x]) last = y; if (last - y <= R) near[y * W + x] = 1; }
+  }
+  return near;
+}
+
+// The texels of the triangles below 76% of the height of the model (in the rest pose), in the texture: white, on a canvas.
+// The texture of a simplified Meshy model is cut into many small pieces, each with a margin of its colour around it, which the
+// 3D view mixes in from a distance: the old colour left a dotted line along the edges of the top. So the triangles are drawn
+// 8 texels wider, and then the triangles above (the head) 2 texels wider in black: an eye can be next to a piece of the top.
+function bodyMask(geometry, W, H) {
+  const pos = geometry.attributes.modelPosition || geometry.attributes.position, uv = geometry.attributes.uv;
+  geometry.computeBoundingBox();
+  const limit = 0.76 * geometry.boundingBox.max.y, index = geometry.index;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  const n = index ? index.count : pos.count;
+  for (const [above, colour, width] of [[false, '#fff', 16], [true, '#000', 4]]) {
+    g.fillStyle = g.strokeStyle = colour;
+    g.lineWidth = width;
+    g.lineJoin = 'round';
+    g.beginPath();
+    for (let t = 0; t < n; t += 3) {
+      const v = [0, 1, 2].map((k) => (index ? index.getX(t + k) : t + k));
+      if (v.some((i) => pos.getY(i) > limit) !== above) continue;
+      g.moveTo(uv.getX(v[0]) * W, uv.getY(v[0]) * H);
+      g.lineTo(uv.getX(v[1]) * W, uv.getY(v[1]) * H);
+      g.lineTo(uv.getX(v[2]) * W, uv.getY(v[2]) * H);
+      g.closePath();
+    }
+    g.fill(); g.stroke();
+  }
+  return g.getImageData(0, 0, W, H).data;
 }
 loadAvatar(new URLSearchParams(location.search).get('avatar') || 'alicia');
 frame();

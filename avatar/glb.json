@@ -50,5 +50,29 @@
   "quaternius/ual2/UAL2_Standard.glb": {
     "sha256": "0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43",
     "bytes": 8061600
+  },
+  "reference/alicia.webp": {
+    "sha256": "1c086cf3eb6c9ccd396603a0cccbbe6025688a113360694396390d6fc999e847",
+    "bytes": 36916
+  },
+  "reference/cast_style.png": {
+    "sha256": "110cf5bd4b092548b5005d85427b67199b93dfdff3e0beaea48507d1e30124f1",
+    "bytes": 353526
+  },
+  "reference/leo.webp": {
+    "sha256": "3786058e58f0cb3a40dbd84b640232c21eebe688525ba1d9f605a0edeee78545",
+    "bytes": 43586
+  },
+  "reference/max.webp": {
+    "sha256": "8f26c10ee05982bd08f20e54be749b055f3fecf6c2f84ba15f765138001d862f",
+    "bytes": 38482
+  },
+  "reference/naomi.webp": {
+    "sha256": "59b9c536490c6980875f6c89634c1ecc6d4dffbf2c0da9d426ca8ad6c3ebcca6",
+    "bytes": 36778
+  },
+  "reference/zoe.webp": {
+    "sha256": "886587f9a68574cd0989aab3fae408117dc02588a4028e1edf20ef2735fc7af0",
+    "bytes": 40290
   }
 }

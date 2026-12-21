@@ -1,13 +1,13 @@
 {
   "name": "Leo",
-  "description": "Short sandy blond hair, blue eyes, royal blue top",
-  "colour": "#1d4ed8",
+  "description": "Short sandy blond hair, blue eyes, sky blue top",
+  "colour": "#0ea5e9",
   "look": {
     "age": "Around 30",
     "skin": "Fair, with a light tan",
     "eyes": "Blue",
     "hair": "Short sandy blond, swept up and to one side in a few big chunky locks",
-    "outfit": "Fitted sleeveless royal blue sports top, black knee-length cycling shorts, chunky white sneakers"
+    "outfit": "Fitted sleeveless sky blue (#7EC8F2) sports top, black knee-length cycling shorts, chunky white sneakers"
   },
   "height_m": 1.7,
   "proportions": { "legs": 1.05 },
@@ -15,6 +15,7 @@
   "rig": "Mixamo-style skeleton with finger bones, and no face shapes: the eyes move and blink in the viewer, the mouth does not move yet",
   "movement": "Pedals seated or standing at any cadence, and plays the clips of the Quaternius Universal Animation Library (CC0)",
   "skin_lighten": 0.35,
+  "top": { "from": "#093279", "to": "#6fa3ee" },
   "irises": {
     "left": [0.0747, 1.3905],
     "right": [-0.0753, 1.3906],

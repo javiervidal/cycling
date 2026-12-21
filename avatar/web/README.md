@@ -51,13 +51,31 @@ she is (`viewer.ride.up`, 0 = seated, 1 = standing) and the settings.
   it, the eyes stay still and do not blink. They only look around on the bike.
 - Shape of the eyes (`shapeEyes` in `eyes.js`, `eye_shape` in the JSON, optional): moves the skin around the eyes when the model loads.
   `narrow` lowers the opening (0.25 = 25%), `lengthen` makes it longer and `tilt` lifts the outer corners, in degrees. The irises stay
-  round, partly covered by the eyelids. `irises` is still measured on the model as it came. Ken's: 0.25, 0.1 and 8.
+  round, partly covered by the eyelids. `irises` is still measured on the model as it came. Ken's: 0.1, 0.05 and 3 (0.25, 0.1 and 8 looked too narrow).
 - Opening of each eye (`splitEye` in `eyes.js`): the white is the pale pixels next to the iris, but only between the lash lines.
   Alicia's 30,000-triangle texture has pale skin beyond the outer corner, which made the eyelid too tall when blinking.
 - Blinking (`blinkAt` in `eyes.js`): every 2-5 seconds, sometimes twice in a row, on and off the bike. The shaders draw
   an upper eyelid in her skin colour coming down, and fade out the painted upper lashes meanwhile.
 - Hands (`setupGrips`): the finger bones of the rig close around the bar. A rig without them (Alicia's first one) gets three bones per
   hand when it loads (knuckles, middle joints, thumb), which share the hand's skin weights and only move on the bike.
+  The hand goes on the bar from the skin of each model, every frame: the bar (a tube of `BAR_RADIUS`, 27 mm, around its node) lies one
+  radius behind the knuckles and as deep in the hand as it can without going into the palm, for the slant the hand has at that moment.
+  Then all the joints of each finger close together, the knuckle first (`CURL_LEAD`: 3°, 1.8° and 1.2° a step), and when a part of the
+  finger touches the bar, it and the joints before it stop, while the ones after it go on (`closeOn`). The thumb (`wrapThumb`) turns
+  about the hand's length until it lies across the bar, then about the bar, through its base, as close to it as it can on the palm's
+  side, and its other joints curl around the bar until they touch it: on the horns it closes over the top of the fist, not up along
+  the horn. `curl`, `tipCurl` and `thumb` are the most each joint closes. Nothing goes more than about 6 mm into the bar (the skin
+  at the wrist and at the base of the thumb, which partly follows the bones next to it), seated or standing, on the four avatars.
+  The hold on the bar and on the horn (`learnHolds`) is worked out once, when the model loads and again when a parameter but the
+  cadence or standing changes (about 50 ms): the hand lies as it would for the forearm's mean direction over a turn of the cranks,
+  and its fingers and thumb close on the bar from there. Then a hand on the bar or on the horn, and its fingers, stay still; the
+  wrist bends instead, up to about 14° standing and 20° seated. About 0.5 ms a frame.
+  Before (Dec 2026) every joint closed by a fixed angle and the hand sat by fixed fractions of its length: the palm stayed 13 mm above
+  the bar, the fingers lay on top of it with their tips inside, and the thumb went 22 mm into it. Turning the thumb only down
+  along the bar until it touched it kept it out of the bar, but on the horns it pointed up, like a thumbs-up.
+  Working the hold out every frame, from that frame's forearm, made the hand roll on the horn (8°, 16 mm at the wrist) and the
+  fingers jump up to 50° from one frame to the next, a tremor. Keeping the first hold the hand took fixed the frame it was taken
+  in: taken while getting up, it left the wrist bent 35-52° standing.
 - Legs of another length: `standUp` is for Alicia's. When a model loads, `fitLegs` lowers the standing hips until the knees keep at
   least 18° of bend (3.75 cm for Ken, whose legs are 6 cm shorter). Without it, his foot came 3 cm off the pedal. Seated it
   cannot help: legs too short for the saddle, as `miss` shows, need `proportions` in the avatar's JSON. `legs` lengthens the
@@ -86,7 +104,7 @@ pixel from sharper levels instead.
 
 ## Avatars and clips
 
-The avatar of the URL is `../characters/<id>.json` (height, proportions, skin lighten, irises, shape of the eyes) and `assets/meshy/<id>_rigged.glb`. It loads the Quaternius animation libraries
+The avatar of the URL is `../characters/<id>.json` (height, proportions, skin lighten, top colour, irises, shape of the eyes) and `assets/meshy/<id>_rigged.glb`. It loads the Quaternius animation libraries
 (`../README.md`, "Animations"), retargeted onto its Meshy skeleton (see below); a model with the mannequin's own
 skeleton would play them directly. Roles are picked by clip name and can be changed in the panel: idle, walk,
 run (Shift), crouch idle / walk (C), jump start / air / land (Space) and an emote (E, dance by default; any of the
@@ -132,12 +150,22 @@ looks stiff and is only a fallback.
 - Toon: `MeshToonMaterial` with 2-5 hard bands; "Flatten texture" samples a blurrier mip level so detail painted
   into the texture melts into flat colour blocks (off by default: it blurs already-stylized textures such as
   Alicia's); optional posterize.
-- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.5 for Alicia, 0.7 for Ken, 0.35 for Max and Leo): lightens texels that look
+- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.7 for Alicia and Ken, 0.35 for Max and Leo): lightens texels that look
   like skin (orange hue, medium saturation, bright) and leaves hair and clothes alone; negative values darken. It runs before the
   eyes are drawn, so the irises keep their colour, and the eyelids get it too when blinking. Skin starts at 45% brightness, which
   leaves Alicia's brown hair out; dark skin needs its own start (`skin_min_brightness`, 0.2 for Max, whose skin is at 36%). Then
   redder hues count as skin too, clothes much brighter than the skin are left out (his orange top), and the skin is brightened
   keeping its warm brown: the mix towards a pale tone used for light skin turned his grey.
+- Top colour (`top` of each avatar, optional, `setTop` in `main.js`): `{ "from": "#276c66", "to": "#4fb5aa" }` changes the
+  texture once, when the model loads (about 2.5 s for a 4K texture), so both shaders get it. The top is found by hue and
+  saturation (`from`, as measured on the texture), whatever the brightness, on the triangles below 76% of the height of the
+  model, so the irises (Leo's are blue like his top), the lips and the hair keep theirs. Each texel of it moves by the same
+  step from `from` to `to`, which keeps the folds. The texels up to 8 away move by how far their hue is from the rest towards
+  the top: Meshy paints a dark outline up to 8 texels wide between the top and the skin, and a margin of the old colour around
+  each piece of the texture, which the 3D view mixes in from a distance. Alicia's teal and Leo's royal blue are lighter this way;
+  Ken and Max keep theirs. The light strip inside the neckline of Alicia and Leo is in the models.
+  Tried first, in the shader, by colour only: texels a little off the main colour kept it (speckles on a much lighter top), and
+  the outline, the margins and the texels where the top meets the skin stayed dark along the edges.
 - Ink outline: back-face hull pushed along smoothed normals, roughly constant on screen, with a noisy width that
   is re-rolled a few times per second ("boiling" hand-drawn line) and fades with distance.
 - Hard shadow from one sun that follows the character.

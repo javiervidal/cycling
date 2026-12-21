@@ -6,9 +6,9 @@ dance; the goal is to animate them on the bike from a JSON timeline (cadence, se
 
 | | Women | Men |
 |---|---|---|
-| White | Alicia (teal) | Leo (royal blue) |
-| Black | Zoe (yellow) | Max (orange) |
-| Asian | Naomi (purple) | Ken (red) |
+| White | Alicia (teal) | Leo (sky blue) |
+| Black | Zoe (pastel yellow) | Max (orange) |
+| Asian | Naomi (pink) | Ken (red) |
 
 The colour is the one of the top; the rest of the outfit is the same for all: black mid-calf leggings (women) or knee-length
 shorts (men) and white sneakers. Only Alicia, Ken, Max and Leo have a model so far. The names are short, common and easy to say in English and in Spanish.
@@ -30,10 +30,11 @@ Next: hand gestures off the handlebar, and the JSON timeline.
 2. Follow the steps of its page, with every setting of Meshy: a picture from the front, with `assets/reference/cast_style.png`
    (Alicia in the viewer) as the style reference; then the 3D model, with the other views made by Meshy from that picture, the
    remesh to 30,000 triangles and the rig, saved as `assets/meshy/<id>.glb` and
-   `assets/meshy/<id>_rigged.glb`. The viewer finds them by name. Keep Alicia's proportions and height: the bike
+   `assets/meshy/<id>_rigged.glb`. The viewer finds them by name. Save the approved picture too, as
+   `assets/reference/<id>.png`, `.jpg` or `.webp`: it is the reference for any later picture or retexture of that avatar. Keep Alicia's proportions and height: the bike
    is built for them.
 3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)), and
-   `skin_lighten` if the skin comes out too dark (0.5 for Alicia, 0.7 for Ken, 0.35 for Leo). Dark skin also needs `skin_min_brightness`
+   `skin_lighten` if the skin comes out too dark (0.7 for Alicia and Ken, 0.35 for Leo). Dark skin also needs `skin_min_brightness`
    (0.2 for Max, with `skin_lighten` 0.35; see [web/README.md](web/README.md#shading)).
    If the eyes are not the right shape, `eye_shape` changes them (see [web/README.md](web/README.md#riding-ridejs)).
    Then look at the hands and the feet over a full turn, seated and standing: `miss` must be 0 in `viewer.ride.report`.
@@ -42,17 +43,20 @@ Next: hand gestures off the handlebar, and the JSON timeline.
    its hair 17% bigger, and has `{ "legs": 1.15, "head": 0.85 }`: seated knee 28-117° and elbows 62-67°, like Ken.
    Leo's picture had the proportions right, but his foot still missed the pedal by 1 cm with the knee straight (5°): legs
    1.05 give a seated knee of 18-114°, like Ken's 20-114°.
+   To change the colour of the top, `top` (see [web/README.md](web/README.md#shading)).
 4. Save a portrait for its card, 800x600 on a light tint of its colour, as `out/<id>/<id>_portrait.png`.
 
 ## Assets (not in git)
 
-No GLB is in git (`*.glb` in `.gitignore`): they are in the `cycling-glb` R2 bucket, at their path inside `assets/` (`meshy/ken.glb`), and
-`glb.json` records the sha256 and size of each, so every commit says which version of each model it uses. After saving
-or changing a model, upload it; on a new machine, download them:
+No GLB is in git (`*.glb` in `.gitignore`), nor the pictures of the avatars: they are in the `cycling-glb` R2 bucket, at
+their path inside `assets/` (`meshy/ken.glb`, `reference/leo.webp`), and `glb.json` records the sha256 and size of each, so
+every commit says which version of each model and picture it uses. The bucket gets every GLB, the picture of each avatar
+of `characters/` (`reference/<id>.*`) and `cast_style.png` (which is also in git); the third-party pictures of `reference/`
+stay out. After saving or changing a model or a picture, upload it; on a new machine, download them:
 
 ```bash
-python3 avatar/sync.py          # upload the new or changed GLBs and update glb.json (= push; --dry-run to see what)
-python3 avatar/sync.py pull     # download the GLBs of glb.json missing here (--replace also overwrites changed ones)
+python3 avatar/sync.py          # upload the new or changed files and update glb.json (= push; --dry-run to see what)
+python3 avatar/sync.py pull     # download the files of glb.json missing here (--replace also overwrites changed ones)
 python3 avatar/sync.py status   # local files, glb.json and the bucket
 ```
 
@@ -63,6 +67,7 @@ It uses the credentials of `music/sync.py` (`music/r2.env`); the R2 token needs 
 | `assets/meshy/<id>.glb`, `<id>_rigged.glb` | The avatar from Meshy, as it came out of *Image to 3D* (hundreds of thousands of triangles), and remeshed to 30,000 and rigged (Mixamo-style skeleton with finger bones) |
 | `assets/meshy/spin_bike_meshy.glb`, `spin_bike.glb` | Spin bike: Meshy export and the cleaned-up version |
 | `assets/quaternius/` | Quaternius Universal Animation Library 1 + 2 (CC0) and its female mannequin |
+| `assets/reference/<id>.*` | The approved picture of each avatar, the one Meshy made its model from (Leo's with the sky blue top, made for his retexture) |
 | `assets/reference/` | `cast_style.png`, the style reference of the cast, and third-party style and face references used in Alicia's prompt (not to be published) |
 
 ## Spin bike

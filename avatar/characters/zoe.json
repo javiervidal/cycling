@@ -1,13 +1,13 @@
 {
   "name": "Zoe",
-  "description": "Curly black hair in a high puff, yellow top",
+  "description": "Long black box braids, pastel yellow top",
   "colour": "#eab308",
   "look": {
     "age": "Around 28",
-    "skin": "Rich brown",
-    "eyes": "Amber brown",
-    "hair": "Natural black curls gathered in a big high puff",
-    "outfit": "Fitted sleeveless sunny yellow sports top, black mid-calf leggings, chunky white sneakers"
+    "skin": "Warm medium brown",
+    "eyes": "Dark brown",
+    "hair": "Long black box braids, behind the shoulders and flat on the back",
+    "outfit": "Fitted sleeveless pastel yellow (#FBE38E) sports top, black mid-calf leggings, chunky white sneakers"
   },
   "height_m": 1.7,
   "skin_lighten": 0

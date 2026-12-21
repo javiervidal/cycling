@@ -1,13 +1,13 @@
 {
   "name": "Naomi",
-  "description": "Straight black bob with a fringe, purple top",
-  "colour": "#7e22ce",
+  "description": "Straight black bob with a fringe, pink top",
+  "colour": "#db2777",
   "look": {
     "age": "Around 32",
     "skin": "Light, warm tone",
     "eyes": "Dark brown",
     "hair": "Straight black bob to the chin, with a fringe above the eyebrows",
-    "outfit": "Fitted sleeveless purple sports top, black mid-calf leggings, chunky white sneakers"
+    "outfit": "Fitted sleeveless pink sports top, black mid-calf leggings, chunky white sneakers"
   },
   "height_m": 1.7,
   "skin_lighten": 0

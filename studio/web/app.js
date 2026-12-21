@@ -867,6 +867,8 @@ const askForEyes = (a) => {
 
 // for a good character that Meshy drew more than once, with that picture as the only reference
 const ONLY_FRONT = `Keep only the character seen from the front in image 1, exactly as it is: same face, smile, hair, body, clothes and pose. Remove the other figures. Show the whole body, centred, with both hands whole. One character only, front view. Plain light grey background, no text.`;
+// for a good character whose top should have another colour, with that picture as the only reference
+const NEW_TOP = `Keep the character in image 1 exactly as it is: same face, eyes, smile, hair, skin, body, proportions, pose, shorts or leggings and sneakers. Change only the colour of the sleeveless top to [the new colour], one flat matte colour all over, with its edges the same colour. Whole body, front view, both hands whole. Plain light grey background.`;
 const PROMPT_LIMIT = 800;     // characters, in the Image page of Meshy
 
 /** What to do in Meshy to get the model of an avatar, with the names of its pages and settings (checked in December 2026).
@@ -900,10 +902,13 @@ function making(a) {
           'The body is slim like Alicia’s. With “athletic, broad shoulders”, Max came out as a bodybuilder with a small head: “slim and fit like her, not muscular” and “straight arms 45 degrees out from the body” fixed both, as in his prompt.',
           'The legs are as long as Alicia’s and the head, with its hair, as big. Max came with short legs and a big head: the viewer corrects them (proportions), but it is better when the picture has them right. Leo got them right the first time with “head no bigger, legs as long”, as in his prompt.',
           'No hair touches the shoulders.', 'The mouth is closed, and there are no logos, jewellery or glasses.',
-          'The skin, eyes, hair and outfit are the ones under Look, on this page.'),
+          'The skin, eyes, hair and outfit are the ones under Look, on this page.',
+          'The top already has the colour it will have in the videos. Leo’s and Alicia’s were made lighter in the viewer, and their edges kept a dark line, which Meshy paints with the texture: they were made again.'),
         say('If something is wrong, generate again. It is much cheaper than another 3D model.'),
         say('If you like the character but it is drawn more than once, use that picture as the only reference, with the same settings and this prompt:'),
-        el('div.controls', {}, copyButton('Copy prompt', ONLY_FRONT)), el('p.prompt', {}, ONLY_FRONT)),
+        el('div.controls', {}, copyButton('Copy prompt', ONLY_FRONT)), el('p.prompt', {}, ONLY_FRONT),
+        say('To change only the colour of the top, use that picture as the only reference, with this prompt and the colour in place of the brackets:'),
+        el('div.controls', {}, copyButton('Copy prompt', NEW_TOP)), el('p.prompt', {}, NEW_TOP)),
       step('Make the 3D model', modelled,
         say('Open ', el('b', {}, 'Model'), ' in the sidebar, then the ', el('b', {}, 'Image to 3D'), ' tab, the one on the left (they only have icons). Upload the picture as the main image.'),
         settings(['Model Type', 'High Detail'], ['Model', 'Meshy 7.5 - Flagship'], ['Multi-view', 'On'],
@@ -921,6 +926,7 @@ function making(a) {
         say('Confirm: Meshy finds the joints by itself. Play a walking motion to see that the knees and the elbows bend in their place, but do not add it: the viewer has its own. Then click ', el('b', {}, 'Download'), '.'),
         settings(['Format', 'GLB'], ['Skeleton template', 'Mixamo', 'the viewer needs its bone names']), save(rigged), say('This page then shows the 3D view.')),
       step('Set the eyes', false, say('With the model in the 3D view, this page gives you the request for Claude Code, which measures the eyes so that they move and blink.'))),
+    el('p.note', {}, 'To paint a model again and keep its shape (another colour for the top), select the simplified model and use Texture in the bar under it: Text Input, Meshy 7 - Flagship, a prompt that describes the whole character, Generate PBR Maps off, 4K. It costs 10 credits and takes about 3 minutes, and the model has to be rigged again. Tried first with Leo, in December 2026.'),
     el('p.note', {}, 'Meshy changes often. If a setting has another name, look for the closest one.')];
 }
 

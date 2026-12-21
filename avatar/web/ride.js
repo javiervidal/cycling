@@ -21,7 +21,11 @@ const worldQuat = (o) => o.getWorldQuaternion(new THREE.Quaternion());
 const CRANK = { width: 0.034, thick: 0.013, gap: 0.003 };
 const PEDAL = { width: 0.10, height: 0.022, length: 0.085 };
 // Hand measurements along the fingers, as fractions of the wrist-to-fingertip length.
-const HAND = { knuckle: 0.56, middle: 0.76, barAlong: 0.53, barDepth: 0.23, barAcross: -0.06 };
+const HAND = { knuckle: 0.56, middle: 0.76, barAcross: -0.06 };
+// The handlebar and the horns are tubes of this radius around their nodes (measured on spin_bike.glb), m.
+const BAR_RADIUS = 0.027;
+// How fast each joint of a finger closes on the bar, from the knuckle: the base first, as in a hand.
+const CURL_LEAD = [1, 0.6, 0.4];
 // When each hand moves between the horizontal bar and the horns, as fractions of the way up.
 const HAND_CHANGE = { L: [0.1, 0.55], R: [0.45, 0.9] };
 
@@ -49,10 +53,9 @@ export const RIDE_DEFAULTS = {
   headTurn: 5,        // how far the head turns to each side, degrees
   eyeShift: 0.005,    // how far the irises move to each side, m
   sway: 1,            // upper body movement, 0 = still
-  curl: 72,           // finger curl per joint, degrees
-  tipCurl: 40,        // curl of the last joint, in rigs that have it, degrees
-  thumb: 20,          // thumb curl, degrees
-  thumbDown: 45,      // thumb turned down along the bar, degrees
+  curl: 100,          // most finger curl per joint: each one closes until it touches the bar, degrees
+  tipCurl: 90,        // most curl of the last joint, in rigs that have it, degrees
+  thumb: 70,          // most each joint of the thumb curls around the bar, until it touches it, degrees
 };
 
 // ---------------------------------------------------------------------------------------------- looking around
@@ -141,7 +144,7 @@ export function setupGrips(model, meshes, bones) {
     const basis = new THREE.Matrix4().makeBasis(along, across, V().crossVectors(along, across));
     const toLocal = worldQuat(hand).invert();
     const grip = grips[s] = {
-      hand, len, along: along.clone().applyQuaternion(toLocal), across: across.clone().applyQuaternion(toLocal), back: back.clone().applyQuaternion(toLocal),
+      hand, len, sign, along: along.clone().applyQuaternion(toLocal), across: across.clone().applyQuaternion(toLocal), back: back.clone().applyQuaternion(toLocal),
       modelScale: hand.getWorldScale(V()).x,
     };
     if (own.size > 1) {
@@ -149,6 +152,7 @@ export function setupGrips(model, meshes, bones) {
         grip[joint] = [];
         hand.traverse((b) => { if (b !== hand && name.test(b.name)) grip[joint].push(b); });
       }
+      fingerChains(grip, mesh);
       continue;
     }
     const addBone = (name, f, n, parent) => {
@@ -186,9 +190,144 @@ export function setupGrips(model, meshes, bones) {
     }
     skinIndex.needsUpdate = skinWeight.needsUpdate = true;
     Object.assign(grip, { knuckle: [knuckle], middle: [middle], tip: [], thumb: [thumb] });
+    fingerChains(grip, mesh);
   }
   for (const m of meshes) if (m.isSkinnedMesh) m.skeleton.init();
   return grips;
+}
+
+// Each finger as a chain of joints from the knuckle, in the hand's rest frame: where each joint is, and points of the skin
+// that follow it most (at most 60 per joint), and all those of the thumb and of the palm. The bar goes in the
+// hand one radius behind the knuckles.
+function fingerChains(grip, mesh) {
+  const { hand } = grip, bones = mesh.skeleton.bones, { skinIndex, skinWeight } = mesh.geometry.attributes;
+  const toHand = hand.matrixWorld.clone().invert();
+  const next = [...grip.middle, ...grip.tip];
+  grip.fingers = grip.knuckle.map((k) => {
+    const chain = [k];
+    for (let b = next.find((c) => c.parent === k); b; b = next.find((c) => c.parent === chain.at(-1))) chain.push(b);
+    return { bones: chain, pivots: chain.map((b) => worldPos(b).applyMatrix4(toHand)), points: chain.map(() => []) };
+  });
+  const thumb = [];
+  for (let b = grip.thumb[0]; b; b = b.children.find((c) => c.isBone)) thumb.push(b);
+  grip.thumbChain = { bones: thumb, pivots: thumb.map((b) => worldPos(b).applyMatrix4(toHand)), points: thumb.map(() => []) };
+  const owner = new Map(), palm = [];
+  grip.fingers.forEach((f, i) => f.bones.forEach((b, j) => owner.set(bones.indexOf(b), f.points[j])));
+  for (let j = thumb.length - 1; j >= 0; j--) thumb[j].traverse((c) => { if (!owner.has(bones.indexOf(c))) owner.set(bones.indexOf(c), grip.thumbChain.points[j]); });
+  const own = bones.indexOf(hand);
+  for (let i = 0; i < skinIndex.count; i++) {
+    let best = -1, most = 0;
+    for (let j = 0; j < 4; j++) if (skinWeight.getComponent(i, j) > most) { most = skinWeight.getComponent(i, j); best = skinIndex.getComponent(i, j); }
+    if (most < 0.5 || !(owner.has(best) || best === own)) continue;
+    const p = mesh.localToWorld(mesh.getVertexPosition(i, V())).applyMatrix4(toHand);
+    (best === own ? palm : owner.get(best)).push(p);
+  }
+  const radius = BAR_RADIUS / grip.modelScale;
+  const knuckles = grip.fingers.reduce((a, f) => a + f.pivots[0].dot(grip.along), 0) / grip.fingers.length;
+  grip.barAlong = knuckles - radius;
+  grip.palmPoints = palm;
+  const t = grip.thumbChain;
+  // Axes of the curl: z across the hand, the axis the joints turn about; x along the fingers; y the third. Points as [x, y, z].
+  const z = grip.across.clone(), x = grip.along.clone().addScaledVector(z, -grip.along.dot(z)).normalize(), y = V().crossVectors(z, x);
+  grip.curlAxes = [x, y, z];
+  const flat = (p) => [p.dot(x), p.dot(y), p.dot(z)];
+  for (const f of grip.fingers) {
+    f.points = f.points.map((pts) => pts.filter((_, i) => i % Math.ceil(pts.length / 60) === 0).map(flat));
+    f.pivots = f.pivots.map(flat);
+  }
+}
+
+// How far each joint of each finger curls on a bar, given in the hand's rest frame (a point on its axis, its direction and
+// its radius), degrees: all the joints close together, a few degrees at a time (`CURL_LEAD`), and when a part of the finger presses into
+// the bar, it and the joints before it stop there, while the joints after it go on. The skin next to a joint can already
+// touch the bar (the palm lies on it), so a part presses when it goes 0.5 mm deeper than it was. At most `most`.
+function closeOn(grip, centre, dir, radius, most) {
+  const [ax, ay, az] = grip.curlAxes, step = 3, slack = 0.0005 / grip.modelScale;
+  const c = [centre.dot(ax), centre.dot(ay), centre.dot(az)], d = [dir.dot(ax), dir.dot(ay), dir.dot(az)];
+  return grip.fingers.map((f) => {
+    const n = f.bones.length, angles = new Array(n).fill(0), stopped = new Array(n).fill(false);
+    const top = (j) => most[Math.min(j, most.length - 1)];
+    // The deepest a part goes into the bar, with the joints at `angles`: each joint turns the parts after it about its pivot.
+    const deepest = (k) => {
+      let worst = -Infinity;
+      for (const p of f.points[k]) {
+        let [px, py] = p;
+        for (let j = k; j >= 0; j--) {
+          const t = -grip.sign * rad(angles[j]), cs = Math.cos(t), sn = Math.sin(t), [ox, oy] = f.pivots[j];
+          const rx = px - ox, ry = py - oy;
+          px = ox + rx * cs - ry * sn; py = oy + rx * sn + ry * cs;
+        }
+        const vx = px - c[0], vy = py - c[1], vz = p[2] - c[2], along = vx * d[0] + vy * d[1] + vz * d[2];
+        worst = Math.max(worst, radius - Math.sqrt(Math.max(0, vx * vx + vy * vy + vz * vz - along * along)));
+      }
+      return worst;
+    };
+    const limit = f.points.map((_, k) => Math.max(0, deepest(k)) + slack);
+    for (let round = 0; round < 60 && stopped.some((x, j) => !x && angles[j] < top(j)); round++) {
+      const before = angles.slice();
+      for (let j = 0; j < n; j++) if (!stopped[j]) angles[j] = Math.min(angles[j] + step * CURL_LEAD[Math.min(j, CURL_LEAD.length - 1)], top(j));
+      for (let k = n - 1; k >= 0; k--) {
+        if (deepest(k) <= limit[k]) continue;
+        for (let j = 0; j <= k; j++) { angles[j] = before[j]; stopped[j] = true; }
+        break;
+      }
+    }
+    return angles;
+  });
+}
+
+// How the thumb holds a bar, given in the hand's rest frame (a point on its axis, its direction and its radius): one turn in
+// the hand's rest frame per joint of the thumb, about its pivot. First the thumb turns about the hand's length, towards the
+// palm, until it lies across the bar, not along it. Then it turns about the bar, through its base, on the palm's side of
+// the bar, as close to it as it can without going in; then each of its other joints curls around the bar until that part
+// touches it. At most `most` degrees for each of those.
+function wrapThumb(grip, centre, dir, radius, most) {
+  const t = grip.thumbChain, n = t.bones.length, slack = 0.0005 / grip.modelScale;
+  const depth = (p) => { const d = p.clone().sub(centre); return radius - d.addScaledVector(dir, -d.dot(dir)).length(); };
+  const about = (axis, deg) => new THREE.Quaternion().setFromAxisAngle(axis, rad(deg));
+  const move = (p, pivot, q) => p.clone().sub(pivot).applyQuaternion(q).add(pivot);
+  const [p0] = t.pivots, palmSide = grip.back.clone().negate();
+  const tip = t.points.at(-1).length ? t.points.at(-1) : t.points.flat();
+  const tipAt = tip.reduce((a, p) => a.add(p), V()).multiplyScalar(1 / tip.length);
+  // Across the bar.
+  let across = new THREE.Quaternion(), straightest = Infinity;
+  for (let deg = -90; deg <= 90; deg += 5) {
+    const q = about(grip.along, deg), way = move(tipAt, p0, q).sub(p0).normalize();
+    if (way.dot(palmSide) < 0) continue;
+    const off = Math.abs(way.dot(dir));
+    if (off < straightest) { straightest = off; across = q; }
+  }
+  // Around the bar, on the palm's side of the line from the base to the bar's axis.
+  const flat = (v) => v.addScaledVector(dir, -v.dot(dir)).normalize();
+  const toBar = flat(centre.clone().sub(p0)), side = V().crossVectors(dir, toBar);
+  if (side.dot(palmSide) < 0) side.negate();
+  const all = t.points.flat();
+  let first = across, closest = -Infinity, shallowest = Infinity, fallback = across;
+  for (let deg = -180; deg < 180; deg += 4) {
+    const q = about(dir, deg).multiply(across), way = flat(move(tipAt, p0, q).sub(p0));
+    const deepest = Math.max(...all.map((p) => depth(move(p, p0, q))));
+    if (deepest < shallowest) { shallowest = deepest; fallback = q; }
+    if (way.dot(side) < 0 || deepest > slack) continue;
+    if (way.dot(toBar) > closest) { closest = way.dot(toBar); first = q; }
+  }
+  if (closest === -Infinity) first = fallback;
+  // The other joints: about the bar, the way that closes the thumb on it.
+  const turns = [first];
+  const placed = t.points.map((pts) => pts.map((p) => move(p, p0, first)));
+  const pivots = t.pivots.map((p) => move(p, p0, first));
+  for (let j = 1; j < n; j++) {
+    const way = flat(placed[j].length ? placed[j].reduce((a, p) => a.add(p), V()).multiplyScalar(1 / placed[j].length).sub(pivots[j]) : toBar.clone());
+    const sense = Math.sign(V().crossVectors(way, flat(centre.clone().sub(pivots[j]))).dot(dir)) || 1;
+    const later = placed.slice(j).flat();
+    const deepestAt = (deg) => Math.max(...later.map((p) => depth(move(p, pivots[j], about(dir, sense * deg)))));
+    const limit = Math.max(0, deepestAt(0)) + slack;
+    let deg = 0;
+    while (deg + 3 <= most && deepestAt(deg + 3) <= limit) deg += 3;
+    const q = about(dir, sense * deg);
+    for (let k = j; k < n; k++) { placed[k] = placed[k].map((p) => move(p, pivots[j], q)); if (k > j) pivots[k] = move(pivots[k], pivots[j], q); }
+    turns.push(q);
+  }
+  return turns;
 }
 
 // Sole of each shoe at rest, from the mesh: its centre, which goes on the pedal's, and which way it points.
@@ -351,6 +490,20 @@ export class Ride {
     Object.assign(this, { angle, up });
   }
 
+  // The hold each hand keeps on the bar and on the horn (`grip.held`), so that a settled hand and its fingers stay still:
+  // the hand lies as it would for the forearm's mean direction over a turn of the cranks, seated and standing.
+  learnHolds(t, ch) {
+    const { angle, up } = this, grips = Object.values(ch.grips || {});
+    this.learning = true;
+    for (const g of grips) { g.held = {}; g.forearms = { bar: V(), horn: V() }; }
+    for (const u of [0, 1]) {
+      this.up = u;
+      for (let i = 0; i < 8; i++) { this.angle = i / 8 * 2 * Math.PI; this.update(0, t, ch); }
+    }
+    for (const g of grips) for (const f of Object.values(g.forearms)) f.normalize();
+    Object.assign(this, { angle, up, learning: false });
+  }
+
   update(dt, t, ch) {
     const P = this.params, B = ch.bones, N = this.nodes;
     if (P.crank !== this.builtCrank) this.buildCranks();
@@ -365,6 +518,14 @@ export class Ride {
       this.soles = measureSoles(ch.meshes, B);
       this.measured = ch.model; this.measuredHeight = ch.height;
       this.fitLegs(t, ch);
+      for (const [b, p, q] of ch.restPose) { b.position.copy(p); b.quaternion.copy(q); }
+      ch.model.updateMatrixWorld(true);
+    }
+    // Again when a parameter changes, but for the cadence and standing.
+    const holds = JSON.stringify({ ...P, cadence: 0, standing: 0 }) + this.lower;
+    if (!this.learning && (this.heldFor !== holds || this.heldModel !== ch.model)) {
+      this.heldFor = holds; this.heldModel = ch.model;
+      this.learnHolds(t, ch);
       for (const [b, p, q] of ch.restPose) { b.position.copy(p); b.quaternion.copy(q); }
       ch.model.updateMatrixWorld(true);
     }
@@ -470,7 +631,7 @@ export class Ride {
     const detour = V(sign * 0.01, 0.03, -0.05).multiplyScalar(off);
     if (!grip) return solveLimb(upper, fore, hand, N.bar[s].clone().lerp(hornAt, change).add(detour), pole);
     const from = new THREE.Matrix4().makeBasis(grip.along, grip.across, V().crossVectors(grip.along, grip.across)).transpose();
-    const len = grip.len * (hand.getWorldScale(V()).x / grip.modelScale);
+    const scale = hand.getWorldScale(V()).x, len = grip.len * (scale / grip.modelScale);
     // Hand around a bar at a point: `bar` is the direction of the bar on the thumb's side. The hand follows the forearm: it
     // turns around the bar as much as it needs, and slants on it up to GRIP_SLANT.
     const hold = (at, bar, forearm) => {
@@ -480,22 +641,44 @@ export class Ride {
       const along = square.clone().multiplyScalar(Math.cos(slant)).addScaledVector(bar, Math.sin(slant));
       const thumb = bar.clone().multiplyScalar(Math.cos(slant)).addScaledVector(square, -Math.sin(slant));
       const to = new THREE.Matrix4().makeBasis(along, thumb, V().crossVectors(along, thumb));
-      return {
-        q: new THREE.Quaternion().setFromRotationMatrix(to.multiply(from)),
-        wrist: at.clone().addScaledVector(along, -HAND.barAlong * len).addScaledVector(thumb, -HAND.barAcross * len).addScaledVector(back, HAND.barDepth * len),
-      };
+      const q = new THREE.Quaternion().setFromRotationMatrix(to.multiply(from)), toHand = q.clone().invert();
+      const wrist = at.clone().addScaledVector(along, -grip.barAlong * scale).addScaledVector(thumb, -HAND.barAcross * len);
+      return { q, wrist: wrist.addScaledVector(back, palmOn(wrist.clone().sub(at), back, bar, toHand) * scale), at: at.clone(), bar };
+    };
+    // How far to move the hand along `back` (out of its back), in its rest units, so that the bar lies on the palm without
+    // going into it: `offset` is where the wrist would be without moving it, from the bar's point.
+    const palmOn = (offset, back, bar, toHand) => {
+      const b = back.clone().applyQuaternion(toHand), d = bar.clone().applyQuaternion(toHand);
+      const w0 = offset.applyQuaternion(toHand).divideScalar(scale), r2 = (BAR_RADIUS / scale) ** 2;
+      const bp = b.clone().addScaledVector(d, -b.dot(d)), bb = bp.lengthSq();
+      let most = 0;
+      for (const p of grip.palmPoints) {
+        const w = w0.clone().add(p);
+        w.addScaledVector(d, -w.dot(d));
+        const wb = w.dot(bp), disc = wb * wb - bb * (w.lengthSq() - r2);
+        if (disc > 0) most = Math.max(most, (-wb + Math.sqrt(disc)) / bb);
+      }
+      return most;
     };
     // Seated: overhand on the horizontal bar, thumbs inwards. Standing: thumb up along the horn, back of the hand out.
     // The wrist's place depends on the forearm and the forearm on the wrist's: a few rounds settle both.
+    // The hold on the bar and on the horn is the same every frame (`learnHolds`): how the hand lies on the bar, its fingers
+    // and its thumb. Worked out for each frame, it followed the forearm a little and the fingers jumped between contacts.
+    const keep = (place, at, bar) => {
+      if (this.learning || !grip.forearms) return null;
+      if (!grip.held[place]) grip.held[place] = hold(at, bar, grip.forearms[place]);
+      return grip.held[place];
+    };
+    const keptBar = keep('bar', N.bar[s], V(-sign, 0, 0)), keptHorn = keep('horn', hornAt, horn);
     const relRest = hand.quaternion.clone(), unposed = [upper.quaternion.clone(), fore.quaternion.clone()];
     const forearm = V(0, -0.4, 1).normalize();
-    let q, r;
+    let q, r, low, high;
     for (let i = 0; i < 10; i++) {
-      const low = hold(N.bar[s], V(-sign, 0, 0), forearm), high = hold(hornAt, horn, forearm);
-      q = low.q.slerp(high.q, change);
+      low = keptBar ?? hold(N.bar[s], V(-sign, 0, 0), forearm); high = keptHorn ?? hold(hornAt, horn, forearm);
+      q = low.q.clone().slerp(high.q, change);
       upper.quaternion.copy(unposed[0]); fore.quaternion.copy(unposed[1]);
       upper.updateMatrixWorld(true);
-      r = solveLimb(upper, fore, hand, low.wrist.lerp(high.wrist, change).add(detour), pole);
+      r = solveLimb(upper, fore, hand, low.wrist.clone().lerp(high.wrist, change).add(detour), pole);
       forearm.lerp(worldPos(hand).sub(worldPos(fore)).normalize(), 0.5).normalize();
     }
     const along = grip.along.clone().applyQuaternion(q);
@@ -511,11 +694,33 @@ export class Ride {
     const axes = q.clone().multiply(new THREE.Quaternion().setFromRotationMatrix(from).invert());
     const bend = (bones, local) => { for (const b of bones) turn(b, axes.clone().multiply(local).multiply(axes.clone().invert())); };
     const curl = (deg) => rot(Y, -sign * rad(deg));
-    const closed = 1 - 0.6 * off;
-    bend(grip.knuckle, curl(P.curl * closed));
-    bend(grip.middle, curl(P.curl * closed));
-    bend(grip.tip, curl(P.tipCurl * closed));
-    bend(grip.thumb, curl(P.thumb).multiply(rot(Z, -rad(P.thumbDown))));   // and down, along the bar
+    // Each finger closes until it touches the bar, at the place on the bar and on the horn, and in between as much as at both.
+    const closed = 1 - 0.6 * off, most = [P.curl, P.curl, P.tipCurl];
+    const on = (pose) => {
+      const toHand = pose.q.clone().invert();
+      const centre = pose.at.clone().sub(pose.wrist).applyQuaternion(toHand).divideScalar(scale);
+      return closeOn(grip, centre, pose.bar.clone().applyQuaternion(toHand), (BAR_RADIUS + 0.001) / scale, most);
+    };
+    // The thumb goes around the bar on the other side from the fingers (`wrapThumb`).
+    const thumbOn = (pose) => {
+      if (!grip.thumbChain.bones.length) return [];
+      const toHand = pose.q.clone().invert();
+      const centre = pose.at.clone().sub(pose.wrist).applyQuaternion(toHand).divideScalar(scale);
+      return wrapThumb(grip, centre, pose.bar.clone().applyQuaternion(toHand), (BAR_RADIUS + 0.001) / scale, P.thumb);
+    };
+    // Only the pose in use, and both while the hand changes; once for a hand that is settled.
+    const settle = (pose) => pose.fingers ? pose : Object.assign(pose, { fingers: on(pose), thumb: thumbOn(pose) });
+    const a = change < 1 ? settle(low) : null, b = change > 0 ? settle(high) : a;
+    if (this.learning) grip.forearms[this.up ? 'horn' : 'bar'].add(forearm);
+    const [atBar, atHorn] = [(a ?? b).fingers, b.fingers], [atBarT, atHornT] = [(a ?? b).thumb, b.thumb];
+    grip.fingers.forEach((f, i) => f.bones.forEach((b, j) => bend([b], curl(mix(atBar[i][j], atHorn[i][j], change) * closed))));
+    if (grip.thumbChain.bones.length) {
+      const none = new THREE.Quaternion();
+      grip.thumbChain.bones.forEach((b, j) => {
+        const local = atBarT[j].clone().slerp(atHornT[j], change);
+        turn(b, q.clone().multiply(none.clone().slerp(local, closed)).multiply(q.clone().invert()));
+      });
+    }
     hand.updateMatrixWorld(true);
     return r;
   }

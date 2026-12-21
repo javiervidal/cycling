@@ -20,5 +20,5 @@
     "radius": 0.0234,
     "min_z": 0.1
   },
-  "eye_shape": { "narrow": 0.25, "lengthen": 0.1, "tilt": 8 }
+  "eye_shape": { "narrow": 0.1, "lengthen": 0.05, "tilt": 3 }
 }

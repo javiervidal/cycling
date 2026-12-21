@@ -1,19 +1,20 @@
 {
   "name": "Alicia",
-  "description": "Wavy brown hair, green eyes, teal top",
+  "description": "Long straight dark brown hair, green eyes, light teal top",
   "colour": "#0f766e",
   "look": {
     "age": "Around 30",
-    "skin": "Warm tan",
+    "skin": "Fair, with a warm tone",
     "eyes": "Green",
-    "hair": "Wavy brown, in big chunky locks above the shoulders",
-    "outfit": "Fitted sleeveless teal sports top, black mid-calf leggings, chunky white sneakers"
+    "hair": "Long, straight and sleek, deep dark brown, behind the shoulders and flat against the back",
+    "outfit": "Fitted sleeveless light teal (#4FB5AA) sports top, black mid-calf leggings, chunky white sneakers"
   },
   "height_m": 1.7,
   "made_with": "Meshy: image to 3D from a turnaround sheet (front, side and back), remesh to 30,000 triangles, and its automatic rig",
   "rig": "Mixamo-style skeleton with finger bones, and no face shapes: the eyes move and blink in the viewer, the mouth does not move yet",
   "movement": "Pedals seated or standing at any cadence, and plays the clips of the Quaternius Universal Animation Library (CC0)",
-  "skin_lighten": 0.5,
+  "skin_lighten": 0.7,
+  "top": { "from": "#276c66", "to": "#4fb5aa" },
   "irises": {
     "left": [0.0813, 1.3896],
     "right": [-0.0807, 1.3886],

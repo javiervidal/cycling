@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Keep the avatars' GLB models in a Cloudflare R2 bucket, out of git.
+"""Keep the avatars' GLB models and the pictures they were made from in a Cloudflare R2 bucket, out of git.
 
-Every *.glb under avatar/assets/ (Meshy models, the spin bike, the Quaternius clips) is git-ignored. This script uploads the
-ones that are new or changed to the bucket, at their path inside avatar/assets/ (meshy/ken.glb), and
-records the sha256 and size of each in glb.json, which is in git: it says which version of every model goes with each
-commit. `pull` downloads the ones missing here, e.g. on a new machine.
+Every *.glb under avatar/assets/ (Meshy models, the spin bike, the Quaternius clips) is git-ignored, and so is the picture of
+each avatar that Meshy made its model from: assets/reference/<id>.png, .jpg or .webp, where <id> is an avatar of
+characters/. The style picture of the cast, assets/reference/cast_style.png, goes too (it is also in git). Other pictures in
+reference/ (third-party ones) stay out of the bucket. This script uploads the files that are new or changed to the bucket,
+at their path inside avatar/assets/ (meshy/ken.glb, reference/leo.webp), and records the sha256 and size of each in glb.json,
+which is in git: it says which version of every file goes with each commit. `pull` downloads the ones missing here, e.g. on
+a new machine.
 
 Examples:
-  python3 avatar/sync.py               # upload new or changed GLBs and update glb.json (= push)
+  python3 avatar/sync.py               # upload new or changed GLBs and pictures, and update glb.json (= push)
   python3 avatar/sync.py push --dry-run
-  python3 avatar/sync.py pull          # download the GLBs of glb.json missing or different here
-  python3 avatar/sync.py pull --replace  # also overwrite local GLBs that differ from glb.json
+  python3 avatar/sync.py pull          # download the files of glb.json missing or different here
+  python3 avatar/sync.py pull --replace  # also overwrite local files that differ from glb.json
   python3 avatar/sync.py status        # local files, glb.json and the bucket
 
 Credentials: the same as music/sync.py (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, in the environment or
@@ -31,7 +34,8 @@ REPO = ROOT.parent
 ASSETS = ROOT / "assets"
 MANIFEST = ROOT / "glb.json"
 BUCKET = os.environ.get("GLB_BUCKET", "cycling-glb")
-CONTENT_TYPE = "model/gltf-binary"
+CONTENT_TYPES = {".glb": "model/gltf-binary", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}
+STYLE_PICTURE = "reference/cast_style.png"
 
 
 def music_sync():
@@ -56,9 +60,14 @@ def sha256(path: pathlib.Path) -> str:
     return h.hexdigest()
 
 
-def local_glbs() -> dict[str, pathlib.Path]:
-    """Every GLB under avatar/assets/, by its path from there: its key in the bucket."""
-    return {p.relative_to(ASSETS).as_posix(): p for p in sorted(ASSETS.rglob("*.glb")) if p.is_file()}
+def local_files() -> dict[str, pathlib.Path]:
+    """Every GLB under avatar/assets/, the picture of each avatar and the style picture, by its path from there: its key in
+    the bucket."""
+    avatars = {p.stem for p in (ROOT / "characters").glob("*.json")}
+    files = [p for p in ASSETS.rglob("*.glb") if p.is_file()]
+    files += [p for p in (ASSETS / "reference").glob("*") if p.suffix in CONTENT_TYPES and p.stem in avatars]
+    files += [p for p in [ASSETS / STYLE_PICTURE] if p.is_file()]
+    return {p.relative_to(ASSETS).as_posix(): p for p in sorted(files)}
 
 
 def load_manifest() -> dict:
@@ -70,13 +79,13 @@ def save_manifest(manifest: dict):
 
 
 def mb(n: int) -> str:
-    return f"{n / 1e6:.1f} MB"
+    return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{n / 1e3:.0f} KB"
 
 
 def cmd_push(args):
-    manifest, files = load_manifest(), local_glbs()
+    manifest, files = load_manifest(), local_files()
     if not files:
-        sys.exit("error: no GLB files under avatar/assets/")
+        sys.exit("error: no GLB files or pictures under avatar/assets/")
     b = None if args.dry_run else bucket()
     sent = 0
     for key, path in files.items():
@@ -89,7 +98,7 @@ def cmd_push(args):
                 print(f"would upload {key} ({mb(size)})")
             continue
         print(f"upload {key} ({mb(size)})", flush=True)
-        b.put(key, path, digest, CONTENT_TYPE)
+        b.put(key, path, digest, CONTENT_TYPES[path.suffix])
         manifest[key] = {"sha256": digest, "bytes": size}
         save_manifest(manifest)   # after each one, so an interrupted push keeps what it sent
         sent += 1
@@ -120,7 +129,7 @@ def cmd_pull(args):
 
 
 def cmd_status(_args):
-    manifest, files, b = load_manifest(), local_glbs(), bucket()
+    manifest, files, b = load_manifest(), local_files(), bucket()
     for key in sorted(set(manifest) | set(files)):
         entry, path = manifest.get(key), files.get(key)
         here = "missing here" if not path else "changed here" if entry and sha256(path) != entry["sha256"] else "here"
@@ -133,11 +142,11 @@ def cmd_status(_args):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd")
-    push = sub.add_parser("push", help="upload new or changed GLBs (default)")
+    push = sub.add_parser("push", help="upload new or changed files (default)")
     push.add_argument("--dry-run", action="store_true", help="only say what would be uploaded")
     push.set_defaults(func=cmd_push)
-    pull = sub.add_parser("pull", help="download the GLBs missing here")
-    pull.add_argument("--replace", action="store_true", help="also overwrite local GLBs that differ from glb.json")
+    pull = sub.add_parser("pull", help="download the files missing here")
+    pull.add_argument("--replace", action="store_true", help="also overwrite local files that differ from glb.json")
     pull.set_defaults(func=cmd_pull)
     sub.add_parser("status", help="local files, glb.json and the bucket").set_defaults(func=cmd_status)
     args = p.parse_args()
