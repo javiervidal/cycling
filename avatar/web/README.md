@@ -182,6 +182,25 @@ looks stiff and is only a fallback.
   is re-rolled a few times per second ("boiling" hand-drawn line) and fades with distance.
 - Hard shadow from one sun that follows the character.
 
+## Intro video (`intro.js`)
+
+`intro.html` shows the video that presents the instructors, with a play button and a time slider; `../render_intro.py` makes the MP4.
+
+- Each instructor is an embedded viewer of its own, and the page puts their pictures together. The viewers' bikes all stand at their
+  origin: the camera of each one is moved by 10 m per place in the line.
+- `CAST` has the order and the hand each one waves with; `LOOK` and `WAVE`, when they look at the camera and wave, in seconds from when
+  it gets to them. The head takes 1.3 s to turn to the camera and 1.45 s to turn back: in 0.45 s it was a jerk. It follows the circle the
+  camera makes, not the whip after it. The last one looks at the camera until the end. `clock` is where each one starts in the viewer's time, which sets the blinks: with the same one, they all blinked in the
+  middle of the wave. `HOLD` and `WHIP` are the seconds with each one and between them, and `CAMERA` how it goes round.
+- Everything depends only on the time of the video, so any moment can be shown on its own.
+- Tried and dropped: Leo stood up and Max sat down instead of waving.
+- Two instructors are never in the picture: the second nearest is always 39° or more from its middle, and its edge is at 29°.
+- Motion blur: each frame is the average, in linear light, of 12 to 120 pictures taken while the shutter is open (half the frame), one
+  every 4 pixels of movement. It also smooths the edges. With half floats the whips tinted the background, so it uses 32-bit ones.
+- `ride.act` directs the rider on top of the pedalling: `{ lookAt, look, wave: { side, up, t } }`. The head makes 85% of the turn to
+  the point and the eyes the rest. To wave, one hand leaves the bar, opens and swings with its palm to that point, while the torso
+  straightens up 5° (with 10°, the other hand came up to 14 mm off the bar). The hand goes out before it is as high as the face: straight up, it passed in front of it.
+
 ## Recording a clip
 
 `viewer.capture.on = true` (browser console) stops the real-time loop; `viewer.step(dt)` then advances and renders

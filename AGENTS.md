@@ -92,6 +92,7 @@ python3 workout/validate.py workout/workouts/<workout>.json   # check a workout,
 ```bash
 python3 avatar/sync.py         # new or changed GLBs and pictures -> cycling-glb bucket, versions in avatar/glb.json
 python3 avatar/sync.py pull    # download the files missing here
+python3 avatar/render_intro.py # video that presents the instructors, drawn in the browser -> avatar/out/intro/instructors.mp4
 ```
 
 ### Music

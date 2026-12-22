@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructors intro</title>
+<style>
+  body { margin: 0; padding: 24px; background: #fff; color: #26313a; font: 14px/1.4 -apple-system, system-ui, sans-serif; }
+  canvas { display: block; width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; background: #f3f5f6; border-radius: 8px; }
+  #bar { display: flex; align-items: center; gap: 12px; max-width: 1280px; margin-top: 12px; }
+  #time { flex: 1; }
+  #status { color: #5b6872; font-variant-numeric: tabular-nums; }
+  button { font: inherit; padding: 6px 16px; border: 1px solid #c4ccd2; border-radius: 6px; background: #fff; cursor: pointer; }
+  /* The viewers draw at full size out of sight; this page puts their pictures together. */
+  iframe { position: fixed; left: -5000px; top: 0; width: 1920px; height: 1080px; border: 0; }
+</style>
+</head>
+<body>
+<canvas id="view" width="1920" height="1080"></canvas>
+<div id="bar">
+  <button id="play" disabled>Play</button>
+  <input type="range" id="time" min="0" step="0.01" value="0" aria-label="Time" disabled>
+  <span id="status">Loading the instructors…</span>
+</div>
+<script type="module" src="intro.js"></script>
+</body>
+</html>

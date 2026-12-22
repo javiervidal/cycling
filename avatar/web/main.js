@@ -925,7 +925,7 @@ function step(dt, t) {
     for (const [b, p, q] of ch.animPose) { p.copy(b.position); q.copy(b.quaternion); }
     applyProcedural(speed, dt, t);
   }
-  eyeUniforms.uGaze.value.set(riding ? ride.gaze : 0, 0);
+  eyeUniforms.uGaze.value.set(riding ? ride.gaze : 0, riding ? ride.gazeUp : 0);
   eyeUniforms.uBlink.value = blinkAt(t);
   const fps = Number(document.getElementById('wobbleFps').value);
   U.uTime.value = fps > 0 ? t * fps : 0;

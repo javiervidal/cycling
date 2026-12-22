@@ -32,6 +32,16 @@ const HAND_CHANGE = { L: [0.1, 0.55], R: [0.45, 0.9] };
 const LEAST_KNEE_BEND = 18;   // when standing, degrees
 // How far the foot folds up towards the shin, degrees from square to it: free up to the first, never over the second.
 const ANKLE_FOLD = [8, 24];
+// Waving (`act.wave`): the upper arm goes out and forward and the forearm up, with the palm to whoever is being looked at.
+const WAVE = {
+  upper: [0.84, 0.0, 0.54],   // direction of the upper arm: out, up, forward
+  tilt: 14,                   // of the forearm outwards from upright, degrees
+  swing: 17,                  // of the forearm to each side, degrees; the hand adds half as much again
+  rate: 2.1,                  // swings a second
+  rise: 5,                    // how much the torso straightens up, degrees: with 10, the other hand came up to 14 mm off the bar
+};
+const HEAD_SHARE = 0.85;      // of the turn towards `act.lookAt`, the part the head makes; the eyes make the rest
+const EYE_SHIFT = 0.0123;     // how far the irises move per radian of that rest, m
 const GRIP_SLANT = 24;        // how far from square to the bar a hand can hold it, to follow the forearm, degrees
 
 export const RIDE_DEFAULTS = {
@@ -405,6 +415,10 @@ export class Ride {
     this.meshes = [];
     this.report = {};
     this.gaze = 0;              // how far the irises are shifted towards her left, m
+    this.gazeUp = 0;            // and up, m
+    // Directed by a script (intro.js), on top of the pedalling; null = nothing:
+    // { lookAt: point in the world, look: 0..1, wave: { side: 'L' | 'R', up: 0..1, t: seconds waving } }
+    this.act = null;
   }
 
   // colour: of the accents of the bike, '#rrggbb'; null keeps its teal.
@@ -537,7 +551,8 @@ export class Ride {
     const push = Math.sin(this.angle) * P.sway;          // +1 when the left leg pushes
     const breath = Math.sin(t * 2 * Math.PI * 0.45) * P.sway;
     // She straightens up once the hips are on their way forward, so that the hands can reach.
-    const lean = rad(mix(P.lean, P.standLean, ease((this.up - 0.25) / 0.75)));
+    const act = this.learning ? null : this.act;
+    const lean = rad(mix(P.lean, P.standLean, ease((this.up - 0.25) / 0.75)) - WAVE.rise * ease(act?.wave?.up ?? 0));
     const hipJoints = () => worldPos(B.thighL).add(worldPos(B.thighR)).multiplyScalar(0.5);
     turn(B.hips, rot(Z, rad(mix(-1.6, -5, up)) * push).multiply(rot(Y, rad(mix(-1.2, 3, up)) * push)).multiply(rot(X, lean * 0.45)));
     // Seated, the hips rest on the saddle. Standing, they hang over the pushing leg and rise as it straightens.
@@ -559,13 +574,16 @@ export class Ride {
       if (clavicle.isBone && !B.spine.includes(clavicle)) turn(clavicle, rot(Y, -sign * rad(P.standShoulders) * up));
     }
     // Head: level whatever the torso does, with a slight nod at twice the cadence, looking around.
-    const neck = B.head.parent;
-    if (neck.isBone && !B.spine.includes(neck)) turn(neck, rot(X, -lean * 0.45));
-    const nod = rad(3) + rad(1.1) * P.sway * Math.cos(2 * this.angle);
+    // `act.lookAt` turns the head and the eyes to a point instead.
+    const neck = B.head.parent, to = act?.lookAt ? act.lookAt.clone().sub(worldPos(B.head)) : Z, there = ease(act?.look ?? 0);
+    const side = Math.atan2(to.x, to.z), high = Math.atan2(to.y, Math.hypot(to.x, to.z));
+    if (neck.isBone && !B.spine.includes(neck)) turn(neck, rot(Y, side * HEAD_SHARE * 0.4 * there).multiply(rot(X, -lean * 0.45)));
+    const nod = mix(rad(3), -high * HEAD_SHARE, there) + rad(1.1) * P.sway * Math.cos(2 * this.angle);
     const look = lookAround(t);
-    this.gaze = look.eyes * P.eyeShift * P.look;
-    const turned = look.head * P.look;
-    setWorldQuat(B.head, rot(Y, rad(P.headTurn) * turned).multiply(rot(Z, rad(0.8) * push - rad(1) * turned)).multiply(rot(X, nod)).multiply(restHead));
+    this.gaze = mix(look.eyes * P.eyeShift * P.look, side * (1 - HEAD_SHARE) * EYE_SHIFT, there);
+    this.gazeUp = high * (1 - HEAD_SHARE) * EYE_SHIFT * there;
+    const turned = look.head * P.look * (1 - there);
+    setWorldQuat(B.head, rot(Y, rad(P.headTurn) * turned + side * HEAD_SHARE * there).multiply(rot(Z, rad(0.8) * push - rad(1) * turned)).multiply(rot(X, nod)).multiply(restHead));
 
     this.cranks.rotation.x = this.angle;
     this.cranks.updateMatrixWorld(true);
@@ -681,6 +699,26 @@ export class Ride {
       r = solveLimb(upper, fore, hand, low.wrist.clone().lerp(high.wrist, change).add(detour), pole);
       forearm.lerp(worldPos(hand).sub(worldPos(fore)).normalize(), 0.5).normalize();
     }
+    // Waving: the hand leaves the bar, back and up first, to clear the horn, and then out before it is as high as the face.
+    const wave = !this.learning && this.act?.wave?.side === s && this.act.wave.up > 0 ? this.act.wave : null;
+    if (wave) {
+      upper.quaternion.copy(unposed[0]); fore.quaternion.copy(unposed[1]);
+      upper.updateMatrixWorld(true);
+      const shoulder = worldPos(upper), elbow = worldPos(fore), l1 = shoulder.distanceTo(elbow), l2 = elbow.distanceTo(worldPos(hand));
+      const swing = rad(WAVE.swing) * Math.sin(2 * Math.PI * WAVE.rate * wave.t);
+      const upwards = (angle) => V(sign * Math.sin(angle), Math.cos(angle), 0.1).normalize();
+      const out = V(sign * WAVE.upper[0], WAVE.upper[1], WAVE.upper[2]).normalize();
+      const to = shoulder.clone().addScaledVector(out, l1).addScaledVector(upwards(rad(WAVE.tilt) + swing), l2);
+      const fingers = upwards(rad(WAVE.tilt) * 0.5 + swing * 1.5);
+      const palm = this.act.lookAt ? this.act.lookAt.clone().sub(to).setY(0).normalize() : Z.clone();
+      const back = palm.negate().addScaledVector(fingers, palm.dot(fingers) * -1).normalize();
+      const thumb = V().crossVectors(fingers, back).multiplyScalar(sign);
+      const open = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(fingers, thumb, V().crossVectors(fingers, thumb)).multiply(from));
+      const start = low.wrist.clone().lerp(high.wrist, change).add(detour);
+      const lift = ease(wave.up / 0.95), away = ease((wave.up - 0.12) / 0.5);
+      q.slerp(open, ease(wave.up));
+      r = solveLimb(upper, fore, hand, V(mix(start.x, to.x, away), mix(start.y, to.y, lift), mix(start.z, to.z, lift)), pole.clone().lerp(out, ease(wave.up)));
+    }
     const along = grip.along.clone().applyQuaternion(q);
     // Share the wrist's twist with the forearm, so the skin does not wring at the wrist.
     const rel = worldQuat(fore).invert().multiply(q).multiply(relRest.invert());
@@ -695,7 +733,7 @@ export class Ride {
     const bend = (bones, local) => { for (const b of bones) turn(b, axes.clone().multiply(local).multiply(axes.clone().invert())); };
     const curl = (deg) => rot(Y, -sign * rad(deg));
     // Each finger closes until it touches the bar, at the place on the bar and on the horn, and in between as much as at both.
-    const closed = 1 - 0.6 * off, most = [P.curl, P.curl, P.tipCurl];
+    const closed = (1 - 0.6 * off) * (1 - ease((wave?.up ?? 0) / 0.6)), most = [P.curl, P.curl, P.tipCurl];
     const on = (pose) => {
       const toHand = pose.q.clone().invert();
       const centre = pose.at.clone().sub(pose.wrist).applyQuaternion(toHand).divideScalar(scale);

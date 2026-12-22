@@ -119,6 +119,18 @@ blender -b --python blender/anim_fbx_to_glb.py -- assets/quaternius/ual1/AL_Stan
     assets/quaternius/ual1/UAL1_Standard_UE.glb
 ```
 
+## Intro video of the instructors
+
+```bash
+python3 avatar/render_intro.py     # -> out/intro/instructors.mp4: 20.5 s, 1920x1080, 30 fps, no sound
+```
+
+One after another, 10 m apart, each on the bike: Alicia, Leo, Zoe, Max, Naomi and Ken. The camera goes round each one from their
+right to their left and whips to the right to the next. They all wave, looking at the camera: Leo and Max with the left hand, the others
+with the right one.
+The script opens a browser page that draws the frames, and stops with an error if one is missing or repeated. Keep that page open
+until it ends. The order, the times and the camera are at the top of `web/intro.js`; see [web/README.md](web/README.md#intro-video-introjs).
+
 ## Tried and dropped
 
 Dec 2026 clean-up: the code, models and renders of these attempts were deleted; this list keeps the lessons.
