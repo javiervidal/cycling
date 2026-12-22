@@ -20,6 +20,7 @@ shorts (men) and white sneakers. All six have a model. The names are short, comm
 - `web/`: browser viewer (three.js) that loads her, plays the animations and renders her over a transparent
   background. `web/ride.js` is the bike and the pedalling, `web/eyes.js` the eye movement and blinking. See [web/README.md](web/README.md).
 - `blender/anim_fbx_to_glb.py`: converts an FBX animation library to GLB clips.
+- `blender/clean_edges.py`: paints again the neckline and the armholes of a character's texture ([why](#torn-edges-of-the-top)).
 - `blender/prepare_spin_bike.py`: turns the Meshy spin bike into the final one (see below).
 
 Next: hand gestures off the handlebar, and the JSON timeline.
@@ -35,7 +36,10 @@ Next: hand gestures off the handlebar, and the JSON timeline.
    `assets/reference/<id>.png`, `.jpg` or `.webp`: it is the reference for any later picture or retexture of that avatar.
    When a later picture replaces it, rewrite `<id>_prompt.txt` too, so it describes the new one. Keep Alicia's proportions and height: the bike
    is built for them.
-3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)):
+3. Clean the edges of the top with `blender/clean_edges.py` ([Torn edges of the top](#torn-edges-of-the-top)).
+   Measure where the lips meet and write it in `mouth` of the JSON: both corners and the middle, on the same front map as the irises
+   (see [web/README.md](web/README.md#talking-mouthjs-speechjs)). A beard needs a low `pucker` (0.35 for Max).
+   Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)):
    on a front map of the face drawn from the texture, the row where the iris is widest gives its centre and its radius (that
    gave the hand-measured irises of Ken's first model again, within 0.5 mm). Then `skin_lighten` if the skin comes out too dark
    (0.35 for Leo and Zoe; the first models of Alicia and Ken had 0.7, their second ones, made with lighter skin, need none, and neither does Naomi, made with Ken's skin). Blond hair needs `skin_max_hue` when the skin
@@ -101,6 +105,21 @@ The paint fixes use coordinates measured on this model, so another Meshy export 
 
 There is one bike for all the avatars, black with grey accents. Its texture has them in teal; the viewer repaints them in the grey of the
 flywheel when it loads (`ACCENT` and `repaint()` in `web/ride.js`), so another colour needs no Blender. If the teal of `COLOURS` in the script changes, change `TEAL` there too.
+
+## Torn edges of the top
+
+Meshy paints the texture from a few pictures, and where the top meets the skin it smears one over the other: the neckline and the
+armholes look torn from close up. It happened in the six models, also in the full ones (`<id>.glb`), so a remesh does not fix it.
+
+```bash
+blender -b --python blender/clean_edges.py -- assets/meshy/<id>_rigged_meshy.glb assets/meshy/<id>_rigged.glb
+```
+
+Keep the model as it came from Meshy as `<id>_rigged_meshy.glb`; `<id>_rigged.glb`, the one everything uses, is the clean one. It takes about a
+minute, and the same file gives the same result. The script finds the three edges by itself (the neck and each arm), from the colour of the middle of the chest and of the
+front of the neck, fits a smooth line to each one and paints both sides again, up to 2 cm. Only the base colour texture changes. It
+is made for a sleeveless top of one colour. Look at the result from the front, the back and both sides: with the edge found by averaging the
+colours around, without the line, it came out wavy.
 
 ## Animations: Quaternius Universal Animation Library (CC0)
 

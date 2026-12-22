@@ -11,7 +11,7 @@
   },
   "height_m": 1.7,
   "made_with": "Meshy: a picture from the front, made from her earlier picture with the eyes and the skin of Ken's (both pictures as references), image to 3D with the other views made from it, remesh to 30,000 triangles, and its automatic rig",
-  "rig": "Mixamo-style skeleton with finger bones, and no face shapes: the eyes move and blink in the viewer, the mouth does not move yet",
+  "rig": "Mixamo-style skeleton with finger bones, and no face shapes: the eyes and the mouth move in the viewer",
   "movement": "Pedals seated or standing at any cadence, and plays the clips of the Quaternius Universal Animation Library (CC0)",
   "skin_lighten": 0,
   "irises": {
@@ -19,5 +19,10 @@
     "right": [-0.0799, 1.3932],
     "radius": 0.0263,
     "min_z": 0.17
+  },
+  "mouth": {
+    "left": [0.056, 1.2862],
+    "right": [-0.056, 1.2862],
+    "middle": 1.2717
   }
 }

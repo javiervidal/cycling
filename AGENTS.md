@@ -28,8 +28,8 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
 | `workout/` | Workout scripts: one JSON file per workout (`workouts/`) and `validate.py` (rules, summary, profile chart). |
 | `avatar/` | The instructors (Alicia, Zoe, Naomi, Leo, Max and Ken, all with a model) and their spin bike. |
-| `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
-| `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up). |
+| `avatar/web/` | three.js viewer: loads Alicia, pedals on the bike (`ride.js`), talks (`mouth.js`, `speech.js`), retargets the Quaternius clips (`retarget.js`), renders with alpha. |
+| `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up, edges of the characters' tops). |
 | `avatar/characters/` | One avatar each: facts (`<id>.json`) and the prompt that describes the final character (`<id>_prompt.txt`, 800 characters at most), and how Alicia was made (`alicia.md`). |
 | `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `books/<book>/book.json` holds each book and its chapters (`books.py`); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
 | `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
@@ -112,6 +112,7 @@ tables in that README, `problems()` in `music/sync.py`, the two skills and the s
 ```bash
 /Applications/Godot.app/Contents/MacOS/Godot --path backgrounds/godot -s tools/bake_impostors.gd   # after changing the tree model
 blender -b --python avatar/blender/anim_fbx_to_glb.py -- <in.fbx> <out.glb>   # FBX animation library -> GLB clips
+blender -b --python avatar/blender/clean_edges.py -- <id>_rigged_meshy.glb <id>_rigged.glb   # clean neckline and armholes of a Meshy model
 ```
 
 ### Test / Lint / Type Check
@@ -196,7 +197,8 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 - Quaternius clips are made for Quaternius' mannequin; Alicia (Meshy/Mixamo-style rig, A-pose, chibi
   proportions) gets them through `avatar/web/retarget.js`, which needs `Mannequin_F.glb` as the source.
 - The avatars' rigs have no face shape keys. Their eyes are painted into the texture; `avatar/web/eyes.js` moves the irises and blinks
-  in the shader, from the irises measured by hand in `characters/<id>.json`: a new export of a model needs them measured again.
+  in the shader, from the irises measured by hand in `characters/<id>.json`, and `mouth.js` opens the mouth along the line between the
+  lips (`mouth` there): a new export of a model needs both measured again.
 - The browser caches the viewer's modules: after editing them, reload without cache.
 
 ## Workflow

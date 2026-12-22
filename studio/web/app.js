@@ -862,8 +862,8 @@ function drawAvatar(a) {
 
 const promptBox = (a) => [el('div.controls', {}, copyButton('Copy prompt', a.prompt)), el('p.prompt', {}, a.prompt)];
 const askForEyes = (a) => {
-  const text = `Set the eyes of ${a.name} in the avatar viewer, and take the portrait`;
-  return [el('p.note', {}, 'The eyes are painted on the model, so somebody has to measure where the irises are before they can move and blink. Ask Claude Code for it:'),
+  const text = `Clean the edges of the top of ${a.name}, set the eyes and the mouth in the avatar viewer, and take the portrait`;
+  return [el('p.note', {}, 'The eyes are painted on the model and the mouth is closed, so somebody has to measure where the irises are and where the lips meet before they can move. Ask Claude Code for it:'),
     el('div.copyable.command', {}, el('code', {}, text), copyButton('Copy request', text))];
 };
 
@@ -903,7 +903,7 @@ function making(a) {
           'Both irises are whole and look straight ahead. Without that, the eyes cannot move later.', 'The arms are straight and held out to the sides like Alicia’s, not hanging down, and there is a gap between the legs.',
           'The body is slim like Alicia’s. With “athletic, broad shoulders”, Max came out as a bodybuilder with a small head: “slim and fit, not muscular” and “straight arms 45 degrees out from the body” fixed both, as in his prompt.',
           'The legs are as long as Alicia’s and the head, with its hair, as big. Max came with short legs and a big head: the viewer corrects them (proportions), but it is better when the picture has them right. Leo got them right the first time with “head no bigger, legs as long” in the prompt; his second model, from the picture with the sky blue top, came with a longer torso and shorter arms and shins, and needed legs 1.1 and arms 1.08; his third needs legs 1.14 and arms 1.04. Check the legs on the bike even when the picture keeps the proportions: Alicia’s second model came with legs 3% shorter than her first and needs legs 1.06.',
-          'No hair touches the shoulders.', 'The mouth is closed, and there are no logos, jewellery or glasses.',
+          'No hair touches the shoulders.', 'The mouth is closed, with the line between the lips easy to see: the viewer opens it there. There are no logos, jewellery or glasses.',
           'The skin, eyes, hair and outfit are the ones under Look, on this page.',
           'The top already has the colour it will have in the videos. Leo’s and Alicia’s were made lighter in the viewer, and their edges kept a dark line, which Meshy paints with the texture: they were made again.',
           'The top is smooth, with no line or shadow under the chest: Meshy turns it into a fold, as in Leo’s second model. “No crease, fold, line or shadow under the chest, no visible chest muscles” fixed it in his third.',
@@ -919,7 +919,7 @@ function making(a) {
           ['Left, Back, Right', 'Generate', 'the link next to the slots makes them from the front. The hair, the clothes and the arms must match it, and the face must look to the left in Left and to the right in Right. In Left and Right the top must cover the side of the body from the armpit to the waist: a model of Alicia with straight hair came with skin there, and was dropped. Make a wrong one again, or leave it empty. Look at the cost before you click'],
           ['Resolution', 'Standard', 'it starts in Ultra 2K, which costs 5 credits more; the model is simplified later anyway (Max was made in Ultra 2K and came out fine)'], ['Add Low-Poly, Split', 'Off'], ['Texture', 'On'], ['Texture model', 'Meshy 7', 'Meshy N1 has only 2K'], ['Texture Resolution', '4K', 'like Alicia: the eyes are painted on it'], ['Image Enhancement', 'Off', 'on by default; it can change the face (Max was made with it on and kept the face of his picture)'],
           ['Pose', 'None', 'the picture already has it'], ['License', 'Private'], ['PBR', 'Off', 'if you see it'], ['Symmetry', 'On', 'if you see it']),
-        say('Turn the model around. In grey, look at the shape: separate fingers, smooth eyes with nothing carved in them, solid hair without holes, and a gap between the legs. Long hair must lie on the back, apart from the arms: Zoe’s braids did, with Back made from the front. In colour, look at the irises, round and whole, at the edges of the clothes, and at the sides of the top, under the arms. Do not make it again for thin light lines on the hair and the clothes, which only show in Meshy, or for a reddish patch under the chin, which does not show on the bike. If something bigger is wrong, use the free retry before paying for another. Then ', el('b', {}, 'Download'), ' it as GLB.'), save(plain)),
+        say('Turn the model around. In grey, look at the shape: separate fingers, smooth eyes with nothing carved in them, solid hair without holes, and a gap between the legs. Long hair must lie on the back, apart from the arms: Zoe’s braids did, with Back made from the front. In colour, look at the irises, round and whole, at the edges of the clothes, and at the sides of the top, under the arms. Do not make it again for torn edges at the neckline and the armholes, which avatar/blender/clean_edges.py cleans afterwards, for thin light lines on the hair and the clothes, which only show in Meshy, or for a reddish patch under the chin, which does not show on the bike. If something bigger is wrong, use the free retry before paying for another. Then ', el('b', {}, 'Download'), ' it as GLB.'), save(plain)),
       step('Simplify it', false,
         say('Select the model and click ', el('b', {}, 'Remesh'), ' in the bar of icons under the model (they show their names when the mouse is over them). It is free, and it cannot be skipped: Meshy does not rig models of more than 300,000 faces, and Ken came with 821,000.'),
         settings(['Target Polycount', 'Fixed, 30K', 'Alicia has 10K, and her outline looks angular up close'], ['Topology', 'Triangle']),
@@ -956,7 +956,8 @@ function drawStage() {
         oninput: (e) => { params.cadence = Number(e.target.value); rpm.textContent = `${params.cadence} rpm`; } }), rpm)]
       : clips.length ? [el('label', {}, 'Animation', el('select', { id: 'clip', onchange: (e) => play(e.target.value) },
         clips.map(([i, name]) => { const o = el('option', { value: i }, name); o.selected = i === chosen; return o; }))),
-      el('button', { onclick: () => play($('clip').value) }, 'Play')] : null),
+      el('button', { onclick: () => play($('clip').value) }, 'Play')] : null,
+    choice('Voice', [['quiet', 'Quiet', !v.talking.speech, () => v.setTalking(false)], ['talking', 'Talking', !!v.talking.speech, () => v.setTalking(true)]])),
   el('p.note', {}, 'Drag to rotate. Click the view to zoom with the wheel and to use the keys: ',
     riding ? 'Space stands up or sits down, B gets off the bike.' : 'WASD or the arrows walk, Shift runs, Space jumps, C crouches, B gets on the bike.',
     ' ', el('a', { href: `/avatar/web/?${new URLSearchParams({ avatar: view.avatar.id })}`, target: '_blank', rel: 'noopener' }, 'Open the full viewer'), ' for every setting.'));

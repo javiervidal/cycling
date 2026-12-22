@@ -9,6 +9,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Retargeter, humanoidMap } from './retarget.js';
 import { Ride, RIDE_DEFAULTS, setupGrips } from './ride.js';
 import { addEyes, blinkAt, eyeUniforms, setupEyes, shapeEyes } from './eyes.js';
+import { addMouth, setMouth, setupMouth } from './mouth.js';
+import { Speech, SHAPES, guessTimes } from './speech.js';
 
 // Quaternius Universal Animation Library 1 + 2 (CC0), made for its female mannequin. They play directly on
 // characters with the mannequin's skeleton and are retargeted (retarget.js) onto other humanoid rigs, such as
@@ -106,6 +108,7 @@ function makeToonMaterial(src) {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uFlatten = U.uFlatten;
     shader.uniforms.uPoster = U.uPoster;
+    addMouth(shader);
     addEyes(shader);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\nuniform float uFlatten;\nuniform float uPoster;\n' + SKIN_GLSL)
@@ -113,7 +116,7 @@ function makeToonMaterial(src) {
 #ifdef USE_MAP
   // Sample a blurrier mip level: detail painted into the texture melts into flat colour blocks.
   vec4 sampledDiffuseColor = texture( map, vMapUv, uFlatten );
-  sampledDiffuseColor.rgb = moveEyes( skinTone( sampledDiffuseColor.rgb ), uFlatten );
+  sampledDiffuseColor.rgb = moveMouth( moveEyes( skinTone( sampledDiffuseColor.rgb ), uFlatten ), uFlatten );
   if ( uPoster > 0.5 ) sampledDiffuseColor.rgb = floor( sampledDiffuseColor.rgb * uPoster + 0.5 ) / uPoster;
   diffuseColor *= sampledDiffuseColor;
 #endif`);
@@ -174,13 +177,14 @@ function addSkinTone(m) {
     shader.uniforms.uSkin = U.uSkin;
     shader.uniforms.uSkinLow = U.uSkinLow;
     shader.uniforms.uSkinHue = U.uSkinHue;
+    addMouth(shader);
     addEyes(shader);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + SKIN_GLSL + MAP_GLSL)
       .replace('#include <map_fragment>', `
 #ifdef USE_MAP
   vec4 sampledDiffuseColor = readMap( map, vMapUv );
-  sampledDiffuseColor.rgb = moveEyes( skinTone( sampledDiffuseColor.rgb ), 0.0 );
+  sampledDiffuseColor.rgb = moveMouth( moveEyes( skinTone( sampledDiffuseColor.rgb ), 0.0 ), 0.0 );
   diffuseColor *= sampledDiffuseColor;
 #endif`);
   };
@@ -310,7 +314,7 @@ function disposeModel() {
   Object.assign(ch, { model: null, meshes: [], outlines: [], bones: {}, grips: null, restPose: [], animPose: null, mixer: null, clips: [], actions: {}, retargeted: false });
 }
 
-async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = null, proportions = null) {
+async function loadModel(url, label, clipUrls = [], { irises = null, eye_shape: eyeShape = null, proportions = null, mouth = null } = {}) {
   loadingEl.classList.remove('done');
   setStatus(`Loading ${label}…`);
   let gltf;
@@ -330,6 +334,7 @@ async function loadModel(url, label, clipUrls = [], irises = null, eyeShape = nu
     ch.meshes.push(o);
   });
   setupEyes(renderer, irises, ch.meshes);
+  setupMouth(renderer, mouth, ch.meshes);
   shapeEyes(irises, eyeShape, ch.meshes);
   fit.add(model);
   ch.bones = findBones(model);
@@ -589,6 +594,18 @@ function setStanding(on) {
   document.getElementById('standing').checked = on;
   changed();
 }
+
+// Talking (speech.js): `speech` starts at the moment `from` of the viewer's time (now by default). null = quiet.
+let now = 0;
+const talking = { speech: null, from: 0, loop: false };
+function talk(speech, from = now, loop = false) {
+  Object.assign(talking, { speech, from, loop });
+  document.getElementById('talking').checked = !!speech;
+  changed();
+}
+// Says a sentence over and over, without sound, to see the mouth move.
+const SAMPLE = 'Hello, and welcome to the class! Find your rhythm, relax your shoulders, and breathe. Five more minutes. You can do this!';
+function setTalking(on) { talk(on ? new Speech(guessTimes(SAMPLE)) : null, now, true); }
 
 // Play any clip, by its position in ch.clips, as the emote. She gets off the bike.
 function playClip(i) {
@@ -927,6 +944,8 @@ function step(dt, t) {
   }
   eyeUniforms.uGaze.value.set(riding ? ride.gaze : 0, riding ? ride.gazeUp : 0);
   eyeUniforms.uBlink.value = blinkAt(t);
+  now = t;
+  setMouth(talking.speech ? talking.speech.at(talking.loop ? (t - talking.from) % (talking.speech.duration + 1) : t - talking.from) : SHAPES.rest);
   const fps = Number(document.getElementById('wobbleFps').value);
   U.uTime.value = fps > 0 ? t * fps : 0;
 
@@ -974,6 +993,7 @@ bindRange('sway', (v) => { ride.params.sway = v; }, (v) => v.toFixed(1));
 bindRange('look', (v) => { ride.params.look = v; }, (v) => v.toFixed(1));
 document.getElementById('riding').addEventListener('change', (e) => setRiding(e.target.checked));
 document.getElementById('standing').addEventListener('change', (e) => setStanding(e.target.checked));
+document.getElementById('talking').addEventListener('change', (e) => setTalking(e.target.checked));
 bindRange('bands', setGradient);
 bindRange('shadowTone', setGradient, (v) => v.toFixed(2));
 bindRange('flatten', (v) => { U.uFlatten.value = v; }, (v) => v.toFixed(1));
@@ -1060,7 +1080,7 @@ if (document.documentElement.classList.contains('embed')) {
   window.addEventListener('blur', () => { controls.enableZoom = false; });
 }
 
-window.viewer = { THREE, ch, root, fit, state, keys, camera, controls, sun, scene, renderer, U, grid, ground, capture, step: captureStep, ride, setRiding, setStanding, playClip };  // for debugging from the console
+window.viewer = { THREE, ch, root, fit, state, keys, camera, controls, sun, scene, renderer, U, grid, ground, capture, step: captureStep, ride, setRiding, setStanding, playClip, talk, setTalking, talking, Speech, guessTimes, setMouth };  // for debugging from the console
 for (const [id, v] of [['cadence', RIDE_DEFAULTS.cadence], ['rideLean', RIDE_DEFAULTS.lean], ['standLean', RIDE_DEFAULTS.standLean], ['rideSeat', RIDE_DEFAULTS.seat * 100],
   ['crank', RIDE_DEFAULTS.crank * 100], ['sway', RIDE_DEFAULTS.sway], ['look', RIDE_DEFAULTS.look]]) setRange(id, v);
 
@@ -1078,7 +1098,7 @@ async function loadAvatar(id) {
   setRange('skin', facts.skin_lighten ?? 0);
   U.uSkinLow.value = facts.skin_min_brightness ?? 0.45;
   U.uSkinHue.value = facts.skin_max_hue ?? 360;
-  await loadModel(`../assets/meshy/${id}_rigged.glb`, facts.name, UAL, facts.irises, facts.eye_shape, facts.proportions);
+  await loadModel(`../assets/meshy/${id}_rigged.glb`, facts.name, UAL, facts);
   setTop(facts.top);
 }
 

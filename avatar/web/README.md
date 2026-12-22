@@ -105,6 +105,30 @@ Checked over a full turn with the default settings, where Alicia and Ken reach e
 | Wrist bend, at most | 14° | 0° |
 | Legs to handlebar, about | 10 cm | 5 cm |
 
+## Talking (`mouth.js`, `speech.js`)
+
+The models come with the mouth closed, nothing inside and no face shape keys. `mouth.js` opens it in the shaders, like the eyes:
+
+- When the model loads, the lower part of the face is copied from the front. The shaders split it along the line between the
+  lips and draw the lower lip further down and the upper one a little up, from that copy, with the dark of the
+  mouth and the tongue between them. Upper teeth were tried and dropped: painted flat, they looked like a white strip in the mouth. The chin goes down with it. Closed, the face is exactly the model's.
+- The line is measured by hand per model, in its rest pose, in metres (`mouth` in its `../characters/<id>.json`): the corners `left` and
+  `right` (x, y) and the height in the `middle`. A new export needs its own; without it, the mouth stays closed. With the line
+  too low, the mouth opens under the lower lip. `pucker` (optional, 1) is how much of the puckering of *o* and *u* to do: Max has
+  0.35, because his beard came in with the skin.
+- A shape is `[open, part, pucker]`: how far it opens, in half-widths of the mouth; how much of the lips part (0-1); how much they
+  pucker (0-1). `SHAPES` in `speech.js` has one per group of sounds.
+
+`speech.js` turns a text with the time of each letter into a shape at any moment: `new Speech(alignment, language)`, where `alignment` has
+`characters`, `character_start_times_seconds` and `character_end_times_seconds`, the names of ElevenLabs' answers with timestamps, and
+`language` is `en` or `es`. Letters become sounds with a few rules per language (`RULES`), neighbouring sounds blend, and *m*, *b* and *p*
+close the lips. It depends only on the time. `viewer.talk(speech, from)` starts it at a moment of the viewer's time (`viewer.talk(null)`
+stops it); `guessTimes(text)` makes up the times when there is no voice yet. *Talking* in the panel says a sample sentence over
+and over, without sound.
+
+Tested in December 2026 with the voices of macOS, whose word times are not available: only the start and the end of each phrase were real. Not
+tested with ElevenLabs yet.
+
 ## Texture seams
 
 Meshy's textures are cut into many small pieces, close to each other. In the small mip levels they mix, which drew thin light lines along

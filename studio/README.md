@@ -127,7 +127,7 @@ The cast, from `avatar/characters/`: a card for each avatar with its status, wor
 |---|---|
 | To generate | it has its look and prompt, but no model |
 | To rig | `avatar/assets/meshy/<avatar>.glb` is there |
-| Eyes to set | the rigged model (`<avatar>_rigged.glb`) is there and in the 3D view, but its eyes do not move yet |
+| Eyes to set | the rigged model (`<avatar>_rigged.glb`) is there and in the 3D view, but its eyes and mouth do not move yet |
 | Ready | it also has its `irises` |
 | Not on this computer | it was finished, but its rigged model is missing here |
 
@@ -138,7 +138,7 @@ name to save each file with. The steps that are done fold up by themselves when 
 
 - **3D view**: the [viewer of `avatar/web/`](../avatar/web/README.md), embedded. Drag to rotate. Click it to zoom with the wheel
   and to use its keys. The controls under it put the avatar on or off the bike, seated or standing, at any cadence, and off
-  the bike play any animation clip. *Open the full viewer* has every setting (shading, lean, saving a PNG…). It needs internet
+  the bike play any animation clip. *Talking* makes the avatar say a sample sentence, without sound. *Open the full viewer* has every setting (shading, lean, saving a PNG…). It needs internet
   for three.js.
 - **Facts**: look, height, how the model was made, rig, and the workouts that use the avatar.
 - **Picture** the model was made from (`avatar/assets/reference/<avatar>.*`), and the prompt that describes

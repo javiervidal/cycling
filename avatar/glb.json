@@ -4,6 +4,10 @@
     "bytes": 37690508
   },
   "meshy/alicia_rigged.glb": {
+    "sha256": "a88e5f57dbba44837c668e87fa30064d0b23e96ef804e5129bbe7ce2f31ee489",
+    "bytes": 27682776
+  },
+  "meshy/alicia_rigged_meshy.glb": {
     "sha256": "1aeb6c925796d47ad5a43570b793a1169c3d170366116236b523a579d64e7736",
     "bytes": 26813720
   },
@@ -12,6 +16,10 @@
     "bytes": 43875248
   },
   "meshy/ken_rigged.glb": {
+    "sha256": "382e0fc968a4c97335611da0feea5f80abc0c8a02189aea036704ae695b94d81",
+    "bytes": 33161164
+  },
+  "meshy/ken_rigged_meshy.glb": {
     "sha256": "086a6db6809bd4d964b97742684175897e9d8c1f560606661e36c8ae0dec0dfd",
     "bytes": 32336128
   },
@@ -20,6 +28,10 @@
     "bytes": 38530248
   },
   "meshy/leo_rigged.glb": {
+    "sha256": "ac49fe4fca42c47ec9ff786826d9ec271dec2420194f76bb6a86f9a47154880f",
+    "bytes": 30094300
+  },
+  "meshy/leo_rigged_meshy.glb": {
     "sha256": "5f41288192a139ff8b2dfbcd1f69529254b96f1719788a83852fb53e83c638bb",
     "bytes": 29343336
   },
@@ -28,6 +40,10 @@
     "bytes": 34087276
   },
   "meshy/max_rigged.glb": {
+    "sha256": "16f82122c9a61bb9e855bb16d8f1dd1abb60b06678b5d0480455a1fa11691e1f",
+    "bytes": 26915008
+  },
+  "meshy/max_rigged_meshy.glb": {
     "sha256": "f882ca41d51502e2cd652c8954cc6211d37b06be2067635854f7c3fae16dbf6d",
     "bytes": 26179692
   },
@@ -36,6 +52,10 @@
     "bytes": 39521640
   },
   "meshy/naomi_rigged.glb": {
+    "sha256": "1f1ef0b0aa6d686d796cab970974eed1823fc532e18c4ea7d53546a75ada26c0",
+    "bytes": 30336732
+  },
+  "meshy/naomi_rigged_meshy.glb": {
     "sha256": "926cc151aa58108aa2de7695d5c6f2dbe0e80adabe629d99a94c964c05ac5582",
     "bytes": 29448864
   },
@@ -52,6 +72,10 @@
     "bytes": 86959400
   },
   "meshy/zoe_rigged.glb": {
+    "sha256": "f76887d2d127a7964ed7e580f30873216b372b81fabe448c75018c80da70759b",
+    "bytes": 37676876
+  },
+  "meshy/zoe_rigged_meshy.glb": {
     "sha256": "4ba62d985a14df86fd24676a9d48ff8baa2ba2e45768fd0ff9006b094996f0dd",
     "bytes": 36647148
   },
