@@ -11,7 +11,7 @@ dance; the goal is to animate them on the bike from a JSON timeline (cadence, se
 | Asian | Naomi (pink) | Ken (red) |
 
 The colour is the one of the top; the rest of the outfit is the same for all: black mid-calf leggings (women) or knee-length
-shorts (men) and white sneakers. Only Alicia, Ken, Max, Leo and Zoe have a model so far. The names are short, common and easy to say in English and in Spanish.
+shorts (men) and white sneakers. All six have a model. The names are short, common and easy to say in English and in Spanish.
 
 - `characters/`: one avatar each. `<id>.json` has the facts (look, colour, height, rig), `<id>_prompt.txt` the prompt of the
   turnaround picture, and `alicia.md` how Alicia was made. The [studio](../studio/README.md#avatars) shows them with their
@@ -36,7 +36,7 @@ Next: hand gestures off the handlebar, and the JSON timeline.
 3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)):
    on a front map of the face drawn from the texture, the row where the iris is widest gives its centre and its radius (that
    gave the hand-measured irises of Ken's first model again, within 0.5 mm). Then `skin_lighten` if the skin comes out too dark
-   (0.7 for Alicia, 0.35 for Leo and Zoe; Ken's first model had 0.7, his second, made with lighter skin, needs none). Dark skin also needs `skin_min_brightness`
+   (0.7 for Alicia, 0.35 for Leo and Zoe; Ken's first model had 0.7, his second, made with lighter skin, needs none, and neither does Naomi, made with his skin). Dark skin also needs `skin_min_brightness`
    (0.2 for Max, with `skin_lighten` 0.35; see [web/README.md](web/README.md#shading)).
    If the eyes are not the right shape, `eye_shape` changes them (see [web/README.md](web/README.md#riding-ridejs)).
    Then look at the hands and the feet over a full turn, seated and standing: `miss` must be 0 in `viewer.ride.report`.
@@ -48,6 +48,7 @@ Next: hand gestures off the handlebar, and the JSON timeline.
    hands the bar by 9 mm, with the elbows straight. `{ "legs": 1.1, "arms": 1.08 }` give a seated knee of 23-113° and
    elbows of 38-47°, standing 19-114° and 14-36°, as his first model had with legs 1.05.
    Zoe came with Alicia's legs (34.8% of the height) and needs no `proportions`: seated knee 41-118° and elbows 53-64°.
+   Neither does Naomi (legs 35.2%): seated knee 40-117° and elbows 63-68°.
    To change the colour of the top, `top` (see [web/README.md](web/README.md#shading)).
 4. Save a portrait for its card, 800x600 on a light tint of its colour, as `out/<id>/<id>_portrait.png`.
 

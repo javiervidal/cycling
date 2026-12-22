@@ -31,6 +31,14 @@
     "sha256": "f882ca41d51502e2cd652c8954cc6211d37b06be2067635854f7c3fae16dbf6d",
     "bytes": 26179692
   },
+  "meshy/naomi.glb": {
+    "sha256": "56acff97c4e7e3be15285d5832cae17cf3740f9440f5c8a4e2dd37f01093fcb8",
+    "bytes": 39521640
+  },
+  "meshy/naomi_rigged.glb": {
+    "sha256": "926cc151aa58108aa2de7695d5c6f2dbe0e80adabe629d99a94c964c05ac5582",
+    "bytes": 29448864
+  },
   "meshy/spin_bike.glb": {
     "sha256": "35273dcd3f740554fe5d2c66c44d0a646dbcb740e986d2b816b8453404eb93f8",
     "bytes": 4115324
@@ -59,9 +67,9 @@
     "sha256": "0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43",
     "bytes": 8061600
   },
-  "reference/alicia.webp": {
-    "sha256": "1c086cf3eb6c9ccd396603a0cccbbe6025688a113360694396390d6fc999e847",
-    "bytes": 36916
+  "reference/alicia.png": {
+    "sha256": "04cc769433c4e0c2751a5a29259c83207bba35ce7057110a318439ee7f4d514e",
+    "bytes": 1045160
   },
   "reference/cast_style.png": {
     "sha256": "110cf5bd4b092548b5005d85427b67199b93dfdff3e0beaea48507d1e30124f1",
@@ -79,9 +87,9 @@
     "sha256": "8f26c10ee05982bd08f20e54be749b055f3fecf6c2f84ba15f765138001d862f",
     "bytes": 38482
   },
-  "reference/naomi.webp": {
-    "sha256": "59b9c536490c6980875f6c89634c1ecc6d4dffbf2c0da9d426ca8ad6c3ebcca6",
-    "bytes": 36778
+  "reference/naomi.png": {
+    "sha256": "d0158dc704689e3e47d000d7e579691ebd780664e1f3b0137eaeafa8e5e02e38",
+    "bytes": 1098717
   },
   "reference/zoe.webp": {
     "sha256": "886587f9a68574cd0989aab3fae408117dc02588a4028e1edf20ef2735fc7af0",
