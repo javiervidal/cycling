@@ -30,7 +30,7 @@ the library will grow past what a git repository should hold.
    ```
 
    It chooses a scene of the chapter and the title, names the directory of the song after it, completes the brief (with a genre
-   from the [library](#the-library-of-genres)), gets the lyrics through the `cycling-lyrics` skill, and writes the style and
+   from the [library](#the-library-of-genres) and a [signature](#the-signature) of its own), gets the lyrics through the `cycling-lyrics` skill, and writes the style and
    the excluded styles. You do not edit any JSON. Everything is then in the studio, ready to
    paste. If you have something in mind, write it after the command:
 
@@ -135,9 +135,24 @@ leaves the song out of `check` and `push`, unless you name it.
 | `track_type` | Kind of track it is written for, as in the [workout format](../workout/README.md): `warmup`, `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` |
 | `bpm`, `energy` | Intended tempo (60-180; 120-150 in a climb, which is [ridden on the beat](../workout/README.md#riding-on-the-beat)) and energy (1-5), on the workout scale |
 | `target_duration_s` | Length wanted, in seconds. Suno only follows it roughly |
+| `signature` | The one sound or musical idea that belongs only to this song: see [The signature](#the-signature) |
 | `lyrics` | `language`, `point_of_view`, `feeling`, `hook` (only `language` if `vocals` is `instrumental`) |
 | `vocals` | Who sings: `male` or `female` (Suno's *Vocal Gender* option), or `instrumental` |
 | `structure` | The sections in order, each with `section`, `direction` (what the music does there) and, if it matters, `bars` |
+
+### The signature
+
+The recipe of a genre gives a correct song, but also the average one, and songs made only from it sound alike. So each song has a
+signature: one sound or idea, taken from the scene of the book, that people can remember and describe. It can be a riff that
+stops one note short, percussion made of an object, an odd use of the voice, or something that happens in the
+song, like a beat of silence before every drop. An instrument foreign to the genre only adds a few notes: the song is still a good
+song of its genre. `/cycling-suno` chooses it, uses it from the first seconds and brings it back in the
+loud sections, in the lyrics if it can be sung, and in the style right after the groove.
+
+You can ask for one: `/cycling-suno <song> make the percussion out of coins`.
+
+`sync.py check` asks for it in every song that has no audio yet. Suno may ignore it: generate several and only keep one
+where it can be heard. Green Light was made before and has none.
 
 ### The library of genres
 
@@ -171,7 +186,7 @@ starting with the least used.
 
 | Field | Content |
 |---|---|
-| `audio` | `source_sha256` (the WAV), `sha256`, `bytes` and `duration_s` (`audio.flac`); `keys`: where this audio is in R2, one per track that uses it |
+| `audio` | `source_sha256` (the WAV), `sha256`, `bytes` and `duration_s` (`audio.flac`); `keys`: where this audio is in R2, one per track that uses it; `old_keys`: where R2 still has the previous audio, until this one is uploaded |
 
 `sync.py check` validates all of it, including that the section tags of `lyrics.txt` (at most 5000 characters) are those
 of `structure`, and that `lyrics.es.txt` has the same sections with the same number of lines. A song with only the brief, or the brief and the lyrics, is valid: the rest is still to be written. The character limits are those
@@ -299,6 +314,8 @@ The `cycling-lyrics` and `cycling-suno` skills follow these rules.
   beat never stops and the tempo never changes. Ask for at least 124 BPM.
 - In the style, say what must be there, not what must not. "No breakdowns, no ambient intro" did not work in Green Light;
   what to avoid goes in the excluded styles.
+- Every song has a [signature](#the-signature), and the style names it right after the drums and the bass. Around ten phrases are
+  enough: the more generic words ("energetic", "festival mix", "clear vocal"), the more average the song.
 - Fix a single slow section with Suno's *Replace Section* instead of regenerating the song.
 
 ## Tried and dropped
@@ -308,4 +325,12 @@ The `cycling-lyrics` and `cycling-suno` skills follow these rules.
 - **Ambient-style prompts for main tracks** (first version of Green Light, 4:34): words like *deep*, *nocturnal*,
   *emotional breakdown* and an atmospheric intro gave long slow parts. Fine for warm-up and cool down only.
 - **Several takes per song** (`v1`, `v2`… with a selected one): more to track than it was worth. One song, one audio.
+- **A style made only of the recipe of the genre** (Green Light): every song of the genre gets nearly the same words and they all sound
+  like the same AI song. Now each one has a signature.
+- **A foreign instrument as the lead** (the first Twenty Times: tech house led by a harpsichord run): it did not sound like AI, but too
+  strange, as if the harpsichord came from another song.
+- **A foreign instrument named in the style**, even as "a few short notes" (the second Twenty Times): Suno played solos. Now only the
+  tags of one or two sections name it, with the number of notes.
+- **Many kinds of sections** (the second Twenty Times: verse, pre-chorus, chorus, drop and bridge, with silences between them): it sounded
+  like several songs. Now there are few kinds, over the same groove.
 - **The Jungle Book** as a theme: too childish for the channel.

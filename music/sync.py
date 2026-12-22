@@ -306,6 +306,8 @@ def problems(d: pathlib.Path, song: dict) -> list[str]:
 
     # The brief: what the song must be.
     need(song, "", "title", "category", "genre", "track_type", "bpm", "energy", "target_duration_s", "vocals", "structure")
+    if not song.get("audio"):       # songs made before signatures existed keep their audio without one
+        need(song, "", "signature")
     if song.get("category") and song["category"] not in CATEGORIES:
         out.append(f"category '{song['category']}' is not one of {', '.join(sorted(CATEGORIES))}")
     if song.get("track_type") and song["track_type"] not in TRACK_TYPES:
@@ -472,7 +474,11 @@ def ingest(d: pathlib.Path, song: dict) -> bool:
         print(f"warning: {src.name} is lossy; download the WAV from Suno when you can", file=sys.stderr)
     to_flac(src, dest)
     song["audio"] = {"source_sha256": src_sha, "sha256": sha256_file(dest), "bytes": dest.stat().st_size,
-                     "duration_s": probe_duration(dest), **({"keys": old["keys"]} if old and old.get("keys") else {})}
+                     "duration_s": probe_duration(dest)}
+    if old and song["audio"]["sha256"] == old["sha256"]:
+        song["audio"].update({k: old[k] for k in ("keys", "old_keys") if old.get(k)})
+    elif old and (stale := [*old.get("keys", []), *(k for k in old.get("old_keys", []) if k not in old.get("keys", []))]):
+        song["audio"]["old_keys"] = stale   # the bucket still has the previous audio there: this one is not uploaded
     print(f"{sid}: {src.name} -> {AUDIO_FILE} ({describe(song['audio'])}){', replaces the old one' if old and old.get('source_sha256') != src_sha else ''}")
     return True
 
@@ -490,11 +496,13 @@ def mmss(s: float) -> str:
 
 def upload(d: pathlib.Path, bucket: Bucket, replace: bool = False) -> str:
     """Put the audio of a song at its places in the bucket (`places`), remove it from the old ones, and note them in
-    song.json (`audio.keys`). Returns what happened: 'uploaded' (something changed in the bucket), 'same' (it was all
-    there), 'other' (the bucket has another audio at one of them; only `replace` overwrites it), 'missing' (the audio is
-    neither here nor in the bucket) or 'no_track' (no workout uses the song: it is not uploaded)."""
+    song.json (`audio.keys`, instead of the `audio.old_keys` of the previous audio). Returns what happened: 'uploaded'
+    (something changed in the bucket), 'same' (it was all there), 'other' (the bucket has another audio at one of them;
+    only `replace` overwrites it), 'missing' (the audio is neither here nor in the bucket) or 'no_track' (no workout uses
+    the song: it is not uploaded)."""
     sid, audio, path = song_id(d), load(d)["audio"], d / AUDIO_FILE
-    keys, old = places(sid), [k for k in audio.get("keys", []) if k not in places(sid)]
+    keys = places(sid)
+    old = [k for k in dict.fromkeys([*audio.get("keys", []), *audio.get("old_keys", [])]) if k not in keys]
     if not keys:
         return "no_track"
     if path.exists() and sha256_file(path) != audio["sha256"]:
@@ -517,8 +525,9 @@ def upload(d: pathlib.Path, bucket: Bucket, replace: bool = False) -> str:
         bucket.delete(k)
         print(f"removed {k}")
     song = load(d)      # again: the file may have been edited during the upload
-    if song["audio"]["sha256"] == audio["sha256"] and song["audio"].get("keys") != keys:
-        song["audio"].pop("uploaded", None)
+    if song["audio"]["sha256"] == audio["sha256"] and (song["audio"].get("keys") != keys or "old_keys" in song["audio"]):
+        for k in ("uploaded", "old_keys"):
+            song["audio"].pop(k, None)
         song["audio"]["keys"] = keys
         save(d, song)
     return "uploaded" if missing or old else "same"
@@ -565,7 +574,7 @@ def cmd_pull(args):
                 continue
             die(f"{path} does not match its sha256 in song.json; move it away to re-download")
         if not audio.get("keys"):
-            print(f"{sid}: not in the bucket")
+            print(f"{sid}: " + ("the bucket only has its previous audio" if audio.get("old_keys") else "not in the bucket"))
             continue
         bucket = bucket or Bucket()
         bucket.get(audio["keys"][0], path, audio["sha256"])
@@ -596,7 +605,7 @@ def cmd_status(args):
                 else "BUCKET HAS ANOTHER AUDIO"
             print(f"    {key}: {state}")
         if bucket:
-            for key in [k for k in audio.get("keys", []) if k not in places(sid)]:
+            for key in [k for k in [*audio.get("keys", []), *audio.get("old_keys", [])] if k not in places(sid)]:
                 print(f"    {key}: old place, removed on the next push")
 
 

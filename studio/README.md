@@ -78,7 +78,7 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 - **Song and Script**: in the chart and in the tables, *Song* is the script the song asks for and *Script* is the one in
   the workout file. When they are the same, *Script* is not repeated: it shows a green check.
 - **The song**, in two blocks:
-  - *Brief*: what the song must be (category, genre, book and chapter, with a link to the
+  - *Brief*: what the song must be (category, genre, [signature](../music/README.md#the-signature), book and chapter, with a link to the
     page of the book and another to Project Gutenberg, the track it is written for, structure). Suno never sees it.
   - *For Suno*: what `/cycling-suno` wrote from the brief and the recipe of the genre, which is on the *Music* page. The
     options to set are blue pills (vocal gender, from `vocals`, and duration, from `target_duration_s`); the styles and

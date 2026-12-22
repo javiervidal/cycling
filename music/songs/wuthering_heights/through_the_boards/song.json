@@ -1,0 +1,46 @@
+{
+  "title": "Through the Boards",
+  "category": "electronic",
+  "genre": "afro_house",
+  "reference": {
+    "book": "wuthering_heights",
+    "chapter": 7,
+    "focus": "While a band plays and the whole house dances, a girl climbs the dark stairs to the garret where her friend is locked up. He will not answer; she talks to him through the boards until he does, and then crosses the roof from one skylight to the other to get in"
+  },
+  "track_type": "climb",
+  "bpm": 124,
+  "energy": 3,
+  "target_duration_s": 270,
+  "vocals": "female",
+  "signature": "Three knocks on a wooden door, on the beat, in the gap after every short line of the hook and in the same rhythm as its three words. Nobody knocks back until the last chorus, when three lower knocks answer from the other side.",
+  "lyrics": {
+    "language": "en",
+    "point_of_view": "Catherine at the garret door, in the first person",
+    "feeling": "guilt and stubborn loyalty: she will not go down until he talks to her",
+    "hook": "Through the boards, through the boards / Talk to me"
+  },
+  "structure": [
+    {"section": "Intro", "direction": "steady kick on every beat from the first bar, warm round bass, three knocks on a wooden door every two bars", "bars": 8},
+    {"section": "Verse 1", "direction": "steady kick on every beat, warm round bass, close female voice"},
+    {"section": "Pre-Chorus", "direction": "steady kick on every beat, bass, shakers come in, three knocks on wood at the end"},
+    {"section": "Chorus", "direction": "loud steady kick up front, claps, layered congas and shakers, three knocks on a wooden door after every short line"},
+    {"section": "Verse 2", "direction": "steady kick on every beat, bass, shakers and congas, close female voice"},
+    {"section": "Pre-Chorus", "direction": "steady kick on every beat, bass, congas, rising energy, three knocks on wood at the end"},
+    {"section": "Chorus", "direction": "louder steady kick up front, big claps, layered congas and shakers, bright synth chords, group backing vocals, three knocks on a wooden door after every short line"},
+    {"section": "Instrumental Drop", "direction": "loud steady kick up front, big claps, full congas and shakers, bright synth chords answer the three knocks", "bars": 8},
+    {"section": "Bridge", "direction": "steady kick on every beat, bass and shakers only, voice very close"},
+    {"section": "Final Chorus", "direction": "loudest drums of the song, hard steady kick, big claps, full congas and shakers, bright synth chords, group vocals, three knocks after every short line and three lower knocks answer"},
+    {"section": "Outro", "direction": "steady kick on every beat, bass and congas, three knocks and three lower knocks answer, ends on the beat", "bars": 8}
+  ],
+  "style": "afro house, 124 BPM, clear steady kick on every beat from the first bar to the last, same tempo from start to end, warm round bass locked to the kick, three knocks on a wooden door answering every short line of the hook, loud kick up front with big claps, layered congas and shakers in every chorus and drop, close female vocal, stubborn and teasing, like someone talking through a door, bright synth chords and group backing vocals from the second chorus on, kick and bass playing under every verse and the bridge, dry percussion, each chorus bigger than the one before, loudest at the end",
+  "exclude_styles": "ambient, downtempo, ballad, half-time, double-time, breakdowns, beatless intro, tempo changes, swing, rubato, acoustic guitar, acoustic ballad, folk, marimba, kalimba, tribal chant, brass band, orchestral, cinematic, epic risers, supersaw lead, piano chords, chopped vocals, trance, big room EDM",
+  "audio": {
+    "source_sha256": "114fc5c3a728dca9b3b5d31291b207f3640a01abff4ec4b95f8a885ea48de23d",
+    "sha256": "136122af16ba5a3b2d723dbed0e995dd24a467e2c3945ce74ce30bbc80c3d953",
+    "bytes": 28924653,
+    "duration_s": 251.32,
+    "keys": [
+      "beginner_norway_electronic_30/03_climb_through-the-boards_126bpm.flac"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Twenty Times",
+  "category": "electronic",
+  "genre": "tech_house",
+  "reference": {
+    "book": "war_and_peace",
+    "chapter": 26,
+    "focus": "Behind closed doors, while her father sleeps, a woman practises the same hard passage of a sonata twenty times, until it breaks off in the middle: her brother has come home, and he may leave for the war tomorrow"
+  },
+  "track_type": "intervals",
+  "bpm": 128,
+  "energy": 4,
+  "target_duration_s": 240,
+  "vocals": "female",
+  "signature": "A short bouncy riff that always stops one note short, until a group shouts \"again\" and it starts over. The synth plays it over the bassline, and the song ends without its last note. A harpsichord plays three single notes at the end of two verses, and nothing else.",
+  "lyrics": {
+    "language": "en",
+    "point_of_view": "Princess Mary at the keyboard, in the first person",
+    "feeling": "stubborn patience, and the wish that tomorrow does not come",
+    "hook": "Twenty times, twenty times (Again!)"
+  },
+  "structure": [
+    {"section": "Intro", "direction": "kick and rolling bassline from the first beat, short synth riff that stops one note short", "bars": 4},
+    {"section": "Verse 1", "direction": "low, only the kick and the bassline, dry female voice almost speaking, three single harpsichord notes at the very end"},
+    {"section": "Chorus", "direction": "loud dry kick up front, crisp claps, shuffling hi-hats and congas, same bassline, bouncy synth riff stops one note short, group shouts \"again\""},
+    {"section": "Verse 2", "direction": "low, only the kick and the bassline, dry female voice almost speaking"},
+    {"section": "Chorus", "direction": "loud dry kick up front, crisp claps, shuffling hi-hats and congas, same bassline, bouncy synth riff stops one note short, group shouts \"again\""},
+    {"section": "Verse 3", "direction": "low, only the kick and the bassline, dry female voice almost speaking, three single harpsichord notes at the very end"},
+    {"section": "Chorus", "direction": "loud dry kick up front, crisp claps, shuffling hi-hats and congas, same bassline, bouncy synth riff stops one note short, group shouts \"again\""},
+    {"section": "Verse 4", "direction": "low, only the kick and the bassline, dry female voice almost speaking"},
+    {"section": "Final Chorus", "direction": "loudest drums of the song, hard dry kick, big claps, hi-hats and congas, same bassline, same synth riff, whole group shouts \"again\""},
+    {"section": "Outro", "direction": "same kick, bassline and synth riff, stops dead one note short", "bars": 4}
+  ],
+  "style": "tech house, 128 BPM, one rolling bouncy bassline and a tight dry four-on-the-floor kick lead the same groove from start to end, short bouncy synth riff that always stops one note short, small group shouting back \"again\", loud dry kick up front with crisp claps, shuffling hi-hats and congas in every chorus, deadpan female vocal close to the microphone, almost speaking in the verses, dry bare club mix, only two parts taking turns, low verses and loud choruses, same sounds in the whole song, steady tempo",
+  "exclude_styles": "ambient, downtempo, ballad, half-time, long breakdowns, acoustic guitar, classical, orchestral, baroque, instrumental solos, harpsichord solo, keyboard solo, tempo changes, key changes, medley, strings, cinematic, epic risers, supersaw lead, piano chords, chopped vocals, trance, big room EDM",
+  "audio": {
+    "source_sha256": "a5e8070be934afa69a19c8423dd573339404965efd14bf80e143634fd439d47e",
+    "sha256": "f91a1f8fc16e7016cce99cd42fe3fecae2bdae524418d26126b78bba233df978",
+    "bytes": 24889126,
+    "duration_s": 230.8,
+    "keys": [
+      "beginner_norway_electronic_30/05_intervals_twenty-times_128bpm.flac"
+    ]
+  }
+}

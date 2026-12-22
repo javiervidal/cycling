@@ -106,7 +106,7 @@ song with several drops, and a song with the same energy throughout gives a sing
 The track then lasts exactly as long as the song (in whole seconds) and `bpm` is the measured one (on the beat, the
 cadence follows it). Efforts come from
 the track itself, so no moment is harder than its hardest one, but the time spent at each effort changes with the
-song; runs over the level's limits are cut. If the workout
+song; runs over the level's limits are cut and go on easier. Neighbours with the same effort are a single segment. If the workout
 leaves its level's duration, the difference comes out of tracks whose song is not written yet, at most 20% of a segment, warm-up
 and cool down last. When every track has a song there is nothing left to adjust: a workout over the limit is
 reported and not written.

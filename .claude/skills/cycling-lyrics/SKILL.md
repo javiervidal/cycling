@@ -26,6 +26,7 @@ Read `song.json`, and `lyrics.txt` if it exists. Then run `python3 music/sync.py
 |---|---|
 | `reference` | `book` is the directory in `music/books/`, whose `book.json` has the title, author and `url` of the book. The moment the song is about. `focus` is the scene; the rest of the chapter is context |
 | `lyrics` | `point_of_view` (who sings), `feeling`, `hook` (opens the chorus), `language` |
+| `signature` | What makes the song different from any other. If it can be sung, the words carry it: see "The sound" |
 | `structure` | The sections, in order. Only the sung ones get words |
 | `bpm`, `target_duration_s` | How many lines fit |
 | `track_type`, `energy`, and the `mood` of its `genre` in `music/sounds.json` | How much push the words need |
@@ -97,6 +98,9 @@ in an earlier one. Nothing from later chapters:
 - Near rhymes are fine. Vary the rhymes: not the same sound in two sections in a row.
 - In a `climb`, the rider pedals on the beat and the instructor says so: keep the rhythm of the lines very regular, with the
   stressed syllables on the beats and the same number of beats in every line of a section. The lyrics do not mention it.
+- **The `signature` of the song, if it can be sung, is in the words**: a riff in syllables ("da da da da"), a word shouted back in
+  parentheses, a line that breaks off. Put it in the chorus and leave it the same every time. Nonsense syllables are fine for this,
+  and only for this. If it is only an instrument or a noise, leave room for it: short lines where it plays.
 - Open vowels on the long notes of the chorus; no clusters of consonants that trip at the song's BPM.
 
 **The format** (at most 5000 characters)

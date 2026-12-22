@@ -642,6 +642,7 @@ function songCard({ song, book, state, only_started: started }) {
       row('Based on', book && [el('a', { href: `#books/${book.id}/${ref.chapter}` }, `${book.title}, ${book.author}, chapter ${ref.chapter}`), ' · ', gutenberg(book),
         started && !view.pick ? el('button.copy.after', { onclick: () => changeChapter(workout()) }, 'Change') : null]),
       row('Moment', ref.focus),
+      row('Signature', song.signature),
       row('Written for', [[song.track_type && `${trackName(song.track_type)} track`, song.bpm && `${song.bpm} BPM`, song.energy && `energy ${song.energy} of 5`,
         state === 'to_write' && song.target_duration_s && `about ${mmss(song.target_duration_s)}`].filter(Boolean).join(', '),
         song.track_type === 'climb' ? el('span.pill.after', {}, 'On the beat') : '']),
@@ -764,8 +765,9 @@ const STEPS = () => [
   ['Category', 'It is the one of the workout. The song starts on the page of a track, where you choose its chapter; the ', el('code', {}, '/cycling-suno'), ' command writes the rest.'],
   ['Track', 'The song is for one track of a workout. Its type, BPM, energy and length say what the music has to do.'],
   ['Genre', 'One from the library below that suits the type of track and is not in the same workout yet, starting with the least used. If there is none, it is added.'],
+  ['Signature', 'One sound or idea that belongs only to this song, taken from the scene of the book: a riff that stops one note short, percussion made of something, an odd voice, a few notes of an unexpected instrument. It is what makes the song different from the others of its genre.'],
   ['Lyrics', 'A chapter of one of your ', el('a', { href: '#books' }, 'books'), ', with a different book for every song of a workout, gives the theme, who sings and the words.'],
-  ['Suno prompt', 'The recipe of the genre, with the BPM, voice and structure of the song, becomes the style. What to avoid becomes the excluded styles.'],
+  ['Suno prompt', 'The signature and the recipe of the genre, with the BPM, voice and structure of the song, become the style. What to avoid becomes the excluded styles.'],
 ];
 // The recipe of a genre, in the order it goes in the prompt, next to its name
 const RECIPE = ['character', 'mood', 'drums', 'bass', 'instruments', 'vocals', 'production'];

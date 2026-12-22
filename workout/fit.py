@@ -106,6 +106,8 @@ def follow(segments: list[dict], phases: list[dict], level: dict) -> list[dict]:
         elif out:
             new["cue"] = "Add resistance" if effort(src) > effort(out[-1]) else "Back off a little"
         used.add(i)
+        if out and effort(out[-1]) == effort(new):      # the rest of a cut run, then an easy phase: one segment
+            new["duration_s"] += out.pop()["duration_s"]
         out.extend(limit(new, segments, level))
     return out
 

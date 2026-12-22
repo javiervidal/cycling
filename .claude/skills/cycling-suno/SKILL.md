@@ -25,8 +25,8 @@ Never replace what is already there unless the user asks for it: fields the user
 
 - `song.json`, and `lyrics.txt` if it exists.
 - `music/sounds.json`, the library of genres.
-- The `song.json` of the other songs, to know which scenes and genres are taken:
-  `grep -H '"genre"\|"focus"\|"category"\|"chapter"' music/songs/*/*/song.json`
+- The `song.json` of the other songs, to know which scenes, genres and signatures are taken:
+  `grep -H '"genre"\|"signature"\|"focus"\|"category"\|"chapter"' music/songs/*/*/song.json`
 - The workouts in `workout/workouts/`: which track has this song, if any.
 - The books: `python3 music/books.py list` says which ones there are and which chapters are used;
   `music/books/<book>/book.json` has the summary of every chapter.
@@ -79,6 +79,7 @@ Ask only for what this table says.
 | `track_type` | The track of the arguments, or the one that has this song in a workout. Otherwise, the first track without a song, in a workout of this category. No such track: ask |
 | `bpm`, `energy`, `target_duration_s` | That track (`music` and the length of its segments). Without a track, the table below. `bpm` must be in the range of the genre: if not, the nearest value in it |
 | `genre` | The library: see "The genre" |
+| `signature` | The one thing that makes this song different from any other: see "The signature" |
 | `vocals` | `male` or `female`: whoever sings in `lyrics.point_of_view`, unless the user wants another voice; if the singer has no clear gender, choose one and say so. `instrumental` only if the user asks for it |
 | `lyrics` | `language` is `en`. `point_of_view`, `feeling` and `hook` from the scene; the hook is short and easy to sing, usually with the title. Like the title, it does not mention characters of the book. `point_of_view` may name the character: it is not sung |
 | `structure` | The table below and the two rules after it. Green Light is an example |
@@ -95,6 +96,12 @@ Ask only for what this table says.
 
 The workout script follows the song: loud sections become the hard efforts and quiet ones the easy efforts. So the contrast
 the track needs has to be in `structure`. A song with the same energy throughout gives the rider one long block.
+
+**Few kinds of parts.** The contrast comes from the same groove with more or fewer layers, not from new music. At most four kinds of
+sung or instrumental sections (intro and outro apart), and the ones that repeat have the same `direction`; in `intervals`, two are enough:
+a low verse and a loud chorus taking turns. Say "same bassline" in the loud sections and "same groove from start to end" in the
+style. The second Twenty Times had a verse, a pre-chorus, a chorus, a drop and a bridge, with silences between them: it came out as 14
+phases, and the user found the parts too many and too different.
 
 ### The genre
 
@@ -115,10 +122,63 @@ genres", and say so in the answer. It is for every song of the genre: nothing in
 If something in a recipe does not work in Suno, correct it in the library, so that every song gets the better one. Finished
 songs keep the prompt they were made with.
 
+### The signature
+
+The recipe of a genre makes a correct song, and also the average one: the same words give the same music, and people notice that
+it was made with AI. So every song has a **signature**: one sound or musical idea that belongs only to it, that someone could
+describe the next day ("the one where the riff stops and they all shout "again""). Write it in `signature`, in one or two sentences
+that say what is heard and what it does.
+
+**Find it in the scene.** Read the passage again listening to it: what sounds there, what repeats, what breaks, how people move
+and speak. Think of at least five ideas, of different kinds, and keep the one that nobody would expect in that genre and that still
+makes sense for the scene:
+
+| Kind | Examples |
+|---|---|
+| A touch of an instrument foreign to the genre: a few notes, never a solo | a harpsichord, a jaw harp, an accordion, a music box |
+| Percussion made of something | typewriter, coins, oars, a slammed door, spoons, boots on wood |
+| A voice used in an odd way | a hummed bass line, a choir that answers with one word, an auctioneer, a verse whispered, a hook without words |
+| A melody or rhythm with character | a scale from another music, a riff of three notes that never lands, claps in groups of three over the four of the kick |
+| Something that happens in the song | one beat of silence before every drop, a phrase that breaks off, a last note that never comes |
+
+It is good when all of these are true. If one is not, think of another:
+
+1. **It can be heard**: it names an instrument, a voice, a noise or a gesture. "Emotional", "unique", "cinematic" or "catchy" are
+   not signatures.
+2. **It is simple**: one idea, that can be hummed, tapped or imitated. Two ideas fight and none is remembered.
+3. **It is not in the recipe of the genre**, nor what everybody would add to it (vocal chops, risers, supersaws, a piano).
+4. **No other song has it**, and it is of another kind than the signatures of the other songs of the workout.
+5. **It lets people ride**: it never hides the beat of an intense track, never changes the tempo, and in a `warmup`, `recovery` or
+   `cooldown` it is gentle.
+6. It describes the sound, without naming artists or songs.
+7. **It sounds like part of the song, not pasted on it.** The song is still a good song of its genre, and the signature is the detail
+   that gives it character. The strongest ones are made with the sounds of the genre itself: a riff, a rhythm, a silence, a
+   voice.
+
+**An instrument foreign to the genre is a pinch, not the lead.** The first Twenty Times was tech house led by a harpsichord run that
+opened the song and answered every line: it did not sound like AI, but it was too strange, and the harpsichord seemed to come from
+another song. So:
+
+- The groove, the bass and the synths of the genre lead. The foreign instrument plays a few loose notes or short stabs in time with
+  them: no solo, no long runs, and it does not open the song alone.
+- **Count its notes, and do not name it in the style.** It goes only in the `direction` of one or two quiet sections: "three single
+  harpsichord notes at the very end". The second Twenty Times asked for "a few loose notes" in three sections and in the style, and
+  Suno still played solos. Add "harpsichord solo" to the excluded styles.
+- The idea has to work without it. If the instrument is all there is, look for another signature.
+- The user asks for more of it: then give it more.
+
+**Then use it**. Written only in `signature` it does nothing, because Suno does not read that field:
+
+- **In `structure`**: it opens the song, in the `direction` of the first section. It comes back in the loud sections and changes at
+  least once: broken in the verses and whole in the drop, or alone in the bridge. The last section does something with it, instead
+  of a normal ending.
+- **In the lyrics**, if it can be sung: a riff in syllables, a word that a group shouts back. The words are what Suno follows best.
+- **In the style**, right after the groove: see section 4.
+
 ### Drums in the intense sections
 
 In `flat`, `climb`, `intervals` and `sprint` tracks, the `direction` of every chorus, drop and other loud section **starts
-with the drums** and says what they do, in words of the recipe: "loud punchy drums up front, hard kick, big claps, driving
+with the drums** and says what they do, in words of the recipe, and then what the signature does there: "loud punchy drums up front, hard kick, big claps, driving
 hi-hats" in melodic house. The last peak asks for the loudest drums of the song. "Full energy" alone is not enough: it does
 not mention the drums. Correct the `structure` of a brief that does not do this. `warmup`, `recovery` and `cooldown` tracks
 keep their soft beat.
@@ -150,13 +210,21 @@ Save `song.json` first: the `cycling-lyrics` skill stops if the brief is not com
 ## 4. Write the style and the excluded styles
 
 They are what Suno reads. Write them from the recipe of the `genre` in `music/sounds.json` and the brief of the song: `bpm`,
-`track_type`, `energy`, `vocals` and `structure`.
+`track_type`, `energy`, `vocals`, `signature` and `structure`.
 
 **Style** (`style`, at most 1000 characters), in English, comma-separated, the most important first:
-`character` if there is one and the `name` of the genre in lower case ("melodic hard dance"), mood, BPM, drums, bass,
-instruments, vocals, production, then the energy over the song.
+`character` if there is one and the `name` of the genre in lower case ("melodic hard dance"), BPM, drums and bass,
+**the signature**, vocals, production, then the energy over the song.
 
-- In the `vocals` of the recipe, `{gender}` is the `vocals` of the song. An instrumental song says "instrumental" instead.
+- **The groove first, then the signature**, with a sound that Suno knows and what it does. Prefer to give it to one of the
+  `instruments` of the recipe ("short synth riff that always stops one note short") and leave the others out. A foreign instrument
+  is not in the style: naming it there brings solos.
+- **From the recipe, take what the rider needs** (drums, bass, tempo) and leave out what any song would say: "energetic",
+  "festival club mix", "polished", "clear vocal", "constant groove". Around ten phrases in all: with many, each one weighs less and the
+  song goes back to the average.
+- **A voice, not a gender**: how this person sings this scene ("deadpan, close to the microphone, almost speaking"), instead of
+  the `vocals` of the recipe if they are generic.
+- The style always says who sings, `male` or `female`: in the `vocals` of the recipe, `{gender}` is the `vocals` of the song. An instrumental song says "instrumental" instead.
 - Say what must be there, never what must not: "no …" in this field is unreliable (Green Light asked for "no
   breakdowns" and has them). Write "kick in every section" instead.
 - Say here too that the drums are up front in every chorus and drop, right after the beat, when the track has intense
@@ -168,7 +236,10 @@ instruments, vocals, production, then the energy over the song.
 **Excluded styles** (`exclude_styles`, at most 1000 characters): what the library avoids, as short names separated by
 commas, without "no": `avoid.intense` (`flat`, `climb`, `intervals`, `sprint`) or `avoid.chill` (`warmup`, `recovery`,
 `cooldown`), and the `avoid` of the genre if it has one. Add the neighbouring styles that would break the track. For
-intense tracks: ambient, downtempo, ballad, acoustic, half-time. Nothing here may also be in `style`.
+intense tracks: ambient, downtempo, ballad, acoustic, half-time. Add also the clichés of the genre that would cover the signature
+(supersaws, vocal chops, epic risers) and the music that its instrument usually brings (a harpsichord: orchestral, baroque).
+Nothing here may also be in `style`, nor stop the signature: with an acoustic instrument, exclude "acoustic guitar" and
+"acoustic ballad", not "acoustic".
 
 **When there is an analysis**, compare it with the brief (tempo, length, where the `kick` is, where the `drop` phases
 fall) and correct what Suno ignored. Example: the kick is missing in the verses, so the verses' direction becomes "full
@@ -200,7 +271,9 @@ Give the texts ready to paste, each in its own code block, under the name of its
 Then the two options to set by hand, on one line: **Vocal Gender** (`vocals`; or *Instrumental*) and **duration**
 (`target_duration_s`, as m:ss). If the lyrics are new, also their Spanish translation, marked as not for Suno.
 
-After them, in a few lines: the scene and the idea of the song, what you filled in yourself (the track it is for and the
+After them, in a few lines: **the signature**, and what to listen for: it has to be clear in the first 15 seconds and again in the loud
+sections. Tell the user to generate several, throw away the ones where it cannot be heard, however good they sound, and keep the
+one that is still in their head an hour later. Then the scene and the idea of the song, what you filled in yourself (the track it is for and the
 genre chosen from the library first), what you corrected because of the analysis, and the next step: generate in Suno, copy
 the WAV into the song directory and press *Analyze song* on the page of the track in the studio. Say which track the song is
 linked to; if none, give the command that would link it (`/cycling-suno <workout> "<track>" use <book>/<song>`).
