@@ -5,7 +5,7 @@ Every *.glb under avatar/assets/ (Meshy models, the spin bike, the Quaternius cl
 each avatar that Meshy made its model from: assets/reference/<id>.png, .jpg or .webp, where <id> is an avatar of
 characters/. The style picture of the cast, assets/reference/cast_style.png, goes too (it is also in git). Other pictures in
 reference/ (third-party ones) stay out of the bucket. This script uploads the files that are new or changed to the bucket,
-at their path inside avatar/assets/ (meshy/ken.glb, reference/leo.webp), and records the sha256 and size of each in glb.json,
+at their path inside avatar/assets/ (meshy/ken.glb, reference/leo.png), and records the sha256 and size of each in glb.json,
 which is in git: it says which version of every file goes with each commit. `pull` downloads the ones missing here, e.g. on
 a new machine.
 

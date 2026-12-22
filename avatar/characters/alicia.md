@@ -4,7 +4,6 @@ The channel's instructor: a chibi / toy-like toon character, made in Meshy (paid
 clips retargeted in the viewer. Her facts (look, height, rig, files) are in [alicia.json](alicia.json), which the studio
 shows on its *Avatars* page with her 3D view. This file covers how she was made.
 
-- Her skin is lightened in the viewer ("Skin lighten" 0.5).
 - `assets/reference/style_skater.jpg` (style) and `comic_woman.jpg` (face and hair) are third-party images used only as
   references for the prompt; do not publish them.
 - Turnaround of the Meshy model: `out/alicia/alicia_{front,side,back,sheet}.png`.
@@ -21,7 +20,19 @@ shows on its *Avatars* page with her 3D view. This file covers how she was made.
 4. Viewer (`web/`): the 88 Quaternius clips are retargeted onto her skeleton (`web/retarget.js`), with "Arms
    forward" and "Head up" at 10° to suit the deep toon torso and big head.
 
-The prompt of the turnaround sheet is in [alicia_prompt.txt](alicia_prompt.txt).
+5. Later in December 2026 she was made again, with a lighter top and lighter skin: in the viewer the top kept a dark line at its
+   edges, and the skin turned a little grey. Meshy's Image page, with `assets/reference/cast_style.png` (her first model from the
+   front) as the only reference, and a prompt that changed only the two colours (`assets/reference/alicia.png`). Then
+   Image to 3D with the other views made from it, remesh to 30,000 triangles and the rig. She needs no `top` and no
+   `skin_lighten`, and legs 1.06 (see [../README.md](../README.md)).
+
+[alicia_prompt.txt](alicia_prompt.txt) describes her as she is now; the prompt of the turnaround sheet is in
+the git history of that file.
+
+### Tried and dropped
+
+- Straight hair to the shoulders (December 2026): in that model the top covered only the front, with skin at the sides of the
+  body. Later pictures with shorter straight hair kept coming out too long, touching the shoulders.
 
 ## Her spin bike
 

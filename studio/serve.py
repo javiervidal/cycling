@@ -39,7 +39,7 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js",
 AUDIO_RE = re.compile(r"^/audio/([\w-]+/[\w-]+)$")
 AVATAR_FILE_RE = re.compile(r"^/avatar/((?:web|assets|characters|out)/[\w./-]*)$")     # the 3D viewer, what it loads, and pictures
 AVATAR_KINDS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".glb": "model/gltf-binary",
-                ".json": "application/json; charset=utf-8", ".png": "image/png"}
+                ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}
 STYLE_PICTURE = "assets/reference/cast_style.png"      # Alicia from the front: the style of the rest of the avatars
 SHARED_FILES = [("assets/meshy/spin_bike.glb", "Spin bike"), ("assets/quaternius/ual1/UAL1_Standard_UE.glb", "Animation clips, library 1"),
                 ("assets/quaternius/ual2/UAL2_Standard.glb", "Animation clips, library 2"),
@@ -68,7 +68,8 @@ def library_revision() -> str:
     """Changes whenever a file the page shows changes."""
     h = hashlib.sha256()
     files = [sync.SOUNDS, *WORKOUTS.glob("*.json"), *sync.SONGS.glob("*/*/*"), *books.BOOKS.glob("*/book.json"),
-             *CHARACTERS.iterdir(), *AVATAR.glob("assets/meshy/*.glb"), *AVATAR.glob("out/*/*_portrait.png"), *AVATAR.glob(STYLE_PICTURE)]
+             *CHARACTERS.iterdir(), *AVATAR.glob("assets/meshy/*.glb"), *AVATAR.glob("out/*/*_portrait.png"),
+             *AVATAR.glob("assets/reference/*")]
     for f in sorted(files):
         st = f.stat()
         h.update(f"{f}{st.st_mtime_ns}{st.st_size}".encode())
@@ -225,6 +226,7 @@ def avatar_list() -> dict:
 
     def view(path: pathlib.Path) -> dict:
         data, who, prompt = json.loads(path.read_text()), path.stem, path.with_name(f"{path.stem}_prompt.txt")
+        pictures = [f"assets/reference/{who}{kind}" for kind in (".png", ".jpg", ".webp")]       # the one its model was made from
         rigged, plain = file(f"assets/meshy/{who}_rigged.glb", "Rigged model, the one in the 3D view"), file(f"assets/meshy/{who}.glb", "Model without rig")
         if rigged["size"] is not None:
             state = "ready" if data.get("irises") else "eyes"
@@ -233,7 +235,8 @@ def avatar_list() -> dict:
         else:
             state = "to_rig" if plain["size"] is not None else "to_generate"
         return {**data, "id": who, "state": state, "model": url(f"assets/meshy/{who}_rigged.glb"),
-                "portrait": url(f"out/{who}/{who}_portrait.png"), "files": [rigged, plain, *(file(*f) for f in SHARED_FILES)],
+                "portrait": url(f"out/{who}/{who}_portrait.png"),
+                "picture": next(filter(None, map(url, pictures)), None), "files": [rigged, plain, *(file(*f) for f in SHARED_FILES)],
                 "workouts": used.get(who, []), "prompt": prompt.read_text().strip() if prompt.exists() else None}
 
     return {"avatars": [view(p) for p in sorted(CHARACTERS.glob("*.json"))], "style": url(STYLE_PICTURE)}

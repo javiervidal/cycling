@@ -1,13 +1,4 @@
-Character turnaround sheet: front view, side view and back view, side by side, same character in all three.
-Create an original stylized 3D game character in the exact art style of image 1: chunky toy-like proportions,
-big head (about 1/4 of the body height), large expressive eyes, small simple nose and mouth, slightly oversized
-hands and chunky sneakers, thick simple shapes, clean smooth surfaces, flat bold colours with soft toon shading,
-no realistic detail, no fine wrinkles.
-Face and hair of the woman in image 2, reinterpreted in that style: around 30, warm tan skin, green eyes,
-confident friendly smile, wavy brown hair sculpted as a few big solid chunky locks ending above the shoulders
-(not touching the neck or shoulders).
-Outfit of the indoor-cycling instructor in image 3: fitted sleeveless teal sports top, black mid-calf cycling
-leggings, chunky white sneakers. Sporty and athletic, everything close-fitting, no logos, no accessories.
-Pose: strict T-pose, arms straight and horizontal at shoulder height, palms down, fingers straight and slightly
-apart, legs straight and slightly apart (a clear gap between the thighs), feet flat, looking forward.
-Plain light grey background, even flat lighting, no shadows, no text, no labels.
+The woman in image 1, full body, front view, in exactly the same style: chunky toy-like shapes, big head, matte surfaces, flat bold colours. Same face, body, proportions and pose, with the colours below.
+A white woman around 30: fair, light warm peach skin (#F2CDB0), soft pink blush, large green eyes, dark lashes, confident closed-mouth smile, wavy warm brown hair parted at the side, in a few big solid locks that end above the shoulders.
+Sleeveless light teal (#62C4B8) sports top, black mid-calf leggings, chunky white sneakers.
+Top: smooth, no folds or shadow under the chest, covering the sides to the armpits. Looking ahead. A-pose exactly like image 1: straight arms 45 degrees out from the body, legs apart, both hands whole. Soft light, plain light grey background.

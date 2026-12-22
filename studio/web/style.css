@@ -322,6 +322,8 @@ summary.genre-row:hover { background: var(--panel); }
 .reference figure { flex: 0 0 200px; margin: 0; }
 .reference dl { flex: 1 1 340px; margin-top: 0; }      /* below the picture when it does not fit */
 .reference img { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 6px; }
+.reference .with-picture { flex: 1 1 340px; }
+.with-picture > p:first-child { margin-top: 0; }
 .avatar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; margin-top: 20px; align-items: start; }
 #avatar-viewer { display: block; width: 100%; height: clamp(360px, 66vh, 760px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 #stage { min-height: 110px; }

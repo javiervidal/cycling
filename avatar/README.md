@@ -13,8 +13,9 @@ dance; the goal is to animate them on the bike from a JSON timeline (cadence, se
 The colour is the one of the top; the rest of the outfit is the same for all: black mid-calf leggings (women) or knee-length
 shorts (men) and white sneakers. All six have a model. The names are short, common and easy to say in English and in Spanish.
 
-- `characters/`: one avatar each. `<id>.json` has the facts (look, colour, height, rig), `<id>_prompt.txt` the prompt of the
-  turnaround picture, and `alicia.md` how Alicia was made. The [studio](../studio/README.md#avatars) shows them with their
+- `characters/`: one avatar each. `<id>.json` has the facts (look, colour, height, rig), `<id>_prompt.txt` the only prompt
+  of the avatar: it describes the final character, for Meshy's *Image* page with `assets/reference/cast_style.png` as image 1 (rewritten in
+  December 2026 from the final pictures, some of which came from several prompts), and `alicia.md` how Alicia was made. The [studio](../studio/README.md#avatars) shows them with their
   3D view, or with the steps to make the model.
 - `web/`: browser viewer (three.js) that loads her, plays the animations and renders her over a transparent
   background. `web/ride.js` is the bike and the pedalling, `web/eyes.js` the eye movement and blinking. See [web/README.md](web/README.md).
@@ -31,12 +32,14 @@ Next: hand gestures off the handlebar, and the JSON timeline.
    (Alicia in the viewer) as the style reference; then the 3D model, with the other views made by Meshy from that picture, the
    remesh to 30,000 triangles and the rig, saved as `assets/meshy/<id>.glb` and
    `assets/meshy/<id>_rigged.glb`. The viewer finds them by name. Save the approved picture too, as
-   `assets/reference/<id>.png`, `.jpg` or `.webp`: it is the reference for any later picture or retexture of that avatar. Keep Alicia's proportions and height: the bike
+   `assets/reference/<id>.png`, `.jpg` or `.webp`: it is the reference for any later picture or retexture of that avatar.
+   When a later picture replaces it, rewrite `<id>_prompt.txt` too, so it describes the new one. Keep Alicia's proportions and height: the bike
    is built for them.
 3. Measure the irises on the rigged model and write them in `irises` of the JSON (see [web/README.md](web/README.md#riding-ridejs)):
    on a front map of the face drawn from the texture, the row where the iris is widest gives its centre and its radius (that
    gave the hand-measured irises of Ken's first model again, within 0.5 mm). Then `skin_lighten` if the skin comes out too dark
-   (0.7 for Alicia, 0.35 for Leo and Zoe; Ken's first model had 0.7, his second, made with lighter skin, needs none, and neither does Naomi, made with his skin). Dark skin also needs `skin_min_brightness`
+   (0.35 for Leo and Zoe; the first models of Alicia and Ken had 0.7, their second ones, made with lighter skin, need none, and neither does Naomi, made with Ken's skin). Blond hair needs `skin_max_hue` when the skin
+   is lightened, or it goes pale with it (32 for Leo). Dark skin also needs `skin_min_brightness`
    (0.2 for Max, with `skin_lighten` 0.35; see [web/README.md](web/README.md#shading)).
    If the eyes are not the right shape, `eye_shape` changes them (see [web/README.md](web/README.md#riding-ridejs)).
    Then look at the hands and the feet over a full turn, seated and standing: `miss` must be 0 in `viewer.ride.report`.
@@ -47,7 +50,13 @@ Next: hand gestures off the handlebar, and the JSON timeline.
    upper arms 3 mm shorter than his first: seated, the knee went straight (5°), the foot missed the pedal by 4 mm and the
    hands the bar by 9 mm, with the elbows straight. `{ "legs": 1.1, "arms": 1.08 }` give a seated knee of 23-113° and
    elbows of 38-47°, standing 19-114° and 14-36°, as his first model had with legs 1.05.
-   Zoe came with Alicia's legs (34.8% of the height) and needs no `proportions`: seated knee 41-118° and elbows 53-64°.
+   His third model (the same month, from a picture of the second with blonder hair and a smooth top) has legs 31.3% of the
+   height and arms 21.1%: with no `proportions`, the foot missed the pedal by 25 mm seated. `{ "legs": 1.14, "arms": 1.04 }`
+   give a seated knee of 29-115° and elbows of 46-54°, standing 20-114° and 26-41°.
+   Alicia's second model (December 2026, from a picture of the first with a lighter top and lighter skin) has legs 33.6% of
+   the height instead of 34.8%: seated, the knee went straight (5°) and the foot missed the pedal by 0.8 mm. `{ "legs": 1.06 }`
+   gives a seated knee of 29-115° and elbows of 51-63°.
+   Zoe came with the legs of Alicia's first model (34.8% of the height) and needs no `proportions`: seated knee 41-118° and elbows 53-64°.
    Neither does Naomi (legs 35.2%): seated knee 40-117° and elbows 63-68°.
    To change the colour of the top, `top` (see [web/README.md](web/README.md#shading)).
 4. Save a portrait for its card, 800x600 on a light tint of its colour, as `out/<id>/<id>_portrait.png`.
@@ -55,7 +64,7 @@ Next: hand gestures off the handlebar, and the JSON timeline.
 ## Assets (not in git)
 
 No GLB is in git (`*.glb` in `.gitignore`), nor the pictures of the avatars: they are in the `cycling-glb` R2 bucket, at
-their path inside `assets/` (`meshy/ken.glb`, `reference/leo.webp`), and `glb.json` records the sha256 and size of each, so
+their path inside `assets/` (`meshy/ken.glb`, `reference/leo.png`), and `glb.json` records the sha256 and size of each, so
 every commit says which version of each model and picture it uses. The bucket gets every GLB, the picture of each avatar
 of `characters/` (`reference/<id>.*`) and `cast_style.png` (which is also in git); the third-party pictures of `reference/`
 stay out. After saving or changing a model or a picture, upload it; on a new machine, download them:
@@ -73,7 +82,7 @@ It uses the credentials of `music/sync.py` (`music/r2.env`); the R2 token needs 
 | `assets/meshy/<id>.glb`, `<id>_rigged.glb` | The avatar from Meshy, as it came out of *Image to 3D* (hundreds of thousands of triangles), and remeshed to 30,000 and rigged (Mixamo-style skeleton with finger bones) |
 | `assets/meshy/spin_bike_meshy.glb`, `spin_bike.glb` | Spin bike: Meshy export and the cleaned-up version |
 | `assets/quaternius/` | Quaternius Universal Animation Library 1 + 2 (CC0) and its female mannequin |
-| `assets/reference/<id>.*` | The approved picture of each avatar, the one Meshy made its model from (Leo's with the sky blue top) |
+| `assets/reference/<id>.*` | The approved picture of each avatar, the one Meshy made its model from (Leo's with the golden blond hair and the smooth sky blue top) |
 | `assets/reference/` | `cast_style.png`, the style reference of the cast, and third-party style and face references used in Alicia's prompt (not to be published) |
 
 ## Spin bike

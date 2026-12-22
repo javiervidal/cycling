@@ -1,24 +1,26 @@
 {
   "name": "Leo",
-  "description": "Short sandy blond hair, blue eyes, sky blue top",
+  "description": "Short golden blond hair, blue eyes, sky blue top",
   "colour": "#0ea5e9",
   "look": {
     "age": "Around 30",
     "skin": "Fair, with a light tan",
     "eyes": "Blue",
-    "hair": "Short sandy blond, swept up and to one side in a few big chunky locks",
+    "hair": "Short golden blond, swept up and to one side in a few big chunky locks",
     "outfit": "Fitted sleeveless sky blue (#7EC8F2) sports top, black knee-length cycling shorts, chunky white sneakers"
   },
   "height_m": 1.7,
-  "proportions": { "legs": 1.1, "arms": 1.08 },
-  "made_with": "Meshy: a picture from the front, image to 3D with the other views made from it, remesh to 30,000 triangles, and its automatic rig (made again in December 2026 for the sky blue top)",
+  "proportions": { "legs": 1.14, "arms": 1.04 },
+  "made_with": "Meshy: a picture from the front, image to 3D with the other views made from it, remesh to 30,000 triangles, and its automatic rig (made again twice in December 2026: for the sky blue top, and for blonder hair and a smooth top)",
   "rig": "Mixamo-style skeleton with finger bones, and no face shapes: the eyes move and blink in the viewer, the mouth does not move yet",
   "movement": "Pedals seated or standing at any cadence, and plays the clips of the Quaternius Universal Animation Library (CC0)",
   "skin_lighten": 0.35,
+  "skin_max_hue": 32,
   "irises": {
-    "left": [0.0762, 1.3787],
-    "right": [-0.0757, 1.3787],
-    "radius": 0.0254,
-    "min_z": 0.13
+    "left": [0.0763, 1.3707],
+    "right": [-0.0761, 1.3707],
+    "radius": 0.027,
+    "min_z": 0.13,
+    "glint": [-0.36, 0.38, 0.17]
   }
 }

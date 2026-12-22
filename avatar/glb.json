@@ -1,11 +1,11 @@
 {
   "meshy/alicia.glb": {
-    "sha256": "c8ca79f5115e733870534ec71139dcde75896fe4770b55312d0b993dd79c5d68",
-    "bytes": 24123908
+    "sha256": "70f45a51943f7fe46d413aff7926e57c1a3feb0468610dd2e61af3506fd547da",
+    "bytes": 37690508
   },
   "meshy/alicia_rigged.glb": {
-    "sha256": "a1a87ac959ebd135e952d8d8e6fe9c1936b18ad633d42288f3c7943e74af8334",
-    "bytes": 26834372
+    "sha256": "1aeb6c925796d47ad5a43570b793a1169c3d170366116236b523a579d64e7736",
+    "bytes": 26813720
   },
   "meshy/ken.glb": {
     "sha256": "3b0a8b8b6b253bf72b92c0711d6b39ade36e5239a3da5bbb5651e189bc5859e1",
@@ -16,12 +16,12 @@
     "bytes": 32336128
   },
   "meshy/leo.glb": {
-    "sha256": "75bc5c586f14194527bf94024baa4d70e4898d8d06ecb93b86b439dbf7886d18",
-    "bytes": 42083048
+    "sha256": "dc8fdaa91164c8439a4b7960f3060fd2524b76faa949c0e9bcee4ca8f81e77bc",
+    "bytes": 38530248
   },
   "meshy/leo_rigged.glb": {
-    "sha256": "75528b2891641e854e3c6f09eb711bd248331c549663bc11aadaaa43d00b3a09",
-    "bytes": 30446484
+    "sha256": "5f41288192a139ff8b2dfbcd1f69529254b96f1719788a83852fb53e83c638bb",
+    "bytes": 29343336
   },
   "meshy/max.glb": {
     "sha256": "04b73908981de562b4549d0040ef7eee64452e6551c27fff04d2ea56c98ab40e",
@@ -68,8 +68,8 @@
     "bytes": 8061600
   },
   "reference/alicia.png": {
-    "sha256": "04cc769433c4e0c2751a5a29259c83207bba35ce7057110a318439ee7f4d514e",
-    "bytes": 1045160
+    "sha256": "8e2b5337ee7bc3d2d1e791527dd5a4c62a74c5eb6a80ee9af6be8eed644ac9e6",
+    "bytes": 751478
   },
   "reference/cast_style.png": {
     "sha256": "110cf5bd4b092548b5005d85427b67199b93dfdff3e0beaea48507d1e30124f1",
@@ -79,9 +79,9 @@
     "sha256": "a080d204bf1684cd09283cb223cbff009f0dd70a11164640cffd87e3cea33890",
     "bytes": 43992
   },
-  "reference/leo.webp": {
-    "sha256": "3786058e58f0cb3a40dbd84b640232c21eebe688525ba1d9f605a0edeee78545",
-    "bytes": 43586
+  "reference/leo.png": {
+    "sha256": "a6b18aa39b1b6043ce32375793d128d8be608e4919468a61f3c9ab5e7933dab9",
+    "bytes": 1105318
   },
   "reference/max.webp": {
     "sha256": "8f26c10ee05982bd08f20e54be749b055f3fecf6c2f84ba15f765138001d862f",

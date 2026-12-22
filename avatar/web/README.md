@@ -54,11 +54,13 @@ she is (`viewer.ride.up`, 0 = seated, 1 = standing) and the settings.
   round, partly covered by the eyelids. `irises` is still measured on the model as it came. Ken's first model had 0.1, 0.05 and 3 (0.25, 0.1 and 8 looked too
   narrow); his second came with almond-shaped eyes and needs none.
 - Opening of each eye (`splitEye` in `eyes.js`): the white is the pale pixels next to the iris, but only between the lash lines.
-  Alicia's 30,000-triangle texture has pale skin beyond the outer corner, which made the eyelid too tall when blinking.
+  The texture of Alicia's first model has pale skin beyond the outer corner, which made the eyelid too tall when blinking.
   Each column of the eye also ends at warm skin (`SKIN_SATURATION`) inside the iris's circle, and the opening only takes
   the part of that circle between the lash lines: Ken's almond eyes cover the top and the bottom of his irises, and his light
   skin by the inner corners passed for white, so a shifted iris showed a grey arc above the lashes and a beige band in the
-  white. A white of less saturation (0.16 instead of 0.24) also kept that skin out, but not Alicia's cream whites.
+  white. A white of less saturation (0.16 instead of 0.24) also kept that skin out, but not the cream whites of Alicia's first model.
+- Light in the eyes (`glint` in `irises`, optional): x, y and radius from the centre of the iris, in iris radii. For a model whose
+  texture came without it, like Leo's third (`[-0.36, 0.38, 0.17]`); the rest have it painted. It moves with the irises.
 - Blinking (`blinkAt` in `eyes.js`): every 2-5 seconds, sometimes twice in a row, on and off the bike. The shaders draw
   an upper eyelid in her skin colour coming down, and fade out the painted upper lashes meanwhile.
 - Hands (`setupGrips`): the finger bones of the rig close around the bar. A rig without them (Alicia's first one) gets three bones per
@@ -87,8 +89,9 @@ she is (`viewer.ride.up`, 0 = seated, 1 = standing) and the settings.
   thighs and the shins (the knees and ankles move away along the bones and the skin stretches with them), `arms` the upper
   arms and the forearms in the same way, and `head` scales the
   head with its hair, in the rest pose and before the model is fitted to its height, so the feet stay on the floor. Max: legs
-  1.15 and head 0.85, for a model that Meshy made with short legs and a big head; Leo: legs 1.1 and arms 1.08, which
-  his second model needed to reach the pedals and the handlebar seated (his first one, legs 1.05).
+  1.15 and head 0.85, for a model that Meshy made with short legs and a big head; Leo: legs 1.14 and arms
+  1.04, which his third model needs to reach the pedals and the handlebar seated (his second one, legs 1.1 and arms 1.08; his
+  first, legs 1.05); Alicia: legs 1.06, for her second model.
 - `viewer.ride.report` has the knee and elbow bend, how far the ankle folds (`ankle`) and the wrist bends (`wrist`) in the last frame, and `miss`: how far a hand or foot was from its
   target (0 = reached).
 
@@ -96,8 +99,8 @@ Checked over a full turn with the default settings, where Alicia and Ken reach e
 
 | | Seated | Standing |
 |---|---|---|
-| Knee bend | 45-116° | 21-110° |
-| Elbow bend | 56-64° | 38-51° |
+| Knee bend | 29-115° | 20-114° |
+| Elbow bend | 51-63° | 26-48° |
 | Ankle, folded up (+) or pointed (-) | -8 to 18° | -23 to 22° |
 | Wrist bend, at most | 14° | 0° |
 | Legs to handlebar, about | 10 cm | 5 cm |
@@ -156,21 +159,23 @@ looks stiff and is only a fallback.
 - Toon: `MeshToonMaterial` with 2-5 hard bands; "Flatten texture" samples a blurrier mip level so detail painted
   into the texture melts into flat colour blocks (off by default: it blurs already-stylized textures such as
   Alicia's); optional posterize.
-- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.7 for Alicia, 0.35 for Max, Leo and Zoe, 0 for Ken's second model and Naomi): lightens texels that look
+- Skin lighten (both shaders, `skin_lighten` of each avatar: 0.35 for Max, Leo and Zoe, 0 for Naomi and the second models of Alicia and Ken, whose first ones had 0.7): lightens texels that look
   like skin (orange hue, medium saturation, bright) and leaves hair and clothes alone; negative values darken. It runs before the
   eyes are drawn, so the irises keep their colour, and the eyelids get it too when blinking. Skin starts at 45% brightness, which
   leaves Alicia's brown hair out; dark skin needs its own start (`skin_min_brightness`, 0.2 for Max, whose skin is at 36%). Then
   redder hues count as skin too, clothes much brighter than the skin are left out (his orange top), and the skin is brightened
-  keeping its warm brown: the mix towards a pale tone used for light skin turned his grey.
+  keeping its warm brown: the mix towards a pale tone used for light skin turned his grey. `skin_max_hue` is the yellowest hue
+  that counts as skin, in degrees (no limit by default; 32 for Leo): his skin is at 25-27° and his golden hair at 37°, and
+  without it the hair lost its blond.
 - Top colour (`top` of each avatar, optional, `setTop` in `main.js`): `{ "from": "#276c66", "to": "#4fb5aa" }` changes the
   texture once, when the model loads (about 2.5 s for a 4K texture), so both shaders get it. The top is found by hue and
   saturation (`from`, as measured on the texture), whatever the brightness, on the triangles below 76% of the height of the
   model, so the irises (Leo's are blue like his top), the lips and the hair keep theirs. Each texel of it moves by the same
   step from `from` to `to`, which keeps the folds. The texels up to 8 away move by how far their hue is from the rest towards
   the top: Meshy paints a dark outline up to 8 texels wide between the top and the skin, and a margin of the old colour around
-  each piece of the texture, which the 3D view mixes in from a distance. Alicia's teal was made lighter this way, and Leo's royal
-  blue before his second model; the edges kept a dark line, so their models are made again with the colour in the picture.
-  The light strip inside the neckline of Alicia's model is in the model.
+  each piece of the texture, which the 3D view mixes in from a distance. The teal of Alicia's first model and
+  the royal blue of Leo's were made lighter this way; the edges kept a dark line, so both were made again with the colour in
+  the picture, and no avatar uses `top` now.
   Tried first, in the shader, by colour only: texels a little off the main colour kept it (speckles on a much lighter top), and
   the outline, the margins and the texels where the top meets the skin stayed dark along the edges.
 - Ink outline: back-face hull pushed along smoothed normals, roughly constant on screen, with a noisy width that

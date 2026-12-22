@@ -141,7 +141,8 @@ name to save each file with. The steps that are done fold up by themselves when 
   the bike play any animation clip. *Open the full viewer* has every setting (shading, lean, saving a PNG…). It needs internet
   for three.js.
 - **Facts**: look, height, how the model was made, rig, and the workouts that use the avatar.
-- **Prompt** of the picture the model was made from, with a copy button, and the **files**, with their size.
+- **Picture** the model was made from (`avatar/assets/reference/<avatar>.*`), and the prompt that describes
+  the final character, with a copy button. Then the **files**, with their size.
 
 The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_prompt.txt`:
 [how to add an avatar](../avatar/README.md#adding-an-avatar).

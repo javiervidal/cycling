@@ -64,7 +64,7 @@ function convexHull(pts) {
 // Paints one iris out of `white` and writes to its alpha the distance to the outline of the opening (0.5 = on it, more
 // inside; in iris radii), and to the alpha of `iris` the height within the opening (0.1 = lower eyelid, 0.9 = upper).
 // Everything in pixels.
-// Most saturation of a pixel of the white of the eye (most are 0.01-0.04; Alicia's cream whites need more than 0.16).
+// Most saturation of a pixel of the white of the eye (most are 0.01-0.04; the cream whites of Alicia's first model needed more than 0.16).
 const WHITE_SATURATION = 0.24;
 // Least saturation of the warm skin that ends a column of the eye inside the iris's circle (Ken's light skin: about 0.28).
 const SKIN_SATURATION = 0.22;
@@ -184,6 +184,7 @@ function splitEye(px, iris, white, width, height, cx, cy, r) {
 
 // e: the irises in the rest pose, in the mesh's own coordinates (metres, x = the character's left): left and right (x, y),
 // radius and min_z. They are measured by hand for each model (`irises` in its characters/*.json). Without them, the eyes stay still.
+// Optional `glint`: x, y and radius of the light in each eye, from the centre of the iris and in iris radii.
 export function setupEyes(renderer, e, meshes) {
   const U = eyeUniforms;
   for (const k of ['uEyeWhite', 'uEyeIris']) if (U[k].value) { U[k].value.dispose(); U[k].value = null; }
@@ -199,6 +200,19 @@ export function setupEyes(renderer, e, meshes) {
   const white = px.slice(), iris = px.slice();
   for (let i = 3; i < white.length; i += 4) white[i] = 0;
   for (const [x, y] of [e.left, e.right]) splitEye(px, iris, white, WIDTH, height, (x - x0) * scale - 0.5, (y - y0) * scale - 0.5, e.radius * scale);
+  // The light in the eyes, for a model whose texture came without it. It moves with the irises.
+  if (e.glint) {
+    const [dx, dy, size] = e.glint.map((v) => v * e.radius * scale);
+    for (const [x, y] of [e.left, e.right]) {
+      const cx = (x - x0) * scale - 0.5 + dx, cy = (y - y0) * scale - 0.5 + dy;
+      for (let j = Math.floor(cy - size - 1); j <= cy + size + 1; j++) {
+        for (let i = Math.floor(cx - size - 1); i <= cx + size + 1; i++) {
+          const k = (j * WIDTH + i) * 4, w = THREE.MathUtils.clamp(size - Math.hypot(i - cx, j - cy) + 0.5, 0, 1);
+          for (let c = 0; c < 3; c++) iris[k + c] = THREE.MathUtils.lerp(iris[k + c], 245, w);
+        }
+      }
+    }
+  }
   const texture = (data) => {
     const t = new THREE.DataTexture(data, WIDTH, height);
     t.colorSpace = THREE.SRGBColorSpace;
