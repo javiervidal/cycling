@@ -110,6 +110,7 @@ in an earlier one. Nothing from later chapters:
 - The tags are also instructions for Suno. On an intense track, the tag of every chorus, drop and other intense section
   starts with the drums ("loud punchy drums up front, hard kick…"). If the `direction` in `structure` does not say it,
   say so in the answer: `/cycling-suno <path>` corrects it.
+- Suno can read a tag aloud: only sounds in it, no sentence that somebody could say.
 - Everything outside the tags gets sung: no notes. Text in parentheses is sung as backing vocals. Write numbers as words.
 - Length: in 4/4, one bar lasts `240 / bpm` seconds; a sung line takes about 2 bars, and an instrumental section without
   `bars` about 8. Add it up and stay at about three quarters of `target_duration_s`, because Suno adds time: the first

@@ -69,7 +69,7 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
   |---|---|
   | Pending | something is missing before the script follows a real song: the song, its lyrics and prompt, its audio, the analysis or the adaptation |
   | Adapted | the song is on this computer, analyzed, and the script is adapted to it. The cloud button uploads it to R2 |
-  | Synced | adapted, and the song is in R2 in the folder of every workout that uses it (`audio.keys` in its `song.json`) |
+  | Synced (a green cloud, without the word) | adapted, and the song is in R2 in the folder of every workout that uses it (`audio.keys` in its `song.json`) |
 
 - **A track**: the song's phases, level and tempo above the script, on the same time axis, so it is easy to see
   whether an effort lands on a change in the music. Press *Play song* (or the space bar) to hear it with a playhead;
@@ -93,10 +93,16 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
    the summary of the chapter before deciding.
 2. **Initialize** creates the directory of the song and its `song.json`, with the chapter and what the track already says:
    category, type of track, BPM, energy and length. It also links the song to the track.
-3. The page then shows the `/cycling-suno` command that writes the rest (scene, title, genre, lyrics and Suno prompt), with a
-   button to copy it. Paste it in Claude Code, and the page shows the song as it is written.
+3. The page then shows the `/cycling-suno` command that writes the rest (scene, title, genre, lyrics and Suno prompt) and
+   creates it in Suno, with a button to copy it. Paste it in Claude Code, and the page shows the song as it is written.
 
 Until the skill starts writing, *Change*, next to the chapter, lets you choose another one.
+
+**To start again** at any later point (you do not like the chapter, or the song), press *Reset song*, next to the name of the song.
+After asking, it deletes the song everywhere but in Suno: its audio in R2, for good, and its directory (WAV, `audio.flac`, lyrics,
+`song.json`, analysis), which goes to the Trash of macOS. The track is left without a song, to choose a book and a chapter. Its
+segments stay as they are; if they were adapted to the old song, they are adapted again to the new one. If another
+track plays the same song, only this track loses it and nothing is deleted. If R2 cannot be reached, nothing changes here.
 
 ### Books
 
@@ -154,6 +160,7 @@ The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_p
 | Add book | stores the book and has its summaries written | `python3 music/books.py add <link>` |
 | Delete book | deletes the book, after asking, if no song uses it | `python3 music/books.py remove <book>` |
 | Initialize | creates the song of the track, from the book and chapter chosen, and links it to the track | |
+| Reset song | deletes the song, after asking: its audio from R2 and its directory (to the Trash). The track goes back to choosing a book and a chapter | |
 | Analyze song | if there is a new WAV in the song's directory, converts it and records it in `song.json` as the song's audio; then measures the song (about 10 s) and writes `analysis.json` ([what it does](../music/README.md#analyzepy)) | `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>` |
 | Adapt script | writes the previewed script to the workout file | `python3 workout/fit.py … --apply` |
 | Cloud button of an adapted track | uploads the song to R2, in the folder of its workout, and records it in `song.json`. If R2 has another audio for the song, it asks before replacing it for good | `python3 music/sync.py push <song>`, with `--replace` if you accept |

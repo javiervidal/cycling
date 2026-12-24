@@ -31,8 +31,8 @@ How a workout gets made, with what exists today:
 1. **Write the workout** in `workout/workouts/<workout>.json`: tracks and segments, and the music each track needs (BPM and
    energy). Check it with `python3 workout/validate.py`.
 2. **Make a song per track**: in Claude Code, `/cycling-suno <workout> "<track>"` writes everything that Suno needs and links the
-   song to the track (`/cycling-lyrics <path>` changes only the words). Then Suno, by hand, and `python3 music/sync.py` to
-   store the audio. Every step is in [music/README.md](music/README.md#workflow-making-a-song).
+   song to the track (`/cycling-lyrics <path>` changes only the words). It also creates the song in Suno, through its connector;
+   you choose the version. Then `python3 music/sync.py` to store the audio. Every step is in [music/README.md](music/README.md#workflow-making-a-song).
 3. **Measure the song** with `python3 music/analyze.py <book>/<song>`: its exact length, its tempo and where its energy
    changes ([what it does](music/README.md#analyzepy)).
 4. **Adapt the track to the song** with `python3 workout/fit.py`: the script always follows the real song, because Suno

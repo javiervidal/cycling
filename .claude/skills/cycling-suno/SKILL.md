@@ -1,6 +1,6 @@
 ---
 name: cycling-suno
-description: Make a whole workout song ready for Suno, from a track of a workout or from the path of a song - creates the song and links it to the track, completes the brief (scene of the book, genre, structure…), gets the lyrics with the cycling-lyrics skill and writes the style and the excluded styles. Use when the user passes a workout and a track that needs a song (beginner_norway_electronic_30 "Track 2"), or the path of a song in music/songs/, and wants the song or its Suno prompt, or asks to write, redo or improve the prompt, the genre or the style of a song. To change only the words of a finished song, use the cycling-lyrics skill.
+description: Make a whole workout song ready for Suno, from a track of a workout or from the path of a song - creates the song and links it to the track, completes the brief (scene of the book, genre, structure…), gets the lyrics with the cycling-lyrics skill, writes the style and the excluded styles, and creates it in Suno through its connector. Use when the user passes a workout and a track that needs a song (beginner_norway_electronic_30 "Track 2"), or the path of a song in music/songs/, and wants the song or its Suno prompt, or asks to write, redo or improve the prompt, the genre or the style of a song. To change only the words of a finished song, use the cycling-lyrics skill.
 argument-hint: <workout> "<track>" | <path to the song, e.g. music/songs/gatsby/green_light> [what you want]
 ---
 
@@ -175,6 +175,13 @@ another song. So:
 - **In the lyrics**, if it can be sung: a riff in syllables, a word that a group shouts back. The words are what Suno follows best.
 - **In the style**, right after the groove: see section 4.
 
+### Directions that cannot be sung
+
+Suno sometimes reads a `direction` aloud. Write it as a list of sounds, never as a sentence that somebody could say, and never tell what a
+voice says: that goes in the lyrics, in parentheses. The first Shore Road had "a low dry spoken voice says how many miles are left"
+in the intro, and a voice asked "How many miles are left?". The next one had "warm synth pad, round synth bass, soft muted kick, low dry male spoken
+voice", and "(Five miles)" was in the lyrics.
+
 ### Drums in the intense sections
 
 In `flat`, `climb`, `intervals` and `sprint` tracks, the `direction` of every chorus, drop and other loud section **starts
@@ -259,9 +266,62 @@ track and the song was written without one. Never replace the song of a track un
 Then run `python3 music/sync.py check <book>/<song>` and `python3 workout/validate.py workout/workouts/<workout>.json`, and
 fix what they report about the song. Do not commit.
 
-## 6. Answer
+## 6. Create it in Suno
 
-Give the texts ready to paste, each in its own code block, under the name of its field in Suno:
+With the Suno connector (tools `audio-create`, `audio-wait`, `audio-listen`, `audio-listen-wait` and `audio-download`; find them with
+`ToolSearch`), the user does not copy anything. One call makes 2 songs and costs about 10 credits.
+
+**When**: at once for a song without `audio`. If it already has `audio`, or `library-search` finds the title in Suno with this same
+style, ask first. Not at all if the user says so. One call per run, unless the user asks for more.
+
+**`audio-create`**, with the texts read from the files, unchanged:
+
+| Parameter | Value |
+|---|---|
+| `title`, `style` | the same fields of `song.json` |
+| `lyrics` | all of `lyrics.txt`, tags included |
+| `negative_style` | `exclude_styles` |
+| `vocal_gender` | `vocals`; for `instrumental`, `instrumental: true` instead |
+| `duration` | `target_duration_s`, with `duration_strict: false`: otherwise a longer song is cut off |
+| `controls` | `variety: 0`, so that Suno does not rewrite the style |
+| `model` | `v6.1`, the one of the other songs |
+| `idempotency_key` | a new one per creation; the same one only to retry a call that did not answer |
+
+Never use Max Mode, publish a song or delete one unless the user asks for it.
+
+Then `audio-wait` with both ids and `until: complete`, and ask `audio-listen` about each one (it is free): where the signature is heard,
+the BPM, the loud and quiet sections with their times, and anything that is not in the style. It is one more opinion, not a
+measurement: `music/analyze.py` measures.
+
+**When the user chooses one** ("the first one", a link), bring it here: `audio-download` with `format: wav`. The first call goes without
+`confirm`; if it answers `requires_credit`, ask the user, because the plan has few downloads a month, and only repeat it with
+`confirm: true` on their yes. Save the `url` with `curl` as `<Title>.wav` in the song directory, in place of any other WAV there, and
+check with `ffprobe` that it opens. Then *Analyze song*, as always.
+
+**When the user likes one except for a part of it** (the intro, a line, an instrument), do not start from zero: correct the files as
+always, and make the new versions from that one. `audio-create` with its id in `reference_audio_ids` and, in `description`, what to change
+between which seconds, and "keep everything else exactly as it is". Only `model` and a new `idempotency_key` go with it: no `lyrics`,
+`style`, `duration` nor `vocal_gender`. The original stays. Ask `audio-listen` first for the exact seconds, and then whether the rest
+is still the same. It is good for removing or changing words; to take out an instrument it was not: in Shore Road the question of the intro
+went away, but the piano stayed in both versions. For that, generate again from the corrected files, with the instrument in
+`exclude_styles`.
+
+**Without the connector**, or if it fails, say so and give the texts to paste, as section 7 says.
+
+## 7. Answer
+
+**The songs were created**: the link and the length of each, what was heard in each one, which one you would choose and why, and
+what is left of the plan (below). Then the lyrics, and the rest of this section from "After them". The style and the excluded styles are in the studio: do
+not repeat them. The next step is to listen and say which one to download.
+
+**What is left of the plan**: always, after every pair of songs, also when they are only new versions of a song. Call `account-usage` once they
+are made and give these three:
+
+- **Songs left**: `credits_remaining` divided by 5 (a pair costs about 10 credits), with the credits next to it.
+- **Downloads left**: `download_credits_remaining`.
+- **Renewal**: the date of `renews_on` and the days left until it.
+
+**They were not**: give the texts ready to paste, each in its own code block, under the name of its field in Suno:
 
 1. **Title**
 2. **Lyrics**
@@ -274,6 +334,6 @@ Then the two options to set by hand, on one line: **Vocal Gender** (`vocals`; or
 After them, in a few lines: **the signature**, and what to listen for: it has to be clear in the first 15 seconds and again in the loud
 sections. Tell the user to generate several, throw away the ones where it cannot be heard, however good they sound, and keep the
 one that is still in their head an hour later. Then the scene and the idea of the song, what you filled in yourself (the track it is for and the
-genre chosen from the library first), what you corrected because of the analysis, and the next step: generate in Suno, copy
+genre chosen from the library first), what you corrected because of the analysis, and, if the songs were not created, the next step: generate in Suno, copy
 the WAV into the song directory and press *Analyze song* on the page of the track in the studio. Say which track the song is
 linked to; if none, give the command that would link it (`/cycling-suno <workout> "<track>" use <book>/<song>`).

@@ -33,7 +33,7 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `avatar/characters/` | One avatar each: facts (`<id>.json`) and the prompt that describes the final character (`<id>_prompt.txt`, 800 characters at most), and how Alicia was made (`alicia.md`). |
 | `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `books/<book>/book.json` holds each book and its chapters (`books.py`); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
 | `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
-| `.claude/skills/cycling-suno/` | Skill: makes a whole song for a track of a workout, and links it to the track: brief (genre from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. |
+| `.claude/skills/cycling-suno/` | Skill: makes a whole song for a track of a workout, and links it to the track: brief (genre from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. Then it creates the song in Suno, through its connector. |
 | `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: workouts, tracks and songs, the books, the avatars with their 3D view, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
 
 Planned subprojects (`script/`, `voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
@@ -182,7 +182,7 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 ### External Integrations and APIs
 - Poly Haven (CC0 assets, fetched by script)
 - Project Gutenberg (books: information, text and cover), `claude` command line (summaries of the chapters)
-- Suno (Pro plan, manual generation and WAV download), Cloudflare R2 (music audio storage, S3 API)
+- Suno (Pro plan; songs created and downloaded through its official connector for Claude, or by hand), Cloudflare R2 (music audio storage, S3 API)
 - Quaternius Universal Animation Library (CC0 clips), Meshy (paid image-to-3D and rigging, manual export)
 - Planned: ElevenLabs (voice), YouTube (multi-language audio tracks)
 

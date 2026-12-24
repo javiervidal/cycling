@@ -91,6 +91,19 @@ def book_names() -> dict:
     return {b: {"id": b, **{k: d.get(k) for k in ("title", "author", "url")}} for b in books.book_ids() for d in [books.load(b)]}
 
 
+def players() -> dict:
+    """{song: [(workout/track number, name of the track)]}: where each song is played."""
+    out = {}
+    for path in sorted(WORKOUTS.glob("*.json")):
+        try:
+            for i, t in enumerate(json.loads(path.read_text())["tracks"], 1):
+                if sid := t["music"].get("song"):
+                    out.setdefault(sid, []).append((f"{path.stem}/{i}", t["name"]))
+        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
+            continue        # its own page says what is wrong
+    return out
+
+
 def song_view(track: dict) -> dict | None:
     sid = track["music"].get("song")
     if not sid:
@@ -107,7 +120,7 @@ def song_view(track: dict) -> dict | None:
         state, data, local = "new_audio", None, False
     return {"id": sid, "state": state, "song": song, "analysis": data, "local": local, "new_file": new,
             "book": book_names().get((song.get("reference") or {}).get("book")), "only_started": sync.only_started(d, song),
-            "error": sync.several_sources(d, files) if len(files) > 1 else None,
+            "error": sync.several_sources(d, files) if len(files) > 1 else None, "played": len(players().get(sid, [])),
             "lyrics": lyrics, "sections": sync.lyrics_sections(lyrics),
             "translation": sync.lyrics_sections(sync.lyrics_text(d, sync.TRANSLATION)),
             "audio": f"/audio/{sid}?{audio['sha256'][:8]}" if local else None}
@@ -186,19 +199,12 @@ def book_list() -> dict:
 
 def book_view(book: str) -> dict:
     """A book, with the songs about each chapter and where each song is played."""
-    data, used, played = books.load(book), books.uses().get(book, {}), {}
-    for path in sorted(WORKOUTS.glob("*.json")):
-        try:
-            for i, t in enumerate(json.loads(path.read_text())["tracks"], 1):
-                if sid := t["music"].get("song"):
-                    played.setdefault(sid, (f"{path.stem}/{i}", t["name"]))
-        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
-            continue        # its own page says what is wrong
+    data, used, played = books.load(book), books.uses().get(book, {}), players()
 
     def songs(number) -> list[dict]:
         found = [(sid, sync.load(sync.SONGS / sid)) for sid in used.get(number, [])]
         return [{"id": sid, "title": s.get("title") or f"{name}, to write", "track": track}
-                for sid, s in found for track, name in [played.get(sid, (None, "a song"))]]
+                for sid, s in found for track, name in played.get(sid, [(None, "a song")])[:1]]
 
     state = SUMMARIES.get(book)
     return {**data, "id": book, "chapters": [{**c, "songs": songs(c["number"])} for c in data["chapters"]],
@@ -289,17 +295,21 @@ def apply(q: dict) -> dict:
     return {"ok": True}
 
 
-def start_song(q: dict) -> dict:
-    """Create the song of a track: its directory and a song.json with what its track asks for and the chapter chosen.
-    /cycling-suno writes the rest. Again on a song that is only started, it changes the chapter."""
+def open_track(q: dict) -> tuple:
+    """(workout file, workout, track) of a call that changes the song of a track."""
     path = workout_file(q.get("workout"))
     if q.get("revision") != revision(path):
         raise ApiError("the workout file changed meanwhile; look at the new one and try again")
-    c = json.loads(path.read_text())
-    tracks, index = c["tracks"], q.get("track")
-    if not isinstance(index, int) or not 0 <= index < len(tracks):
+    c, index = json.loads(path.read_text()), q.get("track")
+    if not isinstance(index, int) or not 0 <= index < len(c["tracks"]):
         raise ApiError("no such track")
-    track = tracks[index]
+    return path, c, c["tracks"][index]
+
+
+def start_song(q: dict) -> dict:
+    """Create the song of a track: its directory and a song.json with what its track asks for and the chapter chosen.
+    /cycling-suno writes the rest. Again on a song that is only started, it changes the chapter."""
+    path, c, track = open_track(q)
     old, song, _ = fit.linked_song(track)
     if track["music"].get("song") and not (song and sync.only_started(old, song)):
         raise ApiError(f"{track['name']} already has a song")
@@ -325,6 +335,21 @@ def start_song(q: dict) -> dict:
     if old:
         shutil.rmtree(old)      # only_started: it has nothing but its song.json
     return {"song": music["song"]}
+
+
+def reset_song(q: dict) -> dict:
+    """Leave a track without its song, to start another one. The song is deleted, here and in R2, unless another track
+    plays it too. The segments of the track stay as they are."""
+    path, c, track = open_track(q)
+    sid = track["music"].get("song")
+    if not sid or sid != q.get("song"):
+        raise ApiError(f"{track['name']} does not have that song")
+    shared = len(players().get(sid, [])) > 1
+    if not shared and (sync.SONGS / sid / "song.json").exists():
+        sync.remove(song_dir(sid))
+    del track["music"]["song"]
+    path.write_text(fit.dump(c))
+    return {"deleted": not shared}
 
 
 def song_dir(sid) -> pathlib.Path:
@@ -432,6 +457,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not self.local() or self.headers.get("Content-Type") != "application/json":
             return self.send_json({"error": "forbidden"}, 403)
         calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song, "/api/songs/start": start_song,
+                 "/api/songs/reset": reset_song,
                  "/api/books/add": add_book, "/api/books/summaries": write_summaries, "/api/books/delete": delete_book}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)

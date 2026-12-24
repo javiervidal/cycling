@@ -533,6 +533,29 @@ def upload(d: pathlib.Path, bucket: Bucket, replace: bool = False) -> str:
     return "uploaded" if missing or old else "same"
 
 
+def trash(d: pathlib.Path):
+    """Move a directory to the Trash of macOS, where it can still be recovered."""
+    r = subprocess.run(["/usr/bin/trash", "-s", str(d)], capture_output=True, text=True)
+    if r.returncode != 0 or d.exists():
+        die(f"cannot move {d} to the Trash: {r.stderr.strip()}")
+
+
+def remove(d: pathlib.Path):
+    """Delete a song: its audio from the bucket, for good, and then its directory, to the Trash. If the bucket fails,
+    the directory stays, with the keys in its song.json, to try again."""
+    audio = load(d).get("audio") or {}
+    keys = {*audio.get("keys", []), *audio.get("old_keys", [])}
+    for other in all_songs([]):
+        if other != d.resolve():
+            keys -= set((load(other).get("audio") or {}).get("keys", []))
+    if keys:
+        bucket = Bucket()
+        for k in sorted(keys):
+            bucket.delete(k)
+            print(f"removed {k}")
+    trash(d)
+
+
 def named_or_written(names: list[str]) -> list[pathlib.Path]:
     """The songs given, or all but the ones only started, which cannot be complete yet."""
     return [d for d in all_songs(names) if names or not only_started(d, load(d))]

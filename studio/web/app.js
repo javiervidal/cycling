@@ -202,6 +202,19 @@ const upload = ({ id, song }) => act(`sync ${id}`, async () => {
   return api('/api/sync', { song: id, replace: true });
 }, `${song.title} is in R2`);
 
+/** Leaves the track open without its song, to start another one. */
+async function reset({ id, song, played }) {
+  const s = workout(), t = track(), index = view.track, name = song?.title ? `“${song.title}”` : 'the song';
+  const uploaded = song?.audio?.keys?.length || song?.audio?.old_keys?.length;
+  const text = played > 1 ? `${t.name} is left without a song. Another track plays it too, so its files are kept.`
+    : [song && `Its files${song.audio ? ', with the audio,' : ''} go to the Trash.`, uploaded && 'Its audio is deleted from R2, and that cannot be undone.',
+      `${t.name} is left without a song, to choose another book and chapter.`, song && 'The versions in Suno are not touched.'].filter(Boolean).join(' ');
+  if (!await ask(`Reset ${name}?`, text, 'Reset song')) return;
+  act('reset', () => api('/api/songs/reset', { workout: s.id, track: index, revision: s.revision, song: id }), `${t.name} has no song now`);
+}
+
+const resetButton = (song) => el('button.copy', { disabled: Boolean(view.busy), onclick: () => reset(song) }, view.busy === 'reset' ? 'Resetting…' : 'Reset song');
+
 // ---------------------------------------------------------------------------------------------------------------
 // Drawing
 
@@ -359,11 +372,12 @@ function overview(s) {
 
 const icon = (name) => svg(16, 16, ['path', { d: ICONS[name] }]);
 
-/** Above each track of the chart: pending, adapted or synced, and the button that uploads the song of an adapted one. */
+/** Above each track of the chart: pending, adapted or synced (only its green cloud), and the button that uploads the song of an adapted one. */
 function status(t) {
   const name = STATUS[t.state], uploading = t.song && view.busy === `sync ${t.song.id}`;
   return el('div.ov-status', {},
-    el(`span.status${name ? `.${t.state}` : ''}`, { tip: STATES[t.state] }, name ? icon(t.state) : null, el('span', {}, name ?? 'Pending')),
+    t.state === 'synced' ? el('span.status.synced', { role: 'img', 'aria-label': name, tip: STATES.synced }, icon('synced'))
+      : el(`span.status${name ? `.${t.state}` : ''}`, { tip: STATES[t.state] }, name ? icon(t.state) : null, el('span', {}, name ?? 'Pending')),
     t.state === 'adapted' ? el(`button.upload${uploading ? '.working' : ''}`, {
       disabled: Boolean(view.busy), onclick: () => upload(t.song),
       'aria-label': `${uploading ? 'Uploading' : 'Upload'} the song of ${t.name} to R2`,
@@ -513,15 +527,16 @@ function notes(s, t, changed) {
     if (view.pick) {
       out.push(startForm(s, t));
     } else {
-      say('The song is initialized. To write the rest (title, genre, lyrics and Suno prompt), run this in Claude Code:');
+      say('The song is initialized. To write the rest (title, genre, lyrics and Suno prompt) and create it in Suno, run this in Claude Code:');
       command(`/cycling-suno ${s.id} "${t.name}"`);
       say('If you have something in mind (the scene of the chapter, the genre, who sings), write it after the command.');
     }
   } else if (song.state === 'missing') {
     fail('The song of this track is not in ', el('code', {}, `music/songs/${song.id}/`), '. To make it, run this in Claude Code:');
     command(`/cycling-suno music/songs/${song.id}`);
+    out.push(el('p.note', {}, 'Or start again with another chapter: ', resetButton(song)));
   } else if (song.state === 'no_audio') {
-    say('The song has no audio yet. Generate it in Suno with the texts below, copy the WAV into ', el('code', {}, `music/songs/${song.id}/`), ' and it shows up here.');
+    say('The song has no audio yet. Listen to its versions in Suno and tell Claude Code which one to download. Or generate it with the texts below, copy the WAV into ', el('code', {}, `music/songs/${song.id}/`), ' and it shows up here.');
   } else if (song.state === 'new_audio') {
     say(el('b', {}, `New audio: ${song.new_file}. `), 'Analyze it to make it the song’s audio and adapt the script to it.');
   } else if (!song.local && !song.error) {
@@ -633,10 +648,11 @@ function copyButton(label, text) {
   } }, label, tick);
 }
 
-function songCard({ song, book, state, only_started: started }) {
+function songCard(item) {
+  const { song, book, state, only_started: started } = item;
   const ref = song.reference ?? {};
   const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
-  return el('section.song', {}, el('h3', {}, song.title ? `Song: ${song.title}` : 'Song'),
+  return el('section.song', {}, el('div.card-head', {}, el('h3', {}, song.title ? `Song: ${song.title}` : 'Song'), resetButton(item)),
     el('h4', {}, 'Brief'), el('p.meta', {}, state === 'to_write' ? 'What is known of the song so far' : 'What the song must be'),
     el('dl', {}, row('Category', categoryPill(song.category)), row('Genre', genrePill(song.category, song.genre)),
       row('Based on', book && [el('a', { href: `#books/${book.id}/${ref.chapter}` }, `${book.title}, ${book.author}, chapter ${ref.chapter}`), ' · ', gutenberg(book),
@@ -671,7 +687,7 @@ function lyricsCard({ id, lyrics, sections, translation }) {
       rows.length ? el('div', {}, rows) : null);
   };
   return el('section.lyrics', {},
-    el('div.lyrics-head', {}, el('h3', {}, 'Lyrics'), copyButton('Copy lyrics', lyrics)),
+    el('div.card-head', {}, el('h3', {}, 'Lyrics'), copyButton('Copy lyrics', lyrics)),
     aligned ? null : el('p.note.bad', {}, translation.length ? 'The translation does not match the lyrics line by line. ' : 'No Spanish translation yet. ',
       'Run ', el('code', {}, `/cycling-lyrics music/songs/${id}`), ' and ask for the translation.'),
     el('div.verse.languages', {}, el('span'), el('div.pair', {}, el('p', {}, 'English'), el('p', {}, 'Spanish'))),

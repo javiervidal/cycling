@@ -1,0 +1,41 @@
+{
+  "title": "Shore Road",
+  "category": "electronic",
+  "genre": "organic_house",
+  "reference": {
+    "book": "anne_of_green_gables",
+    "chapter": 5,
+    "focus": "A girl is being driven five miles along the shore to be handed back, because she is not the one they had asked for. She decides to enjoy the drive while it lasts, and does not want to arrive"
+  },
+  "track_type": "recovery",
+  "bpm": 115,
+  "energy": 2,
+  "target_duration_s": 108,
+  "vocals": "female",
+  "signature": "The singer stretches the word \"slow\" into one long note that slides down lazily while the beat goes on under it. She does it every time she sings the hook, as if she could make the road longer, and the last one fades out with the song.",
+  "lyrics": {
+    "language": "en",
+    "point_of_view": "Anne, sitting next to the woman who drives her back, in the first person",
+    "feeling": "stubborn good cheer over the fear of arriving",
+    "hook": "Take the shore road, take it slow"
+  },
+  "structure": [
+    {"section": "Intro", "direction": "electronic, warm synth pad, round synth bass, soft muted kick, one long sliding female note", "bars": 4},
+    {"section": "Verse 1", "direction": "soft steady kick, light shakers, round synth bass, close relaxed female voice, almost talking"},
+    {"section": "Chorus", "direction": "same soft kick and bass, soft synth plucks come in, long held female notes sliding down"},
+    {"section": "Verse 2", "direction": "soft steady kick, light shakers, round synth bass, close relaxed female voice, almost talking"},
+    {"section": "Chorus", "direction": "same soft kick and bass, soft synth plucks come in, long held female notes sliding down"},
+    {"section": "Outro", "direction": "same soft kick and bass getting quieter, one very long female note sliding down, warm synth pad"}
+  ],
+  "style": "organic house, electronic, 115 BPM, soft steady kick with light shakers, round synth bass, warm synth pads from the first second, long held vocal notes that slide down lazily at the end of the hook, longer each time, close relaxed female vocal, quietly cheerful and stubborn, almost talking in the verses, soft synth plucks in the chorus, airy mix, same groove from start to end, light and even energy, quiet ending on one very long sliding vocal note",
+  "exclude_styles": "spoken word, male vocals, piano, acoustic intro, acoustic guitar, ukulele, harp, live strings, hard drops, loud drums, distorted synths, aggressive synths, sudden changes, fast builds, epic risers, big room EDM, trance, techno, chopped vocals, vocal runs, opera, rap, children's music, child vocals, lullaby, country, folk ballad, acoustic ballad, musical theatre, choir, orchestral, cinematic",
+  "audio": {
+    "source_sha256": "090dfb858602ecceb9074811f02e2f28b72849f640e5b01556a6a78b028cad6a",
+    "sha256": "b736c57e31a04b641e785afbc84852ec31f25de528cbdee27f6fb6c175a85e29",
+    "bytes": 10354440,
+    "duration_s": 106.52,
+    "keys": [
+      "beginner_norway_electronic_30/04_recovery_shore-road_115bpm.flac"
+    ]
+  }
+}

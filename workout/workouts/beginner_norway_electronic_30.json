@@ -52,9 +52,9 @@
       "name": "Recovery",
       "type": "recovery",
       "work_method": "Active recovery",
-      "music": {"bpm": 115, "energy": 2},
+      "music": {"bpm": 115, "energy": 2, "song": "anne_of_green_gables/shore_road"},
       "segments": [
-        {"duration_s": 108, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Drink some water"}
+        {"duration_s": 107, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Drink some water"}
       ]
     },
     {
@@ -74,7 +74,7 @@
       "name": "Track 4",
       "type": "climb",
       "work_method": "Progressive climb, seated and standing",
-      "music": {"bpm": 126, "energy": 4, "on_beat": true},
+      "music": {"bpm": 126, "energy": 4, "on_beat": true, "song": "huckleberry_finn/chapter_21"},
       "segments": [
         {"duration_s": 60, "position": "seated", "cadence_rpm": 63, "zone": 3, "grade_pct": 4, "cue": "Long climb ahead"},
         {"duration_s": 45, "position": "standing", "cadence_rpm": 63, "zone": 3, "grade_pct": 5, "cue": "Stand up"},

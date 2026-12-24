@@ -54,10 +54,14 @@ the library will grow past what a git repository should hold.
 
    It only touches `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation). If the song has data missing, it
    stops and asks for `/cycling-suno` first.
-5. **Generate in Suno** (custom mode): paste the title, the lyrics, *Style of Music*, and *Exclude Styles* (in *Advanced
+5. **Generate in Suno**. With the Suno connector in Claude (*Customize → Connectors → Add custom connector*, `https://api.suno.com/mcp`),
+   `/cycling-suno` does it itself: it sends the texts, creates 2 songs (about 10 credits), gives you their links
+   and says how many songs, downloads and days are left until the plan renews. By hand, in
+   custom mode: paste the title, the lyrics, *Style of Music*, and *Exclude Styles* (in *Advanced
    Options*), and set *Vocal Gender* to `vocals` and the duration to `target_duration_s`. The
    [studio](../studio/README.md) shows both and has copy buttons for the texts. If you change a text there, change the file too: the files must describe the song you keep.
-6. **Download the WAV** and copy it into the song directory, under any name. Keep only the one to use: each song has a
+6. **Choose one**. Say which one in Claude Code and it downloads the WAV into the song directory; it asks first, because each
+   song spends one of the plan's downloads of the month. Or download it in Suno and copy it there, under any name. Keep only the one to use: each song has a
    single audio.
 7. **Measure it**: *Analyze song* in the [studio](../studio/README.md), which also converts the WAV to `audio.flac` (or
    `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>`). If the song does not do what the
@@ -69,6 +73,9 @@ the library will grow past what a git repository should hold.
 10. **Commit** the workout file, `song.json`, `lyrics.txt`, `lyrics.es.txt` and `analysis.json`.
 
 The WAV can be deleted after the sync: `audio.flac` holds the same audio, without loss, and is in the bucket.
+
+**To throw a song away** and start its track again with another chapter, press *Reset song* in the
+[studio](../studio/README.md#starting-a-song): it deletes the song here and in R2.
 
 **To change a song's audio**, replace the WAV with the new one, press *Analyze song* in the [studio](../studio/README.md) (it
 converts and measures it, without uploading it) and, when you are sure, upload it from the studio, which asks before
@@ -334,3 +341,5 @@ The `cycling-lyrics` and `cycling-suno` skills follow these rules.
 - **Many kinds of sections** (the second Twenty Times: verse, pre-chorus, chorus, drop and bridge, with silences between them): it sounded
   like several songs. Now there are few kinds, over the same groove.
 - **The Jungle Book** as a theme: too childish for the channel.
+- **Sentences in the tags of the lyrics** ("a voice says how many miles are left", the first Shore Road): Suno read it aloud as a
+  question. Tags are now lists of sounds.
