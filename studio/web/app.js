@@ -172,7 +172,11 @@ async function open() {
   draw();
 }
 
-/** Runs a call that writes files. `what` is the button that shows it is working; `call` returns false if nothing was done. */
+const spinner = () => el('span.spinner', { 'aria-hidden': true });
+/** The text of a button. While its action (`what`, see act) runs, a spinner and what it is doing. */
+const label = (what, text, doing) => (view.busy === what ? [spinner(), doing] : text);
+
+/** Runs a call that writes files. `what` is the button that shows it is working, through label(); `call` returns false if nothing was done. */
 async function act(what, call, done) {
   view.busy = what;
   draw();
@@ -213,7 +217,7 @@ async function reset({ id, song, played }) {
   act('reset', () => api('/api/songs/reset', { workout: s.id, track: index, revision: s.revision, song: id }), `${t.name} has no song now`);
 }
 
-const resetButton = (song) => el('button.copy', { disabled: Boolean(view.busy), onclick: () => reset(song) }, view.busy === 'reset' ? 'Resetting…' : 'Reset song');
+const resetButton = (song) => el('button.copy', { disabled: Boolean(view.busy), onclick: () => reset(song) }, label('reset', 'Reset song', 'Resetting…'));
 
 // ---------------------------------------------------------------------------------------------------------------
 // Drawing
@@ -382,7 +386,7 @@ function status(t) {
       disabled: Boolean(view.busy), onclick: () => upload(t.song),
       'aria-label': `${uploading ? 'Uploading' : 'Upload'} the song of ${t.name} to R2`,
       tip: uploading ? 'Uploading the song to R2…' : 'Upload the song to R2',
-    }, icon('upload')) : null);
+    }, uploading ? spinner() : icon('upload')) : null);
 }
 
 function trackPanel(s, t) {
@@ -505,12 +509,12 @@ function controls(s, t, changed) {
     ready || fresh || song.state === 'not_analyzed' ? el(ready ? 'button' : 'button.main', {
       disabled: Boolean(view.busy) || !(song.local || fresh) || Boolean(song.error),
       onclick: () => act('song', () => api('/api/analyze', { song: song.id }), fresh ? `${song.new_file} analyzed: it is now the song’s audio` : 'Song analyzed'),
-    }, view.busy === 'song' ? 'Working…' : ready ? 'Analyze again' : 'Analyze song') : null,
+    }, label('song', ready ? 'Analyze again' : 'Analyze song', 'Analyzing…')) : null,
     ready ? el('button.main', {
       disabled: Boolean(view.busy) || !changed || p.errors.length > 0,
       onclick: () => act('script', () => api('/api/apply', { workout: s.id, track: view.track, revision: p.revision }),
         `${t.name} adapted to its song`),
-    }, 'Adapt script') : null);
+    }, label('script', 'Adapt script', 'Adapting…')) : null);
 }
 
 function notes(s, t, changed) {
@@ -545,7 +549,8 @@ function notes(s, t, changed) {
   if (view.problem) fail(view.problem);
   if (p && changed) {
     const other = p.balance.map((b) => `${b.track} goes from ${b.from_s} to ${b.to_s} s`).join(', ');
-    say('Loud phases get this track’s harder efforts and quiet ones the easier efforts. ',
+    say(t.type === 'cooldown' ? 'The cool down only goes down: its efforts go from the hardest to the easiest, whatever the song does. '
+      : 'Loud phases get this track’s harder efforts and quiet ones the easier efforts. ',
     el('b', {}, `The track goes from ${mmss(p.from_s)} to ${mmss(p.to_s)}. `),
     other ? `To keep the workout within its limits, ${other}. ` : '',
     `The workout is ${mmss(p.workout_to_s)} long.`);
@@ -610,7 +615,7 @@ function startForm(s, t) {
   chapter ? el('p.note', {}, chapter.summary ?? 'This chapter has no summary yet.')
     : el('p.note', {}, 'Choose a chapter to read its summary, or see them all in ', el('a', { href: `#books/${p.book}` }, 'the book'), '.'),
   el('div.controls', {}, el('button.main', { disabled: busy || !chapter },
-    view.busy === 'start' ? 'Working…' : again ? 'Change chapter' : 'Initialize'),
+    label('start', again ? 'Change chapter' : 'Initialize', again ? 'Changing…' : 'Initializing…')),
   again ? el('button', { type: 'button', disabled: busy, onclick: () => { view.pick = null; draw(); } }, 'Cancel') : null));
 }
 
@@ -728,8 +733,7 @@ function drawBooks() {
       el('p.note', {}, 'Paste the link of a book in ', el('a', { href: 'https://www.gutenberg.org/', target: '_blank', rel: 'noopener' }, 'Project Gutenberg'), '. Its author must have died more than 70 years ago.'),
       el('div', { id: 'refused' }), el('div', { id: 'books' }));
   }
-  const adding = view.busy === 'add book';
-  $('add').textContent = adding ? 'Adding…' : 'Add book';
+  $('add').replaceChildren(...[label('add book', 'Add book', 'Adding…')].flat());
   $('add').disabled = $('link').disabled = Boolean(view.busy);
   $('refused').replaceChildren(view.refused ? el('p.note.bad', { role: 'alert' }, `${capital(view.refused)}.`) : '');
   const books = [...view.books ?? []].sort((a, b) => a.title.localeCompare(b.title, 'en'));
@@ -751,12 +755,12 @@ function drawBook(b) {
       el('p.meta', {}, `${count(b.chapters.length, 'chapter')}, ${used} used`),
       b.summary ? el('p.about', {}, b.summary) : null,
       b.check_rights ? el('p.note.bad', {}, `${b.check_rights}. Check that it was more than 70 years ago before using the book.`) : null,
-      el('div.controls', {}, el('button', { disabled: b.in_use || b.writing || Boolean(view.busy), onclick: remove }, 'Delete book'),
+      el('div.controls', {}, el('button', { disabled: b.in_use || b.writing || Boolean(view.busy), onclick: remove }, label('delete book', 'Delete book', 'Deleting…')),
         b.in_use ? el('span.now', {}, 'It cannot be deleted: there are songs about it.') : null))),
     b.error ? el('p.note.bad', { role: 'alert' }, b.error) : '',
     b.writing ? el('p.note', { role: 'status' }, `Claude is writing the summaries: ${b.chapters.length - missing} of ${b.chapters.length}. You can leave this page.`)
       : missing ? el('div.controls', {}, el('button.main', { disabled: Boolean(view.busy),
-        onclick: () => act('summaries', () => api('/api/books/summaries', { book: b.id }), 'Claude is writing the summaries') }, `Write ${count(missing, 'missing summary').replace('summarys', 'summaries')}`)) : '',
+        onclick: () => act('summaries', () => api('/api/books/summaries', { book: b.id }), 'Claude is writing the summaries') }, label('summaries', `Write ${count(missing, 'missing summary').replace('summarys', 'summaries')}`, 'Starting…'))) : '',
     el('ol.chapters', {}, b.chapters.map((c) => el('li', { id: `chapter-${c.number}` },
       el('div', {}, el('h3', {}, `Chapter ${c.number}`), c.songs.length ? el('p.used', {}, 'Used by ', c.songs.flatMap((s, i) => [i ? ', ' : '', s.track ? el('a', { href: `#workouts/${s.track}` }, s.title) : s.title]))
         : el('p.unused', {}, 'Not used')),

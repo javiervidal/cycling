@@ -1,0 +1,44 @@
+{
+  "title": "Let Them Row",
+  "category": "electronic",
+  "genre": "cosmic_electronic",
+  "reference": {
+    "book": "odyssey",
+    "chapter": 13,
+    "focus": "After years of trying to get home, a man lies down without a word on a rug and a sheet at the back of a ship, and falls asleep as the others start to row. He sleeps all night while the ship flies over the sea, and just before dawn they lift him out, bedding and all, and lay him on the sand of his own island, still asleep"
+  },
+  "track_type": "cooldown",
+  "bpm": 112,
+  "energy": 1,
+  "target_duration_s": 240,
+  "vocals": "male",
+  "signature": "The singer falls asleep during the song. Every chorus has fewer words than the one before: three lines, then a line and a half, then only \"let them row\" and a hum. The hook drifts back one last time, as if in a dream, while the drums leave and the synths float away.",
+  "lyrics": {
+    "language": "en",
+    "point_of_view": "The traveller, lying at the back of the ship, falling asleep while others row",
+    "feeling": "relief: for once somebody else does the work",
+    "hook": "Let them row, let them row me back home"
+  },
+  "structure": [
+    {"section": "Intro", "direction": "soft steady vintage drum machine beat, flowing analog synth arpeggio, phasing string machine pads", "bars": 12},
+    {"section": "Verse 1", "direction": "soft steady vintage drum machine beat, flowing analog synth arpeggio, pulsing sequencer bass, phasing string machine pads, soft drowsy male voice, close"},
+    {"section": "Chorus 1", "direction": "soft steady vintage drum machine beat, light analog hi-hats, flowing analog synth arpeggio, pulsing sequencer bass, wide string machine pads, soft male voice"},
+    {"section": "Instrumental", "direction": "soft steady vintage drum machine beat, light analog hi-hats, flowing analog synth arpeggio, pulsing sequencer bass, wide string machine pads, simple singing synth lead", "bars": 24},
+    {"section": "Verse 2", "direction": "soft steady vintage drum machine beat, flowing analog synth arpeggio, pulsing sequencer bass, phasing string machine pads, soft drowsy male voice, close"},
+    {"section": "Chorus 2", "direction": "soft steady vintage drum machine beat, flowing analog synth arpeggio, pulsing sequencer bass, wide string machine pads, soft drowsy male voice, quieter"},
+    {"section": "Instrumental", "direction": "soft steady vintage drum machine beat, flowing analog synth arpeggio, soft pulsing sequencer bass, wide string machine pads, simple singing synth lead, calmer", "bars": 20},
+    {"section": "Final Chorus", "direction": "soft steady vintage drum machine beat, slower sparse arpeggio, wide string machine pads, almost sleeping male voice, soft humming"},
+    {"section": "Outro", "direction": "very soft vintage drum machine beat fading away, sparse arpeggio, long floating string machine pads, soft male humming", "bars": 16}
+  ],
+  "style": "1970s analog cosmic electronic, space music, 112 BPM, soft steady vintage drum machine beat, warm pulsing sequencer bass, flowing analog synth arpeggios, drowsy male vocal that gets sleepier in every chorus and ends in soft humming, close, few words, slowly phasing string machine pads, simple singing synth lead, long instrumental sections, warm analog mix, wide stereo, same pulse from start to end, calm, energy that slowly goes down, layers leaving one by one, very soft ending on floating pads",
+  "exclude_styles": "hard drops, loud drums, distorted synths, aggressive synths, sudden changes, fast builds, epic risers, big room EDM, modern EDM, trance, techno, 1980s synth-pop, synthwave, disco, house, beatless intro, acoustic guitar, electric guitar, folk, sea shanty, piano, flute, whistling, live drums, music box, children's music, sci-fi sound effects, laser sounds, ocean wave sounds, horror, spoken word, narration, snoring, yawning, female vocals, big vocals, belting, vocal runs, vocal chops, choir, rap, rock opera, musical theatre, orchestral, cinematic",
+  "audio": {
+    "source_sha256": "8f0c17cfe69052e62b1088655040333b523e28b1e1ca19895f21474ad0b91bfb",
+    "sha256": "5e698a021cb27f5e9a940d8d06ffc12ef3636f44feb776bc5dda301cfe16c4a9",
+    "bytes": 27136601,
+    "duration_s": 242.0,
+    "keys": [
+      "beginner_norway_electronic_30/08_cooldown_let-them-row_112bpm.flac"
+    ]
+  }
+}

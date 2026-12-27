@@ -168,6 +168,9 @@ The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_p
 **To change the audio of a song**, replace the WAV in its directory: the page says there is new audio and offers to analyze
 it. Analyzing does not upload anything: for that, use the cloud button. Uploading needs internet and the [R2 credentials](../music/README.md#r2-setup-once). Errors are shown as red pills.
 
+While an action runs, its button shows a spinner and what it is doing. A new action gets it by passing its name to `act()` and using `label()`
+for the text of its button, in `web/app.js`.
+
 *Adapt script* is refused when the result breaks a workout rule, or when the file changed after the preview. To undo
 it, use git.
 

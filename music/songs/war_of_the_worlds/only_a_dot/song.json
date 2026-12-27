@@ -1,0 +1,46 @@
+{
+  "title": "Only a Dot",
+  "category": "electronic",
+  "genre": "french_house",
+  "reference": {
+    "book": "war_of_the_worlds",
+    "chapter": 1,
+    "focus": "On a warm night a man walks home with his wife and points out a bright dot of light climbing the sky. People pass them singing, the trains far away sound almost like music, the lights go on in the upper windows, and everything seems safe"
+  },
+  "track_type": "warmup",
+  "bpm": 116,
+  "energy": 3,
+  "target_duration_s": 300,
+  "vocals": "male",
+  "signature": "The man sings the verses, and in the chorus the dot in the sky talks back: a warm robot voice, through a vocoder, sings \"only a dot\", the man answers \"way up, way up\" on a jump upwards, and the robot lands on \"nearly, nearly home\".",
+  "lyrics": {
+    "language": "en",
+    "point_of_view": "The narrator, walking home with his wife at night, talking to her",
+    "feeling": "content and a little too sure that nothing can happen",
+    "hook": "Only a dot (way up, way up)"
+  },
+  "structure": [
+    {"section": "Intro", "direction": "steady round disco house kick, crisp hi-hats, muffled filtered disco loop, melodic vocoder robot voice, natural male voice answering higher up", "bars": 16},
+    {"section": "Verse 1", "direction": "steady round disco house kick, crisp hi-hats, finger snaps, muffled filtered disco loop, relaxed male voice, close"},
+    {"section": "Chorus", "direction": "steady round disco house kick, big disco claps, open hi-hats, funky bouncing disco bassline, bright disco loop wide open, melodic vocoder robot voice, natural male voice answering higher up"},
+    {"section": "Instrumental", "direction": "steady round disco house kick, big disco claps, open hi-hats, funky bouncing disco bassline, bright disco loop wide open, chopped clean guitar, short vocoder answers", "bars": 24},
+    {"section": "Verse 2", "direction": "steady round disco house kick, crisp hi-hats, finger snaps, muffled filtered disco loop, relaxed male voice, close"},
+    {"section": "Chorus", "direction": "steady round disco house kick, big disco claps, open hi-hats, funky bouncing disco bassline, bright disco loop wide open, melodic vocoder robot voice, natural male voice answering higher up"},
+    {"section": "Instrumental", "direction": "steady round disco house kick, big disco claps, open hi-hats, funky bouncing disco bassline, bright disco loop wide open, chopped clean guitar, short vocoder answers", "bars": 24},
+    {"section": "Chorus", "direction": "steady round disco house kick, big disco claps, open hi-hats, funky bouncing disco bassline, bright disco loop wide open, melodic vocoder robot voice, natural male voice answering higher up"},
+    {"section": "Instrumental", "direction": "steady round disco house kick, big disco claps, open hi-hats, funky bouncing disco bassline, bright disco loop wide open, chopped clean guitar, short vocoder answers", "bars": 24},
+    {"section": "Final Chorus", "direction": "steady round disco house kick, big disco claps, open hi-hats, funky bouncing disco bassline, bright disco loop wide open, melodic vocoder robot voice, natural male voice answering higher up"},
+    {"section": "Outro", "direction": "steady round disco house kick, crisp hi-hats, muffled filtered disco loop, melodic vocoder robot voice, natural male voice answering higher up", "bars": 16}
+  ],
+  "style": "catchy feel-good French house, laid-back mid-tempo groove, 116 BPM, steady round four-on-the-floor kick from the first bar to the last, singalong call and response chorus, melodic vocoder robot voice answered by a natural male voice, bouncy tune that jumps up high and lands on a long last note, short hummable synth riff, funky bouncing disco bassline that drops in with every chorus, big disco claps, open hi-hats, one bright filtered disco loop, muffled in the verses and wide open in the chorus, natural relaxed male voice in the verses, close, half smiling, few words, chopped clean guitar, gentle sidechain pump, long instrumental sections, major key, sunny, clear lift into every chorus, last chorus the fullest, same tempo from start to end",
+  "exclude_styles": "monotone vocals, hypnotic, minimal, hard drops, loud drums, distorted synths, aggressive synths, sudden changes, fast builds, epic risers, big room EDM, trance, techno, dubstep, electro rock, rock guitar, synthwave, space ambient, ambient, beatless intro, breakdowns, half-time, ballad, acoustic guitar, piano ballad, whistling, flute, children's music, corporate music, sci-fi sound effects, spoken word, narration, female vocals, vocal runs, choir, rap, orchestral, cinematic",
+  "audio": {
+    "source_sha256": "32499163ef6efdd9c870f744d8c8ac76dc76f4bb16e43bb9c553e20a8239327d",
+    "sha256": "e30d89d644acad53f6f094241523ec0ab7ef808d41d887846d06b80a56e4e8f8",
+    "bytes": 32551539,
+    "duration_s": 267.76,
+    "keys": [
+      "beginner_norway_electronic_30/01_warmup_only-a-dot_118bpm.flac"
+    ]
+  }
+}

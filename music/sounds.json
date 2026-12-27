@@ -39,8 +39,8 @@
         "production": "organic percussion over a big club low end, building layer by layer, steady tempo"
       },
       "french_house": {
-        "track_types": ["flat", "intervals"],
-        "bpm": [120, 128],
+        "track_types": ["warmup", "flat", "intervals"],
+        "bpm": [112, 128],
         "name": "French House",
         "mood": "euphoric, sunny",
         "drums": "four-on-the-floor kick from the first bar to the last, loud and pumping up front in every chorus and drop, with disco claps and open hi-hats",
@@ -110,6 +110,18 @@
         "production": "big loud festival mix, one long climb to the peak, steady tempo",
         "avoid": "screamed vocals, harsh noise"
       },
+      "deep_house": {
+        "track_types": ["flat"],
+        "bpm": [118, 124],
+        "name": "Deep House",
+        "mood": "warm, unhurried, hypnotic",
+        "drums": "soft round four-on-the-floor kick from the first bar to the last, a little fuller in every chorus, with light claps and shuffling closed hi-hats",
+        "bass": "warm, rounded bassline that rolls under everything",
+        "instruments": "mellow synth chords, muted organ stabs",
+        "vocals": "soft, close {gender} vocal",
+        "production": "warm, uncluttered club mix, constant groove, steady tempo",
+        "avoid": "hard drops, loud drums, aggressive synths, fast builds"
+      },
       "organic_house": {
         "track_types": ["warmup", "recovery"],
         "bpm": [108, 118],
@@ -120,6 +132,19 @@
         "instruments": "plucked strings, warm electric piano, soft pads",
         "vocals": "soft, close {gender} vocal",
         "production": "airy mix, layers added slowly, steady tempo"
+      },
+      "cosmic_electronic": {
+        "track_types": ["warmup", "recovery", "cooldown"],
+        "bpm": [98, 118],
+        "name": "Cosmic Electronic",
+        "character": "1970s analog",
+        "mood": "wide, floating, full of wonder",
+        "drums": "soft steady vintage drum machine beat with light analog hi-hats",
+        "bass": "warm pulsing analog sequencer bass",
+        "instruments": "flowing synth arpeggios, slowly phasing string machine pads, simple singing synth leads",
+        "vocals": "soft, distant {gender} vocal",
+        "production": "warm analog mix, wide stereo, layers added slowly, steady tempo",
+        "avoid": "beatless ambient, modern EDM, 1980s synth-pop, sci-fi sound effects"
       },
       "chill_house": {
         "track_types": ["warmup", "recovery", "cooldown"],

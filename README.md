@@ -67,6 +67,12 @@ Directories for pending subprojects don't exist yet; each one is created when it
 
 Every workout starts with a **warm-up** track and ends with a **cool down** track.
 
+The tracks between them last about the same, around 3:30 each. Only the warm-up, the recoveries and the cool down have a length
+of their own. The last track before the cool down is always calmer than the ones before it, never a fast one:
+an easy flat in zones 2-3, at 90 rpm at most, with music of 124 BPM at most.
+
+The **cool down only goes down**, the song and the script: no section is louder, and no segment harder or faster, than the one before it.
+
 Music styles (one per workout):
 
 | Style | Key |

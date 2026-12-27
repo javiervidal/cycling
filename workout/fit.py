@@ -10,7 +10,8 @@ Examples:
 
 The script always follows the song: one segment per phase, loud phases get the hardest efforts the track already has,
 quiet phases the easiest. The track keeps its vocabulary (zones, cadence, grade, cues), not its timings. A track ridden
-on the beat (music.on_beat) takes its cadence from the measured tempo instead.
+on the beat (music.on_beat) takes its cadence from the measured tempo instead. When segments in a row stand for longer
+than the level allows, the easiest one is done seated. The cool down is the exception: it only goes down, whatever its song does.
 
 The track ends up exactly as long as the song, in whole seconds. When that takes the workout out of the duration of
 its level, the difference is taken from (or given to) tracks whose song is not written yet, whose length is provisional.
@@ -31,6 +32,7 @@ import sync     # noqa: E402  (music/)
 import validate  # noqa: E402
 
 MIN_SEGMENT = 10        # s, shorter phases are joined to a neighbour
+NEAR = 15               # s, a change of effort in the cool down moves to a change in the music this close
 MAX_BALANCE = 0.2       # share of a song-less segment that balancing may add or remove
 
 
@@ -112,6 +114,35 @@ def follow(segments: list[dict], phases: list[dict], level: dict) -> list[dict]:
     return out
 
 
+def wind_down(segments: list[dict], phases: list[dict]) -> list[dict]:
+    """The cool down only goes down, even if its song gets loud again: the efforts of the track from the hardest to the easiest,
+    each for the same share of the time as before, changing with the music when it changes nearby."""
+    steps = []
+    for s in sorted(segments, key=effort, reverse=True):
+        s = dict(s)
+        if steps:
+            for k in ("cadence_rpm", "grade_pct"):      # an easier zone may still ask for more legs or more grade
+                s[k] = min(s[k], steps[-1][k])
+            if effort(steps[-1]) == effort(s):
+                steps[-1]["duration_s"] += s["duration_s"]
+                continue
+        steps.append(s)
+
+    old_total, total = sum(s["duration_s"] for s in steps), phases[-1]["end"]
+    changes = [p["end"] for p in phases[:-1]]
+    start = before = 0
+    for left, s in zip(range(len(steps) - 1, 0, -1), steps):
+        before += s["duration_s"]
+        at = round(before / old_total * total)
+        near = min(changes, key=lambda c: abs(c - at), default=at)
+        if abs(near - at) <= NEAR:
+            at = near
+        at = max(start + MIN_SEGMENT, min(at, total - MIN_SEGMENT * left))
+        s["duration_s"], start = at - start, at
+    steps[-1]["duration_s"] = total - start
+    return steps
+
+
 def limit(seg: dict, segments: list[dict], level: dict) -> list[dict]:
     """Cut a segment that is longer than the level allows and go on one step easier."""
     cap = None
@@ -129,6 +160,60 @@ def limit(seg: dict, segments: list[dict], level: dict) -> list[dict]:
     if left < MIN_SEGMENT:
         cap, left = cap - (MIN_SEGMENT - left), MIN_SEGMENT
     return [{**seg, "duration_s": cap}, {**rest, "duration_s": left, "cue": "Hold it here"}]
+
+
+def standing(segments: list[dict]) -> int:
+    """Seconds standing at the start of these segments."""
+    seconds = 0
+    for s in segments:
+        if s["position"] != "standing":
+            break
+        seconds += s["duration_s"]
+    return seconds
+
+
+def sit_down(out: list[dict], segments: list[dict], level: dict, on_beat: bool, before: int = 0, after: int = 0) -> list[dict]:
+    """Segments in a row can stand for longer than the level allows, although each one is short enough: do the easiest one of
+    the run seated. `before` and `after` are the seconds standing right before and after the track."""
+    out = [dict(s) for s in out]
+
+    def runs():
+        """[(seconds, [indices])] of each stretch standing."""
+        found, i = [], 0
+        while i < len(out):
+            j = i
+            while j < len(out) and out[j]["position"] == "standing":
+                j += 1
+            if j > i:
+                seconds = sum(s["duration_s"] for s in out[i:j]) + (before if i == 0 else 0) + (after if j == len(out) else 0)
+                found.append((seconds, list(range(i, j))))
+            i = j + 1
+        return found
+
+    while True:
+        run = next((r for seconds, r in runs() if seconds > level["max_standing_run"]), None)
+        if run is None:
+            break
+
+        def longest_left(i):
+            left = sum(out[k]["duration_s"] for k in run if k < i) + (before if run[0] == 0 else 0)
+            right = sum(out[k]["duration_s"] for k in run if k > i) + (after if run[-1] == len(out) - 1 else 0)
+            return max(left, right)
+
+        i = min(run, key=lambda i: (out[i]["zone"], longest_left(i)))
+        old = out[i]
+        seated = [s for s in segments if s["position"] == "seated" and s["zone"] == old["zone"]]
+        model = min(seated, key=lambda s: abs(s["grade_pct"] - old["grade_pct"])) if seated else {**old, "position": "seated"}
+        out[i] = {**{k: v for k, v in model.items() if k != "cue"}, "duration_s": old["duration_s"],
+                  "cue": "Sit down, stay on the beat" if on_beat else "Sit down"}
+
+    joined = []
+    for s in out:       # one that now has the effort of its neighbour is the same segment
+        if joined and effort(joined[-1]) == effort(s):
+            joined[-1]["duration_s"] += s["duration_s"]
+        else:
+            joined.append(s)
+    return joined
 
 
 def written(track: dict) -> bool:
@@ -177,7 +262,12 @@ def fit(c: dict, index: int) -> dict:
     bpm, source = round(data["bpm"]), track["segments"]
     if track["music"].get("on_beat"):
         source = [{**s, "cadence_rpm": validate.beat_cadence(bpm)} for s in source]
-    segments = follow(source, phases_in_seconds(data), level)
+    phases = phases_in_seconds(data)
+    segments = wind_down(source, phases) if track["type"] == "cooldown" else follow(source, phases, level)
+    earlier = [s for t in c["tracks"][:index] for s in t["segments"]]
+    later = [s for t in c["tracks"][index + 1:] for s in t["segments"]]
+    segments = sit_down(segments, source, level, bool(track["music"].get("on_beat")),
+                        before=standing(earlier[::-1]), after=standing(later))
 
     new = copy.deepcopy(c)
     new["tracks"][index]["segments"] = segments

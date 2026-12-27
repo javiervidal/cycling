@@ -1,0 +1,44 @@
+{
+  "title": "Sun on the Hill",
+  "category": "electronic",
+  "genre": "deep_house",
+  "reference": {
+    "book": "dracula",
+    "chapter": 27,
+    "focus": "Hidden behind a rock in the snow, a woman watches four riders close in on a cart, with the sun about to touch the mountain. One of them is her husband, and she cannot call to him because nobody must know that she is there"
+  },
+  "track_type": "flat",
+  "bpm": 122,
+  "energy": 3,
+  "target_duration_s": 210,
+  "vocals": "female",
+  "signature": "The hook is half whispered, right in the ear. The verses are sung softly, and every time the music opens up for the chorus the voice drops almost to a whisper: \"look, look\". The song starts and ends with it.",
+  "lyrics": {
+    "language": "en",
+    "point_of_view": "Mina, hidden behind the rock, telling the one next to her what she sees",
+    "feeling": "holding her breath, tender and tense, while the light goes",
+    "hook": "Look, look, the sun's on the hill"
+  },
+  "structure": [
+    {"section": "Intro", "direction": "soft round kick, light claps, shuffling closed hi-hats, warm rolling bassline, whispered female voice very close", "bars": 8},
+    {"section": "Verse 1", "direction": "soft round kick, light claps, shuffling closed hi-hats, warm rolling bassline, soft female voice singing low and close"},
+    {"section": "Chorus", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline, mellow synth chords open up, whispered female voice very close"},
+    {"section": "Instrumental", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline in the lead, mellow synth chords, muted organ stabs", "bars": 16},
+    {"section": "Verse 2", "direction": "soft round kick, light claps, shuffling closed hi-hats, warm rolling bassline, soft female voice singing low and close"},
+    {"section": "Chorus", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline, mellow synth chords open up, whispered female voice very close"},
+    {"section": "Instrumental", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline in the lead, mellow synth chords, muted organ stabs", "bars": 16},
+    {"section": "Final Chorus", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline, mellow synth chords open up, whispered female voice very close"},
+    {"section": "Outro", "direction": "soft round kick, light claps, shuffling closed hi-hats, layers leaving one by one, whispered female voice very close", "bars": 12}
+  ],
+  "style": "deep house, 122 BPM, soft round four-on-the-floor kick from the first bar to the last, light claps and shuffling closed hi-hats, warm rounded rolling bassline, whispered female hook, very close and dry, right in the ear, softly sung low female verses, unhurried, few words, mellow synth chords that open up in the chorus, muted organ stabs, long instrumental sections, warm uncluttered mix, same groove from start to end, calm and steady energy, quiet ending on the whisper",
+  "exclude_styles": "breakdowns, long beatless parts, ambient intro, half-time, ballad, acoustic, hard drops, loud drums, distorted synths, aggressive synths, sudden changes, fast builds, epic risers, big room EDM, trance, techno, speed garage, supersaws, belting, shouted vocals, big vocals, vocal runs, vocal chops, choir, male vocals, gothic, horror, orchestral, cinematic, lullaby, piano ballad",
+  "audio": {
+    "source_sha256": "1e54baabeb758c849c838032fe48464521912284a1a5eac3a3bedac7f31f1596",
+    "sha256": "c4919a3e9a1519246321813e5789deadd9f35db289eb5acce205aa2846a3ffe3",
+    "bytes": 21728530,
+    "duration_s": 208.44,
+    "keys": [
+      "beginner_norway_electronic_30/07_flat_sun-on-the-hill_122bpm.flac"
+    ]
+  }
+}

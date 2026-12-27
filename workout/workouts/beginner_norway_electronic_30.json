@@ -12,11 +12,16 @@
       "name": "Warm-up",
       "type": "warmup",
       "work_method": "Warm-up",
-      "music": {"mood": "chill", "bpm": 110, "energy": 2},
+      "music": {"mood": "chill", "bpm": 118, "energy": 3, "song": "war_of_the_worlds/only_a_dot"},
       "segments": [
-        {"duration_s": 120, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Easy spin, find your rhythm"},
-        {"duration_s": 120, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1, "cue": "A touch of resistance"},
-        {"duration_s": 60, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 2, "cue": "Ready to work"}
+        {"duration_s": 65, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Easy spin, find your rhythm"},
+        {"duration_s": 57, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1, "cue": "A touch of resistance"},
+        {"duration_s": 24, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Back off a little"},
+        {"duration_s": 29, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1, "cue": "Add resistance"},
+        {"duration_s": 20, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Back off a little"},
+        {"duration_s": 33, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 2, "cue": "Ready to work"},
+        {"duration_s": 15, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Back off a little"},
+        {"duration_s": 25, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 2, "cue": "Add resistance"}
       ]
     },
     {
@@ -74,36 +79,39 @@
       "name": "Track 4",
       "type": "climb",
       "work_method": "Progressive climb, seated and standing",
-      "music": {"bpm": 126, "energy": 4, "on_beat": true, "song": "huckleberry_finn/chapter_21"},
+      "music": {"bpm": 136, "energy": 4, "on_beat": true, "song": "huckleberry_finn/move_it_back"},
       "segments": [
-        {"duration_s": 60, "position": "seated", "cadence_rpm": 63, "zone": 3, "grade_pct": 4, "cue": "Long climb ahead"},
-        {"duration_s": 45, "position": "standing", "cadence_rpm": 63, "zone": 3, "grade_pct": 5, "cue": "Stand up"},
-        {"duration_s": 45, "position": "seated", "cadence_rpm": 63, "zone": 3, "grade_pct": 4, "cue": "Sit, keep the pace"},
-        {"duration_s": 30, "position": "standing", "cadence_rpm": 63, "zone": 4, "grade_pct": 5, "cue": "Up again, almost there"},
-        {"duration_s": 30, "position": "seated", "cadence_rpm": 63, "zone": 4, "grade_pct": 5, "cue": "Summit!"},
-        {"duration_s": 60, "position": "seated", "cadence_rpm": 63, "zone": 2, "grade_pct": 2, "cue": "Enjoy the view"}
+        {"duration_s": 47, "position": "standing", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Stand up"},
+        {"duration_s": 16, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 5, "cue": "Sit down, stay on the beat"},
+        {"duration_s": 39, "position": "standing", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
+        {"duration_s": 21, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 4, "cue": "Sit, keep the pace"},
+        {"duration_s": 10, "position": "standing", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
+        {"duration_s": 11, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
+        {"duration_s": 25, "position": "seated", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Summit!"},
+        {"duration_s": 17, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
+        {"duration_s": 21, "position": "seated", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Add resistance"}
       ]
     },
     {
       "name": "Track 5",
-      "type": "sprint",
-      "work_method": "Build-up to the finish",
-      "music": {"bpm": 130, "energy": 5},
+      "type": "flat",
+      "work_method": "Easy endurance before the cool down",
+      "music": {"bpm": 122, "energy": 3, "song": "dracula/sun_on_the_hill"},
       "segments": [
-        {"duration_s": 60, "position": "seated", "cadence_rpm": 95, "zone": 3, "grade_pct": 2, "cue": "Speed up"},
-        {"duration_s": 30, "position": "seated", "cadence_rpm": 100, "zone": 4, "grade_pct": 2, "cue": "Everything you have left"},
-        {"duration_s": 30, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Done, well done!"}
+        {"duration_s": 118, "position": "seated", "cadence_rpm": 90, "zone": 3, "grade_pct": 2, "cue": "Smooth and steady"},
+        {"duration_s": 24, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Easy, loosen your shoulders"},
+        {"duration_s": 66, "position": "seated", "cadence_rpm": 90, "zone": 3, "grade_pct": 2, "cue": "One last steady effort"}
       ]
     },
     {
       "name": "Cool Down",
       "type": "cooldown",
       "work_method": "Cool down",
-      "music": {"mood": "chill", "bpm": 100, "energy": 1},
+      "music": {"mood": "chill", "bpm": 112, "energy": 1, "song": "odyssey/let_them_row"},
       "segments": [
-        {"duration_s": 60, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Lower the resistance"},
-        {"duration_s": 90, "position": "seated", "cadence_rpm": 80, "zone": 1, "grade_pct": 0, "cue": "Slow down, breathe deep"},
-        {"duration_s": 90, "position": "seated", "cadence_rpm": 75, "zone": 1, "grade_pct": 0, "cue": "Thank you for riding"}
+        {"duration_s": 67, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Lower the resistance"},
+        {"duration_s": 87, "position": "seated", "cadence_rpm": 80, "zone": 1, "grade_pct": 0, "cue": "Slow down, breathe deep"},
+        {"duration_s": 88, "position": "seated", "cadence_rpm": 75, "zone": 1, "grade_pct": 0, "cue": "Thank you for riding"}
       ]
     }
   ]

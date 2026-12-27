@@ -91,6 +91,13 @@ in an earlier one. Nothing from later chapters:
   final chorus may be shorter, with lines from the chorus.
 - **Bridge**, if there is one: the one thing the singer has not admitted.
 
+**Few words**
+
+- In `flat`, `climb`, `intervals` and `sprint` tracks, verses of four lines, two of them at most, and a chorus of four short lines in which
+  the hook comes back at least twice. Between them, long instrumental sections with only a piece of the hook in parentheses. The user
+  liked the music of the first Move It Back and found its lyrics (three verses, twenty lines, and a chorus of six) too much.
+- Keep the oddest and clearest lines of the scene, and leave the rest out: the hook does the work.
+
 **The sound**
 
 - Lines that rhyme have the same number of beats (usually four in a verse, two to four in a chorus). Count the stresses,

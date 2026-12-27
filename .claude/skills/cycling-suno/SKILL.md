@@ -87,12 +87,33 @@ Ask only for what this table says.
 | `track_type` | What the music must do | BPM | Energy | Length |
 |---|---|---|---|---|
 | `warmup` | chill, a soft beat, energy that grows a little | 110 | 2 | 5:00 |
-| `flat` | constant groove, two or three clearly louder sections | 124 | 3 | 4:00 |
-| `climb` | ridden on the beat: heavy, steady beat that never stops; each section stronger than the one before, the loudest near the end | 124-140 | 3-4 | 4:30 |
-| `intervals` | loud and quiet sections of similar length taking turns, one loud section per effort | 128 | 4 | 4:00 |
-| `sprint` | a build and one long peak | 130 | 5 | 2:00 |
+| `flat` | constant groove, two or three clearly louder sections | 124 | 3 | 3:30 |
+| `climb` | ridden on the beat: heavy, steady beat that never stops; each section stronger than the one before, the loudest near the end | 124-140 | 3-4 | 3:30 |
+| `intervals` | loud and quiet sections of similar length taking turns, one loud section per effort | 128 | 4 | 3:30 |
+| `sprint` | a first peak, a rest, then a build into one longer and louder peak | 130 | 5 | 3:30 |
 | `recovery` | light, soft beat, no peaks | 115 | 2 | 2:00 |
-| `cooldown` | chill, energy that goes down, a soft ending | 100 | 1 | 4:00 |
+| `cooldown` | chill, energy that only goes down, from the first section to a soft ending | 100 | 1 | 4:00 |
+
+The `flat`, `climb`, `intervals` and `sprint` songs of a workout last about the same, 3:30; only the warm-up, the recovery and the cool
+down have a length of their own.
+
+**The warm-up is catchy**: it is the first song of the video, so it has to win people over at once. The hook, or the riff that carries it, is heard in
+the first 15 seconds, over the beat, and comes back in every section; short words on a few notes that can be sung on the second listen. It is
+still easy to ride: a groove at 108-118 BPM with energy 2-3, not a dreamy or floating song (the user found the space music version of Only a
+Dot too calm).
+
+**The last track before the cool down is calmer** than the ones before it, in every workout: a `flat` with energy 3 and 124 BPM at most, in a genre that is quiet by
+nature (`deep_house`), with soft drums that only get a little fuller in the choruses. The rule of the loud drums below is not for it,
+and `avoid.chill` goes in its excluded styles. The user rejected a sprint in speed garage there (the first Sun on the Hill). If the workout
+still has a fast track in that place, say so and change it before writing its song.
+
+**The cool down only goes down**, in every workout. The fullest section is the first chorus at the latest, and from there each one has fewer
+layers than the one before: its `direction` names only the layers that stay, because "no claps" is unreliable. The last chorus is the
+softest, the drums leave before the end and do not come back, and the style says "energy that only goes down, softer in every section, drums leaving before the
+end". When the takes are ready, ask `audio-listen` whether anything gets louder again after the middle, and say it when recommending one. It is
+not a measurement: for Let Them Row it reported a fade without drums, and the analysis found them back at full volume in the last 16 seconds. So look at the
+`level_db` of the phases once it is analyzed; if it rises, tell the user before the script is adapted. The rule for the script is in
+`workout/README.md`, "Adapting a track to its song".
 
 The workout script follows the song: loud sections become the hard efforts and quiet ones the easy efforts. So the contrast
 the track needs has to be in `structure`. A song with the same energy throughout gives the rider one long block.
@@ -268,7 +289,7 @@ fix what they report about the song. Do not commit.
 
 ## 6. Create it in Suno
 
-With the Suno connector (tools `audio-create`, `audio-wait`, `audio-listen`, `audio-listen-wait` and `audio-download`; find them with
+With the Suno connector (tools `audio-create`, `audio-wait`, `audio-listen`, `audio-listen-wait`, `audio-download` and `audio-like`; find them with
 `ToolSearch`), the user does not copy anything. One call makes 2 songs and costs about 10 credits.
 
 **When**: at once for a song without `audio`. If it already has `audio`, or `library-search` finds the title in Suno with this same
@@ -296,7 +317,8 @@ measurement: `music/analyze.py` measures.
 **When the user chooses one** ("the first one", a link), bring it here: `audio-download` with `format: wav`. The first call goes without
 `confirm`; if it answers `requires_credit`, ask the user, because the plan has few downloads a month, and only repeat it with
 `confirm: true` on their yes. Save the `url` with `curl` as `<Title>.wav` in the song directory, in place of any other WAV there, and
-check with `ffprobe` that it opens. Then *Analyze song*, as always.
+check with `ffprobe` that it opens. Then give it a thumbs up in Suno with `audio-like`, always and only to the downloaded one, so that the
+user sees there which version is in use. Then *Analyze song*, as always.
 
 **When the user likes one except for a part of it** (the intro, a line, an instrument), do not start from zero: correct the files as
 always, and make the new versions from that one. `audio-create` with its id in `reference_audio_ids` and, in `description`, what to change
@@ -305,6 +327,10 @@ between which seconds, and "keep everything else exactly as it is". Only `model`
 is still the same. It is good for removing or changing words; to take out an instrument it was not: in Shore Road the question of the intro
 went away, but the piano stayed in both versions. For that, generate again from the corrected files, with the instrument in
 `exclude_styles`.
+
+**When the user likes the music of one but wants other words, or another length**: `audio-covers-create` with its `id`, and the new `lyrics`,
+`style`, `negative_style`, `duration`, `model` and `controls` (`variety: 0`, `audio_influence: 0.7`). It sings the song again over the
+same music. The second Move It Back was made like this.
 
 **Without the connector**, or if it fails, say so and give the texts to paste, as section 7 says.
 

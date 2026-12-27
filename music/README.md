@@ -60,7 +60,7 @@ the library will grow past what a git repository should hold.
    custom mode: paste the title, the lyrics, *Style of Music*, and *Exclude Styles* (in *Advanced
    Options*), and set *Vocal Gender* to `vocals` and the duration to `target_duration_s`. The
    [studio](../studio/README.md) shows both and has copy buttons for the texts. If you change a text there, change the file too: the files must describe the song you keep.
-6. **Choose one**. Say which one in Claude Code and it downloads the WAV into the song directory; it asks first, because each
+6. **Choose one**. Say which one in Claude Code and it downloads the WAV into the song directory and gives that version a thumbs up in Suno; it asks first, because each
    song spends one of the plan's downloads of the month. Or download it in Suno and copy it there, under any name. Keep only the one to use: each song has a
    single audio.
 7. **Measure it**: *Analyze song* in the [studio](../studio/README.md), which also converts the WAV to `audio.flac` (or
@@ -172,13 +172,14 @@ starting with the least used.
 | `avoid` | What every song avoids: `intense` (flat, climb, intervals, sprint) and `chill` (warm-up, recovery, cool down) |
 | `sounds.<category>.<genre>` | `name` (what the studio shows), `track_types` it suits, its `bpm` range, and the recipe: `character` (optional, words that narrow the genre down, like "melodic"), `mood`, `drums`, `bass`, `instruments`, `vocals` and `production`. `{gender}` in `vocals` becomes the singer's. `avoid` (optional) is added to the common one |
 
-- **Categories**: `electronic` (12 genres). The others are still to be made: they grow with their songs.
+- **Categories**: `electronic` (14 genres). The others are still to be made: they grow with their songs.
 - **A genre that is missing**: the skill adds it here before using it. `sync.py check` rejects a song whose genre is not here.
 - **Correcting a recipe** does not change the songs already made: they keep the styles in their `song.json`. Run
   `/cycling-suno` on a song to write them again.
 - **Where they come from**: the styles that sold and grew the most in 2026 (Beatport, Billboard and Splice reports: house, tech
   house, melodic house, afro house, French house, speed garage, eurodance), plus trance, drum and bass and hard dance for the
-  fast tracks, and three calm ones. They describe the music: never an artist or a song, nor a copy of one.
+  fast tracks, three calm ones, deep house for a quiet flat track, like the one before the cool down, and cosmic electronic (1970s
+  space music on analog synths) for calm tracks. They describe the music: never an artist or a song, nor a copy of one.
 - **Tried in Suno so far**: only `melodic_house` (Green Light). When a genre does not work, correct it here.
 - `sync.py check` also checks that every genre here is complete, and says which types of track have none yet.
 
@@ -279,7 +280,7 @@ stay as they are. The same audio always gives the same result.
 | `outro` | after the last drop |
 
 **What it is for**: `workout/fit.py` turns each phase into a segment of the track, with the hard efforts on the loud
-phases. The studio draws the phases over the script. The `cycling-suno` skill uses them to correct the prompt.
+phases (except in the cool down, which only goes down). The studio draws the phases over the script. The `cycling-suno` skill uses them to correct the prompt.
 
 **What it cannot do**: it measures energy and does not understand the lyrics, so it cannot tell a verse from a chorus.
 Intensities are relative to each song, so a 5 in a calm song is softer than a 5 in a hard one.
