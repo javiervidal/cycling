@@ -267,11 +267,16 @@ h2 .pill { padding: 2px 14px; }
 .shelf a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
 .book { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 28px; align-items: start; }
 .book .about { margin-top: 14px; max-width: 78ch; }
-.chapters { margin: 32px 0 0; padding: 0; max-width: 960px; list-style: none; }
-.chapters li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 14px 10px; border-top: 1px solid var(--line); }
-.chapters li.shown { background: var(--panel); }
-.chapters h3 { font-size: 14px; }
-.chapters h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.chapters { margin-top: 32px; max-width: 960px; }
+.chapters { min-width: 620px; }
+.chapters td:nth-child(2) { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }     /* one line; the full name is its tooltip */
+.chapters :is(th, td):nth-child(3) { text-align: right; padding-right: 28px; }
+.chapters td:last-child { min-width: 200px; }
+.chapters .shown td { background: var(--raised); }
+.chapters .short td, .chapters .short .unused { color: #9aa4ac; }
+.used-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--ink-2); font-size: 13px; }
+.used-bar > div { flex: 1; height: 6px; overflow: hidden; border-radius: 3px; background: var(--raised); }
+.used-bar span { display: block; height: 100%; border-radius: 3px; background: var(--ok); }
 .used { color: var(--ok); font-weight: 600; font-size: 13px; }
 .used a { color: inherit; }
 .unused { color: var(--ink-3); font-size: 13px; }
@@ -374,7 +379,7 @@ summary.genre-row:hover { background: var(--panel); }
   main { padding: 20px 16px 48px; }
   :root { --label: 64px; }
   .controls .push { margin-left: 0; }
-  .verse, .chapters li { grid-template-columns: minmax(0, 1fr); }
+  .verse { grid-template-columns: minmax(0, 1fr); }
   .book { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
   .verse.languages > span { display: none; }
   .pair { padding: 2px 0; gap: 0 16px; }

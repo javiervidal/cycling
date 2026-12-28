@@ -29,7 +29,8 @@ Never replace what is already there unless the user asks for it: fields the user
   `grep -H '"genre"\|"signature"\|"focus"\|"category"\|"chapter"' music/songs/*/*/song.json`
 - The workouts in `workout/workouts/`: which track has this song, if any.
 - The books: `python3 music/books.py list` says which ones there are and which chapters are used;
-  `music/books/<book>/book.json` has the summary of every chapter.
+  `music/books/<book>/book.json` has the number, the title and the length in `words` of every chapter. There are no summaries:
+  the chapter is read when its song is written.
 - If there is an `analysis.json`, what the last audio really did, without its long curves:
   `grep -v '"level": \[\|"sub": \[\|"t_s"' <song>/analysis.json`
 
@@ -57,8 +58,9 @@ The track has no song at all: do here what the studio would have done.
    - Every song of a workout is about a different book. Never repeat one, not even if the user names it: `validate.py` refuses it.
    - The book: of those that this workout does not use, the one with the fewest songs in all. If it uses all of them, stop and
      ask the user to add another book (in the studio, or with its Project Gutenberg link here).
-   - The chapter: one that no song uses yet, whose summary suits what the track asks of the rider. If all of them are used,
-     another moment of one of them.
+   - The chapter: one that no song uses yet and has 200 `words` or more, that suits what the track asks of the rider. Choose from the
+     titles and what you know of the book, then read the chapter to check it: if it does not suit, try another. If all of them
+     are used, another moment of one of them.
    - The user names a book that is not there: if they give its Project Gutenberg link, add it with
      `python3 music/books.py add <link>`; otherwise ask for the link. No books at all: ask for one too.
 2. **The scene**: the one the user describes, or one of that chapter that no other song uses and whose feeling suits the track.
@@ -75,7 +77,7 @@ Ask only for what this table says.
 | `category` | The `music_style` of the workout; otherwise, the user. If neither says it, ask |
 | `title` | The one chosen above, or the name of the directory: `green_light` is "Green Light" |
 | `reference.book` | The name of the directory of the book in `music/books/`, the same as the directory of the song in `music/songs/` |
-| `reference.chapter`, `focus` | The number of the chapter in `book.json`, and one concrete moment of it that suits the title and that no other song uses. Read it in the book (the `url` of `book.json`) to be sure that it happens, in that chapter: the summary is only to choose. `focus` says nothing that the book only tells later |
+| `reference.chapter`, `focus` | The number of the chapter in `book.json`, and one concrete moment of it that suits the title and that no other song uses. Read it in the book (the `url` of `book.json`) to be sure that it happens, in that chapter. `focus` says nothing that the book only tells later |
 | `track_type` | The track of the arguments, or the one that has this song in a workout. Otherwise, the first track without a song, in a workout of this category. No such track: ask |
 | `bpm`, `energy`, `target_duration_s` | That track (`music` and the length of its segments). Without a track, the table below. `bpm` must be in the range of the genre: if not, the nearest value in it |
 | `genre` | The library: see "The genre" |

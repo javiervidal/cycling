@@ -8,130 +8,172 @@
   "summary": "\"Adventures of Huckleberry Finn\" by Mark Twain is a picaresque novel published in 1884-1885. Told in vernacular English, it follows young Huck Finn as he escapes his abusive father and flees down the Mississippi River with Jim, an enslaved man seeking freedom. Their journey brings encounters with feuding families, con artists, and moral dilemmas that challenge Huck's conscience. Set in the antebellum South, this sequel to \"Tom Sawyer\" is celebrated for its portrayal of boyhood and its satirical examination of racism and society.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 1420
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 2382
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 1688
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 1380
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 1642
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 2974
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 2697
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 4520
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 1613
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 1438
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 2898
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 2871
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 2018
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 1525
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 2442
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 3427
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 3346
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 4781
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 3337
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 3543
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 3556
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 2047
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 2258
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 2343
     },
     {
-      "number": 25
+      "number": 25,
+      "words": 2846
     },
     {
-      "number": 26
+      "number": 26,
+      "words": 2919
     },
     {
-      "number": 27
+      "number": 27,
+      "words": 2652
     },
     {
-      "number": 28
+      "number": 28,
+      "words": 3611
     },
     {
-      "number": 29
+      "number": 29,
+      "words": 3728
     },
     {
-      "number": 30
+      "number": 30,
+      "words": 1212
     },
     {
-      "number": 31
+      "number": 31,
+      "words": 3712
     },
     {
-      "number": 32
+      "number": 32,
+      "words": 2289
     },
     {
-      "number": 33
+      "number": 33,
+      "words": 2657
     },
     {
-      "number": 34
+      "number": 34,
+      "words": 2172
     },
     {
-      "number": 35
+      "number": 35,
+      "words": 2671
     },
     {
-      "number": 36
+      "number": 36,
+      "words": 2158
     },
     {
-      "number": 37
+      "number": 37,
+      "words": 2571
     },
     {
-      "number": 38
+      "number": 38,
+      "words": 2513
     },
     {
-      "number": 39
+      "number": 39,
+      "words": 2118
     },
     {
-      "number": 40
+      "number": 40,
+      "words": 2306
     },
     {
-      "number": 41
+      "number": 41,
+      "words": 2673
     },
     {
-      "number": 42
+      "number": 42,
+      "words": 3138
     }
   ]
 }

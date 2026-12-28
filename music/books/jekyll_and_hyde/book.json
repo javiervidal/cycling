@@ -9,43 +9,53 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Story of the Door"
+      "title": "Story of the Door",
+      "words": 2400
     },
     {
       "number": 2,
-      "title": "Search for Mr. Hyde"
+      "title": "Search for Mr. Hyde",
+      "words": 2943
     },
     {
       "number": 3,
-      "title": "Dr. Jekyll Was Quite at Ease"
+      "title": "Dr. Jekyll Was Quite at Ease",
+      "words": 798
     },
     {
       "number": 4,
-      "title": "The Carew Murder Case"
+      "title": "The Carew Murder Case",
+      "words": 1665
     },
     {
       "number": 5,
-      "title": "Incident of the Letter"
+      "title": "Incident of the Letter",
+      "words": 1634
     },
     {
       "number": 6,
-      "title": "Incident of Dr. Lanyon"
+      "title": "Incident of Dr. Lanyon",
+      "words": 1492
     },
     {
       "number": 7,
-      "title": "Incident at the Window"
+      "title": "Incident at the Window",
+      "words": 553
     },
     {
       "number": 8,
-      "title": "The Last Night"
+      "title": "The Last Night",
+      "words": 4373
     },
     {
       "number": 9,
-      "title": "Dr. Lanyon’s Narrative"
+      "title": "Dr. Lanyon’s Narrative",
+      "words": 2806
     },
     {
       "number": 10,
-      "title": "Henry Jekyll’s Full Statement of the Case"
+      "title": "Henry Jekyll’s Full Statement of the Case",
+      "words": 6944
     }
   ]
 }

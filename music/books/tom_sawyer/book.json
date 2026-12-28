@@ -8,109 +8,144 @@
   "summary": "\"The Adventures of Tom Sawyer, Complete\" by Mark Twain is a novel published in 1876 about a mischievous boy growing up along the Mississippi River in the 1830s-1840s. Tom Sawyer and his friend Huckleberry Finn navigate childhood adventures that take increasingly dangerous turns when they witness a murder in a graveyard. Sworn to secrecy and living in fear, the boys must decide whether to speak the truth as an innocent man faces trial, while a vengeful killer remains free.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 2409
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 1883
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 2258
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 3458
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 1924
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 3515
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 1930
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 1748
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 2145
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 2047
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 1476
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 1685
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 2463
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 2077
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 1690
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 3185
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 1133
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 2919
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 790
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 1694
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 2162
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 1022
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 1946
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 409
     },
     {
-      "number": 25
+      "number": 25,
+      "words": 2075
     },
     {
-      "number": 26
+      "number": 26,
+      "words": 2625
     },
     {
-      "number": 27
+      "number": 27,
+      "words": 967
     },
     {
-      "number": 28
+      "number": 28,
+      "words": 1087
     },
     {
-      "number": 29
+      "number": 29,
+      "words": 2585
     },
     {
-      "number": 30
+      "number": 30,
+      "words": 3053
     },
     {
-      "number": 31
+      "number": 31,
+      "words": 3014
     },
     {
-      "number": 32
+      "number": 32,
+      "words": 1022
     },
     {
-      "number": 33
+      "number": 33,
+      "words": 3347
     },
     {
-      "number": 34
+      "number": 34,
+      "words": 876
     },
     {
-      "number": 35
+      "number": 35,
+      "words": 1907
     }
   ]
 }

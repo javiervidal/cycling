@@ -42,8 +42,9 @@ Lyrics written from a summary of the book come out generic. Read the passage its
   chapter: the scene closely, the rest for facts. Do not save the book in the repo.
 - If it cannot be read, work from what you know of the chapter and say so in the answer.
 
-Note for yourself, before writing:
+Note for yourself, before writing (none of it is saved):
 
+- a summary of the chapter in a few lines: what happens, where, to whom, and what they feel
 - what is physically there: objects, weather, sounds, what the hands are doing
 - what the singer wants right now, and what is in the way
 - one detail that only this scene has

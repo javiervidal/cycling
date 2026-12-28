@@ -89,8 +89,8 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 ### Starting a song
 
 1. On a track without a song, choose a **book** and a **chapter**. Every song of a workout is about a different
-   book, so the ones that another track uses cannot be chosen; when none is left, add another on the *Books* page. You can read
-   the summary of the chapter before deciding.
+   book, so the ones that another track uses cannot be chosen; when none is left, add another on the *Books* page. Chapters of
+   less than 200 words cannot be chosen either.
 2. **Initialize** creates the directory of the song and its `song.json`, with the chapter and what the track already says:
    category, type of track, BPM, energy and length. It also links the song to the track.
 3. The page then shows the `/cycling-suno` command that writes the rest (scene, title, genre, lyrics and Suno prompt) and
@@ -106,14 +106,13 @@ track plays the same song, only this track loses it and nothing is deleted. If R
 
 ### Books
 
-The books of `music/books/`, with their cover, how many chapters they have and how many already have a song.
+The books of `music/books/`, with their cover, how many chapters they have, how many already have a song, and a bar
+with the percentage used, of the chapters long enough for a song.
 
-- **Add a book** with its Project Gutenberg link, nothing else. The studio stores its information, cover and chapters, and
-  Claude writes a summary of each chapter in the background; the page shows them as they arrive. This needs internet and the
-  `claude` command line [signed in](../music/README.md#the-books). If something stops it, the page of the book says why and
-  has a button to write the missing ones.
-- **The page of a book** has its information and its chapters: the summary, and the songs that use it, with a link to their
-  track, or *Not used*.
+- **Add a book** with its Project Gutenberg link, nothing else. The studio stores its information, cover and chapters. This
+  needs internet.
+- **The page of a book** has its information and a table of its chapters: number, name, words, and *Not used* or the songs
+  that use it, with a link to their track. Chapters of [less than 200 words](../music/README.md#the-books) are in grey, with a dash.
 - **Delete book** only works if no song uses the book.
 
 ### Music
@@ -157,7 +156,7 @@ The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_p
 
 | Control | Does | Same as |
 |---|---|---|
-| Add book | stores the book and has its summaries written | `python3 music/books.py add <link>` |
+| Add book | stores the book, its cover and its chapters | `python3 music/books.py add <link>` |
 | Delete book | deletes the book, after asking, if no song uses it | `python3 music/books.py remove <book>` |
 | Initialize | creates the song of the track, from the book and chapter chosen, and links it to the track | |
 | Reset song | deletes the song, after asking: its audio from R2 and its directory (to the Trash). The track goes back to choosing a book and a chapter | |

@@ -9,243 +9,303 @@
   "chapters": [
     {
       "number": 1,
-      "title": "The Golden Bird"
+      "title": "The Golden Bird",
+      "words": 2527
     },
     {
       "number": 2,
-      "title": "Hans in Luck"
+      "title": "Hans in Luck",
+      "words": 2361
     },
     {
       "number": 3,
-      "title": "Jorinda and Jorindel"
+      "title": "Jorinda and Jorindel",
+      "words": 1134
     },
     {
       "number": 4,
-      "title": "The Travelling Musicians"
+      "title": "The Travelling Musicians",
+      "words": 1361
     },
     {
       "number": 5,
-      "title": "Old Sultan"
+      "title": "Old Sultan",
+      "words": 870
     },
     {
       "number": 6,
-      "title": "The Straw, the Coal, and the Bean"
+      "title": "The Straw, the Coal, and the Bean",
+      "words": 504
     },
     {
       "number": 7,
-      "title": "Briar Rose"
+      "title": "Briar Rose",
+      "words": 1511
     },
     {
       "number": 8,
-      "title": "The Dog and the Sparrow"
+      "title": "The Dog and the Sparrow",
+      "words": 1344
     },
     {
       "number": 9,
-      "title": "The Twelve Dancing Princesses"
+      "title": "The Twelve Dancing Princesses",
+      "words": 1603
     },
     {
       "number": 10,
-      "title": "The Fisherman and His Wife"
+      "title": "The Fisherman and His Wife",
+      "words": 2116
     },
     {
       "number": 11,
-      "title": "The Willow-wren and the Bear"
+      "title": "The Willow-wren and the Bear",
+      "words": 909
     },
     {
       "number": 12,
-      "title": "The Frog-prince"
+      "title": "The Frog-prince",
+      "words": 1198
     },
     {
       "number": 13,
-      "title": "Cat and Mouse in Partnership"
+      "title": "Cat and Mouse in Partnership",
+      "words": 976
     },
     {
       "number": 14,
-      "title": "The Goose-girl"
+      "title": "The Goose-girl",
+      "words": 2220
     },
     {
       "number": 15,
-      "title": "The Adventures of Chanticleer and Partlet"
+      "title": "The Adventures of Chanticleer and Partlet",
+      "words": 1871
     },
     {
       "number": 16,
-      "title": "Rapunzel"
+      "title": "Rapunzel",
+      "words": 1403
     },
     {
       "number": 17,
-      "title": "Fundevogel"
+      "title": "Fundevogel",
+      "words": 938
     },
     {
       "number": 18,
-      "title": "The Valiant Little Tailor"
+      "title": "The Valiant Little Tailor",
+      "words": 3336
     },
     {
       "number": 19,
-      "title": "Hansel and Gretel"
+      "title": "Hansel and Gretel",
+      "words": 2931
     },
     {
       "number": 20,
-      "title": "The Mouse, the Bird, and the Sausage"
+      "title": "The Mouse, the Bird, and the Sausage",
+      "words": 704
     },
     {
       "number": 21,
-      "title": "Mother Holle"
+      "title": "Mother Holle",
+      "words": 1267
     },
     {
       "number": 22,
-      "title": "Little Red-cap [little Red Riding Hood]"
+      "title": "Little Red-cap [little Red Riding Hood]",
+      "words": 1380
     },
     {
       "number": 23,
-      "title": "The Robber Bridegroom"
+      "title": "The Robber Bridegroom",
+      "words": 1474
     },
     {
       "number": 24,
-      "title": "Tom Thumb"
+      "title": "Tom Thumb",
+      "words": 2508
     },
     {
       "number": 25,
-      "title": "Rumpelstiltskin"
+      "title": "Rumpelstiltskin",
+      "words": 1139
     },
     {
       "number": 26,
-      "title": "Clever Gretel"
+      "title": "Clever Gretel",
+      "words": 932
     },
     {
       "number": 27,
-      "title": "The Little Peasant"
+      "title": "The Little Peasant",
+      "words": 2069
     },
     {
       "number": 28,
-      "title": "Frederick and Catherine"
+      "title": "Frederick and Catherine",
+      "words": 1905
     },
     {
       "number": 29,
-      "title": "Sweetheart Roland"
+      "title": "Sweetheart Roland",
+      "words": 1473
     },
     {
       "number": 30,
-      "title": "Snowdrop"
+      "title": "Snowdrop",
+      "words": 2380
     },
     {
       "number": 31,
-      "title": "The Pink"
+      "title": "The Pink",
+      "words": 1799
     },
     {
       "number": 32,
-      "title": "Clever Elsie"
+      "title": "Clever Elsie",
+      "words": 1335
     },
     {
       "number": 33,
-      "title": "The Miser in the Bush"
+      "title": "The Miser in the Bush",
+      "words": 1168
     },
     {
       "number": 34,
-      "title": "Ashputtel"
+      "title": "Ashputtel",
+      "words": 2566
     },
     {
       "number": 35,
-      "title": "The White Snake"
+      "title": "The White Snake",
+      "words": 1603
     },
     {
       "number": 36,
-      "title": "The Wolf and the Seven Little Kids"
+      "title": "The Wolf and the Seven Little Kids",
+      "words": 1100
     },
     {
       "number": 37,
-      "title": "The Queen Bee"
+      "title": "The Queen Bee",
+      "words": 852
     },
     {
       "number": 38,
-      "title": "The Elves and the Shoemaker"
+      "title": "The Elves and the Shoemaker",
+      "words": 743
     },
     {
       "number": 39,
-      "title": "The Juniper-tree"
+      "title": "The Juniper-tree",
+      "words": 3077
     },
     {
       "number": 40,
-      "title": "The Turnip"
+      "title": "The Turnip",
+      "words": 1153
     },
     {
       "number": 41,
-      "title": "Clever Hans"
+      "title": "Clever Hans",
+      "words": 895
     },
     {
       "number": 42,
-      "title": "The Three Languages"
+      "title": "The Three Languages",
+      "words": 946
     },
     {
       "number": 43,
-      "title": "The Four Clever Brothers"
+      "title": "The Four Clever Brothers",
+      "words": 1698
     },
     {
       "number": 44,
-      "title": "Lily and the Lion"
+      "title": "Lily and the Lion",
+      "words": 2345
     },
     {
       "number": 45,
-      "title": "The Fox and the Horse"
+      "title": "The Fox and the Horse",
+      "words": 492
     },
     {
       "number": 46,
-      "title": "The Blue Light"
+      "title": "The Blue Light",
+      "words": 1739
     },
     {
       "number": 47,
-      "title": "The Raven"
+      "title": "The Raven",
+      "words": 2412
     },
     {
       "number": 48,
-      "title": "The Golden Goose"
+      "title": "The Golden Goose",
+      "words": 1581
     },
     {
       "number": 49,
-      "title": "The Water of Life"
+      "title": "The Water of Life",
+      "words": 2823
     },
     {
       "number": 50,
-      "title": "The Twelve Huntsmen"
+      "title": "The Twelve Huntsmen",
+      "words": 1059
     },
     {
       "number": 51,
-      "title": "The King of the Golden Mountain"
+      "title": "The King of the Golden Mountain",
+      "words": 2470
     },
     {
       "number": 52,
-      "title": "Doctor Knowall"
+      "title": "Doctor Knowall",
+      "words": 778
     },
     {
       "number": 53,
-      "title": "The Seven Ravens"
+      "title": "The Seven Ravens",
+      "words": 1008
     },
     {
       "number": 54,
-      "title": "The Wedding of Mrs Fox"
+      "title": "The Wedding of Mrs Fox",
+      "words": 785
     },
     {
       "number": 55,
-      "title": "The Salad"
+      "title": "The Salad",
+      "words": 2190
     },
     {
       "number": 56,
-      "title": "The Story of the Youth Who Went Forth to Learn What Fear Was"
+      "title": "The Story of the Youth Who Went Forth to Learn What Fear Was",
+      "words": 3786
     },
     {
       "number": 57,
-      "title": "King Grisly-beard"
+      "title": "King Grisly-beard",
+      "words": 1472
     },
     {
       "number": 58,
-      "title": "Iron Hans"
+      "title": "Iron Hans",
+      "words": 3208
     },
     {
       "number": 59,
-      "title": "Cat-skin"
+      "title": "Cat-skin",
+      "words": 2127
     },
     {
       "number": 60,
-      "title": "Snow-white and Rose-red"
+      "title": "Snow-white and Rose-red",
+      "words": 2606
     }
   ]
 }

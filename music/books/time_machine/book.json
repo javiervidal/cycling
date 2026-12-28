@@ -9,71 +9,88 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Introduction"
+      "title": "Introduction",
+      "words": 1683
     },
     {
       "number": 2,
-      "title": "The Machine"
+      "title": "The Machine",
+      "words": 1341
     },
     {
       "number": 3,
-      "title": "The Time Traveller Returns"
+      "title": "The Time Traveller Returns",
+      "words": 1997
     },
     {
       "number": 4,
-      "title": "Time Travelling"
+      "title": "Time Travelling",
+      "words": 2103
     },
     {
       "number": 5,
-      "title": "In the Golden Age"
+      "title": "In the Golden Age",
+      "words": 1660
     },
     {
       "number": 6,
-      "title": "The Sunset of Mankind"
+      "title": "The Sunset of Mankind",
+      "words": 2203
     },
     {
       "number": 7,
-      "title": "A Sudden Shock"
+      "title": "A Sudden Shock",
+      "words": 2330
     },
     {
       "number": 8,
-      "title": "Explanation"
+      "title": "Explanation",
+      "words": 4202
     },
     {
       "number": 9,
-      "title": "The Morlocks"
+      "title": "The Morlocks",
+      "words": 2162
     },
     {
       "number": 10,
-      "title": "When Night Came"
+      "title": "When Night Came",
+      "words": 2530
     },
     {
       "number": 11,
-      "title": "The Palace of Green Porcelain"
+      "title": "The Palace of Green Porcelain",
+      "words": 2477
     },
     {
       "number": 12,
-      "title": "In the Darkness"
+      "title": "In the Darkness",
+      "words": 2642
     },
     {
       "number": 13,
-      "title": "The Trap of the White Sphinx"
+      "title": "The Trap of the White Sphinx",
+      "words": 1071
     },
     {
       "number": 14,
-      "title": "The Further Vision"
+      "title": "The Further Vision",
+      "words": 1910
     },
     {
       "number": 15,
-      "title": "The Time Traveller’s Return"
+      "title": "The Time Traveller’s Return",
+      "words": 481
     },
     {
       "number": 16,
-      "title": "After the Story"
+      "title": "After the Story",
+      "words": 1393
     },
     {
       "number": 17,
-      "title": "Epilogue"
+      "title": "Epilogue",
+      "words": 284
     }
   ]
 }

@@ -88,8 +88,8 @@ Every song is about a chapter of one of the books in `books/`, and every song of
 [studio](../studio/README.md#books), or with `books.py`:
 
 ```bash
-python3 music/books.py add https://www.gutenberg.org/ebooks/345   # store a book and write its summaries
-python3 music/books.py summaries dracula                          # write the summaries that are missing
+python3 music/books.py add https://www.gutenberg.org/ebooks/345   # store a book and its chapters
+python3 music/books.py words                                      # count again the words of every chapter (or of one book)
 python3 music/books.py list                                       # books, and the chapters with songs
 python3 music/books.py remove dracula                             # only if no song uses it
 ```
@@ -98,16 +98,14 @@ Adding one only takes its [Project Gutenberg](https://www.gutenberg.org/) link. 
 
 | In `books/<book>/` | What it is |
 |---|---|
-| `book.json` | `title`, `author`, `author_died`, `translator`, `language`, `url`, `gutenberg_id`, `summary` (of the book, from Project Gutenberg) and `chapters`: `number`, `title` if it has one, and `summary` |
+| `book.json` | `title`, `author`, `author_died`, `translator`, `language`, `url`, `gutenberg_id`, `summary` (of the book, from Project Gutenberg) and `chapters`: `number`, `title` if it has one, and `words`, its length |
 | `cover.jpg` | The cover. Not in git, downloaded again when it is missing. It is only for the studio: the art of a cover can have its own copyright, so do not use it in a video |
 
 - **Public domain in the EU**, not only in the US: the author, and the translator if there is one, must have died more than
   70 years ago. `books.py` refuses the book if not. When Project Gutenberg does not know the year, it adds the book with a note
   (`check_rights`) to check it by hand.
-- **The summaries** are one paragraph per chapter. Claude writes them from the text of the chapter, through the `claude`
-  command line with the Haiku model, so it has to be signed in (`claude`, then `/login`) and they count towards your
-  Claude usage. Without it the book is added all the same, and the summaries can be written later. They are only for
-  choosing a chapter: the lyrics are always written from the text.
+- **Short chapters**: one of less than 200 words (`MIN_WORDS` in `books.py`) is listed, but no song can be about it.
+- **No summaries** of the chapters are stored: `/cycling-suno` and `/cycling-lyrics` read the chapter when they write the song.
 - The text of the book is not stored.
 
 ## How a song is stored

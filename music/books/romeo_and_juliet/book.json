@@ -9,95 +9,118 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Act 1, Scene 1: A public place"
+      "title": "Act 1, Scene 1: A public place",
+      "words": 1977
     },
     {
       "number": 2,
-      "title": "Act 1, Scene 2: A Street"
+      "title": "Act 1, Scene 2: A Street",
+      "words": 848
     },
     {
       "number": 3,
-      "title": "Act 1, Scene 3: Room in Capulet’s House"
+      "title": "Act 1, Scene 3: Room in Capulet’s House",
+      "words": 934
     },
     {
       "number": 4,
-      "title": "Act 1, Scene 4: A Street"
+      "title": "Act 1, Scene 4: A Street",
+      "words": 946
     },
     {
       "number": 5,
-      "title": "Act 1, Scene 5: A Hall in Capulet’s House"
+      "title": "Act 1, Scene 5: A Hall in Capulet’s House",
+      "words": 1256
     },
     {
       "number": 6,
-      "title": "Act 2, Scene 1: An open place adjoining Capulet’s Garden"
+      "title": "Act 2, Scene 1: An open place adjoining Capulet’s Garden",
+      "words": 369
     },
     {
       "number": 7,
-      "title": "Act 2, Scene 2: Capulet’s Garden"
+      "title": "Act 2, Scene 2: Capulet’s Garden",
+      "words": 1641
     },
     {
       "number": 8,
-      "title": "Act 2, Scene 3: Friar Lawrence’s Cell"
+      "title": "Act 2, Scene 3: Friar Lawrence’s Cell",
+      "words": 792
     },
     {
       "number": 9,
-      "title": "Act 2, Scene 4: A Street"
+      "title": "Act 2, Scene 4: A Street",
+      "words": 1723
     },
     {
       "number": 10,
-      "title": "Act 2, Scene 5: Capulet’s Garden"
+      "title": "Act 2, Scene 5: Capulet’s Garden",
+      "words": 698
     },
     {
       "number": 11,
-      "title": "Act 2, Scene 6: Friar Lawrence’s Cell"
+      "title": "Act 2, Scene 6: Friar Lawrence’s Cell",
+      "words": 311
     },
     {
       "number": 12,
-      "title": "Act 3, Scene 1: A public Place"
+      "title": "Act 3, Scene 1: A public Place",
+      "words": 1690
     },
     {
       "number": 13,
-      "title": "Act 3, Scene 2: A Room in Capulet’s House"
+      "title": "Act 3, Scene 2: A Room in Capulet’s House",
+      "words": 1161
     },
     {
       "number": 14,
-      "title": "Act 3, Scene 3: Friar Lawrence’s cell"
+      "title": "Act 3, Scene 3: Friar Lawrence’s cell",
+      "words": 1444
     },
     {
       "number": 15,
-      "title": "Act 3, Scene 4: A Room in Capulet’s House"
+      "title": "Act 3, Scene 4: A Room in Capulet’s House",
+      "words": 315
     },
     {
       "number": 16,
-      "title": "Act 3, Scene 5: An open Gallery to Juliet’s Chamber, overlooking the Garden"
+      "title": "Act 3, Scene 5: An open Gallery to Juliet’s Chamber, overlooking the Garden",
+      "words": 2098
     },
     {
       "number": 17,
-      "title": "Act 4, Scene 1: Friar Lawrence’s Cell"
+      "title": "Act 4, Scene 1: Friar Lawrence’s Cell",
+      "words": 1079
     },
     {
       "number": 18,
-      "title": "Act 4, Scene 2: Hall in Capulet’s House"
+      "title": "Act 4, Scene 2: Hall in Capulet’s House",
+      "words": 406
     },
     {
       "number": 19,
-      "title": "Act 4, Scene 3: Juliet’s Chamber"
+      "title": "Act 4, Scene 3: Juliet’s Chamber",
+      "words": 495
     },
     {
       "number": 20,
-      "title": "Act 4, Scene 4: Hall in Capulet’s House"
+      "title": "Act 4, Scene 4: Hall in Capulet’s House",
+      "words": 266
     },
     {
       "number": 21,
-      "title": "Act 4, Scene 5: Juliet’s Chamber; Juliet on the bed"
+      "title": "Act 4, Scene 5: Juliet’s Chamber; Juliet on the bed",
+      "words": 1177
     },
     {
       "number": 22,
-      "title": "Act 5, Scene 1: Mantua. A Street"
+      "title": "Act 5, Scene 1: Mantua. A Street",
+      "words": 714
     },
     {
       "number": 23,
-      "title": "Act 5, Scene 3: A churchyard; in it a Monument belonging to the Capulets"
+      "title": "Act 5, Scene 3: A churchyard; in it a Monument belonging to the Capulets",
+      "words": 2720
     }
   ]
 }

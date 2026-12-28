@@ -8,106 +8,140 @@
   "summary": "\"Wuthering Heights\" by Emily Brontë is a novel published in 1847. Set on the Yorkshire moors, it follows two landowning families and their turbulent relationships with Heathcliff, a mysterious foster son. Driven by obsessive love, possession, and revenge that spans generations, the story unfolds through dark passion and cruelty. This Gothic tale challenged Victorian morality with its depictions of abuse and class conflict, ultimately becoming a cornerstone of English literature despite its initially polarized reception.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 1925
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 3353
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 4830
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 2702
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 1414
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 2589
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 4015
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 3408
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 6090
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 6325
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 4084
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 4949
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 4281
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 3364
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 3161
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 1773
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 6832
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 3589
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 1604
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 2169
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 6365
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 2347
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 2895
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 3903
     },
     {
-      "number": 25
+      "number": 25,
+      "words": 1428
     },
     {
-      "number": 26
+      "number": 26,
+      "words": 1484
     },
     {
-      "number": 27
+      "number": 27,
+      "words": 4534
     },
     {
-      "number": 28
+      "number": 28,
+      "words": 2635
     },
     {
-      "number": 29
+      "number": 29,
+      "words": 2294
     },
     {
-      "number": 30
+      "number": 30,
+      "words": 2388
     },
     {
-      "number": 31
+      "number": 31,
+      "words": 2092
     },
     {
-      "number": 32
+      "number": 32,
+      "words": 4086
     },
     {
-      "number": 33
+      "number": 33,
+      "words": 3147
     },
     {
-      "number": 34
+      "number": 34,
+      "words": 4393
     }
   ]
 }

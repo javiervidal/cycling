@@ -9,76 +9,100 @@
   "summary": "\"The Odyssey\" by Homer is an ancient Greek epic composed around the 8th or 7th century BC. It follows Odysseus, king of Ithaca, on his perilous ten-year journey home after the Trojan War. While he battles monsters and loses all his crewmates, his wife Penelope and son Telemachus face aggressive suitors at home who presume him dead. This foundational work of Western literature explores themes of homecoming, wandering, and loyalty through a tale of extraordinary adventure and perseverance.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 4148
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 4234
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 4733
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 8099
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 4701
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 3450
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 3370
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 5621
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 5830
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 5708
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 6052
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 4617
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 4224
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 5395
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 5431
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 4556
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 5875
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 4174
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 6033
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 3852
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 4266
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 4577
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 3712
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 5221
     }
   ]
 }

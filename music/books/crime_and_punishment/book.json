@@ -10,163 +10,203 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Part I, Chapter I"
+      "title": "Part I, Chapter I",
+      "words": 3340
     },
     {
       "number": 2,
-      "title": "Part I, Chapter II"
+      "title": "Part I, Chapter II",
+      "words": 7316
     },
     {
       "number": 3,
-      "title": "Part I, Chapter III"
+      "title": "Part I, Chapter III",
+      "words": 5552
     },
     {
       "number": 4,
-      "title": "Part I, Chapter IV"
+      "title": "Part I, Chapter IV",
+      "words": 5096
     },
     {
       "number": 5,
-      "title": "Part I, Chapter V"
+      "title": "Part I, Chapter V",
+      "words": 4202
     },
     {
       "number": 6,
-      "title": "Part I, Chapter VI"
+      "title": "Part I, Chapter VI",
+      "words": 5037
     },
     {
       "number": 7,
-      "title": "Part I, Chapter VII"
+      "title": "Part I, Chapter VII",
+      "words": 4895
     },
     {
       "number": 8,
-      "title": "Part II, Chapter I"
+      "title": "Part II, Chapter I",
+      "words": 6731
     },
     {
       "number": 9,
-      "title": "Part II, Chapter II"
+      "title": "Part II, Chapter II",
+      "words": 4168
     },
     {
       "number": 10,
-      "title": "Part II, Chapter III"
+      "title": "Part II, Chapter III",
+      "words": 5303
     },
     {
       "number": 11,
-      "title": "Part II, Chapter IV"
+      "title": "Part II, Chapter IV",
+      "words": 4099
     },
     {
       "number": 12,
-      "title": "Part II, Chapter V"
+      "title": "Part II, Chapter V",
+      "words": 3985
     },
     {
       "number": 13,
-      "title": "Part II, Chapter VI"
+      "title": "Part II, Chapter VI",
+      "words": 7537
     },
     {
       "number": 14,
-      "title": "Part II, Chapter VII"
+      "title": "Part II, Chapter VII",
+      "words": 6938
     },
     {
       "number": 15,
-      "title": "Part III, Chapter I"
+      "title": "Part III, Chapter I",
+      "words": 5105
     },
     {
       "number": 16,
-      "title": "Part III, Chapter II"
+      "title": "Part III, Chapter II",
+      "words": 4436
     },
     {
       "number": 17,
-      "title": "Part III, Chapter III"
+      "title": "Part III, Chapter III",
+      "words": 5015
     },
     {
       "number": 18,
-      "title": "Part III, Chapter IV"
+      "title": "Part III, Chapter IV",
+      "words": 4188
     },
     {
       "number": 19,
-      "title": "Part III, Chapter V"
+      "title": "Part III, Chapter V",
+      "words": 7012
     },
     {
       "number": 20,
-      "title": "Part III, Chapter VI"
+      "title": "Part III, Chapter VI",
+      "words": 4288
     },
     {
       "number": 21,
-      "title": "Part IV, Chapter I"
+      "title": "Part IV, Chapter I",
+      "words": 4941
     },
     {
       "number": 22,
-      "title": "Part IV, Chapter II"
+      "title": "Part IV, Chapter II",
+      "words": 4535
     },
     {
       "number": 23,
-      "title": "Part IV, Chapter III"
+      "title": "Part IV, Chapter III",
+      "words": 3036
     },
     {
       "number": 24,
-      "title": "Part IV, Chapter IV"
+      "title": "Part IV, Chapter IV",
+      "words": 6099
     },
     {
       "number": 25,
-      "title": "Part IV, Chapter V"
+      "title": "Part IV, Chapter V",
+      "words": 7012
     },
     {
       "number": 26,
-      "title": "Part IV, Chapter VI"
+      "title": "Part IV, Chapter VI",
+      "words": 2737
     },
     {
       "number": 27,
-      "title": "Part V, Chapter I"
+      "title": "Part V, Chapter I",
+      "words": 6141
     },
     {
       "number": 28,
-      "title": "Part V, Chapter II"
+      "title": "Part V, Chapter II",
+      "words": 4920
     },
     {
       "number": 29,
-      "title": "Part V, Chapter III"
+      "title": "Part V, Chapter III",
+      "words": 5547
     },
     {
       "number": 30,
-      "title": "Part V, Chapter IV"
+      "title": "Part V, Chapter IV",
+      "words": 6603
     },
     {
       "number": 31,
-      "title": "Part V, Chapter V"
+      "title": "Part V, Chapter V",
+      "words": 5052
     },
     {
       "number": 32,
-      "title": "Part VI, Chapter I"
+      "title": "Part VI, Chapter I",
+      "words": 3799
     },
     {
       "number": 33,
-      "title": "Part VI, Chapter II"
+      "title": "Part VI, Chapter II",
+      "words": 5578
     },
     {
       "number": 34,
-      "title": "Part VI, Chapter III"
+      "title": "Part VI, Chapter III",
+      "words": 3801
     },
     {
       "number": 35,
-      "title": "Part VI, Chapter IV"
+      "title": "Part VI, Chapter IV",
+      "words": 4418
     },
     {
       "number": 36,
-      "title": "Part VI, Chapter V"
+      "title": "Part VI, Chapter V",
+      "words": 5529
     },
     {
       "number": 37,
-      "title": "Part VI, Chapter VI"
+      "title": "Part VI, Chapter VI",
+      "words": 5415
     },
     {
       "number": 38,
-      "title": "Part VI, Chapter VII"
+      "title": "Part VI, Chapter VII",
+      "words": 3580
     },
     {
       "number": 39,
-      "title": "Part VI, Chapter VIII"
+      "title": "Part VI, Chapter VIII",
+      "words": 3931
     },
     {
       "number": 40,
-      "title": "Epilogue"
+      "title": "Epilogue",
+      "words": 6336
     }
   ]
 }

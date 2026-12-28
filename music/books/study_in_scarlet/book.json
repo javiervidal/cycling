@@ -9,59 +9,73 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Mr. Sherlock Holmes"
+      "title": "Mr. Sherlock Holmes",
+      "words": 2766
     },
     {
       "number": 2,
-      "title": "The Science of Deduction"
+      "title": "The Science of Deduction",
+      "words": 3548
     },
     {
       "number": 3,
-      "title": "The Lauriston Gardens Mystery"
+      "title": "The Lauriston Gardens Mystery",
+      "words": 3829
     },
     {
       "number": 4,
-      "title": "What John Rance Had to Tell"
+      "title": "What John Rance Had to Tell",
+      "words": 2553
     },
     {
       "number": 5,
-      "title": "Our Advertisement Brings a Visitor"
+      "title": "Our Advertisement Brings a Visitor",
+      "words": 2522
     },
     {
       "number": 6,
-      "title": "Tobias Gregson Shows What He Can Do"
+      "title": "Tobias Gregson Shows What He Can Do",
+      "words": 3201
     },
     {
       "number": 7,
-      "title": "Light in the Darkness"
+      "title": "Light in the Darkness",
+      "words": 3327
     },
     {
       "number": 8,
-      "title": "On the Great Alkali Plain"
+      "title": "On the Great Alkali Plain",
+      "words": 3614
     },
     {
       "number": 9,
-      "title": "The Flower of Utah"
+      "title": "The Flower of Utah",
+      "words": 2575
     },
     {
       "number": 10,
-      "title": "John Ferrier Talks with the Prophet"
+      "title": "John Ferrier Talks with the Prophet",
+      "words": 1844
     },
     {
       "number": 11,
-      "title": "A Flight for Life"
+      "title": "A Flight for Life",
+      "words": 3373
     },
     {
       "number": 12,
-      "title": "The Avenging Angels"
+      "title": "The Avenging Angels",
+      "words": 3531
     },
     {
       "number": 13,
-      "title": "A Continuation of the Reminiscences of John Watson, M.d"
+      "title": "A Continuation of the Reminiscences of John Watson, M.d",
+      "words": 4494
     },
     {
       "number": 14,
-      "title": "The Conclusion"
+      "title": "The Conclusion",
+      "words": 2114
     }
   ]
 }

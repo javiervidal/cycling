@@ -9,99 +9,123 @@
   "chapters": [
     {
       "number": 1,
-      "title": "The Prison-door"
+      "title": "The Prison-door",
+      "words": 492
     },
     {
       "number": 2,
-      "title": "The Market-place"
+      "title": "The Market-place",
+      "words": 3493
     },
     {
       "number": 3,
-      "title": "The Recognition"
+      "title": "The Recognition",
+      "words": 3204
     },
     {
       "number": 4,
-      "title": "The Interview"
+      "title": "The Interview",
+      "words": 2392
     },
     {
       "number": 5,
-      "title": "Hester at Her Needle"
+      "title": "Hester at Her Needle",
+      "words": 3493
     },
     {
       "number": 6,
-      "title": "Pearl"
+      "title": "Pearl",
+      "words": 3470
     },
     {
       "number": 7,
-      "title": "The Governor’s Hall"
+      "title": "The Governor’s Hall",
+      "words": 2498
     },
     {
       "number": 8,
-      "title": "The Elf-child and the Minister"
+      "title": "The Elf-child and the Minister",
+      "words": 3147
     },
     {
       "number": 9,
-      "title": "The Leech"
+      "title": "The Leech",
+      "words": 3528
     },
     {
       "number": 10,
-      "title": "The Leech and His Patient"
+      "title": "The Leech and His Patient",
+      "words": 3342
     },
     {
       "number": 11,
-      "title": "The Interior of a Heart"
+      "title": "The Interior of a Heart",
+      "words": 2469
     },
     {
       "number": 12,
-      "title": "The Minister’s Vigil"
+      "title": "The Minister’s Vigil",
+      "words": 3800
     },
     {
       "number": 13,
-      "title": "Another View of Hester"
+      "title": "Another View of Hester",
+      "words": 2970
     },
     {
       "number": 14,
-      "title": "Hester and the Physician"
+      "title": "Hester and the Physician",
+      "words": 2258
     },
     {
       "number": 15,
-      "title": "Hester and Pearl"
+      "title": "Hester and Pearl",
+      "words": 2292
     },
     {
       "number": 16,
-      "title": "A Forest Walk"
+      "title": "A Forest Walk",
+      "words": 2230
     },
     {
       "number": 17,
-      "title": "The Pastor and His Parishioner"
+      "title": "The Pastor and His Parishioner",
+      "words": 3304
     },
     {
       "number": 18,
-      "title": "A Flood of Sunshine"
+      "title": "A Flood of Sunshine",
+      "words": 2162
     },
     {
       "number": 19,
-      "title": "The Child at the Brook-side"
+      "title": "The Child at the Brook-side",
+      "words": 2432
     },
     {
       "number": 20,
-      "title": "The Minister in a Maze"
+      "title": "The Minister in a Maze",
+      "words": 3865
     },
     {
       "number": 21,
-      "title": "The New England Holiday"
+      "title": "The New England Holiday",
+      "words": 3146
     },
     {
       "number": 22,
-      "title": "The Procession"
+      "title": "The Procession",
+      "words": 3742
     },
     {
       "number": 23,
-      "title": "The Revelation of the Scarlet Letter"
+      "title": "The Revelation of the Scarlet Letter",
+      "words": 3099
     },
     {
       "number": 24,
-      "title": "Conclusion"
+      "title": "Conclusion",
+      "words": 2234
     }
   ]
 }

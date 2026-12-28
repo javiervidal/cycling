@@ -8,139 +8,184 @@
   "summary": "\"The Blue Castle: a novel by L. M. Montgomery\" is a novel published in 1926. Twenty-nine-year-old Valancy Stirling has spent her entire life suffocated by her controlling family's expectations. When she receives a shocking medical diagnosis, she decides to finally break free and live on her own terms. She scandalizes her relatives by speaking her mind, moving out, and eventually proposing marriage to the mysterious and supposedly disreputable Barney Snaith. Together they build a new life on a remote island—but secrets still linger.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 3394
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 1092
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 1606
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 725
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 1331
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 1656
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 2056
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 3075
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 1390
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 1838
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 3863
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 518
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 773
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 2174
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 968
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 781
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 1194
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 1907
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 1935
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 2899
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 2107
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 651
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 1069
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 942
     },
     {
-      "number": 25
+      "number": 25,
+      "words": 1365
     },
     {
-      "number": 26
+      "number": 26,
+      "words": 1567
     },
     {
-      "number": 27
+      "number": 27,
+      "words": 3410
     },
     {
-      "number": 28
+      "number": 28,
+      "words": 1218
     },
     {
-      "number": 29
+      "number": 29,
+      "words": 1366
     },
     {
-      "number": 30
+      "number": 30,
+      "words": 1176
     },
     {
-      "number": 31
+      "number": 31,
+      "words": 2111
     },
     {
-      "number": 32
+      "number": 32,
+      "words": 1488
     },
     {
-      "number": 33
+      "number": 33,
+      "words": 682
     },
     {
-      "number": 34
+      "number": 34,
+      "words": 1107
     },
     {
-      "number": 35
+      "number": 35,
+      "words": 1314
     },
     {
-      "number": 36
+      "number": 36,
+      "words": 519
     },
     {
-      "number": 37
+      "number": 37,
+      "words": 1031
     },
     {
-      "number": 38
+      "number": 38,
+      "words": 3324
     },
     {
-      "number": 39
+      "number": 39,
+      "words": 1068
     },
     {
-      "number": 40
+      "number": 40,
+      "words": 2014
     },
     {
-      "number": 41
+      "number": 41,
+      "words": 643
     },
     {
-      "number": 42
+      "number": 42,
+      "words": 2994
     },
     {
-      "number": 43
+      "number": 43,
+      "words": 464
     },
     {
-      "number": 44
+      "number": 44,
+      "words": 319
     },
     {
-      "number": 45
+      "number": 45,
+      "words": 196
     }
   ]
 }

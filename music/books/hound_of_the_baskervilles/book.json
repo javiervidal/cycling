@@ -9,63 +9,78 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Mr. Sherlock Holmes"
+      "title": "Mr. Sherlock Holmes",
+      "words": 2262
     },
     {
       "number": 2,
-      "title": "The Curse of the Baskervilles"
+      "title": "The Curse of the Baskervilles",
+      "words": 3852
     },
     {
       "number": 3,
-      "title": "The Problem"
+      "title": "The Problem",
+      "words": 2900
     },
     {
       "number": 4,
-      "title": "Sir Henry Baskerville"
+      "title": "Sir Henry Baskerville",
+      "words": 4060
     },
     {
       "number": 5,
-      "title": "Three Broken Threads"
+      "title": "Three Broken Threads",
+      "words": 3417
     },
     {
       "number": 6,
-      "title": "Baskerville Hall"
+      "title": "Baskerville Hall",
+      "words": 3490
     },
     {
       "number": 7,
-      "title": "The Stapletons of Merripit House"
+      "title": "The Stapletons of Merripit House",
+      "words": 4969
     },
     {
       "number": 8,
-      "title": "First Report of Dr. Watson"
+      "title": "First Report of Dr. Watson",
+      "words": 2757
     },
     {
       "number": 9,
-      "title": "The Light upon the Moor [Second Report of Dr. Watson]"
+      "title": "The Light upon the Moor [Second Report of Dr. Watson]",
+      "words": 6656
     },
     {
       "number": 10,
-      "title": "Extract from the Diary of Dr. Watson"
+      "title": "Extract from the Diary of Dr. Watson",
+      "words": 3668
     },
     {
       "number": 11,
-      "title": "The Man on the Tor"
+      "title": "The Man on the Tor",
+      "words": 4571
     },
     {
       "number": 12,
-      "title": "Death on the Moor"
+      "title": "Death on the Moor",
+      "words": 4867
     },
     {
       "number": 13,
-      "title": "Fixing the Nets"
+      "title": "Fixing the Nets",
+      "words": 3443
     },
     {
       "number": 14,
-      "title": "The Hound of the Baskervilles"
+      "title": "The Hound of the Baskervilles",
+      "words": 4176
     },
     {
       "number": 15,
-      "title": "A Retrospection"
+      "title": "A Retrospection",
+      "words": 4085
     }
   ]
 }

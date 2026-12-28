@@ -8,187 +8,248 @@
   "summary": "\"Pride and Prejudice\" by Jane Austen is a novel published in 1813. It follows Elizabeth Bennet, who must learn to see past first impressions and hasty judgments. With five daughters and an estate that can only pass to male heirs, the Bennet family faces financial pressure to marry well. When wealthy Mr. Darcy arrives in their countryside neighborhood, his pride and Elizabeth's prejudice set the stage for misunderstandings, hidden truths, and unexpected revelations about character and love.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 877
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 805
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 1723
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 1066
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 973
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 2365
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 2005
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 1937
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 1738
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 2232
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 1608
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 679
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 1698
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 1132
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 1706
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 3402
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 1284
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 5211
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 1923
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 1658
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 2018
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 1748
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 1626
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 1935
     },
     {
-      "number": 25
+      "number": 25,
+      "words": 1532
     },
     {
-      "number": 26
+      "number": 26,
+      "words": 2342
     },
     {
-      "number": 27
+      "number": 27,
+      "words": 1264
     },
     {
-      "number": 28
+      "number": 28,
+      "words": 1464
     },
     {
-      "number": 29
+      "number": 29,
+      "words": 2393
     },
     {
-      "number": 30
+      "number": 30,
+      "words": 1249
     },
     {
-      "number": 31
+      "number": 31,
+      "words": 1563
     },
     {
-      "number": 32
+      "number": 32,
+      "words": 1513
     },
     {
-      "number": 33
+      "number": 33,
+      "words": 1869
     },
     {
-      "number": 34
+      "number": 34,
+      "words": 2109
     },
     {
-      "number": 35
+      "number": 35,
+      "words": 3011
     },
     {
-      "number": 36
+      "number": 36,
+      "words": 2029
     },
     {
-      "number": 37
+      "number": 37,
+      "words": 1383
     },
     {
-      "number": 38
+      "number": 38,
+      "words": 1050
     },
     {
-      "number": 39
+      "number": 39,
+      "words": 1636
     },
     {
-      "number": 40
+      "number": 40,
+      "words": 1695
     },
     {
-      "number": 41
+      "number": 41,
+      "words": 2285
     },
     {
-      "number": 42
+      "number": 42,
+      "words": 1838
     },
     {
-      "number": 43
+      "number": 43,
+      "words": 4876
     },
     {
-      "number": 44
+      "number": 44,
+      "words": 2356
     },
     {
-      "number": 45
+      "number": 45,
+      "words": 1738
     },
     {
-      "number": 46
+      "number": 46,
+      "words": 3041
     },
     {
-      "number": 47
+      "number": 47,
+      "words": 4099
     },
     {
-      "number": 48
+      "number": 48,
+      "words": 2274
     },
     {
-      "number": 49
+      "number": 49,
+      "words": 2264
     },
     {
-      "number": 50
+      "number": 50,
+      "words": 2209
     },
     {
-      "number": 51
+      "number": 51,
+      "words": 2079
     },
     {
-      "number": 52
+      "number": 52,
+      "words": 3039
     },
     {
-      "number": 53
+      "number": 53,
+      "words": 2953
     },
     {
-      "number": 54
+      "number": 54,
+      "words": 1607
     },
     {
-      "number": 55
+      "number": 55,
+      "words": 2333
     },
     {
-      "number": 56
+      "number": 56,
+      "words": 2752
     },
     {
-      "number": 57
+      "number": 57,
+      "words": 1659
     },
     {
-      "number": 58
+      "number": 58,
+      "words": 2441
     },
     {
-      "number": 59
+      "number": 59,
+      "words": 2482
     },
     {
-      "number": 60
+      "number": 60,
+      "words": 1593
     },
     {
-      "number": 61
+      "number": 61,
+      "words": 1251
     }
   ]
 }

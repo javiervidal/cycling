@@ -611,9 +611,8 @@ function startForm(s, t) {
       p.books.map((b) => option(b.id, b.title + (p.taken.includes(b.id) ? ' (already in this workout)' : ''), b.id === p.book, p.taken.includes(b.id))))),
     el('label', {}, 'Chapter', el('select', { id: 'pick-chapter', required: true, disabled: busy, onchange: (e) => choose({ chapter: Number(e.target.value) }) },
       option('', 'Choose a chapter', !chapter, true),
-      p.chapters.map((c) => option(c.number, name(c) + (others(c).length ? ' (used by another song)' : ''), c === chapter))))),
-  chapter ? el('p.note', {}, chapter.summary ?? 'This chapter has no summary yet.')
-    : el('p.note', {}, 'Choose a chapter to read its summary, or see them all in ', el('a', { href: `#books/${p.book}` }, 'the book'), '.'),
+      p.chapters.map((c) => option(c.number, name(c) + (!c.usable ? ' (too short)' : others(c).length ? ' (used by another song)' : ''), c === chapter, !c.usable))))),
+  el('p.note', {}, chapter ? `${words(chapter.words)}. ` : '', 'See all the chapters in ', el('a', { href: `#books/${p.book}${chapter ? `/${chapter.number}` : ''}` }, 'the book'), '.'),
   el('div.controls', {}, el('button.main', { disabled: busy || !chapter },
     label('start', again ? 'Change chapter' : 'Initialize', again ? 'Changing…' : 'Initializing…')),
   again ? el('button', { type: 'button', disabled: busy, onclick: () => { view.pick = null; draw(); } }, 'Cancel') : null));
@@ -704,6 +703,7 @@ function lyricsCard({ id, lyrics, sections, translation }) {
 
 const gutenberg = (book) => el('a', { href: book.url, target: '_blank', rel: 'noopener' }, 'Project Gutenberg');
 const count = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`;
+const words = (n) => `${n.toLocaleString('en')} words`;
 const cover = (id) => el('img.cover', { src: `/cover/${id}`, alt: '', width: 200, height: 285, loading: 'lazy' });
 
 function addBook(event) {
@@ -739,14 +739,23 @@ function drawBooks() {
   const books = [...view.books ?? []].sort((a, b) => a.title.localeCompare(b.title, 'en'));
   $('books').replaceChildren(view.missing ? el('p.note.bad', {}, view.missing) : books.length ? el('ul.shelf', {}, books.map((b) => el('li', {},
     cover(b.id), el('div', {}, el('h2', {}, el('a', { href: `#books/${b.id}` }, b.title)), el('p.meta', {}, b.author),
-      el('p.meta', {}, `${count(b.chapters, 'chapter')}, ${b.used} used`), b.writing ? el('p.meta', {}, 'Writing summaries…') : null))))
+      el('p.meta', {}, `${count(b.chapters, 'chapter')}, ${b.used} used`), usedBar(b)))))
     : el('p.note', {}, 'No books yet.'));
 }
 
+/** How much of a book is used: of the chapters long enough for a song. */
+function usedBar(b) {
+  const share = b.usable ? Math.min(100, (100 * b.used) / b.usable) : 0;
+  const text = share > 0 && share < 1 ? '<1%' : `${Math.floor(share)}%`;
+  const fill = el('span');
+  fill.style.width = `${share}%`;
+  return el('div.used-bar', {}, el('div', { role: 'progressbar', 'aria-label': 'Chapters used', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.floor(share), 'aria-valuetext': text }, fill), text);
+}
+
 function drawBook(b) {
-  const missing = b.chapters.filter((c) => !c.summary).length, used = b.chapters.filter((c) => c.songs.length).length;
+  const short = b.chapters.some((c) => !c.usable), used = b.chapters.filter((c) => c.songs.length).length;
   const remove = async () => {
-    if (!await ask(`Delete “${b.title}”?`, 'Its information and the summaries of its chapters are deleted. You can add it again with its link.', 'Delete book')) return;
+    if (!await ask(`Delete “${b.title}”?`, 'Its information and its list of chapters are deleted. You can add it again with its link.', 'Delete book')) return;
     act('delete book', async () => { await api('/api/books/delete', { book: b.id }); location.hash = 'books'; }, `${b.title} deleted`);
   };
   $('main').replaceChildren(back('#books', 'Books'),
@@ -755,16 +764,15 @@ function drawBook(b) {
       el('p.meta', {}, `${count(b.chapters.length, 'chapter')}, ${used} used`),
       b.summary ? el('p.about', {}, b.summary) : null,
       b.check_rights ? el('p.note.bad', {}, `${b.check_rights}. Check that it was more than 70 years ago before using the book.`) : null,
-      el('div.controls', {}, el('button', { disabled: b.in_use || b.writing || Boolean(view.busy), onclick: remove }, label('delete book', 'Delete book', 'Deleting…')),
+      el('div.controls', {}, el('button', { disabled: b.in_use || Boolean(view.busy), onclick: remove }, label('delete book', 'Delete book', 'Deleting…')),
         b.in_use ? el('span.now', {}, 'It cannot be deleted: there are songs about it.') : null))),
-    b.error ? el('p.note.bad', { role: 'alert' }, b.error) : '',
-    b.writing ? el('p.note', { role: 'status' }, `Claude is writing the summaries: ${b.chapters.length - missing} of ${b.chapters.length}. You can leave this page.`)
-      : missing ? el('div.controls', {}, el('button.main', { disabled: Boolean(view.busy),
-        onclick: () => act('summaries', () => api('/api/books/summaries', { book: b.id }), 'Claude is writing the summaries') }, label('summaries', `Write ${count(missing, 'missing summary').replace('summarys', 'summaries')}`, 'Starting…'))) : '',
-    el('ol.chapters', {}, b.chapters.map((c) => el('li', { id: `chapter-${c.number}` },
-      el('div', {}, el('h3', {}, `Chapter ${c.number}`), c.songs.length ? el('p.used', {}, 'Used by ', c.songs.flatMap((s, i) => [i ? ', ' : '', s.track ? el('a', { href: `#workouts/${s.track}` }, s.title) : s.title]))
-        : el('p.unused', {}, 'Not used')),
-      el('div', {}, c.title ? el('h4', {}, c.title) : null, el(c.summary ? 'p' : 'p.unused', {}, c.summary ?? 'No summary yet'))))));
+    el('div.scroll', {}, el('table.chapters', {},
+      el('thead', {}, el('tr', {}, ['Chapter', 'Name', 'Words', 'Songs'].map((h) => el('th', { scope: 'col' }, h)))),
+      el('tbody', {}, b.chapters.map((c) => el(c.usable ? 'tr' : 'tr.short', { id: `chapter-${c.number}` },
+        el('td', {}, `Chapter ${c.number}`), el('td', { title: c.title }, c.title ?? '–'), el('td', {}, c.words.toLocaleString('en')),
+        el('td', {}, c.songs.length ? el('span.used', {}, 'Used in ', c.songs.flatMap((s, i) => [i ? ', ' : '', s.track ? el('a', { href: `#workouts/${s.track}` }, s.title) : s.title]))
+          : el('span.unused', {}, c.usable ? 'Not used' : '—'))))))),
+    short ? el('p.note', {}, `The chapters in grey have less than ${b.min_words} words: too short for a song.`) : '');
 }
 
 /** Shows the chapter of the URL. */

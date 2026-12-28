@@ -324,6 +324,8 @@ def problems(d: pathlib.Path, song: dict) -> list[str]:
         out.append(f"there is no book '{ref['book']}' in {books.BOOKS.name}/ (add it in the studio, or with books.py)")
     elif ref.get("book") and ref.get("chapter") and ref["chapter"] not in [c["number"] for c in books.load(ref["book"])["chapters"]]:
         out.append(f"book '{ref['book']}' has no chapter {ref['chapter']!r}")
+    elif ref.get("book") and ref.get("chapter") and not books.usable(books.load(ref["book"])["chapters"][ref["chapter"] - 1]):
+        out.append(f"chapter {ref['chapter']} of '{ref['book']}' has less than {books.MIN_WORDS} words, too short for a song")
     if ref.get("book") and ref["book"] != d.parent.name:
         out.append(f"the song is in {d.parent.name}/, but its book is '{ref['book']}'")
     need(song.get("lyrics") or {}, "lyrics.", "language",

@@ -47,7 +47,6 @@ SHARED_FILES = [("assets/meshy/spin_bike.glb", "Spin bike"), ("assets/quaternius
 COVER_RE = re.compile(r"^/cover/([\w-]+)$")
 LOCK = threading.Lock()     # one analysis or write at a time
 DIGESTS: dict = {}          # path -> (its stat, its sha256)
-SUMMARIES: dict = {}        # book -> "writing", or the error that stopped the summaries of its chapters
 
 
 class ApiError(Exception):
@@ -73,7 +72,6 @@ def library_revision() -> str:
     for f in sorted(files):
         st = f.stat()
         h.update(f"{f}{st.st_mtime_ns}{st.st_size}".encode())
-    h.update(repr(sorted(SUMMARIES.items())).encode())
     return h.hexdigest()[:16]
 
 
@@ -193,7 +191,8 @@ def music() -> dict:
 def book_list() -> dict:
     used = books.uses()
     return {"books": [{"id": b, "title": d["title"], "author": d["author"], "language": d["language"],
-                       "chapters": len(d["chapters"]), "used": len(used.get(b, {})), "writing": SUMMARIES.get(b) == "writing"}
+                       "chapters": len(d["chapters"]),
+                       "usable": sum(map(books.usable, d["chapters"])), "used": len(used.get(b, {}))}
                       for b in books.book_ids() for d in [books.load(b)]]}
 
 
@@ -206,9 +205,8 @@ def book_view(book: str) -> dict:
         return [{"id": sid, "title": s.get("title") or f"{name}, to write", "track": track}
                 for sid, s in found for track, name in played.get(sid, [(None, "a song")])[:1]]
 
-    state = SUMMARIES.get(book)
-    return {**data, "id": book, "chapters": [{**c, "songs": songs(c["number"])} for c in data["chapters"]],
-            "in_use": bool(used), "writing": state == "writing", "error": None if state == "writing" else state}
+    return {**data, "id": book, "in_use": bool(used), "min_words": books.MIN_WORDS,
+            "chapters": [{**c, "usable": books.usable(c), "songs": songs(c["number"])} for c in data["chapters"]]}
 
 
 def avatar_list() -> dict:
@@ -248,33 +246,12 @@ def avatar_list() -> dict:
     return {"avatars": [view(p) for p in sorted(CHARACTERS.glob("*.json"))], "style": url(STYLE_PICTURE)}
 
 
-def write_summaries(q: dict) -> dict:
-    """Starts writing the summaries that a book is missing. The page shows them as they arrive."""
-    book = q.get("book")
-    books.book_dir(book)
-    if SUMMARIES.get(book) != "writing":
-        SUMMARIES[book] = "writing"
-        threading.Thread(target=summarize, args=(book,), daemon=True).start()
-    return {"id": book}
-
-
-def summarize(book: str):
-    try:
-        books.write_summaries(book)
-        SUMMARIES.pop(book, None)
-    except Exception as e:      # shown on the page of the book, with a button to try again
-        SUMMARIES[book] = str(e) if isinstance(e, books.BookError) else f"{type(e).__name__}: {e}"
-
-
 def add_book(q: dict) -> dict:
-    return write_summaries({"book": books.add(q.get("link"))})
+    return {"id": books.add(q.get("link"))}
 
 
 def delete_book(q: dict) -> dict:
-    if SUMMARIES.get(q.get("book")) == "writing":
-        raise ApiError("its summaries are being written; delete it when they are done")
     books.remove(q.get("book"))
-    SUMMARIES.pop(q.get("book"), None)
     return {"ok": True}
 
 
@@ -314,8 +291,11 @@ def start_song(q: dict) -> dict:
     if track["music"].get("song") and not (song and sync.only_started(old, song)):
         raise ApiError(f"{track['name']} already has a song")
     book, number = q.get("book"), q.get("chapter")
-    if number not in [x["number"] for x in books.load(book)["chapters"]]:
+    chapter = next((x for x in books.load(book)["chapters"] if x["number"] == number), None)
+    if chapter is None:
         raise ApiError("choose a chapter of the book")
+    if not books.usable(chapter):
+        raise ApiError(f"chapter {number} has less than {books.MIN_WORDS} words, too short for a song")
     reference = {"book": book, "chapter": number}
     if song and song.get("reference") == reference:
         return {"song": sync.song_id(old)}
@@ -458,7 +438,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send_json({"error": "forbidden"}, 403)
         calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song, "/api/songs/start": start_song,
                  "/api/songs/reset": reset_song,
-                 "/api/books/add": add_book, "/api/books/summaries": write_summaries, "/api/books/delete": delete_book}
+                 "/api/books/add": add_book, "/api/books/delete": delete_book}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)
         with LOCK:

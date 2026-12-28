@@ -61,7 +61,7 @@ downloads them from the `cycling-glb` R2 bucket. See [avatar/README.md](avatar/R
 | `GLB_BUCKET` | `cycling-glb` | R2 bucket for the avatars' GLB models and pictures (`avatar/sync.py`, with the same credentials) |
 
 ### Local Services and Dependencies
-- Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to add books and to upload songs to R2, and the `claude` command line signed in for the summaries of a new book.
+- Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to add books and to upload songs to R2.
 - Avatar viewer: static server on port 8765 (`toon-viewer` in `.claude/launch.json`). It needs internet for the CDN.
 
 ## Common Commands
@@ -99,7 +99,7 @@ python3 avatar/render_intro.py # video that presents the instructors, drawn in t
 ```bash
 python3 music/sync.py          # new WAVs in song dirs -> audio.flac, upload to R2, record in song.json
 python3 music/sync.py check    # validate every song.json, lyrics.txt and lyrics.es.txt
-python3 music/books.py add <Project Gutenberg link>   # store a book and the summaries of its chapters
+python3 music/books.py add <Project Gutenberg link>   # store a book and the list of its chapters
 python3 music/analyze.py <book>/<song>   # real duration, tempo and phases of the song
 python3 workout/fit.py workout/workouts/<workout>.json --track "Track 1" [--apply]   # adapt a track to its song
 python3 studio/serve.py        # the same on a page: http://localhost:8766
@@ -181,7 +181,7 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
 
 ### External Integrations and APIs
 - Poly Haven (CC0 assets, fetched by script)
-- Project Gutenberg (books: information, text and cover), `claude` command line (summaries of the chapters)
+- Project Gutenberg (books: information, text and cover)
 - Suno (Pro plan; songs created and downloaded through its official connector for Claude, or by hand), Cloudflare R2 (music audio storage, S3 API)
 - Quaternius Universal Animation Library (CC0 clips), Meshy (paid image-to-3D and rigging, manual export)
 - Planned: ElevenLabs (voice), YouTube (multi-language audio tracks)

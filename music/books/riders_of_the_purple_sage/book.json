@@ -9,95 +9,118 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Lassiter"
+      "title": "Lassiter",
+      "words": 3298
     },
     {
       "number": 2,
-      "title": "Cottonwoods"
+      "title": "Cottonwoods",
+      "words": 3715
     },
     {
       "number": 3,
-      "title": "Amber Spring"
+      "title": "Amber Spring",
+      "words": 4039
     },
     {
       "number": 4,
-      "title": "Deception Pass"
+      "title": "Deception Pass",
+      "words": 4495
     },
     {
       "number": 5,
-      "title": "The Masked Rider"
+      "title": "The Masked Rider",
+      "words": 4213
     },
     {
       "number": 6,
-      "title": "The Mill-wheel of Steers"
+      "title": "The Mill-wheel of Steers",
+      "words": 5521
     },
     {
       "number": 7,
-      "title": "The Daughter of Withersteen"
+      "title": "The Daughter of Withersteen",
+      "words": 3378
     },
     {
       "number": 8,
-      "title": "Surprise Valley"
+      "title": "Surprise Valley",
+      "words": 4817
     },
     {
       "number": 9,
-      "title": "Silver Spruce and Aspens"
+      "title": "Silver Spruce and Aspens",
+      "words": 5120
     },
     {
       "number": 10,
-      "title": "Love"
+      "title": "Love",
+      "words": 5210
     },
     {
       "number": 11,
-      "title": "Faith and Unfaith"
+      "title": "Faith and Unfaith",
+      "words": 5689
     },
     {
       "number": 12,
-      "title": "The Invisible Hand"
+      "title": "The Invisible Hand",
+      "words": 5251
     },
     {
       "number": 13,
-      "title": "Solitude and Storm"
+      "title": "Solitude and Storm",
+      "words": 4409
     },
     {
       "number": 14,
-      "title": "West Wind"
+      "title": "West Wind",
+      "words": 3188
     },
     {
       "number": 15,
-      "title": "Shadows on the Sage-slope"
+      "title": "Shadows on the Sage-slope",
+      "words": 6679
     },
     {
       "number": 16,
-      "title": "Gold"
+      "title": "Gold",
+      "words": 3679
     },
     {
       "number": 17,
-      "title": "Wrangle’s Race Run"
+      "title": "Wrangle’s Race Run",
+      "words": 5831
     },
     {
       "number": 18,
-      "title": "Oldring’s Knell"
+      "title": "Oldring’s Knell",
+      "words": 5411
     },
     {
       "number": 19,
-      "title": "Fay"
+      "title": "Fay",
+      "words": 4726
     },
     {
       "number": 20,
-      "title": "Lassiter’s Way"
+      "title": "Lassiter’s Way",
+      "words": 4086
     },
     {
       "number": 21,
-      "title": "Black Star and Night"
+      "title": "Black Star and Night",
+      "words": 5770
     },
     {
       "number": 22,
-      "title": "Riders of the Purple Sage"
+      "title": "Riders of the Purple Sage",
+      "words": 2370
     },
     {
       "number": 23,
-      "title": "The Fall of Balancing Rock"
+      "title": "The Fall of Balancing Rock",
+      "words": 4128
     }
   ]
 }

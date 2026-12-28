@@ -9,99 +9,123 @@
   "chapters": [
     {
       "number": 1,
-      "title": "The Cyclone"
+      "title": "The Cyclone",
+      "words": 1142
     },
     {
       "number": 2,
-      "title": "The Council with the Munchkins"
+      "title": "The Council with the Munchkins",
+      "words": 2001
     },
     {
       "number": 3,
-      "title": "How Dorothy Saved the Scarecrow"
+      "title": "How Dorothy Saved the Scarecrow",
+      "words": 1955
     },
     {
       "number": 4,
-      "title": "The Road Through the Forest"
+      "title": "The Road Through the Forest",
+      "words": 1434
     },
     {
       "number": 5,
-      "title": "The Rescue of the Tin Woodman"
+      "title": "The Rescue of the Tin Woodman",
+      "words": 2054
     },
     {
       "number": 6,
-      "title": "The Cowardly Lion"
+      "title": "The Cowardly Lion",
+      "words": 1498
     },
     {
       "number": 7,
-      "title": "The Journey to the Great Oz"
+      "title": "The Journey to the Great Oz",
+      "words": 1798
     },
     {
       "number": 8,
-      "title": "The Deadly Poppy Field"
+      "title": "The Deadly Poppy Field",
+      "words": 1926
     },
     {
       "number": 9,
-      "title": "The Queen of the Field Mice"
+      "title": "The Queen of the Field Mice",
+      "words": 1383
     },
     {
       "number": 10,
-      "title": "The Guardian of the Gate"
+      "title": "The Guardian of the Gate",
+      "words": 1950
     },
     {
       "number": 11,
-      "title": "The Wonderful City of Oz"
+      "title": "The Wonderful City of Oz",
+      "words": 3607
     },
     {
       "number": 12,
-      "title": "The Search for the Wicked Witch"
+      "title": "The Search for the Wicked Witch",
+      "words": 3667
     },
     {
       "number": 13,
-      "title": "The Rescue"
+      "title": "The Rescue",
+      "words": 1188
     },
     {
       "number": 14,
-      "title": "The Winged Monkeys"
+      "title": "The Winged Monkeys",
+      "words": 1885
     },
     {
       "number": 15,
-      "title": "The Discovery of Oz, the Terrible"
+      "title": "The Discovery of Oz, the Terrible",
+      "words": 2760
     },
     {
       "number": 16,
-      "title": "The Magic Art of the Great Humbug"
+      "title": "The Magic Art of the Great Humbug",
+      "words": 921
     },
     {
       "number": 17,
-      "title": "How the Balloon Was Launched"
+      "title": "How the Balloon Was Launched",
+      "words": 1151
     },
     {
       "number": 18,
-      "title": "Away to the South"
+      "title": "Away to the South",
+      "words": 1162
     },
     {
       "number": 19,
-      "title": "Attacked by the Fighting Trees"
+      "title": "Attacked by the Fighting Trees",
+      "words": 1011
     },
     {
       "number": 20,
-      "title": "The Dainty China Country"
+      "title": "The Dainty China Country",
+      "words": 1500
     },
     {
       "number": 21,
-      "title": "The Lion Becomes the King of Beasts"
+      "title": "The Lion Becomes the King of Beasts",
+      "words": 891
     },
     {
       "number": 22,
-      "title": "The Country of the Quadlings"
+      "title": "The Country of the Quadlings",
+      "words": 931
     },
     {
       "number": 23,
-      "title": "Glinda The Good Witch Grants Dorothy’s Wish"
+      "title": "Glinda The Good Witch Grants Dorothy’s Wish",
+      "words": 1250
     },
     {
       "number": 24,
-      "title": "Home Again"
+      "title": "Home Again",
+      "words": 74
     }
   ]
 }

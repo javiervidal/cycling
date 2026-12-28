@@ -9,471 +9,588 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Marseilles—The Arrival"
+      "title": "Marseilles—The Arrival",
+      "words": 3135
     },
     {
       "number": 2,
-      "title": "Father and Son"
+      "title": "Father and Son",
+      "words": 2506
     },
     {
       "number": 3,
-      "title": "The Catalans"
+      "title": "The Catalans",
+      "words": 3892
     },
     {
       "number": 4,
-      "title": "Conspiracy"
+      "title": "Conspiracy",
+      "words": 2219
     },
     {
       "number": 5,
-      "title": "The Marriage Feast"
+      "title": "The Marriage Feast",
+      "words": 5522
     },
     {
       "number": 6,
-      "title": "The Deputy Procureur du Roi"
+      "title": "The Deputy Procureur du Roi",
+      "words": 4194
     },
     {
       "number": 7,
-      "title": "The Examination"
+      "title": "The Examination",
+      "words": 3477
     },
     {
       "number": 8,
-      "title": "The Château d’If"
+      "title": "The Château d’If",
+      "words": 3180
     },
     {
       "number": 9,
-      "title": "The Evening of the Betrothal"
+      "title": "The Evening of the Betrothal",
+      "words": 1821
     },
     {
       "number": 10,
-      "title": "The King’s Closet at the Tuileries"
+      "title": "The King’s Closet at the Tuileries",
+      "words": 2777
     },
     {
       "number": 11,
-      "title": "The Corsican Ogre"
+      "title": "The Corsican Ogre",
+      "words": 2903
     },
     {
       "number": 12,
-      "title": "Father and Son"
+      "title": "Father and Son",
+      "words": 2546
     },
     {
       "number": 13,
-      "title": "The Hundred Days"
+      "title": "The Hundred Days",
+      "words": 2460
     },
     {
       "number": 14,
-      "title": "The Two Prisoners"
+      "title": "The Two Prisoners",
+      "words": 3116
     },
     {
       "number": 15,
-      "title": "Number 34 and Number 27"
+      "title": "Number 34 and Number 27",
+      "words": 5373
     },
     {
       "number": 16,
-      "title": "A Learned Italian"
+      "title": "A Learned Italian",
+      "words": 4168
     },
     {
       "number": 17,
-      "title": "The Abbé’s Chamber"
+      "title": "The Abbé’s Chamber",
+      "words": 7734
     },
     {
       "number": 18,
-      "title": "The Treasure"
+      "title": "The Treasure",
+      "words": 4615
     },
     {
       "number": 19,
-      "title": "The Third Attack"
+      "title": "The Third Attack",
+      "words": 3929
     },
     {
       "number": 20,
-      "title": "The Cemetery of the Château d’If"
+      "title": "The Cemetery of the Château d’If",
+      "words": 1951
     },
     {
       "number": 21,
-      "title": "The Island of Tiboulen"
+      "title": "The Island of Tiboulen",
+      "words": 3702
     },
     {
       "number": 22,
-      "title": "The Smugglers"
+      "title": "The Smugglers",
+      "words": 2930
     },
     {
       "number": 23,
-      "title": "The Island of Monte Cristo"
+      "title": "The Island of Monte Cristo",
+      "words": 3023
     },
     {
       "number": 24,
-      "title": "The Secret Cave"
+      "title": "The Secret Cave",
+      "words": 3165
     },
     {
       "number": 25,
-      "title": "The Unknown"
+      "title": "The Unknown",
+      "words": 3138
     },
     {
       "number": 26,
-      "title": "The Pont du Gard Inn"
+      "title": "The Pont du Gard Inn",
+      "words": 5529
     },
     {
       "number": 27,
-      "title": "The Story"
+      "title": "The Story",
+      "words": 5122
     },
     {
       "number": 28,
-      "title": "The Prison Register"
+      "title": "The Prison Register",
+      "words": 2313
     },
     {
       "number": 29,
-      "title": "The House of Morrel & Son"
+      "title": "The House of Morrel & Son",
+      "words": 4301
     },
     {
       "number": 30,
-      "title": "The Fifth of September"
+      "title": "The Fifth of September",
+      "words": 5631
     },
     {
       "number": 31,
-      "title": "Italy: Sinbad the Sailor"
+      "title": "Italy: Sinbad the Sailor",
+      "words": 8616
     },
     {
       "number": 32,
-      "title": "The Waking"
+      "title": "The Waking",
+      "words": 2266
     },
     {
       "number": 33,
-      "title": "Roman Bandits"
+      "title": "Roman Bandits",
+      "words": 10980
     },
     {
       "number": 34,
-      "title": "The Colosseum"
+      "title": "The Colosseum",
+      "words": 10784
     },
     {
       "number": 35,
-      "title": "La Mazzolata"
+      "title": "La Mazzolata",
+      "words": 5306
     },
     {
       "number": 36,
-      "title": "The Carnival at Rome"
+      "title": "The Carnival at Rome",
+      "words": 6349
     },
     {
       "number": 37,
-      "title": "The Catacombs of Saint Sebastian"
+      "title": "The Catacombs of Saint Sebastian",
+      "words": 5976
     },
     {
       "number": 38,
-      "title": "The Rendezvous"
+      "title": "The Rendezvous",
+      "words": 3089
     },
     {
       "number": 39,
-      "title": "The Guests"
+      "title": "The Guests",
+      "words": 2732
     },
     {
       "number": 40,
-      "title": "The Breakfast"
+      "title": "The Breakfast",
+      "words": 8289
     },
     {
       "number": 41,
-      "title": "The Presentation"
+      "title": "The Presentation",
+      "words": 5069
     },
     {
       "number": 42,
-      "title": "Monsieur Bertuccio"
+      "title": "Monsieur Bertuccio",
+      "words": 1588
     },
     {
       "number": 43,
-      "title": "The House at Auteuil"
+      "title": "The House at Auteuil",
+      "words": 2348
     },
     {
       "number": 44,
-      "title": "The Vendetta"
+      "title": "The Vendetta",
+      "words": 8385
     },
     {
       "number": 45,
-      "title": "The Rain of Blood"
+      "title": "The Rain of Blood",
+      "words": 5336
     },
     {
       "number": 46,
-      "title": "Unlimited Credit"
+      "title": "Unlimited Credit",
+      "words": 5063
     },
     {
       "number": 47,
-      "title": "The Dappled Grays"
+      "title": "The Dappled Grays",
+      "words": 5162
     },
     {
       "number": 48,
-      "title": "Ideology"
+      "title": "Ideology",
+      "words": 4536
     },
     {
       "number": 49,
-      "title": "Haydée"
+      "title": "Haydée",
+      "words": 1902
     },
     {
       "number": 50,
-      "title": "The Morrel Family"
+      "title": "The Morrel Family",
+      "words": 3436
     },
     {
       "number": 51,
-      "title": "Pyramus and Thisbe"
+      "title": "Pyramus and Thisbe",
+      "words": 4913
     },
     {
       "number": 52,
-      "title": "Toxicology"
+      "title": "Toxicology",
+      "words": 6311
     },
     {
       "number": 53,
-      "title": "Robert le Diable"
+      "title": "Robert le Diable",
+      "words": 6126
     },
     {
       "number": 54,
-      "title": "A Flurry in Stocks"
+      "title": "A Flurry in Stocks",
+      "words": 4091
     },
     {
       "number": 55,
-      "title": "Major Cavalcanti"
+      "title": "Major Cavalcanti",
+      "words": 3533
     },
     {
       "number": 56,
-      "title": "Andrea Cavalcanti"
+      "title": "Andrea Cavalcanti",
+      "words": 4380
     },
     {
       "number": 57,
-      "title": "In the Lucern Patch"
+      "title": "In the Lucern Patch",
+      "words": 4411
     },
     {
       "number": 58,
-      "title": "M. Noirtier de Villefort"
+      "title": "M. Noirtier de Villefort",
+      "words": 3282
     },
     {
       "number": 59,
-      "title": "The Will"
+      "title": "The Will",
+      "words": 3052
     },
     {
       "number": 60,
-      "title": "The Telegraph"
+      "title": "The Telegraph",
+      "words": 3616
     },
     {
       "number": 61,
-      "title": "How a Gardener May Get Rid of the Dormice that Eat His Peaches"
+      "title": "How a Gardener May Get Rid of the Dormice that Eat His Peaches",
+      "words": 3030
     },
     {
       "number": 62,
-      "title": "Ghosts"
+      "title": "Ghosts",
+      "words": 2886
     },
     {
       "number": 63,
-      "title": "The Dinner"
+      "title": "The Dinner",
+      "words": 3381
     },
     {
       "number": 64,
-      "title": "The Beggar"
+      "title": "The Beggar",
+      "words": 3054
     },
     {
       "number": 65,
-      "title": "A Conjugal Scene"
+      "title": "A Conjugal Scene",
+      "words": 3612
     },
     {
       "number": 66,
-      "title": "Matrimonial Projects"
+      "title": "Matrimonial Projects",
+      "words": 3292
     },
     {
       "number": 67,
-      "title": "The Office of the King’s Attorney"
+      "title": "The Office of the King’s Attorney",
+      "words": 4257
     },
     {
       "number": 68,
-      "title": "A Summer Ball"
+      "title": "A Summer Ball",
+      "words": 2215
     },
     {
       "number": 69,
-      "title": "The Inquiry"
+      "title": "The Inquiry",
+      "words": 3100
     },
     {
       "number": 70,
-      "title": "The Ball"
+      "title": "The Ball",
+      "words": 3043
     },
     {
       "number": 71,
-      "title": "Bread and Salt"
+      "title": "Bread and Salt",
+      "words": 1326
     },
     {
       "number": 72,
-      "title": "Madame de Saint-Méran"
+      "title": "Madame de Saint-Méran",
+      "words": 4159
     },
     {
       "number": 73,
-      "title": "The Promise"
+      "title": "The Promise",
+      "words": 9291
     },
     {
       "number": 74,
-      "title": "The Villefort Family Vault"
+      "title": "The Villefort Family Vault",
+      "words": 3144
     },
     {
       "number": 75,
-      "title": "A Signed Statement"
+      "title": "A Signed Statement",
+      "words": 3740
     },
     {
       "number": 76,
-      "title": "Progress of Cavalcanti the Younger"
+      "title": "Progress of Cavalcanti the Younger",
+      "words": 3390
     },
     {
       "number": 77,
-      "title": "Haydée"
+      "title": "Haydée",
+      "words": 8101
     },
     {
       "number": 78,
-      "title": "We hear From Yanina"
+      "title": "We hear From Yanina",
+      "words": 7242
     },
     {
       "number": 79,
-      "title": "The Lemonade"
+      "title": "The Lemonade",
+      "words": 4021
     },
     {
       "number": 80,
-      "title": "The Accusation"
+      "title": "The Accusation",
+      "words": 2006
     },
     {
       "number": 81,
-      "title": "The Room of the Retired Baker"
+      "title": "The Room of the Retired Baker",
+      "words": 5648
     },
     {
       "number": 82,
-      "title": "The Burglary"
+      "title": "The Burglary",
+      "words": 4473
     },
     {
       "number": 83,
-      "title": "The Hand of God"
+      "title": "The Hand of God",
+      "words": 2005
     },
     {
       "number": 84,
-      "title": "Beauchamp"
+      "title": "Beauchamp",
+      "words": 2092
     },
     {
       "number": 85,
-      "title": "The Journey"
+      "title": "The Journey",
+      "words": 3421
     },
     {
       "number": 86,
-      "title": "The Trial"
+      "title": "The Trial",
+      "words": 4534
     },
     {
       "number": 87,
-      "title": "The Challenge"
+      "title": "The Challenge",
+      "words": 2221
     },
     {
       "number": 88,
-      "title": "The Insult"
+      "title": "The Insult",
+      "words": 3256
     },
     {
       "number": 89,
-      "title": "The Night"
+      "title": "The Night",
+      "words": 2994
     },
     {
       "number": 90,
-      "title": "The Meeting"
+      "title": "The Meeting",
+      "words": 4107
     },
     {
       "number": 91,
-      "title": "Mother and Son"
+      "title": "Mother and Son",
+      "words": 2233
     },
     {
       "number": 92,
-      "title": "The Suicide"
+      "title": "The Suicide",
+      "words": 3079
     },
     {
       "number": 93,
-      "title": "Valentine"
+      "title": "Valentine",
+      "words": 2553
     },
     {
       "number": 94,
-      "title": "Maximilian’s Avowal"
+      "title": "Maximilian’s Avowal",
+      "words": 3896
     },
     {
       "number": 95,
-      "title": "Father and Daughter"
+      "title": "Father and Daughter",
+      "words": 3270
     },
     {
       "number": 96,
-      "title": "The Contract"
+      "title": "The Contract",
+      "words": 3705
     },
     {
       "number": 97,
-      "title": "The Departure for Belgium"
+      "title": "The Departure for Belgium",
+      "words": 2177
     },
     {
       "number": 98,
-      "title": "The Bell and Bottle Tavern"
+      "title": "The Bell and Bottle Tavern",
+      "words": 4420
     },
     {
       "number": 99,
-      "title": "The Law"
+      "title": "The Law",
+      "words": 3427
     },
     {
       "number": 100,
-      "title": "The Apparition"
+      "title": "The Apparition",
+      "words": 2437
     },
     {
       "number": 101,
-      "title": "Locusta"
+      "title": "Locusta",
+      "words": 1925
     },
     {
       "number": 102,
-      "title": "Valentine"
+      "title": "Valentine",
+      "words": 1995
     },
     {
       "number": 103,
-      "title": "Maximilian"
+      "title": "Maximilian",
+      "words": 2981
     },
     {
       "number": 104,
-      "title": "Danglars’ Signature"
+      "title": "Danglars’ Signature",
+      "words": 3532
     },
     {
       "number": 105,
-      "title": "The Cemetery of Père-Lachaise"
+      "title": "The Cemetery of Père-Lachaise",
+      "words": 4488
     },
     {
       "number": 106,
-      "title": "Dividing the Proceeds"
+      "title": "Dividing the Proceeds",
+      "words": 5333
     },
     {
       "number": 107,
-      "title": "The Lions’ Den"
+      "title": "The Lions’ Den",
+      "words": 2632
     },
     {
       "number": 108,
-      "title": "The Judge"
+      "title": "The Judge",
+      "words": 3423
     },
     {
       "number": 109,
-      "title": "The Assizes"
+      "title": "The Assizes",
+      "words": 1976
     },
     {
       "number": 110,
-      "title": "The Indictment"
+      "title": "The Indictment",
+      "words": 2575
     },
     {
       "number": 111,
-      "title": "Expiation"
+      "title": "Expiation",
+      "words": 3069
     },
     {
       "number": 112,
-      "title": "The Departure"
+      "title": "The Departure",
+      "words": 5192
     },
     {
       "number": 113,
-      "title": "The Past"
+      "title": "The Past",
+      "words": 4223
     },
     {
       "number": 114,
-      "title": "Peppino"
+      "title": "Peppino",
+      "words": 3718
     },
     {
       "number": 115,
-      "title": "Luigi Vampa’s Bill of Fare"
+      "title": "Luigi Vampa’s Bill of Fare",
+      "words": 2162
     },
     {
       "number": 116,
-      "title": "The Pardon"
+      "title": "The Pardon",
+      "words": 1731
     },
     {
       "number": 117,
-      "title": "The Fifth of October"
+      "title": "The Fifth of October",
+      "words": 4916
     }
   ]
 }

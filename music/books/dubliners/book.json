@@ -9,63 +9,78 @@
   "chapters": [
     {
       "number": 1,
-      "title": "The Sisters"
+      "title": "The Sisters",
+      "words": 3090
     },
     {
       "number": 2,
-      "title": "An Encounter"
+      "title": "An Encounter",
+      "words": 3246
     },
     {
       "number": 3,
-      "title": "Araby"
+      "title": "Araby",
+      "words": 2328
     },
     {
       "number": 4,
-      "title": "Eveline"
+      "title": "Eveline",
+      "words": 1827
     },
     {
       "number": 5,
-      "title": "After the Race"
+      "title": "After the Race",
+      "words": 2237
     },
     {
       "number": 6,
-      "title": "Two Gallants"
+      "title": "Two Gallants",
+      "words": 3903
     },
     {
       "number": 7,
-      "title": "The Boarding House"
+      "title": "The Boarding House",
+      "words": 2786
     },
     {
       "number": 8,
-      "title": "A Little Cloud"
+      "title": "A Little Cloud",
+      "words": 4923
     },
     {
       "number": 9,
-      "title": "Counterparts"
+      "title": "Counterparts",
+      "words": 4092
     },
     {
       "number": 10,
-      "title": "Clay"
+      "title": "Clay",
+      "words": 2635
     },
     {
       "number": 11,
-      "title": "A Painful Case"
+      "title": "A Painful Case",
+      "words": 3622
     },
     {
       "number": 12,
-      "title": "Ivy Day in the Committee Room"
+      "title": "Ivy Day in the Committee Room",
+      "words": 5224
     },
     {
       "number": 13,
-      "title": "A Mother"
+      "title": "A Mother",
+      "words": 4511
     },
     {
       "number": 14,
-      "title": "Grace"
+      "title": "Grace",
+      "words": 7509
     },
     {
       "number": 15,
-      "title": "The Dead"
+      "title": "The Dead",
+      "words": 15613
     }
   ]
 }

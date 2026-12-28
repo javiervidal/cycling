@@ -9,111 +9,138 @@
   "chapters": [
     {
       "number": 1,
-      "title": "The Eve of the War"
+      "title": "The Eve of the War",
+      "words": 2225
     },
     {
       "number": 2,
-      "title": "The Falling Star"
+      "title": "The Falling Star",
+      "words": 1336
     },
     {
       "number": 3,
-      "title": "On Horsell Common"
+      "title": "On Horsell Common",
+      "words": 1011
     },
     {
       "number": 4,
-      "title": "The Cylinder Opens"
+      "title": "The Cylinder Opens",
+      "words": 1116
     },
     {
       "number": 5,
-      "title": "The Heat-ray"
+      "title": "The Heat-ray",
+      "words": 1479
     },
     {
       "number": 6,
-      "title": "The Heat-ray in the Chobham Road"
+      "title": "The Heat-ray in the Chobham Road",
+      "words": 828
     },
     {
       "number": 7,
-      "title": "How I Reached Home"
+      "title": "How I Reached Home",
+      "words": 1315
     },
     {
       "number": 8,
-      "title": "Friday Night"
+      "title": "Friday Night",
+      "words": 971
     },
     {
       "number": 9,
-      "title": "The Fighting Begins"
+      "title": "The Fighting Begins",
+      "words": 2121
     },
     {
       "number": 10,
-      "title": "In the Storm"
+      "title": "In the Storm",
+      "words": 2252
     },
     {
       "number": 11,
-      "title": "At the Window"
+      "title": "At the Window",
+      "words": 2025
     },
     {
       "number": 12,
-      "title": "What I Saw of the Destruction of Weybridge and Shepperton"
+      "title": "What I Saw of the Destruction of Weybridge and Shepperton",
+      "words": 3833
     },
     {
       "number": 13,
-      "title": "How I Fell in with the Curate"
+      "title": "How I Fell in with the Curate",
+      "words": 1771
     },
     {
       "number": 14,
-      "title": "In London"
+      "title": "In London",
+      "words": 3727
     },
     {
       "number": 15,
-      "title": "What Had Happened in Surrey"
+      "title": "What Had Happened in Surrey",
+      "words": 2807
     },
     {
       "number": 16,
-      "title": "The Exodus from London"
+      "title": "The Exodus from London",
+      "words": 4385
     },
     {
       "number": 17,
-      "title": "The “thunder Child”"
+      "title": "The “thunder Child”",
+      "words": 3276
     },
     {
       "number": 18,
-      "title": "Under Foot"
+      "title": "Under Foot",
+      "words": 2597
     },
     {
       "number": 19,
-      "title": "What We Saw from the Ruined House"
+      "title": "What We Saw from the Ruined House",
+      "words": 3293
     },
     {
       "number": 20,
-      "title": "The Days of Imprisonment"
+      "title": "The Days of Imprisonment",
+      "words": 1937
     },
     {
       "number": 21,
-      "title": "The Death of the Curate"
+      "title": "The Death of the Curate",
+      "words": 1606
     },
     {
       "number": 22,
-      "title": "The Stillness"
+      "title": "The Stillness",
+      "words": 958
     },
     {
       "number": 23,
-      "title": "The Work of Fifteen Days"
+      "title": "The Work of Fifteen Days",
+      "words": 1247
     },
     {
       "number": 24,
-      "title": "The Man on Putney Hill"
+      "title": "The Man on Putney Hill",
+      "words": 5565
     },
     {
       "number": 25,
-      "title": "Dead London"
+      "title": "Dead London",
+      "words": 3093
     },
     {
       "number": 26,
-      "title": "Wreckage"
+      "title": "Wreckage",
+      "words": 1837
     },
     {
       "number": 27,
-      "title": "The Epilogue"
+      "title": "The Epilogue",
+      "words": 1374
     }
   ]
 }

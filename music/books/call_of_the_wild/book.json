@@ -9,31 +9,38 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Into the Primitive"
+      "title": "Into the Primitive",
+      "words": 3737
     },
     {
       "number": 2,
-      "title": "The Law of Club and Fang"
+      "title": "The Law of Club and Fang",
+      "words": 3317
     },
     {
       "number": 3,
-      "title": "The Dominant Primordial Beast"
+      "title": "The Dominant Primordial Beast",
+      "words": 5156
     },
     {
       "number": 4,
-      "title": "Who Has Won to Mastership"
+      "title": "Who Has Won to Mastership",
+      "words": 3220
     },
     {
       "number": 5,
-      "title": "The Toil of Trace and Trail"
+      "title": "The Toil of Trace and Trail",
+      "words": 5344
     },
     {
       "number": 6,
-      "title": "For the Love of a Man"
+      "title": "For the Love of a Man",
+      "words": 4743
     },
     {
       "number": 7,
-      "title": "The Sounding of the Call"
+      "title": "The Sounding of the Call",
+      "words": 6242
     }
   ]
 }

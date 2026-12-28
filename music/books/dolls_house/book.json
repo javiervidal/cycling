@@ -10,15 +10,18 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Act 1"
+      "title": "Act 1",
+      "words": 10547
     },
     {
       "number": 2,
-      "title": "Act 2"
+      "title": "Act 2",
+      "words": 7974
     },
     {
       "number": 3,
-      "title": "Act 3"
+      "title": "Act 3",
+      "words": 8192
     }
   ]
 }

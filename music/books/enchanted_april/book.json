@@ -8,70 +8,92 @@
   "summary": "\"The Enchanted April\" by Elizabeth von Arnim is a novel published in 1922. Four dissimilar women escape their dreary lives in 1920s England for a month-long holiday at a medieval Italian castle. Mrs. Arbuthnot and Mrs. Wilkins struggle with unhappy marriages, Lady Caroline seeks refuge from shallow London society, and elderly Mrs. Fisher clings to her Victorian past. Despite initial tensions, the tranquil Mediterranean setting begins to work its magic on each woman, offering possibilities for transformation and renewal.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 4968
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 2594
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 3504
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 2022
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 3251
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 4442
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 2660
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 4964
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 3524
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 3157
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 2886
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 4298
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 5323
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 3751
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 3993
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 3969
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 3029
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 3310
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 3850
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 2050
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 3344
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 3791
     }
   ]
 }

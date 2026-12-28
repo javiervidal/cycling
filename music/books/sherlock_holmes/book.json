@@ -9,51 +9,63 @@
   "chapters": [
     {
       "number": 1,
-      "title": "A Scandal in Bohemia"
+      "title": "A Scandal in Bohemia",
+      "words": 8542
     },
     {
       "number": 2,
-      "title": "The Red-headed League"
+      "title": "The Red-headed League",
+      "words": 9117
     },
     {
       "number": 3,
-      "title": "A Case of Identity"
+      "title": "A Case of Identity",
+      "words": 6985
     },
     {
       "number": 4,
-      "title": "The Boscombe Valley Mystery"
+      "title": "The Boscombe Valley Mystery",
+      "words": 9624
     },
     {
       "number": 5,
-      "title": "The Five Orange Pips"
+      "title": "The Five Orange Pips",
+      "words": 7331
     },
     {
       "number": 6,
-      "title": "The Man with the Twisted Lip"
+      "title": "The Man with the Twisted Lip",
+      "words": 9216
     },
     {
       "number": 7,
-      "title": "The Adventure of the Blue Carbuncle"
+      "title": "The Adventure of the Blue Carbuncle",
+      "words": 7825
     },
     {
       "number": 8,
-      "title": "The Adventure of the Speckled Band"
+      "title": "The Adventure of the Speckled Band",
+      "words": 9815
     },
     {
       "number": 9,
-      "title": "The Adventure of the Engineer’s Thumb"
+      "title": "The Adventure of the Engineer’s Thumb",
+      "words": 8290
     },
     {
       "number": 10,
-      "title": "The Adventure of the Noble Bachelor"
+      "title": "The Adventure of the Noble Bachelor",
+      "words": 8133
     },
     {
       "number": 11,
-      "title": "The Adventure of the Beryl Coronet"
+      "title": "The Adventure of the Beryl Coronet",
+      "words": 9687
     },
     {
       "number": 12,
-      "title": "The Adventure of the Copper Beeches"
+      "title": "The Adventure of the Copper Beeches",
+      "words": 9956
     }
   ]
 }

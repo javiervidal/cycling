@@ -10,959 +10,1198 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Part One, Chapter 1"
+      "title": "Part One, Chapter 1",
+      "words": 959
     },
     {
       "number": 2,
-      "title": "Part One, Chapter 2"
+      "title": "Part One, Chapter 2",
+      "words": 1218
     },
     {
       "number": 3,
-      "title": "Part One, Chapter 3"
+      "title": "Part One, Chapter 3",
+      "words": 1666
     },
     {
       "number": 4,
-      "title": "Part One, Chapter 4"
+      "title": "Part One, Chapter 4",
+      "words": 1878
     },
     {
       "number": 5,
-      "title": "Part One, Chapter 5"
+      "title": "Part One, Chapter 5",
+      "words": 3084
     },
     {
       "number": 6,
-      "title": "Part One, Chapter 6"
+      "title": "Part One, Chapter 6",
+      "words": 1139
     },
     {
       "number": 7,
-      "title": "Part One, Chapter 7"
+      "title": "Part One, Chapter 7",
+      "words": 772
     },
     {
       "number": 8,
-      "title": "Part One, Chapter 8"
+      "title": "Part One, Chapter 8",
+      "words": 889
     },
     {
       "number": 9,
-      "title": "Part One, Chapter 9"
+      "title": "Part One, Chapter 9",
+      "words": 2425
     },
     {
       "number": 10,
-      "title": "Part One, Chapter 10"
+      "title": "Part One, Chapter 10",
+      "words": 2423
     },
     {
       "number": 11,
-      "title": "Part One, Chapter 11"
+      "title": "Part One, Chapter 11",
+      "words": 1504
     },
     {
       "number": 12,
-      "title": "Part One, Chapter 12"
+      "title": "Part One, Chapter 12",
+      "words": 1675
     },
     {
       "number": 13,
-      "title": "Part One, Chapter 13"
+      "title": "Part One, Chapter 13",
+      "words": 890
     },
     {
       "number": 14,
-      "title": "Part One, Chapter 14"
+      "title": "Part One, Chapter 14",
+      "words": 2373
     },
     {
       "number": 15,
-      "title": "Part One, Chapter 15"
+      "title": "Part One, Chapter 15",
+      "words": 866
     },
     {
       "number": 16,
-      "title": "Part One, Chapter 16"
+      "title": "Part One, Chapter 16",
+      "words": 740
     },
     {
       "number": 17,
-      "title": "Part One, Chapter 17"
+      "title": "Part One, Chapter 17",
+      "words": 1100
     },
     {
       "number": 18,
-      "title": "Part One, Chapter 18"
+      "title": "Part One, Chapter 18",
+      "words": 1893
     },
     {
       "number": 19,
-      "title": "Part One, Chapter 19"
+      "title": "Part One, Chapter 19",
+      "words": 2250
     },
     {
       "number": 20,
-      "title": "Part One, Chapter 20"
+      "title": "Part One, Chapter 20",
+      "words": 1282
     },
     {
       "number": 21,
-      "title": "Part One, Chapter 21"
+      "title": "Part One, Chapter 21",
+      "words": 839
     },
     {
       "number": 22,
-      "title": "Part One, Chapter 22"
+      "title": "Part One, Chapter 22",
+      "words": 1745
     },
     {
       "number": 23,
-      "title": "Part One, Chapter 23"
+      "title": "Part One, Chapter 23",
+      "words": 1618
     },
     {
       "number": 24,
-      "title": "Part One, Chapter 24"
+      "title": "Part One, Chapter 24",
+      "words": 1599
     },
     {
       "number": 25,
-      "title": "Part One, Chapter 25"
+      "title": "Part One, Chapter 25",
+      "words": 1740
     },
     {
       "number": 26,
-      "title": "Part One, Chapter 26"
+      "title": "Part One, Chapter 26",
+      "words": 1344
     },
     {
       "number": 27,
-      "title": "Part One, Chapter 27"
+      "title": "Part One, Chapter 27",
+      "words": 898
     },
     {
       "number": 28,
-      "title": "Part One, Chapter 28"
+      "title": "Part One, Chapter 28",
+      "words": 1052
     },
     {
       "number": 29,
-      "title": "Part One, Chapter 29"
+      "title": "Part One, Chapter 29",
+      "words": 1284
     },
     {
       "number": 30,
-      "title": "Part One, Chapter 30"
+      "title": "Part One, Chapter 30",
+      "words": 1082
     },
     {
       "number": 31,
-      "title": "Part One, Chapter 31"
+      "title": "Part One, Chapter 31",
+      "words": 1363
     },
     {
       "number": 32,
-      "title": "Part One, Chapter 32"
+      "title": "Part One, Chapter 32",
+      "words": 840
     },
     {
       "number": 33,
-      "title": "Part One, Chapter 33"
+      "title": "Part One, Chapter 33",
+      "words": 1364
     },
     {
       "number": 34,
-      "title": "Part One, Chapter 34"
+      "title": "Part One, Chapter 34",
+      "words": 1536
     },
     {
       "number": 35,
-      "title": "Part Two, Chapter 1"
+      "title": "Part Two, Chapter 1",
+      "words": 1330
     },
     {
       "number": 36,
-      "title": "Part Two, Chapter 2"
+      "title": "Part Two, Chapter 2",
+      "words": 1435
     },
     {
       "number": 37,
-      "title": "Part Two, Chapter 3"
+      "title": "Part Two, Chapter 3",
+      "words": 1281
     },
     {
       "number": 38,
-      "title": "Part Two, Chapter 4"
+      "title": "Part Two, Chapter 4",
+      "words": 1249
     },
     {
       "number": 39,
-      "title": "Part Two, Chapter 5"
+      "title": "Part Two, Chapter 5",
+      "words": 1350
     },
     {
       "number": 40,
-      "title": "Part Two, Chapter 6"
+      "title": "Part Two, Chapter 6",
+      "words": 1804
     },
     {
       "number": 41,
-      "title": "Part Two, Chapter 7"
+      "title": "Part Two, Chapter 7",
+      "words": 1911
     },
     {
       "number": 42,
-      "title": "Part Two, Chapter 8"
+      "title": "Part Two, Chapter 8",
+      "words": 1548
     },
     {
       "number": 43,
-      "title": "Part Two, Chapter 9"
+      "title": "Part Two, Chapter 9",
+      "words": 1440
     },
     {
       "number": 44,
-      "title": "Part Two, Chapter 10"
+      "title": "Part Two, Chapter 10",
+      "words": 246
     },
     {
       "number": 45,
-      "title": "Part Two, Chapter 11"
+      "title": "Part Two, Chapter 11",
+      "words": 767
     },
     {
       "number": 46,
-      "title": "Part Two, Chapter 12"
+      "title": "Part Two, Chapter 12",
+      "words": 1185
     },
     {
       "number": 47,
-      "title": "Part Two, Chapter 13"
+      "title": "Part Two, Chapter 13",
+      "words": 2602
     },
     {
       "number": 48,
-      "title": "Part Two, Chapter 14"
+      "title": "Part Two, Chapter 14",
+      "words": 1651
     },
     {
       "number": 49,
-      "title": "Part Two, Chapter 15"
+      "title": "Part Two, Chapter 15",
+      "words": 1262
     },
     {
       "number": 50,
-      "title": "Part Two, Chapter 16"
+      "title": "Part Two, Chapter 16",
+      "words": 1606
     },
     {
       "number": 51,
-      "title": "Part Two, Chapter 17"
+      "title": "Part Two, Chapter 17",
+      "words": 1654
     },
     {
       "number": 52,
-      "title": "Part Two, Chapter 18"
+      "title": "Part Two, Chapter 18",
+      "words": 734
     },
     {
       "number": 53,
-      "title": "Part Two, Chapter 19"
+      "title": "Part Two, Chapter 19",
+      "words": 1210
     },
     {
       "number": 54,
-      "title": "Part Two, Chapter 20"
+      "title": "Part Two, Chapter 20",
+      "words": 1010
     },
     {
       "number": 55,
-      "title": "Part Two, Chapter 21"
+      "title": "Part Two, Chapter 21",
+      "words": 1916
     },
     {
       "number": 56,
-      "title": "Part Two, Chapter 22"
+      "title": "Part Two, Chapter 22",
+      "words": 1910
     },
     {
       "number": 57,
-      "title": "Part Two, Chapter 23"
+      "title": "Part Two, Chapter 23",
+      "words": 1050
     },
     {
       "number": 58,
-      "title": "Part Two, Chapter 24"
+      "title": "Part Two, Chapter 24",
+      "words": 2241
     },
     {
       "number": 59,
-      "title": "Part Two, Chapter 25"
+      "title": "Part Two, Chapter 25",
+      "words": 2028
     },
     {
       "number": 60,
-      "title": "Part Two, Chapter 26"
+      "title": "Part Two, Chapter 26",
+      "words": 1862
     },
     {
       "number": 61,
-      "title": "Part Two, Chapter 27"
+      "title": "Part Two, Chapter 27",
+      "words": 965
     },
     {
       "number": 62,
-      "title": "Part Two, Chapter 28"
+      "title": "Part Two, Chapter 28",
+      "words": 1469
     },
     {
       "number": 63,
-      "title": "Part Two, Chapter 29"
+      "title": "Part Two, Chapter 29",
+      "words": 1434
     },
     {
       "number": 64,
-      "title": "Part Two, Chapter 30"
+      "title": "Part Two, Chapter 30",
+      "words": 1298
     },
     {
       "number": 65,
-      "title": "Part Two, Chapter 31"
+      "title": "Part Two, Chapter 31",
+      "words": 977
     },
     {
       "number": 66,
-      "title": "Part Two, Chapter 32"
+      "title": "Part Two, Chapter 32",
+      "words": 1716
     },
     {
       "number": 67,
-      "title": "Part Two, Chapter 33"
+      "title": "Part Two, Chapter 33",
+      "words": 1648
     },
     {
       "number": 68,
-      "title": "Part Two, Chapter 34"
+      "title": "Part Two, Chapter 34",
+      "words": 2054
     },
     {
       "number": 69,
-      "title": "Part Two, Chapter 35"
+      "title": "Part Two, Chapter 35",
+      "words": 1835
     },
     {
       "number": 70,
-      "title": "Part Three, Chapter 1"
+      "title": "Part Three, Chapter 1",
+      "words": 1414
     },
     {
       "number": 71,
-      "title": "Part Three, Chapter 2"
+      "title": "Part Three, Chapter 2",
+      "words": 1071
     },
     {
       "number": 72,
-      "title": "Part Three, Chapter 3"
+      "title": "Part Three, Chapter 3",
+      "words": 2205
     },
     {
       "number": 73,
-      "title": "Part Three, Chapter 4"
+      "title": "Part Three, Chapter 4",
+      "words": 1956
     },
     {
       "number": 74,
-      "title": "Part Three, Chapter 5"
+      "title": "Part Three, Chapter 5",
+      "words": 2005
     },
     {
       "number": 75,
-      "title": "Part Three, Chapter 6"
+      "title": "Part Three, Chapter 6",
+      "words": 1207
     },
     {
       "number": 76,
-      "title": "Part Three, Chapter 7"
+      "title": "Part Three, Chapter 7",
+      "words": 1520
     },
     {
       "number": 77,
-      "title": "Part Three, Chapter 8"
+      "title": "Part Three, Chapter 8",
+      "words": 1758
     },
     {
       "number": 78,
-      "title": "Part Three, Chapter 9"
+      "title": "Part Three, Chapter 9",
+      "words": 1087
     },
     {
       "number": 79,
-      "title": "Part Three, Chapter 10"
+      "title": "Part Three, Chapter 10",
+      "words": 1523
     },
     {
       "number": 80,
-      "title": "Part Three, Chapter 11"
+      "title": "Part Three, Chapter 11",
+      "words": 1163
     },
     {
       "number": 81,
-      "title": "Part Three, Chapter 12"
+      "title": "Part Three, Chapter 12",
+      "words": 1527
     },
     {
       "number": 82,
-      "title": "Part Three, Chapter 13"
+      "title": "Part Three, Chapter 13",
+      "words": 2515
     },
     {
       "number": 83,
-      "title": "Part Three, Chapter 14"
+      "title": "Part Three, Chapter 14",
+      "words": 1697
     },
     {
       "number": 84,
-      "title": "Part Three, Chapter 15"
+      "title": "Part Three, Chapter 15",
+      "words": 2101
     },
     {
       "number": 85,
-      "title": "Part Three, Chapter 16"
+      "title": "Part Three, Chapter 16",
+      "words": 1407
     },
     {
       "number": 86,
-      "title": "Part Three, Chapter 17"
+      "title": "Part Three, Chapter 17",
+      "words": 1867
     },
     {
       "number": 87,
-      "title": "Part Three, Chapter 18"
+      "title": "Part Three, Chapter 18",
+      "words": 1525
     },
     {
       "number": 88,
-      "title": "Part Three, Chapter 19"
+      "title": "Part Three, Chapter 19",
+      "words": 1262
     },
     {
       "number": 89,
-      "title": "Part Three, Chapter 20"
+      "title": "Part Three, Chapter 20",
+      "words": 1273
     },
     {
       "number": 90,
-      "title": "Part Three, Chapter 21"
+      "title": "Part Three, Chapter 21",
+      "words": 2303
     },
     {
       "number": 91,
-      "title": "Part Three, Chapter 22"
+      "title": "Part Three, Chapter 22",
+      "words": 2011
     },
     {
       "number": 92,
-      "title": "Part Three, Chapter 23"
+      "title": "Part Three, Chapter 23",
+      "words": 1441
     },
     {
       "number": 93,
-      "title": "Part Three, Chapter 24"
+      "title": "Part Three, Chapter 24",
+      "words": 1539
     },
     {
       "number": 94,
-      "title": "Part Three, Chapter 25"
+      "title": "Part Three, Chapter 25",
+      "words": 1257
     },
     {
       "number": 95,
-      "title": "Part Three, Chapter 26"
+      "title": "Part Three, Chapter 26",
+      "words": 1854
     },
     {
       "number": 96,
-      "title": "Part Three, Chapter 27"
+      "title": "Part Three, Chapter 27",
+      "words": 2306
     },
     {
       "number": 97,
-      "title": "Part Three, Chapter 28"
+      "title": "Part Three, Chapter 28",
+      "words": 1804
     },
     {
       "number": 98,
-      "title": "Part Three, Chapter 29"
+      "title": "Part Three, Chapter 29",
+      "words": 1836
     },
     {
       "number": 99,
-      "title": "Part Three, Chapter 30"
+      "title": "Part Three, Chapter 30",
+      "words": 1402
     },
     {
       "number": 100,
-      "title": "Part Three, Chapter 31"
+      "title": "Part Three, Chapter 31",
+      "words": 1571
     },
     {
       "number": 101,
-      "title": "Part Three, Chapter 32"
+      "title": "Part Three, Chapter 32",
+      "words": 1155
     },
     {
       "number": 102,
-      "title": "Part Four, Chapter 1"
+      "title": "Part Four, Chapter 1",
+      "words": 995
     },
     {
       "number": 103,
-      "title": "Part Four, Chapter 2"
+      "title": "Part Four, Chapter 2",
+      "words": 860
     },
     {
       "number": 104,
-      "title": "Part Four, Chapter 3"
+      "title": "Part Four, Chapter 3",
+      "words": 2021
     },
     {
       "number": 105,
-      "title": "Part Four, Chapter 4"
+      "title": "Part Four, Chapter 4",
+      "words": 1305
     },
     {
       "number": 106,
-      "title": "Part Four, Chapter 5"
+      "title": "Part Four, Chapter 5",
+      "words": 1891
     },
     {
       "number": 107,
-      "title": "Part Four, Chapter 6"
+      "title": "Part Four, Chapter 6",
+      "words": 1354
     },
     {
       "number": 108,
-      "title": "Part Four, Chapter 7"
+      "title": "Part Four, Chapter 7",
+      "words": 1552
     },
     {
       "number": 109,
-      "title": "Part Four, Chapter 8"
+      "title": "Part Four, Chapter 8",
+      "words": 1473
     },
     {
       "number": 110,
-      "title": "Part Four, Chapter 9"
+      "title": "Part Four, Chapter 9",
+      "words": 2283
     },
     {
       "number": 111,
-      "title": "Part Four, Chapter 10"
+      "title": "Part Four, Chapter 10",
+      "words": 1438
     },
     {
       "number": 112,
-      "title": "Part Four, Chapter 11"
+      "title": "Part Four, Chapter 11",
+      "words": 645
     },
     {
       "number": 113,
-      "title": "Part Four, Chapter 12"
+      "title": "Part Four, Chapter 12",
+      "words": 1646
     },
     {
       "number": 114,
-      "title": "Part Four, Chapter 13"
+      "title": "Part Four, Chapter 13",
+      "words": 1392
     },
     {
       "number": 115,
-      "title": "Part Four, Chapter 14"
+      "title": "Part Four, Chapter 14",
+      "words": 1588
     },
     {
       "number": 116,
-      "title": "Part Four, Chapter 15"
+      "title": "Part Four, Chapter 15",
+      "words": 1358
     },
     {
       "number": 117,
-      "title": "Part Four, Chapter 16"
+      "title": "Part Four, Chapter 16",
+      "words": 1293
     },
     {
       "number": 118,
-      "title": "Part Four, Chapter 17"
+      "title": "Part Four, Chapter 17",
+      "words": 2766
     },
     {
       "number": 119,
-      "title": "Part Four, Chapter 18"
+      "title": "Part Four, Chapter 18",
+      "words": 1554
     },
     {
       "number": 120,
-      "title": "Part Four, Chapter 19"
+      "title": "Part Four, Chapter 19",
+      "words": 2221
     },
     {
       "number": 121,
-      "title": "Part Four, Chapter 20"
+      "title": "Part Four, Chapter 20",
+      "words": 734
     },
     {
       "number": 122,
-      "title": "Part Four, Chapter 21"
+      "title": "Part Four, Chapter 21",
+      "words": 1158
     },
     {
       "number": 123,
-      "title": "Part Four, Chapter 22"
+      "title": "Part Four, Chapter 22",
+      "words": 1872
     },
     {
       "number": 124,
-      "title": "Part Four, Chapter 23"
+      "title": "Part Four, Chapter 23",
+      "words": 1153
     },
     {
       "number": 125,
-      "title": "Part Five, Chapter 1"
+      "title": "Part Five, Chapter 1",
+      "words": 2497
     },
     {
       "number": 126,
-      "title": "Part Five, Chapter 2"
+      "title": "Part Five, Chapter 2",
+      "words": 1886
     },
     {
       "number": 127,
-      "title": "Part Five, Chapter 3"
+      "title": "Part Five, Chapter 3",
+      "words": 1055
     },
     {
       "number": 128,
-      "title": "Part Five, Chapter 4"
+      "title": "Part Five, Chapter 4",
+      "words": 2208
     },
     {
       "number": 129,
-      "title": "Part Five, Chapter 5"
+      "title": "Part Five, Chapter 5",
+      "words": 939
     },
     {
       "number": 130,
-      "title": "Part Five, Chapter 6"
+      "title": "Part Five, Chapter 6",
+      "words": 707
     },
     {
       "number": 131,
-      "title": "Part Five, Chapter 7"
+      "title": "Part Five, Chapter 7",
+      "words": 1919
     },
     {
       "number": 132,
-      "title": "Part Five, Chapter 8"
+      "title": "Part Five, Chapter 8",
+      "words": 1298
     },
     {
       "number": 133,
-      "title": "Part Five, Chapter 9"
+      "title": "Part Five, Chapter 9",
+      "words": 1182
     },
     {
       "number": 134,
-      "title": "Part Five, Chapter 10"
+      "title": "Part Five, Chapter 10",
+      "words": 1011
     },
     {
       "number": 135,
-      "title": "Part Five, Chapter 11"
+      "title": "Part Five, Chapter 11",
+      "words": 1963
     },
     {
       "number": 136,
-      "title": "Part Five, Chapter 12"
+      "title": "Part Five, Chapter 12",
+      "words": 753
     },
     {
       "number": 137,
-      "title": "Part Five, Chapter 13"
+      "title": "Part Five, Chapter 13",
+      "words": 1047
     },
     {
       "number": 138,
-      "title": "Part Five, Chapter 14"
+      "title": "Part Five, Chapter 14",
+      "words": 1742
     },
     {
       "number": 139,
-      "title": "Part Five, Chapter 15"
+      "title": "Part Five, Chapter 15",
+      "words": 1516
     },
     {
       "number": 140,
-      "title": "Part Five, Chapter 16"
+      "title": "Part Five, Chapter 16",
+      "words": 1181
     },
     {
       "number": 141,
-      "title": "Part Five, Chapter 17"
+      "title": "Part Five, Chapter 17",
+      "words": 1728
     },
     {
       "number": 142,
-      "title": "Part Five, Chapter 18"
+      "title": "Part Five, Chapter 18",
+      "words": 1316
     },
     {
       "number": 143,
-      "title": "Part Five, Chapter 19"
+      "title": "Part Five, Chapter 19",
+      "words": 1351
     },
     {
       "number": 144,
-      "title": "Part Five, Chapter 20"
+      "title": "Part Five, Chapter 20",
+      "words": 2806
     },
     {
       "number": 145,
-      "title": "Part Five, Chapter 21"
+      "title": "Part Five, Chapter 21",
+      "words": 1447
     },
     {
       "number": 146,
-      "title": "Part Five, Chapter 22"
+      "title": "Part Five, Chapter 22",
+      "words": 1518
     },
     {
       "number": 147,
-      "title": "Part Five, Chapter 23"
+      "title": "Part Five, Chapter 23",
+      "words": 1060
     },
     {
       "number": 148,
-      "title": "Part Five, Chapter 24"
+      "title": "Part Five, Chapter 24",
+      "words": 1617
     },
     {
       "number": 149,
-      "title": "Part Five, Chapter 25"
+      "title": "Part Five, Chapter 25",
+      "words": 1027
     },
     {
       "number": 150,
-      "title": "Part Five, Chapter 26"
+      "title": "Part Five, Chapter 26",
+      "words": 1102
     },
     {
       "number": 151,
-      "title": "Part Five, Chapter 27"
+      "title": "Part Five, Chapter 27",
+      "words": 1705
     },
     {
       "number": 152,
-      "title": "Part Five, Chapter 28"
+      "title": "Part Five, Chapter 28",
+      "words": 1407
     },
     {
       "number": 153,
-      "title": "Part Five, Chapter 29"
+      "title": "Part Five, Chapter 29",
+      "words": 1947
     },
     {
       "number": 154,
-      "title": "Part Five, Chapter 30"
+      "title": "Part Five, Chapter 30",
+      "words": 1261
     },
     {
       "number": 155,
-      "title": "Part Five, Chapter 31"
+      "title": "Part Five, Chapter 31",
+      "words": 1566
     },
     {
       "number": 156,
-      "title": "Part Five, Chapter 32"
+      "title": "Part Five, Chapter 32",
+      "words": 991
     },
     {
       "number": 157,
-      "title": "Part Five, Chapter 33"
+      "title": "Part Five, Chapter 33",
+      "words": 2687
     },
     {
       "number": 158,
-      "title": "Part Six, Chapter 1"
+      "title": "Part Six, Chapter 1",
+      "words": 993
     },
     {
       "number": 159,
-      "title": "Part Six, Chapter 2"
+      "title": "Part Six, Chapter 2",
+      "words": 1905
     },
     {
       "number": 160,
-      "title": "Part Six, Chapter 3"
+      "title": "Part Six, Chapter 3",
+      "words": 1370
     },
     {
       "number": 161,
-      "title": "Part Six, Chapter 4"
+      "title": "Part Six, Chapter 4",
+      "words": 1141
     },
     {
       "number": 162,
-      "title": "Part Six, Chapter 5"
+      "title": "Part Six, Chapter 5",
+      "words": 933
     },
     {
       "number": 163,
-      "title": "Part Six, Chapter 6"
+      "title": "Part Six, Chapter 6",
+      "words": 1661
     },
     {
       "number": 164,
-      "title": "Part Six, Chapter 7"
+      "title": "Part Six, Chapter 7",
+      "words": 1899
     },
     {
       "number": 165,
-      "title": "Part Six, Chapter 8"
+      "title": "Part Six, Chapter 8",
+      "words": 1478
     },
     {
       "number": 166,
-      "title": "Part Six, Chapter 9"
+      "title": "Part Six, Chapter 9",
+      "words": 1404
     },
     {
       "number": 167,
-      "title": "Part Six, Chapter 10"
+      "title": "Part Six, Chapter 10",
+      "words": 1896
     },
     {
       "number": 168,
-      "title": "Part Six, Chapter 11"
+      "title": "Part Six, Chapter 11",
+      "words": 2404
     },
     {
       "number": 169,
-      "title": "Part Six, Chapter 12"
+      "title": "Part Six, Chapter 12",
+      "words": 1674
     },
     {
       "number": 170,
-      "title": "Part Six, Chapter 13"
+      "title": "Part Six, Chapter 13",
+      "words": 713
     },
     {
       "number": 171,
-      "title": "Part Six, Chapter 14"
+      "title": "Part Six, Chapter 14",
+      "words": 1484
     },
     {
       "number": 172,
-      "title": "Part Six, Chapter 15"
+      "title": "Part Six, Chapter 15",
+      "words": 1594
     },
     {
       "number": 173,
-      "title": "Part Six, Chapter 16"
+      "title": "Part Six, Chapter 16",
+      "words": 1924
     },
     {
       "number": 174,
-      "title": "Part Six, Chapter 17"
+      "title": "Part Six, Chapter 17",
+      "words": 1643
     },
     {
       "number": 175,
-      "title": "Part Six, Chapter 18"
+      "title": "Part Six, Chapter 18",
+      "words": 1427
     },
     {
       "number": 176,
-      "title": "Part Six, Chapter 19"
+      "title": "Part Six, Chapter 19",
+      "words": 1751
     },
     {
       "number": 177,
-      "title": "Part Six, Chapter 20"
+      "title": "Part Six, Chapter 20",
+      "words": 1851
     },
     {
       "number": 178,
-      "title": "Part Six, Chapter 21"
+      "title": "Part Six, Chapter 21",
+      "words": 1677
     },
     {
       "number": 179,
-      "title": "Part Six, Chapter 22"
+      "title": "Part Six, Chapter 22",
+      "words": 2766
     },
     {
       "number": 180,
-      "title": "Part Six, Chapter 23"
+      "title": "Part Six, Chapter 23",
+      "words": 1677
     },
     {
       "number": 181,
-      "title": "Part Six, Chapter 24"
+      "title": "Part Six, Chapter 24",
+      "words": 1459
     },
     {
       "number": 182,
-      "title": "Part Six, Chapter 25"
+      "title": "Part Six, Chapter 25",
+      "words": 1132
     },
     {
       "number": 183,
-      "title": "Part Six, Chapter 26"
+      "title": "Part Six, Chapter 26",
+      "words": 1605
     },
     {
       "number": 184,
-      "title": "Part Six, Chapter 27"
+      "title": "Part Six, Chapter 27",
+      "words": 855
     },
     {
       "number": 185,
-      "title": "Part Six, Chapter 28"
+      "title": "Part Six, Chapter 28",
+      "words": 1649
     },
     {
       "number": 186,
-      "title": "Part Six, Chapter 29"
+      "title": "Part Six, Chapter 29",
+      "words": 1580
     },
     {
       "number": 187,
-      "title": "Part Six, Chapter 30"
+      "title": "Part Six, Chapter 30",
+      "words": 1793
     },
     {
       "number": 188,
-      "title": "Part Six, Chapter 31"
+      "title": "Part Six, Chapter 31",
+      "words": 1263
     },
     {
       "number": 189,
-      "title": "Part Six, Chapter 32"
+      "title": "Part Six, Chapter 32",
+      "words": 1511
     },
     {
       "number": 190,
-      "title": "Part Seven, Chapter 1"
+      "title": "Part Seven, Chapter 1",
+      "words": 1389
     },
     {
       "number": 191,
-      "title": "Part Seven, Chapter 2"
+      "title": "Part Seven, Chapter 2",
+      "words": 1602
     },
     {
       "number": 192,
-      "title": "Part Seven, Chapter 3"
+      "title": "Part Seven, Chapter 3",
+      "words": 1704
     },
     {
       "number": 193,
-      "title": "Part Seven, Chapter 4"
+      "title": "Part Seven, Chapter 4",
+      "words": 1271
     },
     {
       "number": 194,
-      "title": "Part Seven, Chapter 5"
+      "title": "Part Seven, Chapter 5",
+      "words": 796
     },
     {
       "number": 195,
-      "title": "Part Seven, Chapter 6"
+      "title": "Part Seven, Chapter 6",
+      "words": 764
     },
     {
       "number": 196,
-      "title": "Part Seven, Chapter 7"
+      "title": "Part Seven, Chapter 7",
+      "words": 1290
     },
     {
       "number": 197,
-      "title": "Part Seven, Chapter 8"
+      "title": "Part Seven, Chapter 8",
+      "words": 1114
     },
     {
       "number": 198,
-      "title": "Part Seven, Chapter 9"
+      "title": "Part Seven, Chapter 9",
+      "words": 1150
     },
     {
       "number": 199,
-      "title": "Part Seven, Chapter 10"
+      "title": "Part Seven, Chapter 10",
+      "words": 1816
     },
     {
       "number": 200,
-      "title": "Part Seven, Chapter 11"
+      "title": "Part Seven, Chapter 11",
+      "words": 1010
     },
     {
       "number": 201,
-      "title": "Part Seven, Chapter 12"
+      "title": "Part Seven, Chapter 12",
+      "words": 1207
     },
     {
       "number": 202,
-      "title": "Part Seven, Chapter 13"
+      "title": "Part Seven, Chapter 13",
+      "words": 1312
     },
     {
       "number": 203,
-      "title": "Part Seven, Chapter 14"
+      "title": "Part Seven, Chapter 14",
+      "words": 2169
     },
     {
       "number": 204,
-      "title": "Part Seven, Chapter 15"
+      "title": "Part Seven, Chapter 15",
+      "words": 1050
     },
     {
       "number": 205,
-      "title": "Part Seven, Chapter 16"
+      "title": "Part Seven, Chapter 16",
+      "words": 960
     },
     {
       "number": 206,
-      "title": "Part Seven, Chapter 17"
+      "title": "Part Seven, Chapter 17",
+      "words": 1609
     },
     {
       "number": 207,
-      "title": "Part Seven, Chapter 18"
+      "title": "Part Seven, Chapter 18",
+      "words": 1064
     },
     {
       "number": 208,
-      "title": "Part Seven, Chapter 19"
+      "title": "Part Seven, Chapter 19",
+      "words": 1023
     },
     {
       "number": 209,
-      "title": "Part Seven, Chapter 20"
+      "title": "Part Seven, Chapter 20",
+      "words": 1660
     },
     {
       "number": 210,
-      "title": "Part Seven, Chapter 21"
+      "title": "Part Seven, Chapter 21",
+      "words": 1874
     },
     {
       "number": 211,
-      "title": "Part Seven, Chapter 22"
+      "title": "Part Seven, Chapter 22",
+      "words": 900
     },
     {
       "number": 212,
-      "title": "Part Seven, Chapter 23"
+      "title": "Part Seven, Chapter 23",
+      "words": 1312
     },
     {
       "number": 213,
-      "title": "Part Seven, Chapter 24"
+      "title": "Part Seven, Chapter 24",
+      "words": 1641
     },
     {
       "number": 214,
-      "title": "Part Seven, Chapter 25"
+      "title": "Part Seven, Chapter 25",
+      "words": 1890
     },
     {
       "number": 215,
-      "title": "Part Seven, Chapter 26"
+      "title": "Part Seven, Chapter 26",
+      "words": 1620
     },
     {
       "number": 216,
-      "title": "Part Seven, Chapter 27"
+      "title": "Part Seven, Chapter 27",
+      "words": 1051
     },
     {
       "number": 217,
-      "title": "Part Seven, Chapter 28"
+      "title": "Part Seven, Chapter 28",
+      "words": 1471
     },
     {
       "number": 218,
-      "title": "Part Seven, Chapter 29"
+      "title": "Part Seven, Chapter 29",
+      "words": 995
     },
     {
       "number": 219,
-      "title": "Part Seven, Chapter 30"
+      "title": "Part Seven, Chapter 30",
+      "words": 1289
     },
     {
       "number": 220,
-      "title": "Part Seven, Chapter 31"
+      "title": "Part Seven, Chapter 31",
+      "words": 1747
     },
     {
       "number": 221,
-      "title": "Part Eight, Chapter 1"
+      "title": "Part Eight, Chapter 1",
+      "words": 1388
     },
     {
       "number": 222,
-      "title": "Part Eight, Chapter 2"
+      "title": "Part Eight, Chapter 2",
+      "words": 1154
     },
     {
       "number": 223,
-      "title": "Part Eight, Chapter 3"
+      "title": "Part Eight, Chapter 3",
+      "words": 873
     },
     {
       "number": 224,
-      "title": "Part Eight, Chapter 4"
+      "title": "Part Eight, Chapter 4",
+      "words": 829
     },
     {
       "number": 225,
-      "title": "Part Eight, Chapter 5"
+      "title": "Part Eight, Chapter 5",
+      "words": 836
     },
     {
       "number": 226,
-      "title": "Part Eight, Chapter 6"
+      "title": "Part Eight, Chapter 6",
+      "words": 955
     },
     {
       "number": 227,
-      "title": "Part Eight, Chapter 7"
+      "title": "Part Eight, Chapter 7",
+      "words": 824
     },
     {
       "number": 228,
-      "title": "Part Eight, Chapter 8"
+      "title": "Part Eight, Chapter 8",
+      "words": 833
     },
     {
       "number": 229,
-      "title": "Part Eight, Chapter 9"
+      "title": "Part Eight, Chapter 9",
+      "words": 760
     },
     {
       "number": 230,
-      "title": "Part Eight, Chapter 10"
+      "title": "Part Eight, Chapter 10",
+      "words": 1226
     },
     {
       "number": 231,
-      "title": "Part Eight, Chapter 11"
+      "title": "Part Eight, Chapter 11",
+      "words": 1131
     },
     {
       "number": 232,
-      "title": "Part Eight, Chapter 12"
+      "title": "Part Eight, Chapter 12",
+      "words": 1419
     },
     {
       "number": 233,
-      "title": "Part Eight, Chapter 13"
+      "title": "Part Eight, Chapter 13",
+      "words": 1068
     },
     {
       "number": 234,
-      "title": "Part Eight, Chapter 14"
+      "title": "Part Eight, Chapter 14",
+      "words": 1696
     },
     {
       "number": 235,
-      "title": "Part Eight, Chapter 15"
+      "title": "Part Eight, Chapter 15",
+      "words": 1423
     },
     {
       "number": 236,
-      "title": "Part Eight, Chapter 16"
+      "title": "Part Eight, Chapter 16",
+      "words": 1244
     },
     {
       "number": 237,
-      "title": "Part Eight, Chapter 17"
+      "title": "Part Eight, Chapter 17",
+      "words": 837
     },
     {
       "number": 238,
-      "title": "Part Eight, Chapter 18"
+      "title": "Part Eight, Chapter 18",
+      "words": 1089
     },
     {
       "number": 239,
-      "title": "Part Eight, Chapter 19"
+      "title": "Part Eight, Chapter 19",
+      "words": 1017
     }
   ]
 }

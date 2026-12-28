@@ -9,111 +9,138 @@
   "chapters": [
     {
       "number": 1,
-      "title": "There Is No One Left"
+      "title": "There Is No One Left",
+      "words": 1904
     },
     {
       "number": 2,
-      "title": "Mistress Mary Quite Contrary"
+      "title": "Mistress Mary Quite Contrary",
+      "words": 2699
     },
     {
       "number": 3,
-      "title": "Across the Moor"
+      "title": "Across the Moor",
+      "words": 1462
     },
     {
       "number": 4,
-      "title": "Martha"
+      "title": "Martha",
+      "words": 5307
     },
     {
       "number": 5,
-      "title": "The Cry in the Corridor"
+      "title": "The Cry in the Corridor",
+      "words": 2233
     },
     {
       "number": 6,
-      "title": "“There Was Someone Crying—There Was!”"
+      "title": "“There Was Someone Crying—There Was!”",
+      "words": 2267
     },
     {
       "number": 7,
-      "title": "The Key to the Garden"
+      "title": "The Key to the Garden",
+      "words": 1989
     },
     {
       "number": 8,
-      "title": "The Robin Who Showed the Way"
+      "title": "The Robin Who Showed the Way",
+      "words": 2726
     },
     {
       "number": 9,
-      "title": "The Strangest House Anyone Ever Lived in"
+      "title": "The Strangest House Anyone Ever Lived in",
+      "words": 3112
     },
     {
       "number": 10,
-      "title": "Dickon"
+      "title": "Dickon",
+      "words": 3750
     },
     {
       "number": 11,
-      "title": "The Nest of the Missel Thrush"
+      "title": "The Nest of the Missel Thrush",
+      "words": 2455
     },
     {
       "number": 12,
-      "title": "“Might I Have a Bit of Earth?”"
+      "title": "“Might I Have a Bit of Earth?”",
+      "words": 2585
     },
     {
       "number": 13,
-      "title": "“I Am Colin”"
+      "title": "“I Am Colin”",
+      "words": 4212
     },
     {
       "number": 14,
-      "title": "A Young Rajah"
+      "title": "A Young Rajah",
+      "words": 3700
     },
     {
       "number": 15,
-      "title": "Nest Building"
+      "title": "Nest Building",
+      "words": 3913
     },
     {
       "number": 16,
-      "title": "“I Won’t!” Said Mary"
+      "title": "“I Won’t!” Said Mary",
+      "words": 2372
     },
     {
       "number": 17,
-      "title": "A Tantrum"
+      "title": "A Tantrum",
+      "words": 2316
     },
     {
       "number": 18,
-      "title": "“Tha’ Munnot Waste No Time”"
+      "title": "“Tha’ Munnot Waste No Time”",
+      "words": 2213
     },
     {
       "number": 19,
-      "title": "“It Has Come!”"
+      "title": "“It Has Come!”",
+      "words": 3523
     },
     {
       "number": 20,
-      "title": "“I Shall Live Forever—and Ever—and Ever!”"
+      "title": "“I Shall Live Forever—and Ever—and Ever!”",
+      "words": 2539
     },
     {
       "number": 21,
-      "title": "Ben Weatherstaff"
+      "title": "Ben Weatherstaff",
+      "words": 3271
     },
     {
       "number": 22,
-      "title": "When the Sun Went Down"
+      "title": "When the Sun Went Down",
+      "words": 1624
     },
     {
       "number": 23,
-      "title": "Magic"
+      "title": "Magic",
+      "words": 4033
     },
     {
       "number": 24,
-      "title": "“Let Them Laugh”"
+      "title": "“Let Them Laugh”",
+      "words": 3934
     },
     {
       "number": 25,
-      "title": "The Curtain"
+      "title": "The Curtain",
+      "words": 2401
     },
     {
       "number": 26,
-      "title": "“It’s Mother!”"
+      "title": "“It’s Mother!”",
+      "words": 3073
     },
     {
       "number": 27,
-      "title": "In the Garden"
+      "title": "In the Garden",
+      "words": 5169
     }
   ]
 }

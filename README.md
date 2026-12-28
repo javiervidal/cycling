@@ -49,7 +49,7 @@ How a workout gets made, with what exists today:
 | Studio | [`studio/`](studio/README.md) | The app for making the workouts: scripts, songs and avatars today, videos next. Start it with `python3 studio/serve.py` |
 | Spoken script | `script/` | Pending |
 | Voice | `voice/` | Pending |
-| Music | [`music/`](music/README.md) | The books (public domain, from Project Gutenberg) with a summary of each chapter, and the songs about their chapters: brief, lyrics and Suno prompt in git (the `cycling-lyrics` and `cycling-suno` skills write them), audio (FLAC) in Cloudflare R2 via `sync.py`; first song: Green Light (Gatsby, ch. 1) |
+| Music | [`music/`](music/README.md) | The books (public domain, from Project Gutenberg) and their chapters, and the songs about their chapters: brief, lyrics and Suno prompt in git (the `cycling-lyrics` and `cycling-suno` skills write them), audio (FLAC) in Cloudflare R2 via `sync.py`; first song: Green Light (Gatsby, ch. 1) |
 | Avatar | [`avatar/`](avatar/README.md) | The six instructors (Meshy, chibi toon) pedal on their spin bike in a three.js viewer; gestures and JSON timeline next |
 | HUD | `hud/` | Pending |
 | Assembly | `assembly/` | Pending |

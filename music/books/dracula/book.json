@@ -9,107 +9,134 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Jonathan Harker’s Journal"
+      "title": "Jonathan Harker’s Journal",
+      "words": 5724
     },
     {
       "number": 2,
-      "title": "Jonathan Harker’s Journal— Continued"
+      "title": "Jonathan Harker’s Journal— Continued",
+      "words": 5502
     },
     {
       "number": 3,
-      "title": "Jonathan Harker’s Journal— Continued"
+      "title": "Jonathan Harker’s Journal— Continued",
+      "words": 5719
     },
     {
       "number": 4,
-      "title": "Jonathan Harker’s Journal— Continued"
+      "title": "Jonathan Harker’s Journal— Continued",
+      "words": 5848
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 3572
     },
     {
       "number": 6,
-      "title": "Mina Murray’s Journal"
+      "title": "Mina Murray’s Journal",
+      "words": 5692
     },
     {
       "number": 7,
-      "title": "Cutting from “the Dailygraph,” 8 August"
+      "title": "Cutting from “the Dailygraph,” 8 August",
+      "words": 5599
     },
     {
       "number": 8,
-      "title": "Mina Murray’s Journal"
+      "title": "Mina Murray’s Journal",
+      "words": 6302
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 5942
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 5959
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 5149
     },
     {
       "number": 12,
-      "title": "Dr. Seward’s Diary"
+      "title": "Dr. Seward’s Diary",
+      "words": 7301
     },
     {
       "number": 13,
-      "title": "Dr. Seward’s Diary— Continued"
+      "title": "Dr. Seward’s Diary— Continued",
+      "words": 6617
     },
     {
       "number": 14,
-      "title": "Mina Harker’s Journal"
+      "title": "Mina Harker’s Journal",
+      "words": 6469
     },
     {
       "number": 15,
-      "title": "Dr. Seward’s Diary— Continued"
+      "title": "Dr. Seward’s Diary— Continued",
+      "words": 5828
     },
     {
       "number": 16,
-      "title": "Dr. Seward’s Diary— Continued"
+      "title": "Dr. Seward’s Diary— Continued",
+      "words": 4581
     },
     {
       "number": 17,
-      "title": "Dr. Seward’s Diary— Continued"
+      "title": "Dr. Seward’s Diary— Continued",
+      "words": 5593
     },
     {
       "number": 18,
-      "title": "Dr. Seward’s Diary"
+      "title": "Dr. Seward’s Diary",
+      "words": 6958
     },
     {
       "number": 19,
-      "title": "Jonathan Harker’s Journal"
+      "title": "Jonathan Harker’s Journal",
+      "words": 5684
     },
     {
       "number": 20,
-      "title": "Jonathan Harker’s Journal"
+      "title": "Jonathan Harker’s Journal",
+      "words": 5912
     },
     {
       "number": 21,
-      "title": "Dr. Seward’s Diary"
+      "title": "Dr. Seward’s Diary",
+      "words": 6201
     },
     {
       "number": 22,
-      "title": "Jonathan Harker’s Journal"
+      "title": "Jonathan Harker’s Journal",
+      "words": 5472
     },
     {
       "number": 23,
-      "title": "Dr. Seward’s Diary"
+      "title": "Dr. Seward’s Diary",
+      "words": 5686
     },
     {
       "number": 24,
-      "title": "Dr. Seward’s Phonograph Diary, Spoken by Van Helsing"
+      "title": "Dr. Seward’s Phonograph Diary, Spoken by Van Helsing",
+      "words": 6308
     },
     {
       "number": 25,
-      "title": "Dr. Seward’s Diary"
+      "title": "Dr. Seward’s Diary",
+      "words": 6265
     },
     {
       "number": 26,
-      "title": "Dr. Seward’s Diary"
+      "title": "Dr. Seward’s Diary",
+      "words": 7138
     },
     {
       "number": 27,
-      "title": "Mina Harker’s Journal"
+      "title": "Mina Harker’s Journal",
+      "words": 7611
     }
   ]
 }

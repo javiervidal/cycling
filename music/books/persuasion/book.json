@@ -8,76 +8,100 @@
   "summary": "\"Persuasion\" by Jane Austen is a novel published in 1817. Eight years after being persuaded to break off her engagement to naval officer Frederick Wentworth, twenty-seven-year-old Anne Elliot encounters him again when his sister rents her family's estate. Now wealthy and eligible, Wentworth mingles with Anne's social circle while she quietly observes, her feelings unchanged. As misunderstandings unfold and new attachments form, the story explores whether second chances at love are possible when pride and past regrets stand between two hearts.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 2612
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 1971
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 2827
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 1795
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 3304
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 3796
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 3435
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 3338
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 2864
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 3855
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 2998
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 5533
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 2740
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 2524
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 2807
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 2407
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 3487
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 4119
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 2391
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 3492
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 6989
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 5869
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 6569
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 1578
     }
   ]
 }

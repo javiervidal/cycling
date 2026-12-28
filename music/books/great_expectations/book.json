@@ -8,181 +8,240 @@
   "summary": "\"Great Expectations\" by Charles Dickens is a novel first published serially from 1860 to 1861. The story follows Pip, a young orphan living with his sister and her blacksmith husband on England's coastal marshes. After a terrifying encounter with an escaped convict and strange visits to the bitter Miss Havisham and her cold adopted daughter Estella, Pip's life transforms when he mysteriously receives a fortune from an unknown benefactor. This bildungsroman explores wealth and poverty, love and rejection, through vivid characters and dramatic scenes that have captivated readers for generations.",
   "chapters": [
     {
-      "number": 1
+      "number": 1,
+      "words": 1827
     },
     {
-      "number": 2
+      "number": 2,
+      "words": 3424
     },
     {
-      "number": 3
+      "number": 3,
+      "words": 1968
     },
     {
-      "number": 4
+      "number": 4,
+      "words": 3382
     },
     {
-      "number": 5
+      "number": 5,
+      "words": 4183
     },
     {
-      "number": 6
+      "number": 6,
+      "words": 781
     },
     {
-      "number": 7
+      "number": 7,
+      "words": 4027
     },
     {
-      "number": 8
+      "number": 8,
+      "words": 4744
     },
     {
-      "number": 9
+      "number": 9,
+      "words": 2622
     },
     {
-      "number": 10
+      "number": 10,
+      "words": 2507
     },
     {
-      "number": 11
+      "number": 11,
+      "words": 5318
     },
     {
-      "number": 12
+      "number": 12,
+      "words": 2239
     },
     {
-      "number": 13
+      "number": 13,
+      "words": 2829
     },
     {
-      "number": 14
+      "number": 14,
+      "words": 830
     },
     {
-      "number": 15
+      "number": 15,
+      "words": 4258
     },
     {
-      "number": 16
+      "number": 16,
+      "words": 1927
     },
     {
-      "number": 17
+      "number": 17,
+      "words": 3361
     },
     {
-      "number": 18
+      "number": 18,
+      "words": 5039
     },
     {
-      "number": 19
+      "number": 19,
+      "words": 5739
     },
     {
-      "number": 20
+      "number": 20,
+      "words": 3139
     },
     {
-      "number": 21
+      "number": 21,
+      "words": 1767
     },
     {
-      "number": 22
+      "number": 22,
+      "words": 4925
     },
     {
-      "number": 23
+      "number": 23,
+      "words": 3182
     },
     {
-      "number": 24
+      "number": 24,
+      "words": 2289
     },
     {
-      "number": 25
+      "number": 25,
+      "words": 2951
     },
     {
-      "number": 26
+      "number": 26,
+      "words": 2843
     },
     {
-      "number": 27
+      "number": 27,
+      "words": 3013
     },
     {
-      "number": 28
+      "number": 28,
+      "words": 2430
     },
     {
-      "number": 29
+      "number": 29,
+      "words": 4919
     },
     {
-      "number": 30
+      "number": 30,
+      "words": 3322
     },
     {
-      "number": 31
+      "number": 31,
+      "words": 2143
     },
     {
-      "number": 32
+      "number": 32,
+      "words": 2221
     },
     {
-      "number": 33
+      "number": 33,
+      "words": 2711
     },
     {
-      "number": 34
+      "number": 34,
+      "words": 2326
     },
     {
-      "number": 35
+      "number": 35,
+      "words": 3084
     },
     {
-      "number": 36
+      "number": 36,
+      "words": 2525
     },
     {
-      "number": 37
+      "number": 37,
+      "words": 2825
     },
     {
-      "number": 38
+      "number": 38,
+      "words": 4870
     },
     {
-      "number": 39
+      "number": 39,
+      "words": 4879
     },
     {
-      "number": 40
+      "number": 40,
+      "words": 5231
     },
     {
-      "number": 41
+      "number": 41,
+      "words": 2168
     },
     {
-      "number": 42
+      "number": 42,
+      "words": 2999
     },
     {
-      "number": 43
+      "number": 43,
+      "words": 1955
     },
     {
-      "number": 44
+      "number": 44,
+      "words": 2901
     },
     {
-      "number": 45
+      "number": 45,
+      "words": 2955
     },
     {
-      "number": 46
+      "number": 46,
+      "words": 2961
     },
     {
-      "number": 47
+      "number": 47,
+      "words": 2567
     },
     {
-      "number": 48
+      "number": 48,
+      "words": 2715
     },
     {
-      "number": 49
+      "number": 49,
+      "words": 3608
     },
     {
-      "number": 50
+      "number": 50,
+      "words": 1514
     },
     {
-      "number": 51
+      "number": 51,
+      "words": 2978
     },
     {
-      "number": 52
+      "number": 52,
+      "words": 2031
     },
     {
-      "number": 53
+      "number": 53,
+      "words": 5224
     },
     {
-      "number": 54
+      "number": 54,
+      "words": 5718
     },
     {
-      "number": 55
+      "number": 55,
+      "words": 2847
     },
     {
-      "number": 56
+      "number": 56,
+      "words": 2187
     },
     {
-      "number": 57
+      "number": 57,
+      "words": 4894
     },
     {
-      "number": 58
+      "number": 58,
+      "words": 3075
     },
     {
-      "number": 59
+      "number": 59,
+      "words": 1470
     }
   ]
 }
