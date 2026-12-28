@@ -70,6 +70,8 @@ in an earlier one. Nothing from later chapters:
 - **Nothing corny.** No stock images: silver moon, stars, sparks, flames, wings, broken hearts, dancing in the dark, the
   fire inside. If the scene really has a moon, find another thing to look at. The user rejected "The moon is silver on the
   lawn" for this.
+- **Nothing twee.** No sweet little wonders (a rose by the road, a wistful girl who sighs) sung in a sugary voice. A tender scene is told with humour, nerve
+  or plain facts. The user rejected the first Shore Road for this.
 - **No line that fits any song.** If it could be moved to another song unnoticed, replace it.
 - **Very specific, but without the characters.** Use the concrete things and actions of the scene, as odd and precise as they
   are, but do not mention the characters, so that someone without a deep knowledge of the book does not guess which one it is:
@@ -105,6 +107,8 @@ in an earlier one. Nothing from later chapters:
 - Near rhymes are fine. Vary the rhymes: not the same sound in two sections in a row.
 - In a `climb`, the rider pedals on the beat and the instructor says so: keep the rhythm of the lines very regular, with the
   stressed syllables on the beats and the same number of beats in every line of a section. The lyrics do not mention it.
+- **No pause inside a line of a loud chorus.** "There goes the fence, there goes the gate" made the singer stop at the comma, and Suno took the
+  kick away with her: the song seemed to stop. Use one phrase that runs to the end, like "Pick it up and move it back".
 - **The `signature` of the song, if it can be sung, is in the words**: a riff in syllables ("da da da da"), a word shouted back in
   parentheses, a line that breaks off. Put it in the chorus and leave it the same every time. Nonsense syllables are fine for this,
   and only for this. If it is only an instrument or a noise, leave room for it: short lines where it plays.

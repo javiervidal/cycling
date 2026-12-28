@@ -172,13 +172,13 @@ starting with the least used.
 | `avoid` | What every song avoids: `intense` (flat, climb, intervals, sprint) and `chill` (warm-up, recovery, cool down) |
 | `sounds.<category>.<genre>` | `name` (what the studio shows), `track_types` it suits, its `bpm` range, and the recipe: `character` (optional, words that narrow the genre down, like "melodic"), `mood`, `drums`, `bass`, `instruments`, `vocals` and `production`. `{gender}` in `vocals` becomes the singer's. `avoid` (optional) is added to the common one |
 
-- **Categories**: `electronic` (14 genres). The others are still to be made: they grow with their songs.
+- **Categories**: `electronic` (18 genres). The others are still to be made: they grow with their songs.
 - **A genre that is missing**: the skill adds it here before using it. `sync.py check` rejects a song whose genre is not here.
 - **Correcting a recipe** does not change the songs already made: they keep the styles in their `song.json`. Run
   `/cycling-suno` on a song to write them again.
 - **Where they come from**: the styles that sold and grew the most in 2026 (Beatport, Billboard and Splice reports: house, tech
   house, melodic house, afro house, French house, speed garage, eurodance), plus trance, drum and bass and hard dance for the
-  fast tracks, three calm ones, deep house for a quiet flat track, like the one before the cool down, and cosmic electronic (1970s
+  fast tracks, three calm ones, deep house for a quiet flat track, upbeat synthwave for a lively one that is not a peak, like the one before the cool down, and cosmic electronic (1970s
   space music on analog synths) for calm tracks. They describe the music: never an artist or a song, nor a copy of one.
 - **Tried in Suno so far**: only `melodic_house` (Green Light). When a genre does not work, correct it here.
 - `sync.py check` also checks that every genre here is complete, and says which types of track have none yet.
@@ -344,3 +344,12 @@ The `cycling-lyrics` and `cycling-suno` skills follow these rules.
 - **The Jungle Book** as a theme: too childish for the channel.
 - **Sentences in the tags of the lyrics** ("a voice says how many miles are left", the first Shore Road): Suno read it aloud as a
   question. Tags are now lists of sounds.
+- **Stomp house** (the third Move It Back: foot stomps, hummed voices, muted guitar, organ and a gritty voice): too bluesy next to the other
+  electronic songs, above all in its intro. The genre was taken out of the library.
+- **Progressive house** (the fourth Move It Back): the beat only arrived in full after a minute, too weak for the hardest climb. It was taken out
+  of the library too; `electro_house` took its place.
+- **The word "Eurodance" for a climb** (the sixth Move It Back): Suno took 130 BPM as 138-140, too fast. For that sound at a lower tempo, use
+  `italo_house`. **A stuttered hook** ("ba-ba-back") did not work either: a crowd hook needs long open vowels.
+- **Italo house without piano** (Move It Back): Suno puts a bright keyboard that sounds like a piano in front, also with "piano" in the excluded
+  styles, with the riff given to a synth or to the bass, in new songs and in covers. Another genre instead (`analog_house`, one buzzing synth)
+  lost what the user liked. If a song needs this genre, expect the keyboard; the prompt does not take it out.

@@ -72,6 +72,19 @@
         "production": "wide festival mix, the beat keeps going through every build, steady tempo",
         "avoid": "long beatless breakdowns"
       },
+      "italo_house": {
+        "track_types": ["climb", "flat", "intervals"],
+        "bpm": [120, 128],
+        "name": "Italo House",
+        "character": "1990s",
+        "mood": "bittersweet, defiant, hands in the air",
+        "drums": "big round punchy four-on-the-floor kick at full volume from the first bar to the last, also in the verses, with claps and offbeat open hi-hats",
+        "bass": "bouncing offbeat synth bass with a riff that leads the instrumental sections",
+        "instruments": "warm held string synth",
+        "vocals": "deep, cool, soulful {gender} vocal with short repeated lines",
+        "production": "few sounds, warm vintage dance synths, dry punchy mix, steady tempo that does not rush",
+        "avoid": "fast tempo, hi-NRG, rave synths, male rap, piano solo, piano chords, piano riff"
+      },
       "eurodance": {
         "track_types": ["intervals", "sprint"],
         "bpm": [130, 142],
@@ -121,6 +134,43 @@
         "vocals": "soft, close {gender} vocal",
         "production": "warm, uncluttered club mix, constant groove, steady tempo",
         "avoid": "hard drops, loud drums, aggressive synths, fast builds"
+      },
+      "electro_house": {
+        "track_types": ["climb", "intervals", "sprint"],
+        "bpm": [126, 132],
+        "name": "Electro House",
+        "mood": "powerful, driving, confident",
+        "drums": "big punchy four-on-the-floor kick at full volume from the first second to the last, also in the verses, with big claps and driving open hi-hats",
+        "bass": "fat pumping synth bass with a simple riff",
+        "instruments": "short bright synth stabs",
+        "vocals": "strong, rhythmic {gender} vocal on top of the full beat",
+        "production": "loud, punchy, clean club mix, drums in front of everything, the verses only lose the synths, steady tempo",
+        "avoid": "soft intros, quiet verses, rave synths, screeching leads, guitar"
+      },
+      "synthwave": {
+        "track_types": ["flat", "warmup"],
+        "bpm": [116, 126],
+        "name": "Synthwave Dance",
+        "character": "upbeat 1980s",
+        "mood": "bright, driving, a race against the sunset",
+        "drums": "punchy four-on-the-floor kick from the first bar to the last, with a big snare on two and four and crisp sixteenth hi-hats, up front in every chorus",
+        "bass": "pulsing analog synth bass that drives the song",
+        "instruments": "bright analog synth melody, short synth brass answers",
+        "vocals": "confident, bright {gender} vocal that rides on the beat",
+        "production": "clear, punchy mix with plenty of movement, steady tempo",
+        "avoid": "slow synthwave, chillwave, dreamy pads, whispered vocals, dark synthwave, guitar solo"
+      },
+      "indie_dance": {
+        "track_types": ["warmup", "recovery", "flat"],
+        "bpm": [110, 122],
+        "name": "Indie Dance",
+        "mood": "playful, bouncy, a bit cheeky",
+        "drums": "tight, dry, clean drum kit groove: short punchy kick, crisp claps, bright closed hi-hats, cowbell",
+        "bass": "bouncy, plucky synth bass with short notes, separate from the kick",
+        "instruments": "short clean guitar riff, dry synth stabs",
+        "vocals": "deadpan, cheeky {gender} vocal, half talked",
+        "production": "dry, clean, uncluttered mix with plenty of room between the sounds, steady tempo",
+        "avoid": "distorted drums, saturated bass, lo-fi, muddy low end, dreamy pads"
       },
       "organic_house": {
         "track_types": ["warmup", "recovery"],

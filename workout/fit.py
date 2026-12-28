@@ -9,7 +9,7 @@ Examples:
   python3 fit.py workouts/beginner_norway_electronic_30.json --track "Track 1" --apply
 
 The script always follows the song: one segment per phase, loud phases get the hardest efforts the track already has,
-quiet phases the easiest. The track keeps its vocabulary (zones, cadence, grade, cues), not its timings. A track ridden
+quiet phases the easiest. In a song that is loud throughout, its least loud phases count as quiet. The track keeps its vocabulary (zones, cadence, grade, cues), not its timings. A track ridden
 on the beat (music.on_beat) takes its cadence from the measured tempo instead. When segments in a row stand for longer
 than the level allows, the easiest one is done seated. The cool down is the exception: it only goes down, whatever its song does.
 
@@ -42,6 +42,22 @@ class FitError(Exception):
 
 def effort(s: dict) -> tuple:
     return s["zone"], s["position"] == "standing", s["grade_pct"], s["cadence_rpm"]
+
+
+def alike(a: dict, b: dict) -> bool:
+    """The rider does the same in both: they are one segment, even if the cadence or the grade change a little."""
+    return (a["zone"], a["position"]) == (b["zone"], b["position"])
+
+
+def join(segments: list[dict]) -> list[dict]:
+    """Neighbours in the same zone and position become a single segment, with the cadence, grade and cue of the first one."""
+    out = []
+    for s in segments:
+        if out and alike(out[-1], s):
+            out[-1]["duration_s"] += s["duration_s"]
+        else:
+            out.append(dict(s))
+    return out
 
 
 def length(track: dict) -> int:
@@ -87,9 +103,17 @@ def follow(segments: list[dict], phases: list[dict], level: dict) -> list[dict]:
         middles.append((t + s["duration_s"] / 2) / old_total)
         t += s["duration_s"]
 
+    def zone_of(intensity: int, lowest: int = 1) -> int:
+        return zones[int((intensity - lowest) / (5 - lowest) * (len(zones) - 1) + 0.49)]
+
+    # a song that is loud throughout would be a single block at the hardest effort: its least loud phases get the easy one
+    levels, lowest = {p["intensity"] for p in phases}, 1
+    if len(zones) > 1 and len(levels) > 1 and {zone_of(i) for i in levels} == {zones[-1]}:
+        lowest = min(levels)
+
     chosen = []     # [index of the original segment, seconds]
     for p in phases:
-        zone = zones[int((p["intensity"] - 1) / 4 * (len(zones) - 1) + 0.49)]
+        zone = zone_of(p["intensity"], lowest)
         middle = (p["start"] + p["end"]) / 2 / total
         options = [i for i, s in enumerate(segments) if s["zone"] == zone]
         i = min(options, key=lambda i: abs(middles[i] - middle))
@@ -123,7 +147,7 @@ def wind_down(segments: list[dict], phases: list[dict]) -> list[dict]:
         if steps:
             for k in ("cadence_rpm", "grade_pct"):      # an easier zone may still ask for more legs or more grade
                 s[k] = min(s[k], steps[-1][k])
-            if effort(steps[-1]) == effort(s):
+            if alike(steps[-1], s):
                 steps[-1]["duration_s"] += s["duration_s"]
                 continue
         steps.append(s)
@@ -207,13 +231,7 @@ def sit_down(out: list[dict], segments: list[dict], level: dict, on_beat: bool, 
         out[i] = {**{k: v for k, v in model.items() if k != "cue"}, "duration_s": old["duration_s"],
                   "cue": "Sit down, stay on the beat" if on_beat else "Sit down"}
 
-    joined = []
-    for s in out:       # one that now has the effort of its neighbour is the same segment
-        if joined and effort(joined[-1]) == effort(s):
-            joined[-1]["duration_s"] += s["duration_s"]
-        else:
-            joined.append(s)
-    return joined
+    return out
 
 
 def written(track: dict) -> bool:
@@ -266,8 +284,8 @@ def fit(c: dict, index: int) -> dict:
     segments = wind_down(source, phases) if track["type"] == "cooldown" else follow(source, phases, level)
     earlier = [s for t in c["tracks"][:index] for s in t["segments"]]
     later = [s for t in c["tracks"][index + 1:] for s in t["segments"]]
-    segments = sit_down(segments, source, level, bool(track["music"].get("on_beat")),
-                        before=standing(earlier[::-1]), after=standing(later))
+    segments = join(sit_down(segments, source, level, bool(track["music"].get("on_beat")),
+                             before=standing(earlier[::-1]), after=standing(later)))
 
     new = copy.deepcopy(c)
     new["tracks"][index]["segments"] = segments

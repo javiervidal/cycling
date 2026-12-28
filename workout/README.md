@@ -101,7 +101,12 @@ Or do 2 and 3 in the [studio](../studio/README.md), which shows the song and bot
 
 The script always follows the song, whatever the type of track: one segment per phase, where loud phases get the
 track's harder efforts and quiet ones the easier. So the structure has to be in the music: an interval track needs a
-song with several drops, and a song with the same energy throughout gives a single block.
+song with several drops, and a song with the same energy throughout gives a single block. When every phase is loud but some less
+than others, those get the easiest effort of the track instead of the hardest.
+
+**A song faster than planned is ridden with less load**: when the measured tempo is clearly over what the track asked for, in a track with
+a free cadence, lower the grade by a point (and the zone of its first part, if it helps), not the song. The faster music already pushes. Track 5
+of the first workout asked for 124 BPM and got 129.5: its Z3 is at 1% instead of 2%, and its first minute is in Z2.
 
 **The cool down is the exception: its effort only goes down**, whatever the song does. No segment has a higher zone, cadence or grade than the
 one before it, and it ends in zone 1. `fit.py` orders the efforts that the track already has from the hardest to the easiest, keeps the share of
@@ -111,7 +116,8 @@ The track then lasts exactly as long as the song (in whole seconds) and `bpm` is
 cadence follows it). Efforts come from
 the track itself, so no moment is harder than its hardest one, but the time spent at each effort changes with the
 song; runs over the level's limits are cut and go on easier. When several segments in a row add up to
-more time standing than the level allows, the easiest of them is done seated. Neighbours with the same effort are a single segment. If the workout
+more time standing than the level allows, the easiest of them is done seated. Neighbours in the same zone and
+position are always a single segment, although their cadence or grade differ a little (checked). If the workout
 leaves its level's duration, the difference comes out of tracks whose song is not written yet, at most 20% of a segment, warm-up
 and cool down last. When every track has a song there is nothing left to adjust: a workout over the limit is
 reported and not written.
@@ -131,7 +137,7 @@ when the first workouts of those levels are written.
 
 | File | Notes |
 |---|---|
-| `workouts/beginner_norway_electronic_30.json` | First workout: 8 tracks, Z1-Z4, 2:07 standing, peak at minute 15-22, calmer Track 5 before the cool down |
+| `workouts/beginner_norway_electronic_30.json` | First workout: 8 tracks, Z1-Z4, 1:40 standing, peak at minute 15-22, calmer Track 5 before the cool down |
 
 ## Tried and dropped
 

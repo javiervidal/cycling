@@ -102,9 +102,11 @@ the first 15 seconds, over the beat, and comes back in every section; short word
 still easy to ride: a groove at 108-118 BPM with energy 2-3, not a dreamy or floating song (the user found the space music version of Only a
 Dot too calm).
 
-**The last track before the cool down is calmer** than the ones before it, in every workout: a `flat` with energy 3 and 124 BPM at most, in a genre that is quiet by
-nature (`deep_house`), with soft drums that only get a little fuller in the choruses. The rule of the loud drums below is not for it,
-and `avoid.chill` goes in its excluded styles. The user rejected a sprint in speed garage there (the first Sun on the Hill). If the workout
+**The last track before the cool down is calmer** than the ones before it, in every workout, **but still lively**: a `flat` with energy 3 and
+122-124 BPM, with a full, punchy beat from start to end and a melody that moves. It must never be mistaken for a cool down: no whispered or
+sleepy vocals, no soft kick, no "unhurried", no stretch without kick, and `avoid.intense` in its excluded styles. The user rejected both ends for
+Sun on the Hill: a sprint in speed garage (too fast) and a whispered `deep_house` (almost a cool down). Suno may come out faster than asked:
+up to about 130 BPM is fine, and the script makes up for it with less load (`workout/README.md`, "Adapting a track to its song"). If the workout
 still has a fast track in that place, say so and change it before writing its song.
 
 **The cool down only goes down**, in every workout. The fullest section is the first chorus at the latest, and from there each one has fewer
@@ -223,6 +225,13 @@ same rules, with the BPM of that track.
 - The style says "clear kick on every beat, same tempo from start to end". In styles without a constant
   kick (rock, latin), name what marks the beat: kick and snare, claps, cowbell.
 - `exclude_styles` has half-time, double-time, breakdown, tempo changes, swing and rubato.
+- **Powerful, not rave.** The strength comes from the beat, a chorus that people sing and a voice, not from hard synths and long drops. The user
+  found the second Move It Back (uplifting trance, acid synth, 136 BPM) too hardcore and with too few words, even for the hardest climb of the workout. And it stays
+  electronic from the first second: the third one (stomp house, with foot stomps, hummed voices, guitar and a gritty voice) was too bluesy to fit with the other songs.
+- **The full beat from the first second.** In the hardest track the drums do not grow: they are at full volume in every section, also in the
+  verses, and the contrast comes from the synths and the voices. The fourth Move It Back (progressive house) said "loud drums up front" only in the
+  choruses, and the beat was weak for a whole minute. So: open with the chorus instead of an intro, start every `direction` with the same loud
+  drums, no bridge (Suno takes the drums out of it; use a third verse), and exclude soft intros and quiet verses.
 
 ## 3. Get the lyrics
 
@@ -330,7 +339,8 @@ went away, but the piano stayed in both versions. For that, generate again from 
 
 **When the user likes the music of one but wants other words, or another length**: `audio-covers-create` with its `id`, and the new `lyrics`,
 `style`, `negative_style`, `duration`, `model` and `controls` (`variety: 0`, `audio_influence: 0.7`). It sings the song again over the
-same music. The second Move It Back was made like this.
+same music. The second Move It Back was made like this. At 0.6-0.7 it also copies the arrangement: the instruments, the backing vocals and even the
+gaps of the drums. To change those, use about 0.3: it keeps the tune, the key and the tempo, and arranges the song again.
 
 **Without the connector**, or if it fails, say so and give the texts to paste, as section 7 says.
 

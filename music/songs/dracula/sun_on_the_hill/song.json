@@ -1,44 +1,44 @@
 {
   "title": "Sun on the Hill",
   "category": "electronic",
-  "genre": "deep_house",
+  "genre": "synthwave",
   "reference": {
     "book": "dracula",
     "chapter": 27,
-    "focus": "Hidden behind a rock in the snow, a woman watches four riders close in on a cart, with the sun about to touch the mountain. One of them is her husband, and she cannot call to him because nobody must know that she is there"
+    "focus": "From a rock in the snow, a woman watches four riders gallop after a cart that is racing the sunset. One of them is her husband, and the sun is about to touch the mountain"
   },
   "track_type": "flat",
-  "bpm": 122,
+  "bpm": 124,
   "energy": 3,
   "target_duration_s": 210,
   "vocals": "female",
-  "signature": "The hook is half whispered, right in the ear. The verses are sung softly, and every time the music opens up for the chorus the voice drops almost to a whisper: \"look, look\". The song starts and ends with it.",
+  "signature": "The song gallops. The synth bass runs like a horse, two short notes and a long one, from the first second to the last, and the words of the verses run in the same rhythm.",
   "lyrics": {
     "language": "en",
-    "point_of_view": "Mina, hidden behind the rock, telling the one next to her what she sees",
-    "feeling": "holding her breath, tender and tense, while the light goes",
-    "hook": "Look, look, the sun's on the hill"
+    "point_of_view": "Mina, up on the rock, telling what she sees as they come",
+    "feeling": "heart racing, full of hope and out of time",
+    "hook": "Here they come with the sun on the hill"
   },
   "structure": [
-    {"section": "Intro", "direction": "soft round kick, light claps, shuffling closed hi-hats, warm rolling bassline, whispered female voice very close", "bars": 8},
-    {"section": "Verse 1", "direction": "soft round kick, light claps, shuffling closed hi-hats, warm rolling bassline, soft female voice singing low and close"},
-    {"section": "Chorus", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline, mellow synth chords open up, whispered female voice very close"},
-    {"section": "Instrumental", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline in the lead, mellow synth chords, muted organ stabs", "bars": 16},
-    {"section": "Verse 2", "direction": "soft round kick, light claps, shuffling closed hi-hats, warm rolling bassline, soft female voice singing low and close"},
-    {"section": "Chorus", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline, mellow synth chords open up, whispered female voice very close"},
-    {"section": "Instrumental", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline in the lead, mellow synth chords, muted organ stabs", "bars": 16},
-    {"section": "Final Chorus", "direction": "fuller drums, round kick, crisp claps, shuffling hi-hats, warm rolling bassline, mellow synth chords open up, whispered female voice very close"},
-    {"section": "Outro", "direction": "soft round kick, light claps, shuffling closed hi-hats, layers leaving one by one, whispered female voice very close", "bars": 12}
+    {"section": "Intro", "direction": "punchy kick on every beat, crisp hi-hats, galloping analog synth bass, bright synth melody", "bars": 8},
+    {"section": "Verse 1", "direction": "punchy kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright confident female voice"},
+    {"section": "Chorus", "direction": "punchy drums up front, solid kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright synth melody, short synth brass answers, female voice stronger and wider"},
+    {"section": "Instrumental", "direction": "punchy drums up front, solid kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright synth melody in the lead, short synth brass answers", "bars": 16},
+    {"section": "Verse 2", "direction": "punchy kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright confident female voice"},
+    {"section": "Chorus", "direction": "punchy drums up front, solid kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright synth melody, short synth brass answers, female voice stronger and wider"},
+    {"section": "Instrumental", "direction": "punchy drums up front, solid kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright synth melody in the lead, short synth brass answers", "bars": 16},
+    {"section": "Final Chorus", "direction": "punchy drums up front, solid kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright synth melody, short synth brass answers, female voice stronger and wider"},
+    {"section": "Outro", "direction": "punchy drums up front, solid kick on every beat, big snare, crisp hi-hats, galloping analog synth bass, bright synth melody, female voice, clean stop on the beat", "bars": 8}
   ],
-  "style": "deep house, 122 BPM, soft round four-on-the-floor kick from the first bar to the last, light claps and shuffling closed hi-hats, warm rounded rolling bassline, whispered female hook, very close and dry, right in the ear, softly sung low female verses, unhurried, few words, mellow synth chords that open up in the chorus, muted organ stabs, long instrumental sections, warm uncluttered mix, same groove from start to end, calm and steady energy, quiet ending on the whisper",
-  "exclude_styles": "breakdowns, long beatless parts, ambient intro, half-time, ballad, acoustic, hard drops, loud drums, distorted synths, aggressive synths, sudden changes, fast builds, epic risers, big room EDM, trance, techno, speed garage, supersaws, belting, shouted vocals, big vocals, vocal runs, vocal chops, choir, male vocals, gothic, horror, orchestral, cinematic, lullaby, piano ballad",
+  "style": "upbeat 1980s synthwave dance, 124 BPM, punchy four-on-the-floor kick from the first second to the last, big snare on two and four, crisp sixteenth hi-hats, galloping analog synth bass, two short notes and a long one like a running horse, it never stops, bright analog synth melody, short synth brass answers, bright confident female lead vocal, urgent and rhythmic, riding on the beat, catchy singalong chorus, drums up front in every chorus, kick and bass playing under every verse, lively, driving and hopeful, clear punchy mix, same tempo from start to end",
+  "exclude_styles": "breakdowns, ambient intro, half-time, slow or acoustic parts, slow synthwave, chillwave, dreamy pads, dark synthwave, deep house, lo-fi, chill, downtempo, soft kick, whispered vocals, breathy vocals, sleepy vocals, spoken word, male vocals, choir, vocal chops, childlike vocals, children's music, guitar solo, piano, orchestral, cinematic, gothic, horror, western, country, hard dance, rave, trance, techno, dubstep, big room EDM, supersaws, distorted kick, epic risers, double-time, fade out",
   "audio": {
-    "source_sha256": "1e54baabeb758c849c838032fe48464521912284a1a5eac3a3bedac7f31f1596",
-    "sha256": "c4919a3e9a1519246321813e5789deadd9f35db289eb5acce205aa2846a3ffe3",
-    "bytes": 21728530,
-    "duration_s": 208.44,
+    "source_sha256": "e1393a07ff45c709d00f0ece07a4dd33b05ba3f77527fbfb488208b7567399ed",
+    "sha256": "b74f83155a9730f805a84ae99c1301d2ab351a47c11a03eff7523a2bed77ab73",
+    "bytes": 26766511,
+    "duration_s": 207.16,
     "keys": [
-      "beginner_norway_electronic_30/07_flat_sun-on-the-hill_122bpm.flac"
+      "beginner_norway_electronic_30/07_flat_sun-on-the-hill_130bpm.flac"
     ]
   }
 }

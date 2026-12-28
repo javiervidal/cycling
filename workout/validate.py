@@ -162,6 +162,8 @@ def validate(c: dict) -> list:
                 err.append(f"{sw}: grade_pct must be {GRADE[0]}-{GRADE[1]}")
             if s["position"] == "standing" and s["grade_pct"] < 3:
                 err.append(f"{sw}: standing needs resistance (grade_pct >= 3)")
+            if si > 1 and all(s[k] == t["segments"][si - 2].get(k) for k in ("zone", "position")):
+                err.append(f"{sw}: same zone and position as the segment before, make them one")
             segs.append((ti, s))
 
     # runs across segment and track boundaries

@@ -4,7 +4,7 @@
   "level": "beginner",
   "landscape": "norway",
   "music_style": "electronic",
-  "avatar": "alicia",
+  "avatar": "zoe",
   "languages": ["es", "en"],
   "seed": 3,
   "tracks": [
@@ -57,9 +57,9 @@
       "name": "Recovery",
       "type": "recovery",
       "work_method": "Active recovery",
-      "music": {"bpm": 115, "energy": 2, "song": "anne_of_green_gables/shore_road"},
+      "music": {"bpm": 118, "energy": 3, "song": "anne_of_green_gables/shore_road"},
       "segments": [
-        {"duration_s": 107, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Drink some water"}
+        {"duration_s": 120, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Drink some water"}
       ]
     },
     {
@@ -79,28 +79,28 @@
       "name": "Track 4",
       "type": "climb",
       "work_method": "Progressive climb, seated and standing",
-      "music": {"bpm": 136, "energy": 4, "on_beat": true, "song": "huckleberry_finn/move_it_back"},
+      "music": {"bpm": 127, "energy": 4, "on_beat": true, "song": "huckleberry_finn/move_it_back"},
       "segments": [
-        {"duration_s": 47, "position": "standing", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Stand up"},
-        {"duration_s": 16, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 5, "cue": "Sit down, stay on the beat"},
-        {"duration_s": 39, "position": "standing", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
-        {"duration_s": 21, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 4, "cue": "Sit, keep the pace"},
-        {"duration_s": 10, "position": "standing", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
-        {"duration_s": 11, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
-        {"duration_s": 25, "position": "seated", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Summit!"},
-        {"duration_s": 17, "position": "seated", "cadence_rpm": 68, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
-        {"duration_s": 21, "position": "seated", "cadence_rpm": 68, "zone": 4, "grade_pct": 5, "cue": "Add resistance"}
+        {"duration_s": 31, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 5, "cue": "Stay on the beat"},
+        {"duration_s": 15, "position": "standing", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Stand up"},
+        {"duration_s": 15, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 5, "cue": "Back off a little"},
+        {"duration_s": 42, "position": "standing", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
+        {"duration_s": 18, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 4, "cue": "Sit, keep the pace"},
+        {"duration_s": 12, "position": "standing", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
+        {"duration_s": 18, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
+        {"duration_s": 12, "position": "seated", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Summit!"},
+        {"duration_s": 10, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
+        {"duration_s": 25, "position": "seated", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Add resistance"}
       ]
     },
     {
       "name": "Track 5",
       "type": "flat",
       "work_method": "Easy endurance before the cool down",
-      "music": {"bpm": 122, "energy": 3, "song": "dracula/sun_on_the_hill"},
+      "music": {"bpm": 130, "energy": 3, "song": "dracula/sun_on_the_hill"},
       "segments": [
-        {"duration_s": 118, "position": "seated", "cadence_rpm": 90, "zone": 3, "grade_pct": 2, "cue": "Smooth and steady"},
-        {"duration_s": 24, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Easy, loosen your shoulders"},
-        {"duration_s": 66, "position": "seated", "cadence_rpm": 90, "zone": 3, "grade_pct": 2, "cue": "One last steady effort"}
+        {"duration_s": 57, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Easy, loosen your shoulders"},
+        {"duration_s": 150, "position": "seated", "cadence_rpm": 90, "zone": 3, "grade_pct": 1, "cue": "Smooth and steady"}
       ]
     },
     {
@@ -110,8 +110,7 @@
       "music": {"mood": "chill", "bpm": 112, "energy": 1, "song": "odyssey/let_them_row"},
       "segments": [
         {"duration_s": 67, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Lower the resistance"},
-        {"duration_s": 87, "position": "seated", "cadence_rpm": 80, "zone": 1, "grade_pct": 0, "cue": "Slow down, breathe deep"},
-        {"duration_s": 88, "position": "seated", "cadence_rpm": 75, "zone": 1, "grade_pct": 0, "cue": "Thank you for riding"}
+        {"duration_s": 175, "position": "seated", "cadence_rpm": 80, "zone": 1, "grade_pct": 0, "cue": "Slow down, breathe deep"}
       ]
     }
   ]

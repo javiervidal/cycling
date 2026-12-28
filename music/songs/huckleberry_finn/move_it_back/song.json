@@ -1,18 +1,18 @@
 {
   "title": "Move It Back",
   "category": "electronic",
-  "genre": "uplifting_trance",
+  "genre": "italo_house",
   "reference": {
     "book": "huckleberry_finn",
     "chapter": 21,
     "focus": "In a town built on the river bank the water keeps gnawing the ground away, a strip as wide as a house at a time. Some houses already hang over the edge and people still live in them, so the town is always moving back, and back, and back"
   },
   "track_type": "climb",
-  "bpm": 132,
+  "bpm": 124,
   "energy": 4,
   "target_duration_s": 210,
-  "vocals": "male",
-  "signature": "The river is a squelchy acid synth line that chews away under the beat from the first second to the last and never stops. In the drops it takes the lead.",
+  "vocals": "female",
+  "signature": "When the kick goes away, a bright piano-like keyboard keeps the beat on its own, until the kick comes back. The tune steps down like the bank giving way, and at the end the singer takes it, almost without words: \"oh, oh, oh, and back again\".",
   "lyrics": {
     "language": "en",
     "point_of_view": "Someone who lives in one of the houses that hang over the river, and will not leave",
@@ -20,25 +20,26 @@
     "hook": "Move it back, and back, and back"
   },
   "structure": [
-    {"section": "Intro", "direction": "steady hard kick on every beat, squelchy acid synth line, dry hi-hats", "bars": 8},
-    {"section": "Verse 1", "direction": "steady hard kick on every beat, rolling offbeat bass, squelchy acid line underneath, dry stubborn male voice up close"},
-    {"section": "Chorus", "direction": "loud punchy drums up front, hard kick on every beat, big claps, bright open hi-hats, rolling offbeat bass, squelchy acid line, male voice louder and wider"},
-    {"section": "Drop", "direction": "loud punchy drums up front, hard kick on every beat, big claps, bright open hi-hats, same rolling bass, squelchy acid line in the lead", "bars": 16},
-    {"section": "Verse 2", "direction": "steady hard kick on every beat, rolling offbeat bass, squelchy acid line underneath, dry stubborn male voice up close"},
-    {"section": "Chorus", "direction": "loud punchy drums up front, hard kick on every beat, big claps, bright open hi-hats, rolling offbeat bass, squelchy acid line, male voice louder and wider"},
-    {"section": "Final Drop", "direction": "loudest drums of the song, hard kick on every beat, big claps, bright open hi-hats, same rolling bass, squelchy acid line in the lead", "bars": 16},
-    {"section": "Final Chorus", "direction": "loudest drums of the song, hard kick on every beat, big claps, bright open hi-hats, rolling offbeat bass, squelchy acid line, male voice louder and wider"},
-    {"section": "Outro", "direction": "steady hard kick on every beat, squelchy acid line, low male voice", "bars": 8}
+    {"section": "Drop", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, smooth synth lead with long held notes", "bars": 8},
+    {"section": "Verse 1", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, cool steady female voice, close"},
+    {"section": "Chorus", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, warm held synth strings, one female voice, stronger"},
+    {"section": "Drop", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, smooth synth lead with long held notes", "bars": 16},
+    {"section": "Verse 2", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, cool steady female voice, close"},
+    {"section": "Chorus", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, warm held synth strings, one female voice, stronger"},
+    {"section": "Drop", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, smooth synth lead with long held notes, warm held synth strings", "bars": 16},
+    {"section": "Final Chorus", "direction": "loudest drums of the song, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, warm held synth strings, one female voice, stronger"},
+    {"section": "Final Hook", "direction": "loudest drums of the song, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, smooth synth lead with long held notes, one female voice"},
+    {"section": "Outro", "direction": "loud punchy drums at full volume, big round kick on every beat, claps, offbeat open hi-hats, bouncing offbeat synth bass, smooth synth lead with long held notes, sudden stop on the last beat", "bars": 4}
   ],
-  "style": "uplifting trance with an acid edge, 132 BPM, hard clear kick on every beat from the first bar to the last, same tempo from start to end, rolling offbeat bass, one squelchy acid synth line that chews under every section and never stops, loud drums up front with big claps and open hi-hats in every chorus and drop, dry stubborn male vocal, plain and rhythmic, close to the microphone, few words, hook repeated like a chant, long instrumental drops, loudest near the end",
-  "exclude_styles": "breakdowns, long beatless breakdowns, ambient intro, half-time, double-time, tempo changes, swing, rubato, ambient, downtempo, ballad, acoustic, piano, supersaws, epic risers, vocal chops, female vocals, choir, orchestral, cinematic, dubstep, psytrance, hardstyle, bluegrass, banjo, country, blues, folk",
+  "style": "1990s Italo house, 124 BPM, steady mid-tempo that never rushes, D minor, big round punchy kick on every beat at full volume from the first second to the last, full drums in the verses too, claps and offbeat open hi-hats, bouncing offbeat synth bass, one smooth synth lead with long held notes stepping down, warm held synth strings, cool steady soulful female lead vocal, one single voice, close and clean, few words, short repeated lines, long instrumental sections, warm vintage 90s dance synths, dry punchy mix, bittersweet and defiant, hands in the air, constant energy",
+  "exclude_styles": "piano, piano house, piano solo, piano chords, piano riff, electric piano, keyboard stabs, organ, backing vocals, choir, crowd vocals, vocal harmonies, vocal echo, heavy reverb, stuttered vocals, vocal chops, autotune, male vocals, rap, high-pitched female vocals, childlike vocals, diva belting, breathy vocals, fast tempo, hi-NRG, happy hardcore, beatless intro, quiet verses, breakdowns, beatless parts, drum breaks, filtered drums, soft kick, slow build, hard dance, hardstyle, rave, trance, acid, techno, dubstep, big room EDM, modern EDM, supersaws, aggressive synths, distorted kick, epic risers, deep house, chill, indie pop, ballad, ambient, blues, jazz, rock, country, guitar, children's music, half-time, double-time, tempo changes, swing, orchestral, cinematic, fade out",
   "audio": {
-    "source_sha256": "0ae05b95480e4c464374b7ffa82bdb9babaae6f80e062a3760ed92b029d71c9f",
-    "sha256": "0bbda06da8bc2811015080ed18ffbfd9cb4e29c5b00449d50f27c9d099d85cdd",
-    "bytes": 25177606,
-    "duration_s": 207.04,
+    "source_sha256": "1849e408c9f745ce32ae92434f3b73095a03e24a3ec365861b6bd511994790ce",
+    "sha256": "c4d27b30f640e7053aa4ba979b24ea928e8d7d8719f5ae2018e8a73010509159",
+    "bytes": 23764655,
+    "duration_s": 197.76,
     "keys": [
-      "beginner_norway_electronic_30/06_climb_move-it-back_136bpm.flac"
+      "beginner_norway_electronic_30/06_climb_move-it-back_127bpm.flac"
     ]
   }
 }

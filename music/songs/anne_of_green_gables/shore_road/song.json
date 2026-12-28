@@ -1,41 +1,43 @@
 {
   "title": "Shore Road",
   "category": "electronic",
-  "genre": "organic_house",
+  "genre": "indie_dance",
   "reference": {
     "book": "anne_of_green_gables",
     "chapter": 5,
-    "focus": "A girl is being driven five miles along the shore to be handed back, because she is not the one they had asked for. She decides to enjoy the drive while it lasts, and does not want to arrive"
+    "focus": "A girl is being driven five miles along the shore to be handed back, because she is not the one they had asked for. She has made up her mind to enjoy the drive, is told to stick to bald facts, and talks the whole way"
   },
   "track_type": "recovery",
-  "bpm": 115,
-  "energy": 2,
-  "target_duration_s": 108,
+  "bpm": 116,
+  "energy": 3,
+  "target_duration_s": 120,
   "vocals": "female",
-  "signature": "The singer stretches the word \"slow\" into one long note that slides down lazily while the beat goes on under it. She does it every time she sings the hook, as if she could make the road longer, and the last one fades out with the song.",
+  "signature": "She will not stop talking. The verses are half talked, quick and deadpan, and in the chorus she keeps saying \"I'm not done yet\". She still has the last word at the end, over the last notes: \"I'm not done\".",
   "lyrics": {
     "language": "en",
     "point_of_view": "Anne, sitting next to the woman who drives her back, in the first person",
-    "feeling": "stubborn good cheer over the fear of arriving",
-    "hook": "Take the shore road, take it slow"
+    "feeling": "cheek and nerve: she will be sent back, but not quietly",
+    "hook": "Take the shore road (take the shore road)"
   },
   "structure": [
-    {"section": "Intro", "direction": "electronic, warm synth pad, round synth bass, soft muted kick, one long sliding female note", "bars": 4},
-    {"section": "Verse 1", "direction": "soft steady kick, light shakers, round synth bass, close relaxed female voice, almost talking"},
-    {"section": "Chorus", "direction": "same soft kick and bass, soft synth plucks come in, long held female notes sliding down"},
-    {"section": "Verse 2", "direction": "soft steady kick, light shakers, round synth bass, close relaxed female voice, almost talking"},
-    {"section": "Chorus", "direction": "same soft kick and bass, soft synth plucks come in, long held female notes sliding down"},
-    {"section": "Outro", "direction": "same soft kick and bass getting quieter, one very long female note sliding down, warm synth pad"}
+    {"section": "Intro", "direction": "tight dry punchy kick, crisp claps, bright closed hi-hats, bouncy plucky synth bass, short clean guitar riff", "bars": 4},
+    {"section": "Verse 1", "direction": "tight dry punchy kick, crisp claps, bright closed hi-hats, bouncy plucky synth bass, cheeky deadpan female voice, half talked, quick"},
+    {"section": "Chorus", "direction": "tight dry punchy kick, crisp claps, bright closed hi-hats, cowbell, bouncy plucky synth bass, short clean guitar riff, dry synth stabs, female voice sung louder, group answers"},
+    {"section": "Verse 2", "direction": "tight dry punchy kick, crisp claps, bright closed hi-hats, bouncy plucky synth bass, cheeky deadpan female voice, half talked, quick"},
+    {"section": "Chorus", "direction": "tight dry punchy kick, crisp claps, bright closed hi-hats, cowbell, bouncy plucky synth bass, short clean guitar riff, dry synth stabs, female voice sung louder, group answers"},
+    {"section": "Instrumental", "direction": "tight dry punchy kick, crisp claps, bright closed hi-hats, cowbell, bouncy plucky synth bass, short clean guitar riff, dry synth stabs", "bars": 8},
+    {"section": "Final Chorus", "direction": "tight dry punchy kick, crisp claps, bright closed hi-hats, cowbell, bouncy plucky synth bass, short clean guitar riff, dry synth stabs, female voice sung louder, group answers"},
+    {"section": "Outro", "direction": "dry female voice alone, no instruments"}
   ],
-  "style": "organic house, electronic, 115 BPM, soft steady kick with light shakers, round synth bass, warm synth pads from the first second, long held vocal notes that slide down lazily at the end of the hook, longer each time, close relaxed female vocal, quietly cheerful and stubborn, almost talking in the verses, soft synth plucks in the chorus, airy mix, same groove from start to end, light and even energy, quiet ending on one very long sliding vocal note",
-  "exclude_styles": "spoken word, male vocals, piano, acoustic intro, acoustic guitar, ukulele, harp, live strings, hard drops, loud drums, distorted synths, aggressive synths, sudden changes, fast builds, epic risers, big room EDM, trance, techno, chopped vocals, vocal runs, opera, rap, children's music, child vocals, lullaby, country, folk ballad, acoustic ballad, musical theatre, choir, orchestral, cinematic",
+  "style": "playful indie dance, electronic, 116 BPM, tight dry punchy kick, crisp claps, bright closed hi-hats and cowbell, clean drums, bouncy plucky synth bass with short notes, cheeky deadpan female vocal, half talked and quick in the verses, sung with a grin in the chorus, short call and response hook answered by a small group, short clean guitar riff, dry synth stabs, clean uncluttered mix with a clear low end, upbeat and light, same groove from start to end, sudden dry stop at the end with the voice alone",
+  "exclude_styles": "distorted drums, distorted bass, saturated bass, lo-fi, muddy low end, tape hiss, dreamy pads, sentimental, sugary vocals, breathy vocals, cute, twee, whispering, long sliding notes, ballad, lullaby, children's music, child vocals, ukulele, glockenspiel, whistling, acoustic guitar, piano, strings, country, folk, musical theatre, rap, vocal runs, chopped vocals, male lead vocals, hard drops, breakdowns, beatless parts, epic risers, big room EDM, trance, techno, orchestral, cinematic",
   "audio": {
-    "source_sha256": "090dfb858602ecceb9074811f02e2f28b72849f640e5b01556a6a78b028cad6a",
-    "sha256": "b736c57e31a04b641e785afbc84852ec31f25de528cbdee27f6fb6c175a85e29",
-    "bytes": 10354440,
-    "duration_s": 106.52,
+    "source_sha256": "24e6387eede20ccbb1f5686f5b8cfee03769e4cbead90c2a21f7d83c4f40fedf",
+    "sha256": "d5b1e4a6fa036e53462b2aa162db23672e482903b0cdb053be9cd51b78e2a24c",
+    "bytes": 12454058,
+    "duration_s": 120.36,
     "keys": [
-      "beginner_norway_electronic_30/04_recovery_shore-road_115bpm.flac"
+      "beginner_norway_electronic_30/04_recovery_shore-road_118bpm.flac"
     ]
   }
 }
