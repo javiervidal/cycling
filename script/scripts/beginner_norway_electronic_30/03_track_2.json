@@ -1,0 +1,69 @@
+{
+  "workout": "beginner_norway_electronic_30",
+  "track": "Track 2",
+  "lines": [
+    {"at_s": 4, "text": {
+      "es": "[upbeat] Primera subida del día. Y tiene truco: esta la pedaleamos al ritmo de la canción.",
+      "en": "[upbeat] First climb of the day. And there's a trick to it: we ride this one on the beat."}},
+    {"at_s": 15, "text": {
+      "es": "Escucha el bombo. Cada golpe es una pisada: uno con la derecha, el siguiente con la izquierda.",
+      "en": "Listen to the kick drum. Every hit is one foot down: one for the right, the next for the left."}},
+    {"at_s": 27, "text": {
+      "es": "Pon resistencia hasta que el pedal pese un poco. Si se te escapa el ritmo, quita una pizca.",
+      "en": "Add resistance until the pedal feels a little heavy. If you lose the beat, take a touch off."}},
+    {"at_s": 43, "text": {
+      "es": "[calm] Hombros abajo, manos sueltas. Aquí todavía podrías contarme una frase entera.",
+      "en": "[calm] Shoulders down, loose hands. You could still tell me a whole sentence here."}},
+    {"end_s": 62, "text": {
+      "es": "Vamos a aflojar la carga, no los pies. Tres... dos... uno.",
+      "en": "We're easing the load, not the feet. Three... two... one."}},
+    {"at_s": 64, "text": {
+      "es": "[softly] Quince segundos. Suelta el aire.",
+      "en": "[softly] Fifteen seconds. Let the air out."}},
+    {"end_s": 77, "text": {
+      "es": "Vuelve la cuesta, un punto más dura que antes. ¡Carga!",
+      "en": "The hill's back, one notch harder than before. Load it up!"}},
+    {"at_s": 88, "text": {
+      "es": "Aplasta el pedal con todo el pie, no solo con la punta. El talón, tranquilo.",
+      "en": "Press down with your whole foot, not just the toes. Keep that heel quiet."}},
+    {"at_s": 103, "text": {
+      "es": "[playful] La canción no tiene prisa, así que tú tampoco. Mismo ritmo, más peso.",
+      "en": "[playful] The song's not in a hurry, so neither are you. Same beat, more weight."}},
+    {"end_s": 123, "text": {
+      "es": "Un poquito más. Aguanta ahí... y afloja.",
+      "en": "Just a little longer. Hold it there... and ease off."}},
+    {"at_s": 125, "text": {
+      "es": "Treinta segundos suaves. Si tienes sed, ahora.",
+      "en": "Thirty easy seconds. If you're thirsty, now's the time."}},
+    {"at_s": 133, "text": {
+      "es": "Lo siguiente es nuevo: nos levantamos. Manos a la parte de delante del manillar, y la cadera encima del sillín.",
+      "en": "Next one's new: we're standing up. Hands to the front of the handlebar, hips over the saddle."}},
+    {"end_s": 154, "text": {
+      "es": "Primero la resistencia, para que el pedal te sostenga. Ya la tienes... ¡y arriba!",
+      "en": "Resistance first, so the pedal holds you up. You've got it... and up!"}},
+    {"at_s": 161, "text": {
+      "es": "[encouraging] El peso, en los pies. Las manos solo acompañan.",
+      "en": "[encouraging] Your weight's in your feet. Your hands are just along for the ride."}},
+    {"at_s": 170, "text": {
+      "es": "¿Demasiado? Siéntate y sigue. La montaña no se chiva.",
+      "en": "Too much? Sit down and keep going. The mountain won't tell."}},
+    {"end_s": 185, "text": {
+      "es": "Baja despacio, sin desplomarte... siéntate, y afloja.",
+      "en": "Come down slowly, no flopping... sit, and ease off."}},
+    {"at_s": 187, "text": {
+      "es": "[warmly] Tu primer rato de pie, hecho. Mueve un poco los dedos.",
+      "en": "[warmly] Your first time standing, done. Wiggle your fingers."}},
+    {"end_s": 203, "text": {
+      "es": "Queda el último empujón, sin levantarnos. Un punto más, ¡y a por la cima!",
+      "en": "One last push, and we stay seated. One notch up, and off to the top!"}},
+    {"at_s": 214, "text": {
+      "es": "Si el ritmo se te va, deja de pensar y vuelve al bombo.",
+      "en": "If you drift off the beat, stop thinking and go back to the kick."}},
+    {"at_s": 229, "text": {
+      "es": "[determined] Veinte segundos. Ahora es cuando pesa, y ahora es cuando cuenta.",
+      "en": "[determined] Twenty seconds. This is where it gets heavy, and this is where it counts."}},
+    {"end_s": 247, "text": {
+      "es": "Tres... dos... uno... [laughs softly] ¡cima! Lo que viene ahora es agua.",
+      "en": "Three... two... one... [laughs softly] and that's the top! Next up: water."}}
+  ]
+}

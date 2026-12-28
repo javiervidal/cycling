@@ -32,11 +32,13 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `avatar/blender/` | Headless Blender scripts (animation FBX to GLB, spin bike clean-up, edges of the characters' tops). |
 | `avatar/characters/` | One avatar each: facts (`<id>.json`) and the prompt that describes the final character (`<id>_prompt.txt`, 800 characters at most), and how Alicia was made (`alicia.md`). |
 | `music/` | Songs based on public-domain book chapters: `songs/<book>/<song>/` holds `song.json` (the brief, and the Suno style and excluded styles written from it), `lyrics.txt` (English) and `lyrics.es.txt` (its Spanish translation); `books/<book>/book.json` holds each book and its chapters (`books.py`); `sync.py` turns the WAV dropped there into `audio.flac` and uploads it to Cloudflare R2. |
+| `script/` | What the instructor says: `scripts/<workout>/` has one JSON per track, `voices/` the personality and ElevenLabs voice of each avatar, `check.py` the rules and the timeline. |
+| `.claude/skills/cycling-script/` | Skill: writes the instructor's lines of a track, timed to its song and ready for ElevenLabs. |
 | `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
 | `.claude/skills/cycling-suno/` | Skill: makes a whole song for a track of a workout, and links it to the track: brief (genre from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. Then it creates the song in Suno, through its connector. |
 | `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: workouts, tracks and songs, the books, the avatars with their 3D view, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
 
-Planned subprojects (`script/`, `voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
+Planned subprojects (`voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
 Create the directory only when that subproject starts.
 
 ## Setup
@@ -88,6 +90,11 @@ python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 2
 python3 workout/validate.py workout/workouts/<workout>.json   # check a workout, summary + out/<id>/profile.svg
 ```
 
+### Spoken script
+```bash
+python3 script/check.py <workout> [--track "Track 2"] [--prompt es]   # rules and timeline, or the text for ElevenLabs
+```
+
 ### Avatar models
 ```bash
 python3 avatar/sync.py         # new or changed GLBs and pictures -> cycling-glb bucket, versions in avatar/glb.json
@@ -122,7 +129,7 @@ None set up yet. See **Testing**.
 
 ### Language and Style
 - **Everything committed is in English**: code, comments, READMEs, commit messages, config keys. The only
-  exception is `lyrics.es.txt`, the Spanish translation of a song.
+  exceptions are `lyrics.es.txt`, the Spanish translation of a song, and the Spanish text of the spoken scripts.
 - Python: standard library only, `argparse` CLIs with a module docstring showing example invocations,
   `pathlib` for paths, `ROOT = pathlib.Path(__file__).resolve().parent`.
 - GDScript: Godot 4 typed syntax where practical; the generator lives in a single `main.gd` per project.

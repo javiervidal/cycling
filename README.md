@@ -47,7 +47,7 @@ How a workout gets made, with what exists today:
 | Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | Presets `norway` and `monument_valley`, both approved |
 | Workout script | [`workout/`](workout/README.md) | Workout format, validator and `fit.py` (adapts a track to its real song); first workout: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
 | Studio | [`studio/`](studio/README.md) | The app for making the workouts: scripts, songs and avatars today, videos next. Start it with `python3 studio/serve.py` |
-| Spoken script | `script/` | Pending |
+| Spoken script | [`script/`](script/README.md) | Format, checker and the `cycling-script` skill; first draft: Track 2 of the first workout |
 | Voice | `voice/` | Pending |
 | Music | [`music/`](music/README.md) | The books (public domain, from Project Gutenberg) and their chapters, and the songs about their chapters: brief, lyrics and Suno prompt in git (the `cycling-lyrics` and `cycling-suno` skills write them), audio (FLAC) in Cloudflare R2 via `sync.py`; first song: Green Light (Gatsby, ch. 1) |
 | Avatar | [`avatar/`](avatar/README.md) | The six instructors (Meshy, chibi toon) pedal on their spin bike in a three.js viewer; gestures and JSON timeline next |
