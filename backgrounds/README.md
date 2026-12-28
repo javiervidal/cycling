@@ -7,11 +7,36 @@ One clip per track; same config ⇒ same video; different `seed` ⇒ different l
 ```bash
 python3 fetch_assets.py   # once: CC0 Poly Haven assets into godot/assets (not in git), Godot import, tree impostors
 python3 render.py --preset norway   --duration 60 --speed 28 --seed 3 --out out/norway.mp4
-python3 render.py --preset monument_valley --duration 60 --speed 0:22,30:30,60:24 --grade 5 --seed 7 --out out/climb.mp4
+python3 render.py --preset monument_valley --duration 60 --speed 0:22,30:30,60:24 --grade 0:2,20:6,56:6,60:0 --seed 7 --out out/climb.mp4
 ```
 
+## From a workout
+
+```bash
+python3 track.py beginner_norway_electronic_30 "Track 2"                            # the whole track, into out/<workout>/
+python3 track.py beginner_norway_electronic_30 "Track 2" --from 239 --duration 12   # a piece of it
+python3 track.py beginner_norway_electronic_30                                      # every track, one after another: a night
+```
+
+`track.py` writes the config of a track from its segments and calls `render.py`. If the workout changes, run it again. Its rules:
+
+- **Speed**: cadence × 0.31 km/h, less 1 km/h per % of grade (90 rpm on the flat is 28 km/h; 63 rpm at 4%, 15.5 km/h).
+- **Climbs** (`type: climb`) are drawn 5 times steeper than the workout says, 25% at most, with a level camera (`cam_level`), and go flat
+  6 s before the end: the summit.
+- **Recoveries** are drawn downhill, at 15% after 4 s on the flat, also with the level camera, and 3 km/h faster. In the workout they stay at 0,
+  because its grade is the resistance.
+- The other tracks have their real grade and the camera that tilts.
+- `hills` is 3 m in every track, so that the path goes where the workout says.
+- Changes of grade and speed take 3 s, centred on the change of segment.
+- Each track starts about where the one before ended (`start_m`), so no two show the same place.
+
+Godot writes a temporary AVI, about 0.5 GB per minute, that cannot be over 4 GB: about 8 minutes.
+
+## A clip by hand
+
 Per-track parameters: `preset`, `seed`, `duration_s`, `speed_kmh` (fixed or keyframes `[[t, kmh], …]`),
-`grade_pct`, `cadence_rpm`, `start_m`. `overrides` can change any preset value from the JSON
+`grade_pct` (fixed or keyframes `[[t, %], …]`, joined by straight lines), `cadence_rpm`, `start_m`, and `clip_from_s` (`--from`): the
+second of the track where the clip starts, to render only a piece of it at its real place and height. `overrides` can change any preset value from the JSON
 (e.g. `"sun_az": 180` puts the sun right behind; `"debug_look_sun": true` points the camera at the sun).
 Each `.mp4` is saved with its `.json` next to it; `--config out/norway.json` renders from such a file (the only way
 to pass `overrides`).
@@ -28,6 +53,8 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 |---|---|
 | `bends_a`, `bends_l` | tight, frequent bends (amplitude and wavelength in m) on top of `meander`/`curvy`/`slalom_a` |
 | `knolls_h`, `knolls_l` | hillocks 15–80 m from the path (mountain side only; both sides in the desert): a middle plane that hides the path behind bends |
+| `impostor_dist` | meters up to which trees are 3D; beyond, a photo of the tree. `norway` has 0: every tree is 3D |
+| `supersample` | the scene is drawn this many times larger on each side and reduced: 2 in `norway`, so that distant 3D trees come out clean |
 | `forest_clump`, `tree_near`, `tree_min_off`, `tree_clearance` | trees in clumps with clearings; share of trees near the path; minimum distance; no crowns over the path and full size only beyond ~90 m |
 | `foliage_scissor` | tree and bush foliage as an alpha cutout (alpha-to-coverage) instead of alpha blend: no streaks in dense stands |
 | `seat_props` | rocks and bushes sink to the lowest ground under them, so they never float on slopes or lake banks |
@@ -35,6 +62,7 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 | `power_line` | share of the route with a wooden power line (poles every 45 m, sagging wires) |
 | `saturation`, `contrast`, `vignette`, `glow`, `fog_aerial` | grade: punchier colors, darker corners, bloom, bluer distance |
 | `green_line` | height (m) below which mountain slopes read as forest from a distance; rock only on cliffs |
+| `cam_level` | how level the camera stays on a slope: 0 (default) tilts with the path, which hides the grade; 1 looks at the horizon, so a climb rises ahead |
 | `lean` | the camera rolls into bends, as a share of a real bike's lean (capped at ±5°) |
 
 ## Route map for iterating
@@ -59,20 +87,26 @@ The drone camera can be adjusted with `"aerial": [x_rel, height, z_rel, look_z_r
 Ids depend on `seed`; same seed ⇒ same ids.
 
 Route: `slalom_a`/`slalom_l` (amplitude/length of the big bends; in Monument Valley each bend goes around a formation),
-`hills` (rolling hills up to ~10%, added to `grade_pct`), `coast_var` (coves and points of the coast in Norway).
+`hills` (rolling hills up to ~7% in Norway, added to `grade_pct`: with the 18 m of the preset, a climb at 3% has stretches
+that go down, so lower it in tracks where the grade matters), `coast_var` (coves and points of the coast in Norway).
 
-Performance (M2 Pro, 1080p30): a 12 s clip takes ≈ 35–55 s. The Godot window always stays on top: if another
+Performance (M2 Pro, 1080p30): in `norway`, about 13 s to start and 0.4 s per frame, so a 30-minute workout takes a night (about 6 hours).
+`render.py` keeps the Mac awake (`caffeinate`). The frames are drawn at `--size` even if macOS shrinks the window. The Godot window always stays on top: if another
 window covers it, macOS stops drawing it and the video would freeze; `render.py` checks for repeated frames.
 It also checks every frame for blur (ffmpeg `blurdetect`): now and then Godot draws a tiny window that gets
 upscaled, giving blurred frames that are not frozen. Either failure re-renders automatically (`--retries`, default 2)
 and the script exits non-zero if it keeps failing.
-Distant trees are impostors: after changing the tree model, bake them again (`tools/bake_impostors.gd`).
+Impostors (only with `impostor_dist` over 0): after changing the tree model, bake them again (`tools/bake_impostors.gd`).
 
 Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, impostors),
 `godot/tools/` (impostor baking), `render.py` (Godot Movie Maker + ffmpeg → H.264 MP4), `fetch_assets.py` (CC0 assets).
 
 ## Tried and dropped
 
+- Impostors for the trees of `norway` beyond 45 m: the photo has no shadows and looks grey, so every tree suddenly turned dark on getting close.
+- Recoveries drawn at 10% downhill: it hardly showed.
+- Climbs drawn 2.5 times steeper (4% as 10%), with the camera that tilts and with the level one: they did not look like climbs. The one that tilts
+  hides any grade, because it follows the path.
 - Bushes in `monument_valley` (`shrub_04`, `wild_rooibos_bush`): they read as grey-green mossy rocks on red sand. No suitable CC0 desert scrub yet.
 - Power line in `monument_valley`: it does not fit Monument Valley.
 - Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.

@@ -39,7 +39,7 @@ How a workout gets made, with what exists today:
    never follows the script exactly ([how](workout/README.md#adapting-a-track-to-its-song)).
 5. **Review it in the studio** : script and song on one timeline. Steps 3 and 4 can be done
    there too.
-6. **Render the background** of each track with `python3 backgrounds/render.py`. Voice, HUD, assembly and publishing are
+6. **Render the background** of each track with `python3 backgrounds/track.py <workout> "<track>"`. Voice, HUD, assembly and publishing are
    still to come.
 
 | Subproject | Directory | Status |

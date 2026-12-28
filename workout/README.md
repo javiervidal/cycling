@@ -146,8 +146,7 @@ when the first workouts of those levels are written.
 
 ## Next
 
-Exporters from the workout to each piece: a background config per track (speed from cadence and grade, `start_m`
-chaining the tracks along one route), the avatar timeline (cadence, seated/standing for `avatar/web/ride.js`), the
+The background of a track already comes from the workout (`backgrounds/track.py`). Exporters to the other pieces: the avatar timeline (cadence, seated/standing for `avatar/web/ride.js`), the
 HUD timeline and the first brief of each song (`song.json`).
 
 In tracks on the beat, the avatar timeline has to take every pedal stroke from the beats of the audio, not from

@@ -12,7 +12,7 @@ const BEHIND := 1
 const PATH_HALF := 1.0
 const TEX := "res://assets/textures/"
 const MOD := "res://assets/models/"
-const IMPOSTOR_DIST := 130.0   # 3D trees up to here; impostors beyond
+const IMPOSTOR_DIST := 130.0   # 3D trees up to here; impostors beyond (0: every tree is 3D)
 
 const PRESETS := {
 	# Fjord with a modern rally-game look: tight bends, layered depth (fence and power line near the
@@ -33,7 +33,7 @@ const PRESETS := {
 		"shoulder": 3.0, "rise": 450.0, "rim": 6.0, "bank": 45.0, "lake_w": 450.0, "far_rise": 800.0,
 		"trees": 620, "tree_models": ["fir_sapling_medium"], "tree_scale": [1.2, 3.2], "treeline": 330.0,
 		"tree_right_bias": 0.8, "tree_max_step": 3.6, "forest_clump": -0.05, "tree_near": 0.55,
-		"tree_min_off": 7.0, "tree_clearance": true, "seat_props": true, "foliage_scissor": true, "impostor_dist": 45.0,
+		"tree_min_off": 7.0, "tree_clearance": true, "seat_props": true, "foliage_scissor": true, "impostor_dist": 0.0, "supersample": 2.0,
 		"rocks": 90, "rock_models": ["rock_moss_set_01", "rock_moss_set_02"], "rock_scale": [0.3, 4.0],
 		"bushes": 140, "bush_models": ["shrub_02", "shrub_03", "fern_02", "tree_stump_01"], "bush_scale": [0.7, 1.7],
 		"grass_density": 7.0, "grass_base": Color(0.04, 0.08, 0.02), "grass_tip": Color(0.22, 0.36, 0.07),
@@ -74,6 +74,10 @@ var total_frames: int = 900
 var speed_keys: Array = []
 var cadence_rpm: float = 85.0
 var grade: float = 0.0
+var grade_keys: Array = []         # [[t, %], ...] when the grade changes along the track
+var grade_y := PackedFloat32Array()   # height gained since z_start, every GRADE_STEP m (with grade_keys)
+const GRADE_STEP := 2.0
+var clip_from: float = 0.0        # second of the track where the clip starts
 var y0: float = 0.0
 var est_len: float = 1000.0
 var seed_val: int = 1
@@ -112,6 +116,7 @@ var dist: float = 0.0
 
 
 func _ready() -> void:
+	_fix_frame_size()
 	_load_config()
 	_build_columns()
 	_make_formations()
@@ -121,6 +126,18 @@ func _ready() -> void:
 	_update_chunks()
 	if map_out != "":
 		_setup_map()
+
+
+## macOS sometimes shrinks the window in the middle of a render. The video keeps its size, so from then on the frames
+## come out enlarged and blurred. Drawing at --size, whatever the window measures, avoids it.
+func _fix_frame_size() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--size="):
+			var wh := a.trim_prefix("--size=").split("x")
+			var w := get_window()
+			w.content_scale_size = Vector2i(int(wh[0]), int(wh[1]))
+			w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+			w.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 
 
 func _process(_delta: float) -> void:
@@ -145,7 +162,7 @@ func _process(_delta: float) -> void:
 	if frame >= total_frames:
 		get_tree().quit()
 		return
-	var t := frame / float(fps)
+	var t := clip_from + frame / float(fps)
 	_place_camera(t)
 	if water_mat:
 		water_mat.uv1_offset = Vector3(t * 0.004, 0.0, t * 0.006)
@@ -178,7 +195,12 @@ func _load_config() -> void:
 	fps = int(cfg.get("fps", 30))
 	duration = float(cfg.get("duration_s", 30.0))
 	total_frames = int(round(duration * fps))
-	grade = float(cfg.get("grade_pct", 0.0)) / 100.0
+	clip_from = float(cfg.get("clip_from_s", 0.0))
+	var gr = cfg.get("grade_pct", 0.0)
+	if gr is Array:
+		grade_keys = gr
+	else:
+		grade = float(gr) / 100.0
 	cadence_rpm = float(cfg.get("cadence_rpm", 85.0))
 	var sp = cfg.get("speed_kmh", 28.0)
 	if sp is Array:
@@ -190,7 +212,7 @@ func _load_config() -> void:
 		vmax = maxf(vmax, float(k[1]))
 	z_start = float(cfg.get("start_m", 0.0))
 	z_pos = z_start
-	est_len = z_start + vmax / 3.6 * duration * float(P.speed_scale) + 300.0
+	est_len = z_start + vmax / 3.6 * (clip_from + duration) * float(P.speed_scale) + 300.0
 	y0 = float(P.road_y0) + maxf(0.0, -grade) * est_len
 
 	var rng := RandomNumberGenerator.new()
@@ -208,13 +230,57 @@ func _load_config() -> void:
 	noise_d.seed = seed_val + 3
 	noise_d.frequency = 0.007
 	noise_d.fractal_octaves = 3
+	_ride_to_clip()   # needs the bends of the path, which depend on the seed
 
 
 func _speed_at(t: float) -> float:
-	var prev: Array = speed_keys[0]
+	return _key_at(speed_keys, t)
+
+
+## Rides the track without drawing it: up to the start of the clip, to know where it is on the route, and, when the grade
+## changes, to its last keyframe, to turn grades over time into a height for every meter of the route.
+func _ride_to_clip() -> void:
+	var t_end := clip_from
+	if not grade_keys.is_empty():
+		t_end = maxf(t_end, float(grade_keys[-1][0]))
+		grade_y.append(0.0)
+	var n_from := int(round(clip_from * fps))
+	var z := z_start
+	for n in int(ceil(t_end * fps)):
+		if n == n_from:
+			z_pos = z
+		var t := n / float(fps)
+		var slope := road_x_d(z)
+		z += _speed_at(t) / 3.6 * float(P.speed_scale) / fps / sqrt(1.0 + slope * slope)
+		if not grade_keys.is_empty():
+			while (grade_y.size() - 1) * GRADE_STEP < z - z_start:
+				grade_y.append(grade_y[-1] + _key_at(grade_keys, t) / 100.0 * GRADE_STEP)
+	if n_from >= int(ceil(t_end * fps)):
+		z_pos = z
+	var lowest := 0.0
+	for h in grade_y:
+		lowest = minf(lowest, h)
+	y0 -= lowest   # a descent starts higher, so that the path never goes under the water
+
+
+## Height gained from z_start to z. Flat before the track; past its last keyframe, the last grade goes on for 200 m.
+func _grade_h(z: float) -> float:
+	var u := (z - z_start) / GRADE_STEP
+	var last := grade_y.size() - 1
+	if u <= 0.0:
+		return 0.0
+	if u >= last:
+		return grade_y[last] + float(grade_keys[-1][1]) / 100.0 * minf((u - last) * GRADE_STEP, 200.0)
+	var i := int(u)
+	return lerpf(grade_y[i], grade_y[i + 1], u - i)
+
+
+## Value of [[t, value], ...] at a moment, in a straight line between keyframes.
+func _key_at(keys: Array, t: float) -> float:
+	var prev: Array = keys[0]
 	if t <= float(prev[0]):
 		return float(prev[1])
-	for k in speed_keys:
+	for k in keys:
 		var kk: Array = k
 		if t <= float(kk[0]):
 			var u := (t - float(prev[0])) / maxf(0.001, float(kk[0]) - float(prev[0]))
@@ -330,6 +396,8 @@ func _setup_world() -> void:
 			vd.mat = terrain_mat
 	bush_vars = _load_models(P.bush_models)
 	grass_mesh = _make_grass_mesh()
+
+	get_viewport().scaling_3d_scale = float(P.get("supersample", 1.0))
 
 	cam = Camera3D.new()
 	cam.fov = P.fov
@@ -545,7 +613,7 @@ func _bends(z: float, deriv: bool) -> float:
 ## Path height: track grade + rolling hills (ups and downs, at most ~10%).
 func road_y(z: float) -> float:
 	var a: float = P.get("hills", 0.0)
-	return y0 + grade * z + a * (0.75 * (0.5 + 0.5 * sin(z * TAU / 1100.0 + phase.y))
+	return y0 + (grade * z if grade_y.is_empty() else _grade_h(z)) + a * (0.75 * (0.5 + 0.5 * sin(z * TAU / 1100.0 + phase.y))
 		+ 0.25 * (0.5 + 0.5 * sin(z * TAU / 420.0 + phase.z)))
 
 
@@ -1088,7 +1156,10 @@ func _build_path(za: float, zb: float) -> MeshInstance3D:
 		var p := _perp(z)
 		for s in across + 1:
 			var f := s / float(across)
-			v.append(c + p * lerpf(-PATH_HALF - 0.6, PATH_HALF + 0.6, f))
+			var q := c + p * lerpf(-PATH_HALF - 0.6, PATH_HALF + 0.6, f)
+			if not grade_keys.is_empty():   # in a bend on a slope, one edge is higher: without this it sinks under the grass
+				q.y = road_y(q.z) + 0.02
+			v.append(q)
 			n.append(Vector3.UP)
 			uv.append(Vector2(f, 0))
 		if row > 0:
@@ -1191,6 +1262,8 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 		if vdef.has("mat"):
 			mi.material_override = vdef.mat
 		if vdef.has("imp_mesh"):
+			vis_end = 0.0
+		if vdef.has("imp_mesh") and float(P.get("impostor_dist", IMPOSTOR_DIST)) > 0.0:
 			vis_end = float(P.get("impostor_dist", IMPOSTOR_DIST)) + 10.0
 			var sz: Vector2 = vdef.imp_size
 			if not imp.has(vi):
@@ -1658,7 +1731,9 @@ func _place_camera(t: float) -> void:
 	var cam_h: float = P.cam_h
 	var pos := Vector3(road_x(z_pos), ry + cam_h, z_pos) + _perp(z_pos) * (lane + sway)
 	var zt := z_pos + float(P.look_ahead)
-	var tgt := Vector3(road_x(zt), road_y(zt) + cam_h - 0.5, zt) + _perp(zt) * lane
+	# cam_level: 0 = the camera tilts with the path, which hides its grade; 1 = it stays level, and climbs rise ahead
+	var ty := lerpf(road_y(zt), ry, float(P.get("cam_level", 0.0)))
+	var tgt := Vector3(road_x(zt), ty + cam_h - 0.5, zt) + _perp(zt) * lane
 	cam.look_at_from_position(pos, tgt, Vector3.UP)
 	var lean: float = P.get("lean", 0.0)
 	if lean > 0.0:   # the rider leans into bends: roll = share of the real bike lean atan(v^2 k / g)

@@ -3,7 +3,7 @@
 
 Examples:
   python3 render.py --preset norway --duration 20 --speed 28 --seed 3 --out out/norway.mp4
-  python3 render.py --preset monument_valley --duration 60 --speed 0:22,30:30,60:24 --grade 4 --out out/climb.mp4
+  python3 render.py --preset monument_valley --duration 60 --speed 0:22,30:30,60:24 --grade 0:2,20:6,56:6,60:0 --out out/climb.mp4
   python3 render.py --config out/norway.json --out out/norway_v2.mp4
   python3 render.py --preset monument_valley --seed 7 --map --out out/mv7   # route map for iterating (PNG + JSON)
 """
@@ -13,6 +13,7 @@ import math
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -42,7 +43,8 @@ def check_video(out: pathlib.Path, frames: int) -> str:
     return ""
 
 
-def parse_speed(s: str):
+def parse_keys(s: str):
+    """A fixed value, or keyframes "t:value,t:value"."""
     if ":" not in s:
         return float(s)
     return [[float(t), float(v)] for t, v in (p.split(":") for p in s.split(","))]
@@ -54,7 +56,9 @@ def main() -> int:
     ap.add_argument("--preset", default="norway")
     ap.add_argument("--duration", type=float, default=20.0, help="seconds")
     ap.add_argument("--speed", default="28", help="fixed km/h or keyframes t:kmh,t:kmh")
-    ap.add_argument("--grade", type=float, default=0.0, help="grade in %%")
+    ap.add_argument("--grade", default="0", help="fixed grade in %% or keyframes t:pct,t:pct")
+    ap.add_argument("--from", dest="clip_from", type=float, default=0.0,
+                    help="second of the track where the clip starts, to render only a piece of it")
     ap.add_argument("--cadence", type=float, default=85.0, help="rpm (camera sway)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--start", type=float, default=0.0, help="route meter where the track starts")
@@ -74,8 +78,10 @@ def main() -> int:
     else:
         cfg = {
             "preset": a.preset, "seed": a.seed, "duration_s": a.duration,
-            "speed_kmh": parse_speed(a.speed), "grade_pct": a.grade, "cadence_rpm": a.cadence, "start_m": a.start,
+            "speed_kmh": parse_keys(a.speed), "grade_pct": parse_keys(a.grade), "cadence_rpm": a.cadence, "start_m": a.start,
         }
+        if a.clip_from:
+            cfg["clip_from_s"] = a.clip_from
     cfg.setdefault("fps", a.fps)
     if a.map:
         out = out.with_suffix("")
@@ -98,7 +104,9 @@ def main() -> int:
     cmd = [GODOT, "--path", str(ROOT / "godot"), "--always-on-top", "--write-movie", str(avi),
            "--fixed-fps", str(cfg["fps"]), "--resolution", a.size,
            "--quit-after", str(int(frames * 1.2) + 120), "--",
-           f"--config={cfg_path}"]
+           f"--config={cfg_path}", f"--size={a.size}"]
+    if shutil.which("caffeinate"):   # with the display asleep, macOS stops drawing the window
+        cmd = ["caffeinate", "-di"] + cmd
     for attempt in range(a.retries + 1):
         print(" ".join(cmd), flush=True)
         subprocess.run(cmd, check=True)

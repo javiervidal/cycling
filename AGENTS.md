@@ -81,6 +81,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory avatar   # avatar viewe
 ```bash
 # Background clip
 python3 backgrounds/render.py --preset norway --duration 60 --speed 28 --seed 3 --out backgrounds/out/norway.mp4
+# Background of a track of a workout
+python3 backgrounds/track.py <workout> "Track 2" [--from 239 --duration 12]   # without a track, all of them: a night
 # Route map for iterating (PNG + JSON)
 python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 27 --seed 7 --map --out backgrounds/out/map_monument_valley
 ```
@@ -198,8 +200,9 @@ Workout JSON → per-subproject generators → media files (MP4 / alpha MOV / au
   and frames freeze. `render.py` uses always-on-top and checks for repeated frames. Do not remove either.
 - Godot sometimes draws a tiny, upscaled window: frames come out blurred but not frozen. `render.py` checks
   blur per frame and re-renders (`--retries`).
-- Background render speed is ≈60% of real time on an M2 Pro (12 s clip ≈ 35–55 s). Keep test clips short.
-- Distant trees are baked impostors: changing the tree model requires re-running `bake_impostors.gd`.
+- Norway renders at ≈0.4 s per frame on an M2 Pro, because every tree is 3D and drawn at double resolution (10 s clip ≈ 2.5 min, a
+  30-minute workout ≈ 6 h). Keep test clips short: half a second is enough for a still.
+- Trees are baked impostors beyond `impostor_dist` (Norway has none): changing the tree model requires re-running `bake_impostors.gd`.
 - Formation ids in Monument Valley maps depend on `seed`.
 - Quaternius clips are made for Quaternius' mannequin; Alicia (Meshy/Mixamo-style rig, A-pose, chibi
   proportions) gets them through `avatar/web/retarget.js`, which needs `Mannequin_F.glb` as the source.
@@ -262,7 +265,7 @@ None.
 ## Performance
 
 ### Hot Paths
-- `backgrounds/godot/main.gd`: terrain, vegetation and formation generation; impostors for distant trees.
+- `backgrounds/godot/main.gd`: terrain, vegetation and formation generation; Norway's 3D trees.
 - Avatar rendering: alpha frames from the viewer, then ffmpeg compositing.
 
 ### Known Constraints

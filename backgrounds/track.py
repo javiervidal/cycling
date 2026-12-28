@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Render the background of a track of a workout: its config comes from the segments of the track.
+
+Examples:
+  python3 backgrounds/track.py beginner_norway_electronic_30                                    # every track, one after another: a night
+  python3 backgrounds/track.py beginner_norway_electronic_30 "Track 2"                          # the whole track
+  python3 backgrounds/track.py beginner_norway_electronic_30 "Track 2" --from 239 --duration 12 # a piece, to look at it
+  python3 backgrounds/track.py beginner_norway_electronic_30 "Track 2" --config-only            # only write the JSON
+
+Writes out/<workout>/<nn>_<track>.mp4 and its .json next to it (a piece adds its seconds to the name). render.py does the rendering.
+"""
+import argparse
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+WORKOUTS = ROOT.parent / "workout" / "workouts"
+HILLY = ("climb", "recovery")   # tracks whose grade has to be seen: drawn steeper, with a level camera
+
+KMH_PER_RPM = 0.31     # speed on the flat: 90 rpm is 28 km/h
+KMH_PER_GRADE = 1.0    # km/h lost for each % of the workout's grade
+CLIMB_DRAWN = 5        # climbs are drawn this many times steeper: a real 4% cannot be seen
+CLIMB_MAX = 25         # %, the steepest that is drawn
+RECOVERY_GRADE = -3    # %, on the scale of the workout, where a recovery is 0 (its resistance): it is drawn downhill
+HILLS = 3              # m: the presets' own hills (18-22 m) would send climbs downhill and flats uphill
+RAMP = 3               # s that a change of grade or speed takes, centred on the change of segment
+SUMMIT = 6             # s before the end of a climb where the path goes flat: the instructor says "the top" there
+OVER_THE_TOP = 4       # s that a recovery stays flat before it goes down
+
+
+def ridden_grade(track: dict, segment: dict) -> float:
+    return RECOVERY_GRADE if track["type"] == "recovery" else segment["grade_pct"]
+
+
+def speed_kmh(track: dict, segment: dict) -> float:
+    return round(segment["cadence_rpm"] * KMH_PER_RPM - ridden_grade(track, segment) * KMH_PER_GRADE, 1)
+
+
+def drawn_grade(track: dict, segment: dict) -> float:
+    grade = ridden_grade(track, segment)
+    return min(grade * CLIMB_DRAWN, CLIMB_MAX) if track["type"] in HILLY else grade
+
+
+def keyframes(steps: list) -> list:
+    """[(end_s, value), ...] to [[t, value], ...]: every value is held, with a ramp of RAMP s between two."""
+    keys, start = [], 0
+    for i, (end, value) in enumerate(steps):
+        keys.append([start + RAMP / 2 if i else 0, value])
+        keys.append([end - RAMP / 2 if i < len(steps) - 1 else end, value])
+        start = end
+    return keys
+
+
+def config(workout: dict, index: int) -> dict:
+    track = workout["tracks"][index]
+    speeds, grades, t = [], [], 0
+    for s in track["segments"]:
+        t += s["duration_s"]
+        speeds.append((t, speed_kmh(track, s)))
+        grades.append((t, drawn_grade(track, s)))
+    if track["type"] == "recovery":
+        grades.insert(0, (OVER_THE_TOP, 0))
+    if track["type"] == "climb":
+        grades[-1] = (t - SUMMIT, grades[-1][1])
+        grades.append((t, 0))
+    # Each track starts about where the one before ended, so no two show the same piece of the route.
+    start = sum(speed_kmh(before, s) / 3.6 * s["duration_s"] for before in workout["tracks"][:index] for s in before["segments"])
+    return {
+        "preset": workout["landscape"], "seed": workout["seed"], "duration_s": t,
+        "speed_kmh": keyframes(speeds), "grade_pct": keyframes(grades),
+        "cadence_rpm": round(sum(s["cadence_rpm"] * s["duration_s"] for s in track["segments"]) / t, 1),
+        "start_m": round(start), "fps": 30,
+        "overrides": {"hills": HILLS, "cam_level": 1.0 if track["type"] in HILLY else 0.0},
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("workout", help="id of the workout, or its JSON")
+    ap.add_argument("track", nargs="?", help="name of the track (\"Track 2\"); without it, every track")
+    ap.add_argument("--from", dest="clip_from", type=float, default=0, help="second of the track where the clip starts")
+    ap.add_argument("--duration", type=float, help="seconds of the clip (default: to the end of the track)")
+    ap.add_argument("--config-only", action="store_true", help="write the JSON and render nothing")
+    ap.add_argument("--retries", type=int, default=1, help="times render.py repeats a frozen or blurred render")
+    a = ap.parse_args()
+    workout = json.loads((WORKOUTS / f"{pathlib.Path(a.workout).stem}.json").read_text())
+    names = [t["name"] for t in workout["tracks"]]
+    if a.track is None:
+        if a.clip_from or a.duration is not None:
+            ap.error("--from and --duration need a track")
+        failed = [n for i, n in enumerate(names) if render(workout, i, a)]   # one that fails does not stop the others
+        if failed:
+            print("FAILED:", ", ".join(failed), file=sys.stderr)
+        return 1 if failed else 0
+    if a.track not in names:
+        ap.error(f"no track '{a.track}' ({', '.join(names)})")
+    index = names.index(a.track)
+    total = sum(s["duration_s"] for s in workout["tracks"][index]["segments"])
+    if a.clip_from < 0 or (a.duration is not None and a.duration <= 0) or a.clip_from + (a.duration or 0.1) > total:
+        ap.error(f"the clip has to be inside the track, 0-{total} s")
+    return render(workout, index, a)
+
+
+def render(workout: dict, index: int, a: argparse.Namespace) -> int:
+    cfg = config(workout, index)
+    total = cfg["duration_s"]
+    length = a.duration if a.duration is not None else total - a.clip_from
+    name = f"{index + 1:02d}_{re.sub(r'[^a-z0-9]+', '_', workout['tracks'][index]['name'].lower())}"
+    if length < total:
+        cfg.update(duration_s=length, clip_from_s=a.clip_from)
+        name += f"_{a.clip_from:g}-{a.clip_from + length:g}s"
+    out = ROOT / "out" / workout["id"] / f"{name}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    path = out.with_suffix(".json")
+    path.write_text(json.dumps(cfg, indent=2))
+    if a.config_only:
+        print("OK ->", path)
+        return 0
+    return subprocess.run([sys.executable, str(ROOT / "render.py"), "--config", str(path), "--out", str(out),
+                           "--retries", str(a.retries)]).returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())
