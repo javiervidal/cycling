@@ -22,25 +22,20 @@ HILLY = ("climb", "recovery")   # tracks whose grade has to be seen: drawn steep
 
 KMH_PER_RPM = 0.31     # speed on the flat: 90 rpm is 28 km/h
 KMH_PER_GRADE = 1.0    # km/h lost for each % of the workout's grade
-CLIMB_DRAWN = 5        # climbs are drawn this many times steeper: a real 4% cannot be seen
+CLIMB_DRAWN = 5        # climbs and recoveries are drawn this many times steeper: a real 4% cannot be seen
 CLIMB_MAX = 25         # %, the steepest that is drawn
-RECOVERY_GRADE = -3    # %, on the scale of the workout, where a recovery is 0 (its resistance): it is drawn downhill
 HILLS = 3              # m: the presets' own hills (18-22 m) would send climbs downhill and flats uphill
 RAMP = 3               # s that a change of grade or speed takes, centred on the change of segment
 SUMMIT = 6             # s before the end of a climb where the path goes flat: the instructor says "the top" there
 OVER_THE_TOP = 4       # s that a recovery stays flat before it goes down
 
 
-def ridden_grade(track: dict, segment: dict) -> float:
-    return RECOVERY_GRADE if track["type"] == "recovery" else segment["grade_pct"]
-
-
-def speed_kmh(track: dict, segment: dict) -> float:
-    return round(segment["cadence_rpm"] * KMH_PER_RPM - ridden_grade(track, segment) * KMH_PER_GRADE, 1)
+def speed_kmh(segment: dict) -> float:
+    return round(segment["cadence_rpm"] * KMH_PER_RPM - segment["grade_pct"] * KMH_PER_GRADE, 1)
 
 
 def drawn_grade(track: dict, segment: dict) -> float:
-    grade = ridden_grade(track, segment)
+    grade = segment["grade_pct"]
     return min(grade * CLIMB_DRAWN, CLIMB_MAX) if track["type"] in HILLY else grade
 
 
@@ -59,7 +54,7 @@ def config(workout: dict, index: int) -> dict:
     speeds, grades, t = [], [], 0
     for s in track["segments"]:
         t += s["duration_s"]
-        speeds.append((t, speed_kmh(track, s)))
+        speeds.append((t, speed_kmh(s)))
         grades.append((t, drawn_grade(track, s)))
     if track["type"] == "recovery":
         grades.insert(0, (OVER_THE_TOP, 0))
@@ -67,7 +62,7 @@ def config(workout: dict, index: int) -> dict:
         grades[-1] = (t - SUMMIT, grades[-1][1])
         grades.append((t, 0))
     # Each track starts about where the one before ended, so no two show the same piece of the route.
-    start = sum(speed_kmh(before, s) / 3.6 * s["duration_s"] for before in workout["tracks"][:index] for s in before["segments"])
+    start = sum(speed_kmh(s) / 3.6 * s["duration_s"] for before in workout["tracks"][:index] for s in before["segments"])
     return {
         "preset": workout["landscape"], "seed": workout["seed"], "duration_s": t,
         "speed_kmh": keyframes(speeds), "grade_pct": keyframes(grades),

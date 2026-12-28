@@ -1,0 +1,60 @@
+{
+  "workout": "beginner_norway_electronic_30",
+  "track": "Track 4",
+  "lines": [
+    {"at_s": 4, "text": {
+      "es": "[determined] La subida más dura del día. Zona tres, resistencia alta: añade hasta que tengas que empujar.",
+      "en": "[determined] The hardest climb of the day. Zone three, heavy resistance: add until you have to push."}},
+    {"at_s": 13, "text": {
+      "es": "Tres minutos y pico, pisando con el bombo. Cinco apretones en zona cuatro; el más largo, cuarenta segundos.",
+      "en": "Just over three minutes, stepping with the kick drum. Five pushes in zone four; the longest one, forty seconds."}},
+    {"end_s": 31, "text": {
+      "es": "Manos delante. No toques la resistencia: zona cuatro, resistencia alta... ¡y arriba!",
+      "en": "Hands forward. Leave the dial alone: zone four, heavy resistance... and up!"}},
+    {"at_s": 36, "text": {
+      "es": "Mismo ritmo de pie que en el sillín.",
+      "en": "Same rhythm standing as sitting."}},
+    {"end_s": 46, "text": {
+      "es": "Siéntate, sin quitar: zona tres, resistencia alta.",
+      "en": "Sit, and keep it on: zone three, heavy resistance."}},
+    {"end_s": 61, "text": {
+      "es": "Ahora, el largo: cuarenta segundos de pie. Zona cuatro, resistencia alta... ¡arriba!",
+      "en": "Now the long one: forty seconds standing. Zone four, heavy resistance... up!"}},
+    {"at_s": 82, "text": {
+      "es": "Si las piernas dicen basta, siéntate o quita un toque. Se sube igual, con mejores vistas.",
+      "en": "If your legs say enough, sit down or take a touch off. Same climb, better views."}},
+    {"end_s": 103, "text": {
+      "es": "Aguanta... siéntate y quita un toque: zona tres, todavía resistencia alta.",
+      "en": "Hold on... sit, and take a touch off: zone three, still heavy resistance."}},
+    {"at_s": 105, "text": {
+      "es": "[exhales] Lo más largo ya está.",
+      "en": "[exhales] The longest one's behind you."}},
+    {"at_s": 108.4, "text": {
+      "es": "Alternar sentado y de pie reparte el trabajo de las piernas.",
+      "en": "Switching between sitting and standing shares out the work."}},
+    {"end_s": 121, "text": {
+      "es": "Doce segundos de pie. Añade un toque: zona cuatro, resistencia alta... ¡arriba!",
+      "en": "Twelve seconds standing. Add a touch: zone four, heavy resistance... up!"}},
+    {"end_s": 133, "text": {
+      "es": "Al sillín, y quita un toque: zona tres, resistencia alta.",
+      "en": "Back in the saddle, and a touch off: zone three, heavy resistance."}},
+    {"at_s": 135, "text": {
+      "es": "[warmly] Ya no nos levantamos más. Quedan dos, y los dos en el sillín.",
+      "en": "[warmly] No more standing. Two to go, and both in the saddle."}},
+    {"end_s": 151, "text": {
+      "es": "Añade un toque, sin levantarte: zona cuatro, resistencia alta.",
+      "en": "Add a touch, and stay seated: zone four, heavy resistance."}},
+    {"end_s": 163, "text": {
+      "es": "Quita un toque: zona tres, resistencia alta.",
+      "en": "A touch off: zone three, heavy resistance."}},
+    {"end_s": 173, "text": {
+      "es": "El último. Añade un toque: zona cuatro, resistencia alta.",
+      "en": "The last one. Add a touch: zone four, heavy resistance."}},
+    {"at_s": 179, "text": {
+      "es": "Solo te queda una palabra, ¿no? Que sea: arriba.",
+      "en": "Only one word left in you? Make it: up."}},
+    {"end_s": 195, "text": {
+      "es": "[determined] Tres... dos... uno... ¡cima! La más dura, hecha.",
+      "en": "[determined] Three... two... one... top! The hardest one, done."}}
+  ]
+}

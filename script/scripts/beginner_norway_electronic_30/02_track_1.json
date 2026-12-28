@@ -1,0 +1,63 @@
+{
+  "workout": "beginner_norway_electronic_30",
+  "track": "Track 1",
+  "lines": [
+    {"at_s": 3, "text": {
+      "es": "[upbeat] Primer llano. Zona dos, resistencia ligera.",
+      "en": "[upbeat] First flat road. Zone two, light resistance."}},
+    {"end_s": 15, "text": {
+      "es": "Añade hasta que los pedales pesen un poco: zona tres, resistencia media.",
+      "en": "Add until the pedals weigh a little: zone three, moderate resistance."}},
+    {"at_s": 18, "text": {
+      "es": "Esto dura cuatro minutos, con tres tramos en zona tres. Este es el corto; los otros dos duran casi minuto y medio.",
+      "en": "This one's four minutes, with three stretches in zone three. This is the short one; the other two last almost a minute and a half."}},
+    {"at_s": 31, "text": {
+      "es": "Prueba a decir una frase en voz alta. Si te sale entera, pero sin ganas de otra, estás en la tres.",
+      "en": "Try saying a sentence out loud. If you can finish it, but don't fancy another one, that's zone three."}},
+    {"end_s": 45, "text": {
+      "es": "Quita un poco: zona dos, resistencia ligera.",
+      "en": "Take a little off: zone two, light resistance."}},
+    {"at_s": 47, "text": {
+      "es": "[calm] Quince segundos para coger aire.",
+      "en": "[calm] Fifteen seconds to catch your breath."}},
+    {"end_s": 60, "text": {
+      "es": "Vamos con el largo. Añade: zona tres, resistencia media.",
+      "en": "Now the long one. Add: zone three, moderate resistance."}},
+    {"at_s": 69, "text": {
+      "es": "Busca un ritmo que puedas mantener. Aquí no gana quien sale más fuerte.",
+      "en": "Find a pace you can keep. Nobody wins this by going out too fast."}},
+    {"at_s": 83, "text": {
+      "es": "Los pedales no solo se empujan: acompáñalos en todo el círculo, también por detrás.",
+      "en": "Pedals aren't only for pushing: stay with them all the way round, the back of the circle too."}},
+    {"at_s": 101, "text": {
+      "es": "[playful] Mira al frente, al paisaje. Tus rodillas ya saben el camino.",
+      "en": "[playful] Eyes up, on the view. Your knees already know the way."}},
+    {"at_s": 109, "text": {
+      "es": "Este esfuerzo sostenido es la base: te enseña a aguantar más rato sin agotarte.",
+      "en": "This steady effort is the base: it teaches you to last longer without wearing yourself out."}},
+    {"at_s": 119, "text": {
+      "es": "Veinte segundos más así. Codos un poco doblados, como si la carretera tuviera baches.",
+      "en": "Twenty more seconds like this. Elbows slightly bent, as if the road had bumps."}},
+    {"end_s": 142, "text": {
+      "es": "Y quita: zona dos, resistencia ligera.",
+      "en": "And take some off: zone two, light resistance."}},
+    {"at_s": 144, "text": {
+      "es": "Va el último, igual que el anterior.",
+      "en": "Here comes the last one, same as before."}},
+    {"end_s": 155, "text": {
+      "es": "Añade otra vez: zona tres, resistencia media.",
+      "en": "Add again: zone three, moderate resistance."}},
+    {"at_s": 164, "text": {
+      "es": "Ya conoces este peso. Si ahora te parece más fácil, es que has calentado bien.",
+      "en": "You know this weight by now. If it feels easier, that's a good warm-up doing its job."}},
+    {"at_s": 198, "text": {
+      "es": "¿Vas con la lengua fuera? Quita un toque. Queremos llegar a la montaña con piernas.",
+      "en": "Gasping already? Take a touch off. We want some legs left for the mountain."}},
+    {"at_s": 213, "text": {
+      "es": "[encouraging] Veinte segundos. No aceleres, mantén.",
+      "en": "[encouraging] Twenty seconds. Don't speed up, just hold."}},
+    {"end_s": 235, "text": {
+      "es": "[warmly] Llano hecho. Y ahora, la carretera se empina.",
+      "en": "[warmly] That's the flat done. And now, the road goes up."}}
+  ]
+}

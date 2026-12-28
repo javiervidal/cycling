@@ -7,6 +7,7 @@ subprojects, and each of them gets its place here as it is built.
 |---|---|
 | Workouts and their scripts | Done |
 | Music: songs, lyrics, Suno prompts, analysis, adapting the script | Done |
+| What the instructor says in each track | Done |
 | Avatars: their facts and 3D view | Done |
 | Videos: backgrounds, avatar timeline, voice, HUD, assembly, publishing | Not started |
 
@@ -26,7 +27,7 @@ If the port is taken, the studio is probably running already (Claude Code starts
 
 ## How it works
 
-It reads the JSON files in `workout/workouts/`, `music/songs/`, `music/books/`, `music/sounds.json` and `avatar/characters/` and keeps no data of its own. Edit the files or run
+It reads the JSON files in `workout/workouts/`, `music/songs/`, `music/books/`, `music/sounds.json`, `script/scripts/` and `avatar/characters/` and keeps no data of its own. Edit the files or run
 the scripts as usual: the page notices within 2 seconds. Standard-library Python and plain JavaScript, no build step.
 
 ## What it shows
@@ -77,14 +78,22 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 - **A track without a song** shows what it needs and lets you [start the song](#starting-a-song).
 - **Song and Script**: in the chart and in the tables, *Song* is the script the song asks for and *Script* is the one in
   the workout file. When they are the same, *Script* is not repeated: it shows a green check.
-- **The song**, in two blocks:
+
+Under them, three tabs. The tab is in the URL, and stays when you open another track:
+
+- **Song**, in two blocks:
   - *Brief*: what the song must be (category, genre, [signature](../music/README.md#the-signature), book and chapter, with a link to the
     page of the book and another to Project Gutenberg, the track it is written for, structure). Suno never sees it.
   - *For Suno*: what `/cycling-suno` wrote from the brief and the recipe of the genre, which is on the *Music* page. The
     options to set are blue pills (vocal gender, from `vocals`, and duration, from `target_duration_s`); the styles and
     the exclude styles have a copy button.
-- **The lyrics**, in English and Spanish side by side: one block per section, each line next to its translation. *Copy
+- **Lyrics**, in English and Spanish side by side: one block per section, each line next to its translation. *Copy
   lyrics* copies the English ones with their section tags.
+- **Script**: what the instructor says, from [`script/`](../script/README.md). The first column has the segments of the script and, next to each one, the
+  lines that start in it (its triangle is the grade: up, flat or down; stripes on the zone mean standing; the resistance is
+  in the [words the instructor uses](../workout/README.md#zone-and-resistance), also in the tables above), in all the languages of the workout, and when it is
+  said (estimated until there is a voice). The audio tags for the voice are in grey. *Copy Spanish* and *Copy English* copy the text for ElevenLabs. If the script breaks a rule of `script/check.py`, the
+  problems are listed above it. Without a script, the tab has the `/cycling-script` command that writes it.
 
 ### Starting a song
 

@@ -103,6 +103,8 @@ down have a length of their own.
 the first 15 seconds, over the beat, and comes back in every section; short words on a few notes that can be sung on the second listen. It is
 still easy to ride: a groove at 108-118 BPM with energy 2-3, not a dreamy or floating song (the user found the space music version of Only a
 Dot too calm).
+It never goes over 120 BPM as measured by `analyze.py`: a dance beat of 120-140 makes people follow the drum at 60-70 rpm with too much
+resistance, and the warm-up is ridden at 85-90. If Suno returns a faster one, make it again.
 
 **The last track before the cool down is calmer** than the ones before it, in every workout, **but still lively**: a `flat` with energy 3 and
 122-124 BPM, with a full, punchy beat from start to end and a melody that moves. It must never be mistaken for a cool down: no whispered or

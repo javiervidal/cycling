@@ -25,6 +25,22 @@ shorts (men) and white sneakers. All six have a model. The names are short, comm
 
 Next: hand gestures off the handlebar, and the JSON timeline.
 
+The gestures, chosen but not made yet. Each one always means the same, with one hand, so the other keeps holding the bar:
+
+| When | Gesture |
+|---|---|
+| Add resistance | turns an imaginary knob clockwise |
+| Take resistance off | turns the same knob anticlockwise |
+| Stand up | palm up, rising |
+| Sit down | points at the saddle |
+| "Three, two, one" | counts with the fingers |
+
+- The first four come from the changes of segment of the workout, a little before each one, with the voice; the count, from the lines that have it.
+- Standing, both hands stay on the bar.
+- Clockwise is as the rider sees their own knob. An avatar who faces the camera shows it the other way round: look at it on screen before
+  choosing the side.
+- To check first: whether the hands of the six models can move each finger on its own. If not, the count is only on screen.
+
 ## Adding an avatar
 
 1. `characters/<id>.json`, with the fields of `leo.json`, and `characters/<id>_prompt.txt`, with 800 characters at most

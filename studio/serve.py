@@ -22,10 +22,11 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
-sys.path[:0] = [str(REPO / "workout"), str(REPO / "music")]
+sys.path[:0] = [str(REPO / "workout"), str(REPO / "music"), str(REPO / "script")]
 
 import analyze   # noqa: E402  (music/)
 import books     # noqa: E402  (music/)
+import check     # noqa: E402  (script/)
 import fit       # noqa: E402  (workout/)
 import sync      # noqa: E402  (music/)
 import validate  # noqa: E402  (workout/)
@@ -68,7 +69,7 @@ def library_revision() -> str:
     h = hashlib.sha256()
     files = [sync.SOUNDS, *WORKOUTS.glob("*.json"), *sync.SONGS.glob("*/*/*"), *books.BOOKS.glob("*/book.json"),
              *CHARACTERS.iterdir(), *AVATAR.glob("assets/meshy/*.glb"), *AVATAR.glob("out/*/*_portrait.png"),
-             *AVATAR.glob("assets/reference/*")]
+             *AVATAR.glob("assets/reference/*"), *check.ROOT.glob("scripts/*/*.json")]
     for f in sorted(files):
         st = f.stat()
         h.update(f"{f}{st.st_mtime_ns}{st.st_size}".encode())
@@ -124,6 +125,14 @@ def song_view(track: dict) -> dict | None:
             "audio": f"/audio/{sid}?{audio['sha256'][:8]}" if local else None}
 
 
+def speech_view(script: dict | None, errors: list, track: dict, languages: list) -> dict:
+    """What the instructor says in a track: each line with when it is said in every language (estimated until it has a voice)."""
+    if script is None:
+        return {"errors": errors, "lines": [], "totals": {}}
+    return {"errors": errors, "totals": {lang: check.totals(script, track, lang) for lang in languages},
+            "lines": [{"text": line["text"], "times": {lang: check.times(line, lang) for lang in languages}} for line in script["lines"]]}
+
+
 def track_view(track: dict, start: int) -> dict:
     song, seconds = song_view(track), fit.length(track)
     if song is None:
@@ -144,9 +153,10 @@ def workout_view(path: pathlib.Path) -> dict:
     try:
         c = json.loads(path.read_text())
         errors = validate.validate(c)
-        tracks, t = [], 0
+        tracks, t, scripts = [], 0, check.read_all(c)
         for track in c["tracks"]:
-            tracks.append(track_view(track, t))
+            speech = scripts.get(track["name"])
+            tracks.append(track_view(track, t) | {"speech": speech and speech_view(*speech, track, c["languages"])})
             t += tracks[-1]["length_s"]
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         return {**base, "title": path.stem, "stage": "broken", "errors": [f"cannot read the file: {e!r}"], "tracks": []}
@@ -176,6 +186,7 @@ def library() -> dict:
     return {"revision": library_revision(), "levels": validate.LEVELS, "level_names": validate.LEVEL_NAMES,
             "styles": validate.MUSIC_STYLES, "genres": genre_names(), "landscapes": validate.LANDSCAPES,
             "zone_colours": validate.ZONE_COLOURS,
+            "resistance": [{"up_to": top, "name": name["en"].removesuffix(" resistance")} for top, name in validate.RESISTANCE],
             "workouts": [summary(p) for p in sorted(WORKOUTS.glob("*.json"))]}
 
 

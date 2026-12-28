@@ -68,10 +68,35 @@ Segment:
 |---|---|
 | `duration_s` | whole seconds |
 | `position` | `seated` or `standing` |
-| `cadence_rpm` | 70-110 seated (from 60 in climbs), 60-90 standing; on the beat, half the BPM |
+| `cadence_rpm` | seated, from 70 (60 in climbs) to the [maximum of the level](#rules-per-level), 60-90 standing; on the beat, half the BPM |
 | `zone` | effort 1-5: 1 very easy, 2 easy, 3 moderate, 4 hard, 5 maximum. Colours: lime, yellow, orange, red, purple (`ZONE_COLOURS` in `validate.py`) |
-| `grade_pct` | resistance 0-10, shown as a hill in the background; standing needs 3 or more |
+| `grade_pct` | [resistance](#zone-and-resistance) 0-10, shown as a hill in the background; standing needs 3 or more. Recoveries go downhill, without resistance: from -5 to -1 (checked), -3 is the usual |
 | `cue` | optional: what the instructor says or asks for ("Add resistance") |
+
+## Zone and resistance
+
+The rider always has to know both. The instructor says them at every change, with these words (`ZONES` and `RESISTANCE` in `validate.py`), and the
+studio shows them. Resistance has no number: on a video, every rider has a different bike, and a "4" means nothing on theirs.
+
+| Zone | How hard it is | |
+|---|---|---|
+| 1 | nothing hurts | |
+| 2 | you can chat | |
+| 3 | you can say a sentence | |
+| 4 | only single words | the top one for beginners |
+| 5 | you cannot talk | |
+
+| Resistance | Spanish | How the pedals feel | `grade_pct` |
+|---|---|---|---|
+| very light | casi sin resistencia, resistencia mínima (in turns) | they turn easily, but there is always something to feel | 0 or less |
+| light | ligera | a flat road | 1 |
+| moderate | media | they start to feel heavy | 2-3 |
+| heavy | alta | a climb: you have to push | 4-5 |
+| very heavy | muy alta | a steep climb | 6-10 |
+
+Very light is never zero: with no resistance the flywheel drags the legs round. Nobody says that the pedals turn on their own.
+
+They are not equivalent: zone 4 can be moderate resistance at 95 rpm or heavy resistance at 64 rpm.
 
 ## Riding on the beat
 
@@ -108,6 +133,9 @@ than others, those get the easiest effort of the track instead of the hardest.
 a free cadence, lower the grade by a point (and the zone of its first part, if it helps), not the song. The faster music already pushes. Track 5
 of the first workout asked for 124 BPM and got 129.5: its Z3 is at 1% instead of 2%, and its first minute is in Z2.
 
+**The warm-up builds up**: no rest is easier (zone, then grade) than the rest before it, and the last segment is the hardest, in zone 3 at most
+(checked). `fit.py` does not know this rule: after adapting a warm-up, put its efforts in order by hand.
+
 **The cool down is the exception: its effort only goes down**, whatever the song does. No segment has a higher zone, cadence or grade than the
 one before it, and it ends in zone 1. `fit.py` orders the efforts that the track already has from the hardest to the easiest, keeps the share of
 the time of each one, and moves a change to where the music changes if that is within 15 s.
@@ -124,12 +152,13 @@ reported and not written.
 
 ## Rules per level
 
-| Level | Duration | Zones | Longest run at the top zone | Longest run standing |
-|---|---|---|---|---|
-| Beginner | 25–30 min | 1-4 | 60 s at zone 4 | 60 s |
-| Intermediate | 30–40 min | 1-5 | 30 s at zone 5 | 120 s |
-| Advanced | 40–50 min | 1-5 | 60 s at zone 5 | 180 s |
+| Level | Duration | Zones | Longest run at the top zone | Longest run standing | Fastest cadence, seated |
+|---|---|---|---|---|---|
+| Beginner | 25–30 min | 1-4 | 60 s at zone 4 | 60 s | 95 rpm |
+| Intermediate | 30–40 min | 1-5 | 30 s at zone 5 | 120 s | 105 rpm |
+| Advanced | 40–50 min | 1-5 | 60 s at zone 5 | 180 s | 110 rpm |
 
+Fast legs with little resistance only bounce in the saddle, so the less experienced the rider, the lower the limit.
 Runs count across segments and tracks. The intermediate and advanced limits are a first guess, to be checked
 when the first workouts of those levels are written.
 

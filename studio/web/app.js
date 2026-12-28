@@ -1,7 +1,7 @@
 // Cycling Studio: draws what the server reads from the JSON files. The page keeps no state of its own beyond where you
 // are, which lives in the URL:
 //   #workouts?q=fjords&level=beginner&page=2    the list of workouts, from /api/library
-//   #workouts/<workout>/<track>                   one workout, from /api/workout
+//   #workouts/<workout>/<track>/<tab>             one workout, from /api/workout; the tabs are in TABS
 //   #books                                      the books of the songs, from /api/books
 //   #books/<book>/<chapter>                     one book, from /api/book
 //   #music                                      the library of genres, from /api/music
@@ -11,11 +11,12 @@
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 const view = {
-  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, avatar: null, avatars: null, refused: null, workout: null, track: 0, proposal: null, problem: null, missing: null, pick: null, busy: false, drawn: 0,
+  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, avatar: null, avatars: null, refused: null, workout: null, track: 0, tab: 'song', proposal: null, problem: null, missing: null, pick: null, busy: false, drawn: 0,
   list: { hash: '#workouts', scroll: 0 },     // the list as it was left, to go back to it
 };
 
 const SECTIONS = [['workouts', 'Workouts'], ['books', 'Books'], ['music', 'Music'], ['avatars', 'Avatars']];    // the sidebar
+const TABS = [['song', 'Song'], ['lyrics', 'Lyrics'], ['script', 'Script']];     // under a track
 const PAGE_SIZE = 50;
 
 const STAGES = [['progress', 'In progress'], ['new', 'Not started'], ['ready', 'Music ready'], ['broken', 'Cannot be read']];
@@ -115,18 +116,19 @@ async function load() {
 /** The section of the URL; in Workouts, also the workout and track, or the search and filters of the list. */
 function route() {
   const [path, search] = location.hash.slice(1).split('?');
-  const [section, id, n] = path.split('/');
+  const [section, id, n, tab] = path.split('/');
   if (section === 'music') return { section };
   if (section === 'books') return { section, id, n };
   if (section === 'avatars') return { section, id };
-  return section === 'workouts' && id ? { section, id, n } : { section: 'workouts', query: Object.fromEntries(new URLSearchParams(search)) };
+  return section === 'workouts' && id ? { section, id, n, tab } : { section: 'workouts', query: Object.fromEntries(new URLSearchParams(search)) };
 }
 
 /** Reads what the URL asks for and draws it. */
 async function open() {
   const ticket = ++view.drawn;
-  const { section, id, n, query } = route();
-  const next = { section, music: null, books: null, book: null, avatar: null, avatars: null, workout: null, track: 0, proposal: null, problem: null, missing: null };
+  const { section, id, n, tab, query } = route();
+  const next = { section, music: null, books: null, book: null, avatar: null, avatars: null, workout: null, track: 0, proposal: null, problem: null, missing: null,
+    tab: TABS.some(([key]) => key === tab) ? tab : 'song' };
   if (section === 'music') {
     try {
       next.music = await api('/api/music');
@@ -234,10 +236,11 @@ function draw() {
   } else if (view.section === 'avatars') {
     if (view.avatar) drawAvatar(view.avatar); else drawAvatars();
   } else if (s) {
-    const scroll = document.querySelector('.overview')?.scrollLeft ?? 0;
+    const scroll = document.querySelector('.overview')?.scrollLeft ?? 0, onTab = document.activeElement?.closest('.tabs');
     $('main').replaceChildren(...[back(view.list.hash, 'Workouts'), header(s), overview(s), s.tracks.length ? trackPanel(s, track()) : '']);
     const strip = document.querySelector('.overview');
     if (strip) strip.scrollLeft = scroll;
+    if (onTab) document.querySelector('.tabs [aria-current]')?.focus({ preventScroll: true });
   } else if (view.missing) {
     $('main').replaceChildren(back(view.list.hash, 'Workouts'), el('h1', {}, 'Cannot open this workout'), el('p.note', {}, view.missing));
   } else {
@@ -355,13 +358,15 @@ function header(s) {
       el('ul', {}, s.errors.map((e) => el('li', {}, e)))) : null);
 }
 
-const describe = (s) => `Zone ${s.zone}, ${s.position}, ${s.cadence_rpm} rpm, ${s.grade_pct}% grade`;
+const trackHash = (s, index, tab) => `#workouts/${s.id}/${index + 1}${tab === 'song' ? '' : `/${tab}`}`;
+const resistance = (s) => view.lib.resistance.find((r) => s.grade_pct <= r.up_to).name;
+const describe = (s) => `Zone ${s.zone}, ${resistance(s)} resistance, ${s.position}, ${s.cadence_rpm} rpm, ${s.grade_pct}% grade`;
 
 function overview(s) {
   if (!s.tracks.length) return '';
   const columns = s.tracks.map((t, i) => el('div.ov-column', { style: { flexGrow: t.length_s } }, status(t), el('button.ov-track', {
     'aria-pressed': i === view.track,
-    onclick: () => { location.hash = `workouts/${s.id}/${i + 1}`; },
+    onclick: () => { location.hash = trackHash(s, i, view.tab); },
     tip: `${t.name}\n${mmss(t.start_s)}–${mmss(t.start_s + t.length_s)} (${mmss(t.length_s)})\n${t.work_method}\n${onBeat(t) ? 'Ridden on the beat\n' : ''}${STATES[t.state]}`,
   },
   el('span.ov-bars', {}, t.segments.map((g) => el(`span.z${g.zone}${g.position === 'standing' ? '.standing' : ''}`,
@@ -403,7 +408,19 @@ function trackPanel(s, t) {
     el('div.columns.scripts', {},
       p ? table('Song', p.segments) : null,
       p && !changed ? el('section', {}, el('h3', {}, 'Script'), check()) : table('Script', t.segments)),
-    t.song?.song ? [songCard(t.song), lyricsCard(t.song)] : null);
+    t.song?.song || t.speech ? tabs(s, t) : null);
+}
+
+/** The song, its lyrics and what the instructor says. Links, so that the tab is in the URL and stays when changing track. */
+function tabs(s, t) {
+  const content = {
+    song: () => (t.song?.song ? songCard(t.song) : el('p.note', {}, 'No song yet.')),
+    lyrics: () => (t.song?.lyrics ? lyricsCard(t.song) : el('p.note', {}, 'No lyrics yet.')),
+    script: () => speechCard(s, t),
+  };
+  return el('div', {}, el('nav.tabs', { 'aria-label': `Details of ${t.name}` }, TABS.map(([key, name]) => el('a', {
+    href: trackHash(s, view.track, key), 'aria-current': key === view.tab ? 'page' : 'false' }, name))),
+  content[view.tab]());
 }
 
 // Stands in for the script where it would repeat the song's
@@ -629,12 +646,12 @@ async function changeChapter(s) {
 function table(name, segments) {
   let start = 0;
   return el('section', {}, el('h3', {}, name), el('div.scroll', {}, el('table', { 'data-script': name },
-    el('thead', {}, el('tr', {}, ['Time', 'Length', 'Zone', 'Position', 'Cadence', 'Grade', 'Cue'].map((h) => el('th', {}, h)))),
+    el('thead', {}, el('tr', {}, ['Time', 'Length', 'Zone', 'Resistance', 'Position', 'Cadence', 'Cue'].map((h) => el('th', {}, h)))),
     el('tbody', {}, segments.map((g) => {
       const from = start;
       start += g.duration_s;
       return el('tr', { 'data-from': from, 'data-to': start }, [`${mmss(from)}`, `${g.duration_s} s`].map((v) => el('td', {}, v)),
-        el('td', {}, el(`i.z${g.zone}`), `Z${g.zone}`), [capital(g.position), `${g.cadence_rpm} rpm`, `${g.grade_pct}%`, g.cue ?? ''].map((v) => el('td', {}, v)));
+        el('td', {}, el(`i.z${g.zone}`), `Z${g.zone}`), [`${capital(resistance(g))}, ${g.grade_pct}%`, capital(g.position), `${g.cadence_rpm} rpm`, g.cue ?? ''].map((v) => el('td', {}, v)));
     })))));
 }
 
@@ -668,7 +685,7 @@ function songCard(item) {
         song.track_type === 'climb' ? el('span.pill.after', {}, 'On the beat') : '']),
       row('Lyrics', [song.lyrics?.point_of_view, song.lyrics?.feeling].filter(Boolean).join('; ')),
       row('Structure', song.structure?.map((p) => p.section).join(' → '))),
-    state === 'to_write' ? null : [el('h4', {}, 'For Suno'), el('p.meta', {}, 'What to set and paste, with the lyrics below'),
+    state === 'to_write' ? null : [el('h4', {}, 'For Suno'), el('p.meta', {}, 'What to set and paste, with the lyrics of the next tab'),
     el('dl', {},
       row(song.vocals === 'instrumental' ? 'Vocals' : 'Vocal gender', song.vocals && el('span.pill', {}, capital(song.vocals))),
       row('Duration', song.target_duration_s && el('span.pill', {}, mmss(song.target_duration_s))),
@@ -679,7 +696,6 @@ function songCard(item) {
 
 // English and Spanish side by side, section by section: each row holds a line and its translation.
 function lyricsCard({ id, lyrics, sections, translation }) {
-  if (!lyrics) return null;
   const aligned = sections.length === translation.length
     && sections.every((s, i) => s.section === translation[i].section && s.lines.length === translation[i].lines.length);
   const line = (lang, text) => el('p', { lang }, text ?? '');
@@ -696,6 +712,54 @@ function lyricsCard({ id, lyrics, sections, translation }) {
       'Run ', el('code', {}, `/cycling-lyrics music/songs/${id}`), ' and ask for the translation.'),
     el('div.verse.languages', {}, el('span'), el('div.pair', {}, el('p', {}, 'English'), el('p', {}, 'Spanish'))),
     sections.map(verse));
+}
+
+// The triangle next to a grade, by its sign: up, flat or down
+const SLOPES = { 1: 'M1 14h14V4z', 0: 'M1 11.5h14V14H1z', '-1': 'M1 4v10h14z' };
+
+/** What the instructor says, in every language: each segment in the first column, next to the lines that start in it. */
+function speechCard(s, t) {
+  const command = `/cycling-script ${s.id} "${t.name}"`;
+  const run = (...text) => [el('p.note', {}, ...text), el('div.copyable.command', {}, el('code', {}, command), copyButton('Copy command', command))];
+  if (!t.speech) {
+    return el('section.speech', {}, el('h3', {}, 'Script'), STATUS[t.state]
+      ? run(`${capital(s.avatar)} has nothing to say in this track yet. To write it, run this in Claude Code:`)
+      : el('p.note', {}, 'Not written yet. First adapt the track to its song: that changes its times.'));
+  }
+  const { lines, errors, totals } = t.speech, langs = s.languages, first = langs[0];
+  const problems = errors.length ? el('div.errors', {}, el('b', {}, 'The script breaks its rules'), el('ul', {}, errors.map((e) => el('li', {}, e)))) : null;
+  if (!lines.length) return el('section.speech', {}, el('h3', {}, 'Script'), problems);
+
+  // the audio tags for the voice, [softly], are not said: in grey
+  const said = (text) => text.split(/(\[[^\]]*\])/).filter(Boolean).map((part) => (part.startsWith('[') ? el('span.tag', {}, part) : part));
+  const cells = (line) => {
+    const [from, to] = line.times[first];
+    return [el('td', {}, mmss(from)), el('td', {}, `${Math.round(to - from)} s`), langs.map((lang) => el('td', { lang }, said(line.text[lang])))].flat();
+  };
+  const range = (line) => ({ 'data-from': line.times[first][0], 'data-to': line.times[first][1] });
+  let start = 0;
+  const rows = t.segments.flatMap((g, i) => {
+    const from = start, last = i === t.segments.length - 1;
+    start += g.duration_s;
+    const to = start;
+    const inside = lines.filter(({ times }) => times[first][0] >= from && (last || times[first][0] < to));
+    const segment = el('td.segment', { rowspan: Math.max(1, inside.length), 'data-from': from, 'data-to': to },
+      el('div.gauge', {}, el('small', {}, `${mmss(from)} · ${g.duration_s} s`),
+        el(`b.zone.z${g.zone}${g.position === 'standing' ? '.standing' : ''}`, { tip: `Zone ${g.zone}, ${g.position}` }, `Z${g.zone}`),
+        el('p.rpm', {}, el('b', {}, g.cadence_rpm), ' rpm'), el('p.slope', { tip: `Grade: ${g.grade_pct}%` }, svg(16, 16, ['path', { d: SLOPES[Math.sign(g.grade_pct)] }]), `${g.grade_pct}%`, el('span.hidden', {}, ' grade')),
+        el('p.resistance', {}, el('b', {}, capital(resistance(g))), ' resistance'),
+        g.cue ? el('small', {}, g.cue) : null));
+    if (!inside.length) return [el('tr.first', {}, segment, el('td', { colspan: 2 + langs.length }))];
+    return inside.map((line, n) => el(n ? 'tr' : 'tr.first', range(line), n ? null : segment, cells(line)));
+  });
+  return el('section.speech', {},
+    el('div.card-head', {}, el('h3', {}, `Script: ${capital(s.avatar)}`), el('div.buttons', {}, langs.map((lang) =>
+      copyButton(`Copy ${language(lang)}`, lines.map((line) => line.text[lang]).join('\n\n'))))),
+    el('p.meta', {}, `${count(lines.length, 'line')}. `, langs.map((lang) => `${language(lang)}: talks ${Math.round(100 * totals[lang].talk)}% of the track, `
+      + `${totals[lang].characters.toLocaleString('en')} characters. `), 'Times are estimated until there is a voice.'),
+    problems,
+    el('div.scroll', {}, el('table', {}, el('thead', {}, el('tr', {}, ['Segment', 'Time', 'Length', ...langs.map(language)].map((h) => el('th', {}, h)))),
+    el('tbody', {}, rows))));
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1014,7 +1078,7 @@ function tick() {
   if (!head || !a) return;
   const now = audio.currentTime || 0;
   head.style.left = `${100 * now / head.closest('.lanes').dataset.span}%`;
-  for (const row of document.querySelectorAll('tr[data-from]')) {
+  for (const row of document.querySelectorAll('.track [data-from]')) {
     row.classList.toggle('now', now > 0 && now >= row.dataset.from && now < row.dataset.to);
   }
   const phase = a.phases.find((p) => now < p.end_s) ?? a.phases[a.phases.length - 1];

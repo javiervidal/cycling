@@ -16,12 +16,12 @@
       "segments": [
         {"duration_s": 65, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Easy spin, find your rhythm"},
         {"duration_s": 57, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1, "cue": "A touch of resistance"},
-        {"duration_s": 24, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Back off a little"},
-        {"duration_s": 29, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 1, "cue": "Add resistance"},
-        {"duration_s": 20, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Back off a little"},
+        {"duration_s": 24, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 1, "cue": "Same resistance, slower"},
+        {"duration_s": 29, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 2, "cue": "Add resistance"},
+        {"duration_s": 20, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 1, "cue": "Back off a little"},
         {"duration_s": 33, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 2, "cue": "Ready to work"},
-        {"duration_s": 15, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Back off a little"},
-        {"duration_s": 25, "position": "seated", "cadence_rpm": 90, "zone": 2, "grade_pct": 2, "cue": "Add resistance"}
+        {"duration_s": 15, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 1, "cue": "Back off a little"},
+        {"duration_s": 25, "position": "seated", "cadence_rpm": 90, "zone": 3, "grade_pct": 2, "cue": "Add resistance"}
       ]
     },
     {
@@ -59,7 +59,7 @@
       "work_method": "Active recovery",
       "music": {"bpm": 118, "energy": 3, "song": "anne_of_green_gables/shore_road"},
       "segments": [
-        {"duration_s": 120, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Drink some water"}
+        {"duration_s": 120, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": -3, "cue": "Drink some water"}
       ]
     },
     {
@@ -83,12 +83,12 @@
       "segments": [
         {"duration_s": 31, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 5, "cue": "Stay on the beat"},
         {"duration_s": 15, "position": "standing", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Stand up"},
-        {"duration_s": 15, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 5, "cue": "Back off a little"},
-        {"duration_s": 42, "position": "standing", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
+        {"duration_s": 15, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 5, "cue": "Sit, same resistance"},
+        {"duration_s": 42, "position": "standing", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Stand up"},
         {"duration_s": 18, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 4, "cue": "Sit, keep the pace"},
         {"duration_s": 12, "position": "standing", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
         {"duration_s": 18, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
-        {"duration_s": 12, "position": "seated", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Summit!"},
+        {"duration_s": 12, "position": "seated", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Add resistance"},
         {"duration_s": 10, "position": "seated", "cadence_rpm": 64, "zone": 3, "grade_pct": 4, "cue": "Back off a little"},
         {"duration_s": 25, "position": "seated", "cadence_rpm": 64, "zone": 4, "grade_pct": 5, "cue": "Add resistance"}
       ]

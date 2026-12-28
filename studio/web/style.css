@@ -220,7 +220,7 @@ td i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; mar
 .song dt { color: var(--ink-2); }
 .song h4 { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
 .song h4 + .meta { margin-top: 0; font-size: 13px; }
-.song { margin-top: 36px; max-width: 960px; }
+.song { margin-top: 24px; max-width: 960px; }
 .copyable { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 20px; }
 .copyable .copy { min-width: 158px; }
 .command { align-items: center; width: fit-content; max-width: 100%; margin-top: 10px; padding: 6px 6px 6px 14px; background: var(--panel); border-radius: var(--radius); }
@@ -230,8 +230,36 @@ td i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; mar
 h2 .pill { padding: 2px 14px; }
 .pill.bad { background: var(--bad-bg); color: var(--bad); }
 
+/* the tabs under a track, and what the instructor says: each segment, and its lines next to it */
+.tabs { display: flex; gap: 4px; margin-top: 40px; border-bottom: 1px solid var(--line); }
+.tabs a { margin-bottom: -1px; padding: 8px 16px; border-bottom: 2px solid transparent; border-radius: var(--radius) var(--radius) 0 0; color: var(--ink-2); text-decoration: none; }
+.tabs a:hover { background: var(--panel); color: var(--ink); }
+.tabs a[aria-current="page"] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 600; }
+.speech { margin-top: 24px; max-width: 1200px; }
+.speech .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.speech table { min-width: 760px; }
+.speech td { vertical-align: top; white-space: normal; }
+.speech td:not(.segment, [lang]) { color: var(--ink-2); white-space: nowrap; }
+.speech td[lang] { width: 42%; padding-right: 24px; }
+.speech .segment { padding: 10px 16px 12px 12px; background: var(--panel); border-right: 8px solid var(--bg); }
+.gauge { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; width: 156px; }
+.gauge small { grid-column: 1 / -1; color: var(--ink-3); font-size: 12px; }
+.gauge .zone { grid-row: span 2; display: grid; place-items: center; height: 40px; margin: 4px 0; border-radius: var(--radius); color: var(--ink); font-size: 17px; font-weight: 600; }
+.gauge :is(.z4, .z5) { color: #fff; }
+.gauge .standing { background-size: 100% 6px; background-repeat: no-repeat; background-position: bottom; }      /* as in the chart */
+.gauge .rpm { align-self: end; color: var(--ink-2); line-height: 1; }
+.gauge .rpm b { color: var(--ink); font-size: 18px; font-weight: 600; }
+.gauge .slope { position: relative; display: flex; align-items: center; gap: 5px; align-self: start; padding-top: 3px; font-size: 13px; line-height: 1.2; }
+.gauge .resistance { grid-column: 1 / -1; color: var(--ink-2); font-size: 13px; }
+.gauge .resistance b { color: var(--ink); font-weight: 600; }
+.slope svg { width: 14px; height: 14px; fill: var(--ink-2); }
+.speech .first > td { border-top: 1px solid var(--ink-3); }
+.speech tr.now td:not(.segment), .speech .segment.now { background: var(--raised); }
+.speech td[lang] + td[lang], .tag { color: var(--ink-2); }
+.tag { font-size: 12.5px; font-style: italic; }
+
 /* lyrics: a line and its translation share a row */
-.lyrics { margin-top: 36px; max-width: 960px; }
+.lyrics { margin-top: 24px; max-width: 960px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .copy { flex: none; border: 1px solid var(--line); background: var(--raised); border-radius: var(--radius); padding: 4px 12px; cursor: pointer; }
 .copy:hover:not(:disabled) { border-color: var(--ink-3); }

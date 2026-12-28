@@ -21,10 +21,10 @@ SONGS = ROOT.parent / "music" / "songs"
 
 # Workout format: README.md (repo root), section "Workouts".
 LEVELS = {
-    #               duration range (s)  top zone  longest run at the top zone (s)  longest standing run (s)
-    "beginner":     {"duration": (1500, 1800), "max_zone": 4, "max_top_run": 60, "max_standing_run": 60},
-    "intermediate": {"duration": (1800, 2400), "max_zone": 5, "max_top_run": 30, "max_standing_run": 120},
-    "advanced":     {"duration": (2400, 3000), "max_zone": 5, "max_top_run": 60, "max_standing_run": 180},
+    #               duration range (s)  top zone  longest run at the top zone (s)  longest standing run (s)  fastest seated (rpm)
+    "beginner":     {"duration": (1500, 1800), "max_zone": 4, "max_top_run": 60, "max_standing_run": 60, "max_cadence": 95},
+    "intermediate": {"duration": (1800, 2400), "max_zone": 5, "max_top_run": 30, "max_standing_run": 120, "max_cadence": 105},
+    "advanced":     {"duration": (2400, 3000), "max_zone": 5, "max_top_run": 60, "max_standing_run": 180, "max_cadence": 110},
 }
 LEVEL_NAMES = {"beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced"}
 MUSIC_STYLES = {"electronic": "Electronic", "rock_metal": "Rock & Metal", "latin": "Latin", "funk_disco": "Funk & Disco"}
@@ -35,10 +35,28 @@ POSITIONS = {"seated", "standing"}
 CADENCE = {"seated": (70, 110), "standing": (60, 90)}   # rpm
 CLIMB_SEATED_MIN = 60                                    # rpm, lower than in the other tracks: climbs are heavy and slow
 CLIMB_BPM = (120, 150)                                   # climbs are ridden on the beat, so this is 60-75 rpm
-GRADE = (0, 10)                                          # %
+GRADE = (0, 10)                                          # %, also the resistance
+WARMUP_MAX_ZONE = 3
+GRADE_RECOVERY = (-5, -1)                                # %, recoveries go downhill, without resistance
 # The only definition of the zone colours: the profile, the studio and (later) the HUD read it. Tailwind steps from
 # easy to hard: lime-400, yellow-300, orange-400, red-700, purple-900. Dark text on 1-3, white on 4-5.
 ZONE_COLOURS = {1: "#a3e635", 2: "#fde047", 3: "#fb923c", 4: "#b91c1c", 5: "#581c87"}
+
+# What the instructor says and the studio shows. The zone is how hard it is for the rider; the resistance, how the pedals feel, in words
+# because every bike has its own numbers. One does not give the other: the cadence counts too.
+ZONES = {1: {"en": "zone one", "es": "zona uno"}, 2: {"en": "zone two", "es": "zona dos"}, 3: {"en": "zone three", "es": "zona tres"},
+         4: {"en": "zone four", "es": "zona cuatro"}, 5: {"en": "zone five", "es": "zona cinco"}}
+RESISTANCE = [      # (up to this grade_pct, name; two names are said in turns)
+    (0, {"en": "very light resistance", "es": ["casi sin resistencia", "resistencia mínima"]}),
+    (1, {"en": "light resistance", "es": "resistencia ligera"}),
+    (3, {"en": "moderate resistance", "es": "resistencia media"}),
+    (5, {"en": "heavy resistance", "es": "resistencia alta"}),
+    (10, {"en": "very heavy resistance", "es": "resistencia muy alta"}),
+]
+
+
+def resistance(grade_pct: float) -> dict:
+    return next(name for top, name in RESISTANCE if grade_pct <= top)
 
 
 def mmss(s: float) -> str:
@@ -149,22 +167,28 @@ def validate(c: dict) -> list:
                 err.append(f"{sw}: position must be seated or standing")
                 continue
             lo, hi = CADENCE[s["position"]]
+            if s["position"] == "seated":
+                hi = min(hi, level["max_cadence"])
             if t.get("type") == "climb":
                 lo = min(lo, CLIMB_SEATED_MIN)
             if not (lo <= s["cadence_rpm"] <= hi):
-                err.append(f"{sw}: {s['cadence_rpm']} rpm {s['position']} is outside {lo}-{hi}")
+                err.append(f"{sw}: {s['cadence_rpm']} rpm {s['position']} is outside {lo}-{hi} for {c['level']}")
             if music.get("on_beat") is True and s["cadence_rpm"] != beat_cadence(music.get("bpm", 0)):
                 err.append(f"{sw}: {s['cadence_rpm']} rpm is off the beat, {music.get('bpm')} bpm needs "
                            f"{beat_cadence(music.get('bpm', 0))} rpm")
             if s["zone"] not in range(1, level["max_zone"] + 1):
                 err.append(f"{sw}: zone {s['zone']} not allowed for {c['level']} (1-{level['max_zone']})")
-            if not (GRADE[0] <= s["grade_pct"] <= GRADE[1]):
-                err.append(f"{sw}: grade_pct must be {GRADE[0]}-{GRADE[1]}")
+            lo, hi = GRADE_RECOVERY if t.get("type") == "recovery" else GRADE
+            if not (lo <= s["grade_pct"] <= hi):
+                err.append(f"{sw}: grade_pct must be from {lo} to {hi}" + (", a recovery goes downhill" if hi < 0 else ""))
             if s["position"] == "standing" and s["grade_pct"] < 3:
                 err.append(f"{sw}: standing needs resistance (grade_pct >= 3)")
             if si > 1 and all(s[k] == t["segments"][si - 2].get(k) for k in ("zone", "position")):
                 err.append(f"{sw}: same zone and position as the segment before, make them one")
             segs.append((ti, s))
+
+    if tracks[0].get("type") == "warmup":
+        err += progressive(tracks[0])
 
     # runs across segment and track boundaries
     def longest(pred):
@@ -189,6 +213,24 @@ def validate(c: dict) -> list:
         want = f"{LEVEL_NAMES[c['level']]} · {LANDSCAPES[c['landscape']]} · {MUSIC_STYLES[c['music_style']]} · {total // 60} min"
         if c["title"] != want:
             err.append(f"workout: title should be \"{want}\"")
+    return err
+
+
+def progressive(track: dict) -> list[str]:
+    """A warm-up builds up: no rest is easier than the one before it, and the last segment is the hardest."""
+    where, segs = track.get("name", "Warm-up"), track.get("segments", [])
+    if not segs or not all(isinstance(s.get(k), (int, float)) for s in segs for k in ("zone", "grade_pct")):
+        return []
+    err, effort = [], [(s["zone"], s["grade_pct"]) for s in segs]
+    if max(effort)[0] > WARMUP_MAX_ZONE:
+        err.append(f"{where}: a warm-up does not go over zone {WARMUP_MAX_ZONE}")
+    if effort[-1] < max(effort):
+        err.append(f"{where}: the last segment must be the hardest of the warm-up")
+    # the start counts as a rest, and so does every segment easier than its neighbours
+    rests = [0] + [i for i in range(1, len(effort) - 1) if effort[i] < effort[i - 1] and effort[i] < effort[i + 1]]
+    for a, b in zip(rests, rests[1:]):
+        if effort[b] < effort[a]:
+            err.append(f"{where}, segment {b + 1}: easier than the rest before it, a warm-up builds up")
     return err
 
 

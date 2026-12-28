@@ -8,6 +8,8 @@ python3 script/check.py beginner_norway_electronic_30 --track "Track 2"         
 python3 script/check.py beginner_norway_electronic_30 --track "Track 2" --prompt es   # only the text for ElevenLabs
 ```
 
+The studio shows it too, with the same rules: the *Script* tab of a track in *Workouts*.
+
 Write it after the track is adapted to its song: `fit.py` changes the times. If it runs again, `check.py` says which changes are no
 longer announced.
 
@@ -46,10 +48,14 @@ longer announced.
 - Every line has text in all the languages, without digits, SSML or markdown, and takes 12 s at most.
 - Lines are 1 s apart or more, in every language. The first one starts before second 8.
 - Every change of segment has a line that ends there (from 4 s before to 1 s after).
+- The zone and the resistance of every segment are said, with [their names](../workout/README.md#zone-and-resistance), in the line that
+  announces it or in its first 8 s (30 s in the first segment, where the track is explained).
+- Spanish says "los pedales", not "el pedal".
 - The first and last 3 s of the track are free, for the transitions between tracks.
 - No line repeats the words of another one in the workout.
 
-It also warns when the voice takes less than 20% or more than 55% of the track, or is silent for more than 45 s. These limits are a first
+It also warns when the voice takes less than 20% or more than 55% of the track (65% in the warm-up, which explains the workout), is silent for more than 45 s, or
+has no silence of 20 s in a working track (all but the warm-up, the recoveries and the cool down). These limits are a first
 guess, to be corrected with the first video. The length of a line is estimated at the pace of `guessTimes()` in `avatar/web/speech.js`; it has
 not been compared with a real voice yet.
 

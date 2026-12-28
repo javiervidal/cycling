@@ -1,0 +1,45 @@
+{
+  "workout": "beginner_norway_electronic_30",
+  "track": "Track 5",
+  "lines": [
+    {"at_s": 4, "text": {
+      "es": "[warmly] Lo duro ya ha pasado. Quita: zona dos, resistencia ligera, otra vez carretera llana.",
+      "en": "[warmly] The hard part's over. Take it off: zone two, light resistance, back on a flat road."}},
+    {"at_s": 15, "text": {
+      "es": "Tres minutos y medio de llano: uno suave, y el resto en zona tres, sin cambios ni sorpresas.",
+      "en": "Three and a half minutes of flat: one easy, the rest in zone three, no changes and no surprises."}},
+    {"at_s": 29, "text": {
+      "es": "Haz círculos con los hombros, hacia atrás. Lo de antes se queda en la montaña.",
+      "en": "Roll your shoulders backwards. Whatever happened up there stays on the mountain."}},
+    {"at_s": 36, "text": {
+      "es": "Aquí practicas algo muy útil: llevar un buen ritmo con las piernas ya cansadas.",
+      "en": "Here you practise something very useful: holding a good pace on tired legs."}},
+    {"end_s": 57, "text": {
+      "es": "No toques la resistencia, solo acelera un poco: zona tres, resistencia ligera.",
+      "en": "Leave the resistance where it is, just speed up a little: zone three, light resistance."}},
+    {"at_s": 66, "text": {
+      "es": "¿Ves? Misma carga y más esfuerzo. La zona también sube con la velocidad.",
+      "en": "See? Same load, more effort. Speed takes you up a zone too."}},
+    {"at_s": 82, "text": {
+      "es": "Dos minutos así. Elige un punto del paisaje y ve a por él.",
+      "en": "Two minutes like this. Pick a spot in the view and go get it."}},
+    {"at_s": 99, "text": {
+      "es": "Si los pedales se te adelantan, añade una pizca hasta que vuelvas a mandar tú.",
+      "en": "If the pedals get ahead of you, add a tiny bit until you're the one in charge."}},
+    {"at_s": 119, "text": {
+      "es": "[playful] Hace casi veinte minutos esto era lo difícil. Ahora es el paseo.",
+      "en": "[playful] Almost twenty minutes ago, this was the hard bit. Now it's a stroll."}},
+    {"at_s": 155, "text": {
+      "es": "Cincuenta segundos. Con este mismo ritmo llegamos.",
+      "en": "Fifty seconds. This same pace gets us there."}},
+    {"at_s": 172, "text": {
+      "es": "Relaja el abdomen y abre el pecho, para que el aire tenga sitio.",
+      "en": "Relax your belly, open your chest, and give the air some room."}},
+    {"at_s": 187, "text": {
+      "es": "[encouraging] Últimos veinte segundos de trabajo de hoy. Disfrútalos.",
+      "en": "[encouraging] The last twenty seconds of work today. Enjoy them."}},
+    {"end_s": 204, "text": {
+      "es": "Y hasta aquí el trabajo. Ahora, a bajar poco a poco.",
+      "en": "And that's the work done. Now we wind down, little by little."}}
+  ]
+}

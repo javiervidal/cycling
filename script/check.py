@@ -17,6 +17,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 WORKOUTS = ROOT.parent / "workout" / "workouts"
 SONGS = ROOT.parent / "music" / "songs"
+sys.path.insert(0, str(WORKOUTS.parent))
+
+import validate  # noqa: E402  (workout/)
 
 EDGE = 3              # s without voice at both ends of a track, for the transitions of the video
 FIRST_LINE = 8        # s: the first line starts before this
@@ -24,7 +27,12 @@ GAP = 1               # s between two lines
 LONGEST_LINE = 12     # s
 CHANGE = (-4, 1)      # s around a change of segment: a line has to end here
 SILENCE = 45          # s without voice that deserve a look
+QUIET = 20            # s: a working track has at least one silence as long as this
+EASY = ("warmup", "recovery", "cooldown")   # tracks that do not need it
 TALK = (0.20, 0.55)   # share of the track with voice that is normal
+TALK_FIRST = 0.65     # the most in the first track, which explains the whole workout
+SAY = 8               # s after a segment starts by which its zone and resistance have been said, if not in its announcement
+SAY_FIRST = 30        # s, the same in the first segment of a track: the track is explained before
 TAG = re.compile(r"\[[^\]]*\]")
 
 
@@ -94,7 +102,52 @@ def problems(script: dict, track: dict, workout: dict) -> list:
             if not any(t + CHANGE[0] <= b <= t + CHANGE[1] for _, b in spans):
                 err.append(f"{lang}: nobody announces the change at {mmss(t)} ({before['position']} Z{before['zone']} -> "
                            f"{after['position']} Z{after['zone']})")
+        t = 0
+        for i, s in enumerate(track["segments"]):
+            near = [line["text"][lang].lower() for line, (a, b) in zip(lines, spans)
+                    if (t + CHANGE[0] <= b <= t + CHANGE[1] if i else False) or t <= a <= t + (SAY if i else SAY_FIRST)]
+            for names in (validate.ZONES[s["zone"]][lang], validate.resistance(s["grade_pct"])[lang]):
+                names = [names] if isinstance(names, str) else names
+                if not any(re.search(rf"(?<!very )\b({'|'.join(names)})\b", spoken(text)) for text in near):
+                    err.append(f"{lang}: nobody says \"{' / '.join(names)}\" when the segment at {mmss(t)} starts")
+            t += s["duration_s"]
+        for i, line in enumerate(lines, 1):
+            if lang == "es" and re.search(r"\b(el|del|al|un|tu|cada) pedal\b", line["text"][lang].lower()):
+                err.append(f"line {i} (es): in Spanish it is \"los pedales\", never \"el pedal\"")
     return err
+
+
+def read_all(workout: dict) -> dict:
+    """{track: (script, errors)} of the tracks that have a script. The script is None if its lines cannot be used."""
+    out, seen = {}, {}
+    for t in workout["tracks"]:
+        name, path = t["name"], script_path(workout["id"], workout["tracks"], t["name"])
+        if not path.exists():
+            continue
+        try:
+            script = json.loads(path.read_text())
+            err = problems(script, t, workout)
+            # a line may repeat one of another track
+            for i, line in enumerate(script.get("lines") or [], 1):
+                for lang, text in line.get("text", {}).items():
+                    said = re.sub(r"\W+", " ", spoken(text)).strip().lower()
+                    other = seen.setdefault((lang, said), f"{name}, line {i}")
+                    if said and other != f"{name}, line {i}":
+                        err.append(f"line {i} ({lang}): the same words as {other}")
+        except (json.JSONDecodeError, KeyError, TypeError, AttributeError) as e:
+            script, err = None, [f"cannot read {path.relative_to(ROOT.parent)}: {e!r}"]
+        if any("needs either" in e or "no text" in e or e == "no lines" for e in err):
+            script = None
+        out[name] = (script, err)
+    return out
+
+
+def totals(script: dict, track: dict, lang: str) -> dict:
+    """How much the instructor talks in a language: characters, share of the track, and the longest silence and where it ends."""
+    length, spans = sum(s["duration_s"] for s in track["segments"]), [times(line, lang) for line in script["lines"]]
+    quiet, at = max((a - b, b) for b, a in zip([0] + [b for _, b in spans], [a for a, _ in spans] + [length]))
+    return {"characters": sum(len(line["text"][lang]) for line in script["lines"]), "talk": sum(b - a for a, b in spans) / length,
+            "silence_s": quiet, "silence_at_s": at}
 
 
 def timeline(script: dict, track: dict, languages: list) -> str:
@@ -113,15 +166,17 @@ def timeline(script: dict, track: dict, languages: list) -> str:
             rows.append((times(line, languages[0])[0], 2 + i + k / 10, f"{mmss(a):>5}  {i:>2} {lang} {b - a:4.1f} s  {line['text'][lang]}"))
     out = [text for *_, text in sorted(rows, key=lambda r: r[:2])]
     for lang in languages:
-        spans = [times(line, lang) for line in script["lines"]]
-        talk = sum(b - a for a, b in spans) / t
-        quiet, at = max((a - b, b) for b, a in zip([0] + [b for _, b in spans], [a for a, _ in spans] + [t]))
-        out.append(f"{lang}: {len(spans)} lines, {sum(len(l['text'][lang]) for l in script['lines'])} characters, talks {talk:.0%} of "
+        n = totals(script, track, lang)
+        talk, quiet, at = n["talk"], n["silence_s"], n["silence_at_s"]
+        out.append(f"{lang}: {len(script['lines'])} lines, {n['characters']} characters, talks {talk:.0%} of "
                    f"{mmss(t)}, longest silence {quiet:.0f} s at {mmss(at)}")
-        if not TALK[0] <= talk <= TALK[1]:
-            out.append(f"  look: the usual is {TALK[0]:.0%}-{TALK[1]:.0%} of the track")
+        most = TALK_FIRST if track["type"] == "warmup" else TALK[1]
+        if not TALK[0] <= talk <= most:
+            out.append(f"  look: the usual is {TALK[0]:.0%}-{most:.0%} of the track")
         if quiet > SILENCE:
             out.append(f"  look: more than {SILENCE} s without voice")
+        if quiet < QUIET and track["type"] not in EASY:
+            out.append(f"  look: no silence of {QUIET} s, leave the rider alone with the music once")
     return "\n".join(out)
 
 
@@ -138,29 +193,20 @@ def main() -> int:
     if a.prompt and a.prompt not in workout["languages"]:
         ap.error(f"the workout has no '{a.prompt}' ({', '.join(workout['languages'])})")
 
-    # Every script is read, also with --track: a line may repeat one of another track.
-    scripts = {t["name"]: json.loads(p.read_text()) for t in tracks if (p := script_path(workout["id"], tracks, t["name"])).exists()}
-    failed, seen = False, {}
+    scripts, failed = read_all(workout), False      # all of them, also with --track
     for t in tracks:
-        name, script, shown = t["name"], scripts.get(t["name"]), a.track in (None, t["name"])
-        if script is None:
-            if shown:
-                print(f"{name}: no script yet ({script_path(workout['id'], tracks, name).relative_to(ROOT.parent)})", file=sys.stderr)
-                failed = failed or bool(a.track)
+        name = t["name"]
+        if a.track not in (None, name):
             continue
-        err = problems(script, t, workout)
-        for i, line in enumerate(script.get("lines") or [], 1):
-            for lang, text in line.get("text", {}).items():
-                said = re.sub(r"\W+", " ", spoken(text)).strip().lower()
-                other = seen.setdefault((lang, said), f"{name}, line {i}")
-                if said and other != f"{name}, line {i}":
-                    err.append(f"line {i} ({lang}): the same words as {other}")
-        if not shown:
+        if name not in scripts:
+            print(f"{name}: no script yet ({script_path(workout['id'], tracks, name).relative_to(ROOT.parent)})", file=sys.stderr)
+            failed = failed or bool(a.track)
             continue
+        script, err = scripts[name]
         failed = failed or bool(err)
         for e in err:
             print(f"ERROR {name}: {e}", file=sys.stderr)
-        if any("needs either" in e or "no text" in e or e == "no lines" for e in err):
+        if script is None:
             continue
         if a.prompt:
             print("\n\n".join(line["text"][a.prompt] for line in script["lines"]))

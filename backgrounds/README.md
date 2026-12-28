@@ -23,8 +23,8 @@ python3 track.py beginner_norway_electronic_30                                  
 - **Speed**: cadence × 0.31 km/h, less 1 km/h per % of grade (90 rpm on the flat is 28 km/h; 63 rpm at 4%, 15.5 km/h).
 - **Climbs** (`type: climb`) are drawn 5 times steeper than the workout says, 25% at most, with a level camera (`cam_level`), and go flat
   6 s before the end: the summit.
-- **Recoveries** are drawn downhill, at 15% after 4 s on the flat, also with the level camera, and 3 km/h faster. In the workout they stay at 0,
-  because its grade is the resistance.
+- **Recoveries** go downhill, with a negative grade in the workout. They are also drawn 5 times steeper (-3% as -15%), with the level camera,
+  after 4 s on the flat.
 - The other tracks have their real grade and the camera that tilts.
 - `hills` is 3 m in every track, so that the path goes where the workout says.
 - Changes of grade and speed take 3 s, centred on the change of segment.
