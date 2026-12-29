@@ -59,7 +59,8 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 | `foliage_scissor` | tree and bush foliage as an alpha cutout (alpha-to-coverage) instead of alpha blend: no streaks in dense stands |
 | `seat_props` | rocks and bushes sink to the lowest ground under them, so they never float on slopes or lake banks |
 | `fence_drop` | wooden rail fence on the water side of the path wherever the bank drops more than this many meters within 15 m (4.5 m: about a third of the route); none on flat stretches |
-| `power_line` | share of the route with a wooden power line (poles every 45 m, sagging wires) |
+| `rock_max_slope` | steepest ground, in degrees, where a rock can lie (20 in `norway`; without it, up to about 53) |
+| `power_line` | share of the route with a wooden power line (poles every 45 m, sagging wires). `norway` has 1, all of it; no tree stands in the wires |
 | `saturation`, `contrast`, `vignette`, `glow`, `fog_aerial` | grade: punchier colors, darker corners, bloom, bluer distance |
 | `green_line` | height (m) below which mountain slopes read as forest from a distance; rock only on cliffs |
 | `cam_level` | how level the camera stays on a slope: 0 (default) tilts with the path, which hides the grade; 1 looks at the horizon, so a climb rises ahead |
@@ -110,5 +111,7 @@ Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, imp
   hides any grade, because it follows the path.
 - Bushes in `monument_valley` (`shrub_04`, `wild_rooibos_bush`): they read as grey-green mossy rocks on red sand. No suitable CC0 desert scrub yet.
 - Power line in `monument_valley`: it does not fit Monument Valley.
+- Rocks on steep slopes in `norway`: they looked about to roll down. The slope is measured all around the rock: in two directions only, some stayed on the edge of a slope.
+- Power line along only half of the route in `norway`: a fence can start anywhere, but a line that starts at a pole in the middle of a field looks wrong.
 - Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.
 - Fence on a random side of the path: it only makes sense on the water side where the bank drops.

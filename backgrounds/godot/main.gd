@@ -34,12 +34,12 @@ const PRESETS := {
 		"trees": 620, "tree_models": ["fir_sapling_medium"], "tree_scale": [1.2, 3.2], "treeline": 330.0,
 		"tree_right_bias": 0.8, "tree_max_step": 3.6, "forest_clump": -0.05, "tree_near": 0.55,
 		"tree_min_off": 7.0, "tree_clearance": true, "seat_props": true, "foliage_scissor": true, "impostor_dist": 0.0, "supersample": 2.0,
-		"rocks": 90, "rock_models": ["rock_moss_set_01", "rock_moss_set_02"], "rock_scale": [0.3, 4.0],
+		"rocks": 90, "rock_models": ["rock_moss_set_01", "rock_moss_set_02"], "rock_scale": [0.3, 4.0], "rock_max_slope": 20.0,
 		"bushes": 140, "bush_models": ["shrub_02", "shrub_03", "fern_02", "tree_stump_01"], "bush_scale": [0.7, 1.7],
 		"grass_density": 7.0, "grass_base": Color(0.04, 0.08, 0.02), "grass_tip": Color(0.22, 0.36, 0.07),
 		"grass_h": [0.15, 0.42], "grass_max_h": 260.0, "grass_far": 0.5,
 		"snowline": 330.0, "road_y0": 8.0,
-		"fence_drop": 4.5, "power_line": 0.5,
+		"fence_drop": 4.5, "power_line": 1.0,
 		"cam_h": 1.5, "lane": 0.0, "look_ahead": 15.0, "lean": 0.4, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
 	},
 	"monument_valley": {
@@ -1226,7 +1226,7 @@ func _scatter(rng: RandomNumberGenerator, z0: float, count: int, near_max: float
 
 
 func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: Array[Vector3],
-		scale_range: Array, sink: float, vis_end: float, skew := 1.0) -> void:
+		scale_range: Array, sink: float, vis_end: float, skew := 1.0, max_slope := 90.0) -> void:
 	var clear_path: bool = P.get("tree_clearance", false)
 	var seat: bool = P.get("seat_props", false)
 	if vars.is_empty():
@@ -1245,11 +1245,14 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 			s = minf(s, lerpf(1.9, float(scale_range[1]), smoothstep(25.0, 90.0, _path_dist(p, 10.0))))
 		var sy := s * rng.randf_range(0.9, 1.15)
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, sy, s))
+		if vdef.has("imp_mesh") and _under_wires(p, float(vdef.imp_size.y) * sy):
+			continue   # after the random draws, so the rest of the landscape stays the same
 		var base := p - Vector3(0, sink * s, 0)
+		if max_slope < 90.0 and _slope_around(p, maxf(2.0, 0.5 * s * _footprint(vdef))) > max_slope:
+			continue   # a boulder on a steep slope looks about to roll down
 		if seat and not vdef.has("imp_mesh"):
 			# on a slope, sink to the lowest point under the footprint so nothing floats downhill
-			var a: AABB = (vdef.xf as Transform3D) * (vdef.mesh as Mesh).get_aabb()
-			var r := 0.5 * maxf(a.size.x, a.size.z) * s
+			var r := 0.5 * _footprint(vdef) * s
 			var rx := road_x(p.z)
 			var ry := road_y(p.z)
 			var lo := p.y
@@ -1279,6 +1282,22 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 		var xf: Array[Transform3D] = []
 		xf.assign(imp[vi])
 		root.add_child(_multimesh(vars[vi].imp_mesh, xf))
+
+
+## Width of a model on the ground at scale 1, m.
+func _footprint(vdef: Dictionary) -> float:
+	var a: AABB = (vdef.xf as Transform3D) * (vdef.mesh as Mesh).get_aabb()
+	return maxf(a.size.x, a.size.z)
+
+
+## Steepest slope of the terrain from p to the eight points around it at d meters, degrees.
+func _slope_around(p: Vector3, d: float) -> float:
+	var g := 0.0
+	for q in 8:
+		var x := p.x + d * cos(q * TAU / 8.0)
+		var z := p.z + d * sin(q * TAU / 8.0)
+		g = maxf(g, absf(height(x, z, road_x(z), road_y(z)) - p.y) / d)
+	return rad_to_deg(atan(g))
 
 
 ## Horizontal distance from p to the path centerline (sampled within ±span meters along z).
@@ -1311,7 +1330,7 @@ func _add_props(root: Node3D, i: int, z0: float, verts: PackedVector3Array, norm
 			false, float(P.get("tree_near", 0.45)), float(P.get("forest_clump", -1.0)), float(P.get("tree_min_off", 3.0))),
 		P.tree_scale, 0.15, 0.0)
 	_place_models(root, rng, rock_vars, _scatter(rng, z0, int(P.rocks), 30.0, 0.5, 99999.0, 4.0, true),
-		P.rock_scale, 0.25, 500.0, 2.6)
+		P.rock_scale, 0.25, 500.0, 2.6, float(P.get("rock_max_slope", 90.0)))
 	_place_models(root, rng, bush_vars, _scatter(rng, z0, int(P.bushes), 40.0, 0.6, 99999.0, 2.5),
 		P.bush_scale, 0.05, 600.0)
 	_add_built_props(root, rng, z0)
@@ -1392,7 +1411,7 @@ func _box_mm(size: Vector3, mat: Material, xforms: Array[Transform3D], vis: floa
 
 ## Man-made props along the route, both optional per preset:
 ##   fence_drop - wooden rail fence on the water side wherever the bank drops more than this (m)
-##   power_line - share of the route with a wooden power line next to it (poles every 45 m, sagging wires)
+##   power_line - share of the route with a wooden power line next to it (poles every 45 m, sagging wires); 1: all of it
 func _add_built_props(root: Node3D, rng: RandomNumberGenerator, z0: float) -> void:
 	if float(P.get("fence_drop", 0.0)) > 0.0:
 		_add_fence(root, z0)
@@ -1488,7 +1507,7 @@ func _add_power_line(root: Node3D, z0: float) -> void:
 		k += 1
 	if poles.is_empty():
 		return
-	var wood := _built_mat("wood", Color(0.55, 0.45, 0.36), 0.4)
+	var wood := _built_mat("wood", Color(0.98, 0.91, 0.8), 0.4)
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.11
 	cyl.bottom_radius = 0.14
@@ -1507,9 +1526,9 @@ func _add_power_line(root: Node3D, z0: float) -> void:
 	root.add_child(wmi)
 
 
-## Whether pole k exists: the line runs on and off along the route (deterministic per seed).
+## Whether pole k exists: with a share under 1 the line runs on and off along the route (deterministic per seed).
 func _line_on(k: int, share: float) -> bool:
-	return noise_b.get_noise_2d(k * 45.0 * 0.25, 9100.0) > 0.6 - 1.2 * share
+	return share >= 1.0 or noise_b.get_noise_2d(k * 45.0 * 0.25, 9100.0) > 0.6 - 1.2 * share
 
 
 ## Top of pole k: always on the mountain side, 7-10 m from the path, following the terrain.
@@ -1518,6 +1537,17 @@ func _pole_top(k: int) -> Vector3:
 	var rx := road_x(z)
 	var x := rx + 7.5 + 2.5 * noise_c.get_noise_2d(z * 0.1, 50.0)
 	return Vector3(x, height(x, z, rx, road_y(z)) - 0.6 + 9.0, z)
+
+
+## Whether a tree of this height at p would stand in the wires. Branches may still reach them from the side.
+func _under_wires(p: Vector3, tree_h: float) -> bool:
+	var share: float = P.get("power_line", 0.0)
+	var k := int(floor(p.z / 45.0))
+	if share <= 0.0 or not (_line_on(k, share) and _line_on(k + 1, share)):
+		return false
+	var f := p.z / 45.0 - k
+	var w := _pole_top(k).lerp(_pole_top(k + 1), f) - Vector3(0, 0.3 + 4.4 * f * (1.0 - f), 0)
+	return absf(p.x - w.x) < 1.5 and p.y + tree_h > w.y
 
 
 ## Soft darkening of the frame corners (full-screen overlay, captured by Movie Maker).
