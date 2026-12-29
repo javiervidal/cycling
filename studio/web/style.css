@@ -105,6 +105,7 @@ code { font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: var(--ink-2); ove
 .status > span { overflow: hidden; text-overflow: ellipsis; }
 .status.adapted { color: var(--ink); font-weight: 600; }
 .status.synced { padding: 2px 7px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink); }
+.status.approved { padding: 2px 7px; border-radius: 999px; background: var(--pill); color: var(--pill-ink); }
 .ov-status svg { display: block; flex: none; width: 16px; height: 16px; }
 .ov-status path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .upload { display: grid; place-items: center; flex: none; width: 28px; height: 26px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--pill-ink); cursor: pointer; }
@@ -141,6 +142,9 @@ code { font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: var(--ink-2); ove
 .track-head .pill { margin-left: 10px; font-size: 13px; vertical-align: 2px; }
 .ov-text .ov-name { display: flex; align-items: center; gap: 5px; color: var(--ink); }
 .ov-text .pill { flex: none; padding: 0 6px; color: var(--pill-ink); font-size: 11px; line-height: 17px; }
+.track-head .pill.with-icon { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.pill.with-icon svg { flex: none; width: 16px; height: 16px; }
+.pill.with-icon path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pill.after { margin-left: 10px; }
 .facts { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 18px; }
 .facts dt { color: var(--ink-2); font-size: 13px; }

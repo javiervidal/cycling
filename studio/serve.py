@@ -277,6 +277,8 @@ def apply(q: dict) -> dict:
     result = propose(q)
     if q.get("revision") != result["revision"]:
         raise ApiError("the workout file changed since this preview; look at the new one and apply again")
+    if result["approved"]:
+        raise ApiError("the script of this track is approved by hand")
     if result["errors"]:
         raise ApiError("the adapted workout breaks a rule: " + "; ".join(result["errors"]))
     workout_file(q["workout"]).write_text(fit.dump(result["workout"]))

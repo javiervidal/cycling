@@ -30,6 +30,7 @@ const STATUS = { adapted: 'Adapted', synced: 'Synced' };
 const ICONS = {
   adapted: 'M3 8.5l3.2 3.2L13 5',
   synced: 'M4.6 12.5a3.1 3.1 0 0 1-.3-6.2 4 4 0 0 1 7.7.9 2.7 2.7 0 0 1-.4 5.3zM6 9.3l1.5 1.5 2.6-2.8',
+  approved: 'M6 7.4a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM1.4 13.8c0-2.6 1.9-4.3 4.6-4.3 1 0 1.9.2 2.6.7M9.6 12.2l1.7 1.7 3.3-3.6',
   upload: 'M4.8 11.5a2.9 2.9 0 0 1-.5-5.7 4 4 0 0 1 7.7.9 2.5 2.5 0 0 1-.3 4.8M8 14V8.2M5.9 10.2L8 8.1l2.1 2.1',
 };
 
@@ -381,6 +382,9 @@ function overview(s) {
 
 const icon = (name) => svg(16, 16, ['path', { d: ICONS[name] }]);
 
+/** Whether the approval of the script still holds: `fit.py` ignores it when the song has another length. */
+const approved = (t) => Boolean(t.approved_by_hand) && t.song?.state === 'analyzed' && t.state !== 'to_adapt';
+
 /** Above each track of the chart: pending, adapted or synced (only its green cloud), and the button that uploads the song of an adapted one. */
 function status(t) {
   const name = STATUS[t.state], uploading = t.song && view.busy === `sync ${t.song.id}`;
@@ -391,7 +395,8 @@ function status(t) {
       disabled: Boolean(view.busy), onclick: () => upload(t.song),
       'aria-label': `${uploading ? 'Uploading' : 'Upload'} the song of ${t.name} to R2`,
       tip: uploading ? 'Uploading the song to R2…' : 'Upload the song to R2',
-    }, uploading ? spinner() : icon('upload')) : null);
+    }, uploading ? spinner() : icon('upload')) : null,
+    approved(t) ? el('span.status.approved', { role: 'img', 'aria-label': 'Approved by hand', tip: `Adjusted and approved by hand\n${t.approved_by_hand}` }, icon('approved')) : null);
 }
 
 function trackPanel(s, t) {
@@ -399,7 +404,8 @@ function trackPanel(s, t) {
   const changed = p && !same(p.segments, t.segments);
   return el('section.track', {},
     el('div.track-head', {}, el('div', {}, el('h2', {}, t.name,
-      onBeat(t) ? el('span.pill', { tip: 'The instructor announces it: one pedal stroke, right or left, on every beat' }, 'On the beat') : null),
+      onBeat(t) ? el('span.pill', { tip: 'The instructor announces it: one pedal stroke, right or left, on every beat' }, 'On the beat') : null,
+      approved(t) ? el('span.pill.with-icon', { tip: t.approved_by_hand }, icon('approved'), 'Approved by hand') : null),
       el('p.meta', {}, [...new Set([trackName(t.type), t.work_method]), `starts at ${mmss(t.start_s)}`].join(' · ')))),
     facts(t),
     lanes(t, p?.segments),
@@ -516,19 +522,21 @@ function tempo(a, span, pct) {
     el('span', { style: { right: `calc(100% - ${pct(a.duration_s)} + 2px)` } }, `${last.bpm} BPM`));
 }
 
+// Only the buttons that have something to do. The song's state is 'analyzed' while the checksum of its audio is the one the
+// analysis was made from, so there is nothing to analyze again until the audio changes.
 function controls(s, t, changed) {
   const song = t.song, p = view.proposal;
-  const ready = song.state === 'analyzed', fresh = song.state === 'new_audio';
+  const fresh = song.state === 'new_audio';
   return el('div.controls', {},
     song.audio ? el('button', { id: 'play', onclick: toggle }, audio.paused ? 'Play song' : 'Pause') : null,
     el('span.now', { id: 'now' }),
     el('span.push'),
-    ready || fresh || song.state === 'not_analyzed' ? el(ready ? 'button' : 'button.main', {
+    fresh || song.state === 'not_analyzed' ? el('button.main', {
       disabled: Boolean(view.busy) || !(song.local || fresh) || Boolean(song.error),
       onclick: () => act('song', () => api('/api/analyze', { song: song.id }), fresh ? `${song.new_file} analyzed: it is now the song’s audio` : 'Song analyzed'),
-    }, label('song', ready ? 'Analyze again' : 'Analyze song', 'Analyzing…')) : null,
-    ready ? el('button.main', {
-      disabled: Boolean(view.busy) || !changed || p.errors.length > 0,
+    }, label('song', 'Analyze song', 'Analyzing…')) : null,
+    changed && !p.approved ? el('button.main', {
+      disabled: Boolean(view.busy) || p.errors.length > 0,
       onclick: () => act('script', () => api('/api/apply', { workout: s.id, track: view.track, revision: p.revision }),
         `${t.name} adapted to its song`),
     }, label('script', 'Adapt script', 'Adapting…')) : null);
@@ -564,11 +572,13 @@ function notes(s, t, changed) {
     fail('The audio is not on this computer. Run ', el('code', {}, `python3 music/sync.py pull ${song.id}`), ' to play or analyze it.');
   }
   if (view.problem) fail(view.problem);
-  if (p && changed) {
+  if (p?.approved) {
+    say(el('b', {}, 'Script approved by hand. '), t.approved_by_hand);
+  } else if (p && changed) {
     const other = p.balance.map((b) => `${b.track} goes from ${b.from_s} to ${b.to_s} s`).join(', ');
     say(t.type === 'cooldown' ? 'The cool down only goes down: its efforts go from the hardest to the easiest, whatever the song does. '
       : 'Loud phases get this track’s harder efforts and quiet ones the easier efforts. ',
-    el('b', {}, `The track goes from ${mmss(p.from_s)} to ${mmss(p.to_s)}. `),
+    el('b', {}, p.from_s === p.to_s ? `The track still lasts ${mmss(p.to_s)}. ` : `The track goes from ${mmss(p.from_s)} to ${mmss(p.to_s)}. `),
     other ? `To keep the workout within its limits, ${other}. ` : '',
     `The workout is ${mmss(p.workout_to_s)} long.`);
     if (p.errors.length) fail(`It cannot be applied: ${p.errors.join('; ')}`);

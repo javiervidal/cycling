@@ -78,6 +78,10 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 - **A track without a song** shows what it needs and lets you [start the song](#starting-a-song).
 - **Song and Script**: in the chart and in the tables, *Song* is the script the song asks for and *Script* is the one in
   the workout file. When they are the same, *Script* is not repeated: it shows a green check.
+  A track [approved by hand](../workout/README.md) has a blue *Approved by hand* pill, what was adjusted, and a blue icon
+  above it in the chart of the whole workout. If its script is not the one the song asks for, both are shown.
+- **Buttons**: only the ones with something to do. *Analyze song* shows up when the audio is new or was never analyzed (the analysis
+  keeps the checksum of its audio), and *Adapt script* when the script is not the one the song asks for and is not approved by hand.
 
 Under them, three tabs. The tab is in the URL, and stays when you open another track:
 

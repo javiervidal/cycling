@@ -12,6 +12,7 @@
       "name": "Warm-up",
       "type": "warmup",
       "work_method": "Warm-up",
+      "approved_by_hand": "Its efforts were put in order so that the warm-up builds up, instead of following the song.",
       "music": {"mood": "chill", "bpm": 118, "energy": 3, "song": "war_of_the_worlds/only_a_dot"},
       "segments": [
         {"duration_s": 65, "position": "seated", "cadence_rpm": 85, "zone": 1, "grade_pct": 0, "cue": "Easy spin, find your rhythm"},
@@ -97,6 +98,7 @@
       "name": "Track 5",
       "type": "flat",
       "work_method": "Easy endurance before the cool down",
+      "approved_by_hand": "Its load was lowered because the song is faster than planned: the first minute is in zone 2, and zone 3 is at 1% grade instead of 2%.",
       "music": {"bpm": 130, "energy": 3, "song": "dracula/sun_on_the_hill"},
       "segments": [
         {"duration_s": 57, "position": "seated", "cadence_rpm": 85, "zone": 2, "grade_pct": 1, "cue": "Easy, loosen your shoulders"},

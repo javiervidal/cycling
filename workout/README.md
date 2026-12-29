@@ -60,6 +60,7 @@ Track:
 | `type` | `warmup` (first), `flat`, `climb`, `intervals`, `sprint`, `recovery`, `cooldown` (last) |
 | `work_method` | short text for the HUD ("30/30 intervals") |
 | `music` | `bpm` (60-180), `energy` (1-5); `"mood": "chill"` on the warm-up and cool down only; `song`: the accepted song, `<book>/<song>` in `music/songs/`, of the workout's music style, about a book that no other song of the workout uses; `"on_beat": true`: the track is [ridden on the beat](#riding-on-the-beat), needed in climbs |
+| `approved_by_hand` | optional: the user approved segments adjusted by hand. A sentence that says what was adjusted and why, shown in the studio. While the track lasts as long as its song, neither `fit.py` nor the studio overwrite it; adapting it to a song of another length removes the approval |
 | `segments` | what the rider does; the track lasts as long as its segments: about 3:30, except the warm-up, recoveries and cool down |
 
 Segment:
@@ -132,9 +133,11 @@ than others, those get the easiest effort of the track instead of the hardest.
 **A song faster than planned is ridden with less load**: when the measured tempo is clearly over what the track asked for, in a track with
 a free cadence, lower the grade by a point (and the zone of its first part, if it helps), not the song. The faster music already pushes. Track 5
 of the first workout asked for 124 BPM and got 129.5: its Z3 is at 1% instead of 2%, and its first minute is in Z2.
+Once the user approves it, add `approved_by_hand`: `fit.py` starts from the efforts of the script, so nothing else tells that they were adjusted.
 
 **The warm-up builds up**: no rest is easier (zone, then grade) than the rest before it, and the last segment is the hardest, in zone 3 at most
-(checked). `fit.py` does not know this rule: after adapting a warm-up, put its efforts in order by hand.
+(checked). `fit.py` does not put them in order: after adapting a warm-up, do it by hand and, once the user
+approves it, add `approved_by_hand` to the track, so that `fit.py` and the studio do not overwrite it.
 
 **The cool down is the exception: its effort only goes down**, whatever the song does. No segment has a higher zone, cadence or grade than the
 one before it, and it ends in zone 1. `fit.py` orders the efforts that the track already has from the hardest to the easiest, keeps the share of

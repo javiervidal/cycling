@@ -12,6 +12,7 @@ The script always follows the song: one segment per phase, loud phases get the h
 quiet phases the easiest. In a song that is loud throughout, its least loud phases count as quiet. The track keeps its vocabulary (zones, cadence, grade, cues), not its timings. A track ridden
 on the beat (music.on_beat) takes its cadence from the measured tempo instead. When segments in a row stand for longer
 than the level allows, the easiest one is done seated. The cool down is the exception: it only goes down, whatever its song does.
+A track with "approved_by_hand" is never overwritten while it lasts as long as its song.
 
 The track ends up exactly as long as the song, in whole seconds. When that takes the workout out of the duration of
 its level, the difference is taken from (or given to) tracks whose song is not written yet, whose length is provisional.
@@ -288,10 +289,12 @@ def fit(c: dict, index: int) -> dict:
                              before=standing(earlier[::-1]), after=standing(later)))
 
     new = copy.deepcopy(c)
+    new["tracks"][index].pop("approved_by_hand", None)      # the approval was for the segments that this replaces
     new["tracks"][index]["segments"] = segments
     new["tracks"][index]["music"]["bpm"] = bpm
     changes = balance(new, index, level)
     return {"workout": new, "segments": segments, "balance": changes, "errors": validate.validate(new),
+            "approved": bool(track.get("approved_by_hand")) and length(track) == phases[-1]["end"],
             "from_s": length(track), "to_s": length(new["tracks"][index]),
             "workout_from_s": sum(length(t) for t in c["tracks"]), "workout_to_s": sum(length(t) for t in new["tracks"])}
 
@@ -347,6 +350,11 @@ def main() -> int:
     if result["errors"]:
         print("\n".join("ERROR " + e for e in result["errors"]), file=sys.stderr)
         return 1
+    if result["approved"]:
+        print("this track is approved by hand and lasts as long as its song: the segments above are only what the song asks for")
+        if a.apply:
+            print("ERROR not written; to replace it, remove \"approved_by_hand\" from the track", file=sys.stderr)
+            return 1
     if a.apply:
         path.write_text(dump(result["workout"]))
         print("OK ->", path)

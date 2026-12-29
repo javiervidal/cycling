@@ -128,6 +128,9 @@ def validate(c: dict) -> list:
             err.append(f"{where}: unknown type '{t.get('type')}' ({', '.join(sorted(TRACK_TYPES))})")
         if ti not in (1, len(tracks)) and t.get("type") in ("warmup", "cooldown"):
             err.append(f"{where}: warm-up and cool down only go first and last")
+        reason = t.get("approved_by_hand", "-")
+        if not (isinstance(reason, str) and reason.strip()):
+            err.append(f"{where}: approved_by_hand must be a text that says what was adjusted")
         music = t.get("music", {})
         chill = t.get("type") in ("warmup", "cooldown")
         if chill and music.get("mood") != "chill":
