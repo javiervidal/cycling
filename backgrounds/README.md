@@ -91,7 +91,8 @@ Route: `slalom_a`/`slalom_l` (amplitude/length of the big bends; in Monument Val
 that go down, so lower it in tracks where the grade matters), `coast_var` (coves and points of the coast in Norway).
 
 Performance (M2 Pro, 1080p30): in `norway`, about 13 s to start and 0.4 s per frame, so a 30-minute workout takes a night (about 6 hours).
-`render.py` keeps the Mac awake (`caffeinate`). The frames are drawn at `--size` even if macOS shrinks the window. The Godot window always stays on top: if another
+`render.py` keeps the Mac and its display awake (`caffeinate`) from start to end, also while it encodes and checks: when it did so only while Godot drew,
+the Mac fell asleep between two tracks and a night gave four of eight. The frames are drawn at `--size` even if macOS shrinks the window. The Godot window always stays on top: if another
 window covers it, macOS stops drawing it and the video would freeze; `render.py` checks for repeated frames.
 It also checks every frame for blur (ffmpeg `blurdetect`): now and then Godot draws a tiny window that gets
 upscaled, giving blurred frames that are not frozen. Either failure re-renders automatically (`--retries`, default 2)

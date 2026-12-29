@@ -43,6 +43,15 @@ def check_video(out: pathlib.Path, frames: int) -> str:
     return ""
 
 
+def keep_awake() -> None:
+    """Keep the Mac and its display awake until this process ends: with the display asleep, macOS stops drawing the window.
+
+    Not only while Godot draws: encoding and checking a track take 5 to 14 minutes, enough for the Mac to fall asleep before the next one.
+    """
+    if shutil.which("caffeinate"):
+        subprocess.Popen(["caffeinate", "-di", "-w", str(os.getpid())])
+
+
 def parse_keys(s: str):
     """A fixed value, or keyframes "t:value,t:value"."""
     if ":" not in s:
@@ -105,8 +114,7 @@ def main() -> int:
            "--fixed-fps", str(cfg["fps"]), "--resolution", a.size,
            "--quit-after", str(int(frames * 1.2) + 120), "--",
            f"--config={cfg_path}", f"--size={a.size}"]
-    if shutil.which("caffeinate"):   # with the display asleep, macOS stops drawing the window
-        cmd = ["caffeinate", "-di"] + cmd
+    keep_awake()
     for attempt in range(a.retries + 1):
         print(" ".join(cmd), flush=True)
         subprocess.run(cmd, check=True)
