@@ -1,0 +1,12 @@
+{
+  "id": "beginner_tuscany_rock_metal_30",
+  "title": "Beginner · Tuscany · Rock & Metal · Ken",
+  "level": "beginner",
+  "landscape": "tuscany",
+  "music_style": "rock_metal",
+  "avatar": "ken",
+  "languages": ["es", "en"],
+  "seed": 6,
+  "tracks": [
+  ]
+}

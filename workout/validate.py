@@ -28,8 +28,12 @@ LEVELS = {
 }
 LEVEL_NAMES = {"beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced"}
 MUSIC_STYLES = {"electronic": "Electronic", "rock_metal": "Rock & Metal", "latin": "Latin", "funk_disco": "Funk & Disco"}
-LANDSCAPES = {"norway": "Norwegian Fjords", "monument_valley": "Monument Valley"}   # backgrounds presets
-AVATARS = {p.stem for p in (ROOT.parent / "avatar" / "characters").glob("*.json")}
+# The 12 landscapes, by their backgrounds preset. Not all of them are built yet: backgrounds/README.md, "The 12 landscapes".
+LANDSCAPES = {"norway": "Norwegian Fjords", "monument_valley": "Monument Valley", "scottish_highlands": "Scottish Highlands",
+              "lapland": "Snowy Lapland", "iceland": "Volcanic Iceland", "autumn_forest": "Autumn Forest", "tuscany": "Tuscany",
+              "sahara": "Sahara Dunes", "corsica": "Corsica Coast", "african_savanna": "African Savanna",
+              "tropical_coast": "Tropical Coast", "japan": "Japan in Blossom"}
+AVATARS = {p.stem: json.loads(p.read_text())["name"] for p in sorted((ROOT.parent / "avatar" / "characters").glob("*.json"))}
 TRACK_TYPES = {"warmup", "flat", "climb", "intervals", "sprint", "recovery", "cooldown"}
 POSITIONS = {"seated", "standing"}
 CADENCE = {"seated": (70, 110), "standing": (60, 90)}   # rpm
@@ -83,6 +87,11 @@ def track_names(tracks: list) -> list:
     return names
 
 
+def title(c: dict) -> str:
+    """Without the length: it depends on the songs, and the level already gives an idea."""
+    return " · ".join([LEVEL_NAMES[c["level"]], LANDSCAPES[c["landscape"]], MUSIC_STYLES[c["music_style"]], AVATARS[c["avatar"]]])
+
+
 def validate(c: dict) -> list:
     err = []
 
@@ -107,10 +116,14 @@ def validate(c: dict) -> list:
         err.append(f"workout: unknown avatar '{c['avatar']}' ({', '.join(sorted(AVATARS))})")
     if not isinstance(c["seed"], int):
         err.append("workout: seed must be an integer")
+    if c["landscape"] in LANDSCAPES and c["music_style"] in MUSIC_STYLES and c["avatar"] in AVATARS:
+        want = title(c)
+        if c["title"] != want:
+            err.append(f"workout: title should be \"{want}\"")
 
     tracks = c["tracks"]
-    if not tracks:
-        return err + ["workout: no tracks"]
+    if not tracks:      # a skeleton: planned, its tracks are not written yet
+        return err
     if tracks[0].get("type") != "warmup":
         err.append("workout: the first track must be the warm-up (type 'warmup')")
     if tracks[-1].get("type") != "cooldown":
@@ -212,10 +225,6 @@ def validate(c: dict) -> list:
     lo, hi = level["duration"]
     if not (lo <= total <= hi):
         err.append(f"workout: {mmss(total)} long, {c['level']} workouts are {lo // 60}-{hi // 60} min")
-    if total % 60 == 0 and c["level"] in LEVEL_NAMES and c["landscape"] in LANDSCAPES and c["music_style"] in MUSIC_STYLES:
-        want = f"{LEVEL_NAMES[c['level']]} · {LANDSCAPES[c['landscape']]} · {MUSIC_STYLES[c['music_style']]} · {total // 60} min"
-        if c["title"] != want:
-            err.append(f"workout: title should be \"{want}\"")
     return err
 
 
@@ -316,6 +325,9 @@ def main() -> int:
     if err:
         print("\n".join("ERROR " + e for e in err), file=sys.stderr)
         return 1
+    if not c["tracks"]:
+        print(f"{c['title']}\nOK, a skeleton: it has no tracks yet")
+        return 0
     print(summary(c))
     out = pathlib.Path(a.out) if a.out else ROOT / "out" / c["id"]
     out.mkdir(parents=True, exist_ok=True)

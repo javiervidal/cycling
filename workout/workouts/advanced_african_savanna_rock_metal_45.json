@@ -1,0 +1,12 @@
+{
+  "id": "advanced_african_savanna_rock_metal_45",
+  "title": "Advanced · African Savanna · Rock & Metal · Ken",
+  "level": "advanced",
+  "landscape": "african_savanna",
+  "music_style": "rock_metal",
+  "avatar": "ken",
+  "languages": ["es", "en"],
+  "seed": 6,
+  "tracks": [
+  ]
+}

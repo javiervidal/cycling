@@ -45,7 +45,7 @@ How a workout gets made, with what exists today:
 | Subproject | Directory | Status |
 |---|---|---|
 | Landscape backgrounds | [`backgrounds/`](backgrounds/README.md) | Presets `norway` and `monument_valley`, both approved |
-| Workout script | [`workout/`](workout/README.md) | Workout format, validator and `fit.py` (adapts a track to its real song); first workout: Beginner · Norwegian Fjords · Electronic · 30 min. Exporters next |
+| Workout script | [`workout/`](workout/README.md) | Workout format, validator and `fit.py` (adapts a track to its real song); first workout: Beginner · Norwegian Fjords · Electronic · Zoe. Exporters next |
 | Studio | [`studio/`](studio/README.md) | The app for making the workouts: scripts, songs and avatars today, videos next. Start it with `python3 studio/serve.py` |
 | Spoken script | [`script/`](script/README.md) | Format, checker and the `cycling-script` skill; the eight tracks of the first workout are written, not recorded yet |
 | Voice | `voice/` | Pending |
@@ -101,7 +101,8 @@ YouTube's repetitive-content policy. Languages are published as multiple audio t
 - **MVP → feedback iteration:** each subproject starts as an MVP, a video is generated, feedback is
   collected and the next version builds on it.
 - **Look:** realistic landscapes, like a modern rally game, with a stylized toon instructor on top.
-- **Assets:** CC0 for third-party ones (Poly Haven, Quaternius); the instructor is made in Meshy (paid plan).
+- **Assets:** third-party ones are CC0 (Poly Haven, Quaternius), MIT, Megascans (Fab Standard License) or CC-BY, whose authors are in
+  [CREDITS.md](CREDITS.md) and in the description of each video; the instructor is made in Meshy (paid plan).
   None are committed: see each subproject's README for how to get them.
 
 ## Requirements

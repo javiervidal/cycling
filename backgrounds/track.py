@@ -83,6 +83,11 @@ def main() -> int:
     a = ap.parse_args()
     workout = json.loads((WORKOUTS / f"{pathlib.Path(a.workout).stem}.json").read_text())
     names = [t["name"] for t in workout["tracks"]]
+    if not names:
+        ap.error("this workout is a skeleton, it has no tracks yet")
+    presets = re.findall(r'^\t"(\w+)": \{', (ROOT / "godot" / "main.gd").read_text(), re.M)
+    if workout["landscape"] not in presets:
+        ap.error(f"the landscape '{workout['landscape']}' is not built yet ({', '.join(presets)})")
     if a.track is None:
         if a.clip_from or a.duration is not None:
             ap.error("--from and --duration need a track")

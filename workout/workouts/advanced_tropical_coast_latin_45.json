@@ -1,0 +1,12 @@
+{
+  "id": "advanced_tropical_coast_latin_45",
+  "title": "Advanced · Tropical Coast · Latin · Ken",
+  "level": "advanced",
+  "landscape": "tropical_coast",
+  "music_style": "latin",
+  "avatar": "ken",
+  "languages": ["es", "en"],
+  "seed": 6,
+  "tracks": [
+  ]
+}

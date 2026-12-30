@@ -42,17 +42,17 @@ its page.
 
 ### The list of workouts
 
-A table with the length of each workout, how many of its tracks have a song and are adapted to it, and its status. It
+A table with the level, landscape, music, instructor and length of each workout (its title, in columns), how many of its tracks have a song and are adapted to it, and its status. It
 shows 50 workouts per page, sorted by title. Click a row to open the workout.
 
 - **Search**: finds the workouts with all the words in the title.
-- **Filters**: level, music, landscape and status. They add up with the search. The search, the filters and the page are
+- **Filters**: level, music, landscape, instructor and status. They add up with the search. The search, the filters and the page are
   in the URL, so *Back* and bookmarks keep them.
 - **Status**, worked out from the files:
 
   | Status | Meaning |
   |---|---|
-  | Not started | no track has a song |
+  | Not started | no track has a song, or the workout is a skeleton without tracks |
   | In progress | some tracks have a song, at least initialized |
   | Music ready | every track has a song, the script is adapted to all of them and the workout passes `validate.py` |
   | Cannot be read | the JSON is broken; open the workout to see the error |

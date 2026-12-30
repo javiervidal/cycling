@@ -238,7 +238,8 @@ function draw() {
     if (view.avatar) drawAvatar(view.avatar); else drawAvatars();
   } else if (s) {
     const scroll = document.querySelector('.overview')?.scrollLeft ?? 0, onTab = document.activeElement?.closest('.tabs');
-    $('main').replaceChildren(...[back(view.list.hash, 'Workouts'), header(s), overview(s), s.tracks.length ? trackPanel(s, track()) : '']);
+    $('main').replaceChildren(...[back(view.list.hash, 'Workouts'), header(s), overview(s), s.tracks.length ? trackPanel(s, track())
+      : s.stage === 'broken' ? '' : el('p.note', {}, 'This workout is planned. Its tracks are not written yet.')]);
     const strip = document.querySelector('.overview');
     if (strip) strip.scrollLeft = scroll;
     if (onTab) document.querySelector('.tabs [aria-current]')?.focus({ preventScroll: true });
@@ -267,6 +268,7 @@ const FILTERS = [
   ['level', 'All levels', 'level', () => view.lib.level_names],
   ['music', 'All music', 'music_style', () => view.lib.styles],
   ['landscape', 'All landscapes', 'landscape', () => view.lib.landscapes],
+  ['instructor', 'All instructors', 'avatar', () => Object.fromEntries([...new Set(view.lib.workouts.map((s) => s.avatar).filter(Boolean))].sort().map((a) => [a, capital(a)]))],
   ['status', 'Any status', 'stage', () => Object.fromEntries(STAGES)],
 ];
 const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -328,10 +330,13 @@ function workoutsTable(workouts) {
   const stages = Object.fromEntries(STAGES);
   const count = (s, n) => (s.track_count ? `${n} of ${s.track_count}` : '–');
   return el('div.scroll', {}, el('table.workouts', {},
-    el('thead', {}, el('tr', {}, ['Workout', 'Length', 'Songs', 'Adapted', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
+    el('thead', {}, el('tr', {}, ['Level', 'Landscape', 'Music', 'Instructor', 'Length', 'Songs', 'Adapted', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
     el('tbody', {}, workouts.map((s) => el('tr', {},
-      el('td', {}, el('a', { href: `#workouts/${s.id}` }, s.title)),
-      [s.length_s ? mmss(s.length_s) : '–', count(s, s.songs), count(s, s.adapted)].map((v) => el('td', {}, v)),
+      // the parts of the title, one per column; a file that cannot be read only has its name
+      s.stage === 'broken' ? el('td', { colspan: 3 }, el('a', { href: `#workouts/${s.id}` }, s.title)) : [
+        el('td', {}, el('a', { href: `#workouts/${s.id}`, 'aria-label': s.title }, view.lib.level_names[s.level] ?? s.level)),
+        el('td', {}, view.lib.landscapes[s.landscape] ?? s.landscape), el('td', {}, categoryPill(s.music_style))],
+      [s.avatar ? capital(s.avatar) : '–', s.length_s ? mmss(s.length_s) : '–', count(s, s.songs), count(s, s.adapted)].map((v) => el('td', {}, v)),
       el('td', {}, s.stage === 'broken' ? el('span.pill.bad', {}, stages.broken)
         : [stages[s.stage], s.errors.length ? el('span.pill.bad.after', {}, 'Breaks its rules') : null]))))));
 }

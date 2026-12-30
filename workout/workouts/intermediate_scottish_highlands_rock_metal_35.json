@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_scottish_highlands_rock_metal_35",
+  "title": "Intermediate · Scottish Highlands · Rock & Metal · Alicia",
+  "level": "intermediate",
+  "landscape": "scottish_highlands",
+  "music_style": "rock_metal",
+  "avatar": "alicia",
+  "languages": ["es", "en"],
+  "seed": 1,
+  "tracks": [
+  ]
+}

@@ -230,7 +230,9 @@ None yet.
 ### Always Do
 - Keep output deterministic and seed-driven.
 - Update the subproject README when behaviour or CLI flags change.
-- Use only CC0 or MIT-licensed assets unless the user approves otherwise, and record attribution requirements.
+- Use only assets with an approved license: CC0, MIT, Megascans (Fab Standard License) or CC-BY. Ask before using any other,
+  CC-BY-NC, CC-BY-SA and CC-BY-ND included.
+- Add every CC-BY asset to [CREDITS.md](CREDITS.md) in the same change that starts using it.
 
 ### Ask First
 - Adding a dependency (pip package, npm package, new external service or paid tool).
@@ -240,6 +242,7 @@ None yet.
 
 ### Never Do
 - Commit downloaded assets, renders or large binaries (`assets/`, `out/`, `.godot/`).
+- Publish or share the source files of Megascans assets: their license forbids redistributing them on their own.
 - Use assets whose license forbids use in the EU/UK (e.g. Hunyuan3D) or requires terms that were not approved.
 - Switch engines (e.g. to Unreal) without an explicit decision.
 
@@ -312,6 +315,7 @@ N/A.
 ### External Docs
 - Godot Movie Maker: https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html
 - Poly Haven license: https://polyhaven.com/license
+- Fab Standard License (Megascans): https://www.fab.com/eula
 - Quaternius Universal Animation Library: https://opengameart.org/content/universal-animation-library
 
 ### Owners and Contacts

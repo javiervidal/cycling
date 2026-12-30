@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_monument_valley_funk_disco_35",
+  "title": "Intermediate · Monument Valley · Funk & Disco · Ken",
+  "level": "intermediate",
+  "landscape": "monument_valley",
+  "music_style": "funk_disco",
+  "avatar": "ken",
+  "languages": ["es", "en"],
+  "seed": 6,
+  "tracks": [
+  ]
+}

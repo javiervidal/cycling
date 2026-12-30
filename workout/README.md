@@ -18,11 +18,11 @@ broken.
 ```json
 {
   "id": "beginner_norway_electronic_30",
-  "title": "Beginner · Norwegian Fjords · Electronic · 30 min",
+  "title": "Beginner · Norwegian Fjords · Electronic · Zoe",
   "level": "beginner",
   "landscape": "norway",
   "music_style": "electronic",
-  "avatar": "alicia",
+  "avatar": "zoe",
   "languages": ["es", "en"],
   "seed": 3,
   "tracks": [
@@ -44,9 +44,9 @@ Workout:
 | Key | Values |
 |---|---|
 | `id` | file name without `.json` |
-| `title` | `<Level> · <Landscape> · <Music style> · <N> min` (checked) |
+| `title` | `<Level> · <Landscape> · <Music style> · <Instructor>` (checked). Not the length: it is only a plan until the songs exist |
 | `level` | `beginner`, `intermediate`, `advanced` |
-| `landscape` | a backgrounds preset: `norway` (Norwegian Fjords), `monument_valley` (Monument Valley) |
+| `landscape` | one of [the 12 landscapes](../backgrounds/README.md#the-12-landscapes): a backgrounds preset, built or planned (`LANDSCAPES` in `validate.py`) |
 | `music_style` | `electronic`, `rock_metal`, `latin`, `funk_disco` |
 | `avatar` | an avatar of [`avatar/characters/`](../avatar/characters/): `alicia`, `zoe`, `naomi`, `leo`, `max`, `ken` |
 | `languages` | audio tracks of the video (`es`, `en`…) |
@@ -170,6 +170,16 @@ when the first workouts of those levels are written.
 | File | Notes |
 |---|---|
 | `workouts/beginner_norway_electronic_30.json` | First workout: 8 tracks, Z1-Z4, 1:40 standing, peak at minute 15-22, calmer Track 5 before the cool down |
+| the other 71 | Skeletons: the header is final, `tracks` is empty until the workout is written |
+
+The 72 workouts are every combination of instructor (6), music style (4) and level (3). They are spread so that:
+
+- each instructor rides each of the 12 landscapes once;
+- each landscape has 2 workouts of every level, and 1 or 2 of every music style, never the same level and style twice;
+- workouts on the same landscape have different seeds, so different routes.
+
+The planned length is 30 min for beginners, 35 for intermediate and 45 for advanced. The number at the end of the `id` is that plan: the `id`
+stays the same if the workout ends up a bit longer or shorter.
 
 ## Tried and dropped
 

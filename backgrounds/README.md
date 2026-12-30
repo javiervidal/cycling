@@ -68,6 +68,29 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 | `cam_level` | how level the camera stays on a slope: 0 (default) tilts with the path, which hides the grade; 1 looks at the horizon, so a climb rises ahead |
 | `lean` | the camera rolls into bends, as a share of a real bike's lean (capped at ±5°) |
 
+## The 12 landscapes
+
+The channel plans 72 videos (6 instructors × 4 music styles × 3 levels) on 12 landscapes, each with different looks: seed, sky, light,
+season. A new landscape is a lot of work; a new look is mostly settings. Their names in the titles of the workouts, and
+the key that each preset must have, are in `LANDSCAPES` of `workout/validate.py`; `track.py` refuses the ones that are not built.
+
+| # | Landscape | State | What it needs |
+|---|---|---|---|
+| 1 | Norwegian Fjords | preset `norway` | |
+| 2 | Monument Valley | preset `monument_valley` | |
+| 3 | Scottish highlands | planned | grass, rocks, stone walls |
+| 4 | Snowy Lapland | planned | snow materials, firs |
+| 5 | Volcanic Iceland | planned | dark rock, moss |
+| 6 | Autumn forest | planned | oak, ash and aspen (EZ-Tree) |
+| 7 | Tuscany | planned | cypresses, olive trees |
+| 8 | Sahara dunes | planned | sand, date palms |
+| 9 | Corsica coast | planned | asphalt road about 100 m above the sea, low stone wall, red cliffs, dense scrub, turquoise water by the shore |
+| 10 | African savanna | planned | acacias, dry grass |
+| 11 | Tropical coast | planned | palms, coastal rocks |
+| 12 | Japan in blossom | planned | cherry trees |
+
+In reserve: Guilin (limestone towers by a river), the Moon, Namaqualand in flower. Dropped: the Arizona desert, too close to Monument Valley.
+
 ## Route map for iterating
 
 ```bash

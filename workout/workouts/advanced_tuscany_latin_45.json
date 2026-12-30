@@ -1,0 +1,12 @@
+{
+  "id": "advanced_tuscany_latin_45",
+  "title": "Advanced · Tuscany · Latin · Max",
+  "level": "advanced",
+  "landscape": "tuscany",
+  "music_style": "latin",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

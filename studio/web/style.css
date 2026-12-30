@@ -70,9 +70,8 @@ a:hover { text-decoration-thickness: 2px; }
 .filters button:hover { background: var(--raised); }
 #results:focus { outline: 0; }
 .workouts { font-size: 14px; }
-.workouts th, .workouts td { padding: 10px 24px 10px 8px; }
-.workouts td:first-child { width: 100%; white-space: normal; min-width: 260px; }
-.workouts td:last-child { white-space: nowrap; }
+.workouts th, .workouts td { padding: 10px 8px; }
+.workouts td { white-space: nowrap; }
 .workouts tbody tr { position: relative; }
 .workouts tbody tr:hover { background: var(--panel); }
 .workouts a { color: var(--ink); font-weight: 600; text-decoration: none; }

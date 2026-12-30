@@ -1,0 +1,12 @@
+{
+  "id": "beginner_scottish_highlands_electronic_30",
+  "title": "Beginner · Scottish Highlands · Electronic · Max",
+  "level": "beginner",
+  "landscape": "scottish_highlands",
+  "music_style": "electronic",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

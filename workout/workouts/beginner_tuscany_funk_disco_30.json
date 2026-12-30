@@ -1,0 +1,12 @@
+{
+  "id": "beginner_tuscany_funk_disco_30",
+  "title": "Beginner · Tuscany · Funk & Disco · Zoe",
+  "level": "beginner",
+  "landscape": "tuscany",
+  "music_style": "funk_disco",
+  "avatar": "zoe",
+  "languages": ["es", "en"],
+  "seed": 2,
+  "tracks": [
+  ]
+}

@@ -162,7 +162,7 @@ def workout_view(path: pathlib.Path) -> dict:
         return {**base, "title": path.stem, "stage": "broken", "errors": [f"cannot read the file: {e!r}"], "tracks": []}
     songs = sum(x["state"] not in ("no_song", "missing", "to_write") for x in tracks)
     adapted = sum(x["state"] in ("adapted", "synced") for x in tracks)
-    stage = "ready" if adapted == len(tracks) and not errors else "progress" if any(x["song"] for x in tracks) else "new"
+    stage = "ready" if tracks and adapted == len(tracks) and not errors else "progress" if any(x["song"] for x in tracks) else "new"
     return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t,
             "errors": errors, "songs": songs, "adapted": adapted, "stage": stage}
 

@@ -1,0 +1,12 @@
+{
+  "id": "advanced_scottish_highlands_rock_metal_45",
+  "title": "Advanced · Scottish Highlands · Rock & Metal · Leo",
+  "level": "advanced",
+  "landscape": "scottish_highlands",
+  "music_style": "rock_metal",
+  "avatar": "leo",
+  "languages": ["es", "en"],
+  "seed": 4,
+  "tracks": [
+  ]
+}

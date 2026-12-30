@@ -1,0 +1,12 @@
+{
+  "id": "beginner_iceland_latin_30",
+  "title": "Beginner · Volcanic Iceland · Latin · Leo",
+  "level": "beginner",
+  "landscape": "iceland",
+  "music_style": "latin",
+  "avatar": "leo",
+  "languages": ["es", "en"],
+  "seed": 4,
+  "tracks": [
+  ]
+}

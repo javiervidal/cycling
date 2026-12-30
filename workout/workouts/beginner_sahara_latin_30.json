@@ -1,0 +1,12 @@
+{
+  "id": "beginner_sahara_latin_30",
+  "title": "Beginner · Sahara Dunes · Latin · Ken",
+  "level": "beginner",
+  "landscape": "sahara",
+  "music_style": "latin",
+  "avatar": "ken",
+  "languages": ["es", "en"],
+  "seed": 6,
+  "tracks": [
+  ]
+}

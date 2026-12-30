@@ -1,0 +1,12 @@
+{
+  "id": "beginner_sahara_rock_metal_30",
+  "title": "Beginner · Sahara Dunes · Rock & Metal · Leo",
+  "level": "beginner",
+  "landscape": "sahara",
+  "music_style": "rock_metal",
+  "avatar": "leo",
+  "languages": ["es", "en"],
+  "seed": 4,
+  "tracks": [
+  ]
+}

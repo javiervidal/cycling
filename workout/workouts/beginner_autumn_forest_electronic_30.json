@@ -1,0 +1,12 @@
+{
+  "id": "beginner_autumn_forest_electronic_30",
+  "title": "Beginner · Autumn Forest · Electronic · Ken",
+  "level": "beginner",
+  "landscape": "autumn_forest",
+  "music_style": "electronic",
+  "avatar": "ken",
+  "languages": ["es", "en"],
+  "seed": 6,
+  "tracks": [
+  ]
+}
