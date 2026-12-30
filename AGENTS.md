@@ -62,6 +62,7 @@ downloads them from the `cycling-glb` R2 bucket. See [avatar/README.md](avatar/R
 | `GODOT_BIN` | `/Applications/Godot.app/Contents/MacOS/Godot` | Godot executable used by the render scripts |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | none | Cloudflare R2 bucket for the music audio (`music/sync.py`); can also go in the git-ignored `music/r2.env` |
 | `GLB_BUCKET` | `cycling-glb` | R2 bucket for the avatars' GLB models and pictures (`avatar/sync.py`, with the same credentials) |
+| `VIDEO_BUCKET` | `cycling-videos` | R2 bucket for the backgrounds of the workouts (`backgrounds/r2.py`, with the same credentials) |
 
 ### Local Services and Dependencies
 - Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to add books and to upload songs to R2.
@@ -92,6 +93,11 @@ python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 2
 ```bash
 python3 backgrounds/looks.py   # check backgrounds/landscapes/ and list the looks
 python3 backgrounds/thumbs.py  # fetch the missing pictures of the assets, for the studio
+```
+
+### Backgrounds in R2
+```bash
+python3 backgrounds/r2.py push <workout> ["Track 2"]   # upload the finished backgrounds; also pull and status
 ```
 
 ### Workout scripts

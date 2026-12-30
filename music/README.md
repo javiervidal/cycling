@@ -289,7 +289,8 @@ though the prompt asked for a constant kick and no breakdowns.
 ## R2 setup (once)
 
 1. In the Cloudflare dashboard, **R2 → Create bucket** (e.g. `cycling-music`, location automatic).
-2. **R2 → Manage API tokens → Create API token**, permission *Object Read & Write*, limited to that bucket.
+2. **R2 → Manage API tokens → Create API token**, permission *Object Read & Write*, limited to that bucket
+   and the other two of the project: `cycling-glb` (avatars) and `cycling-videos` (backgrounds).
 3. Put the values in `music/r2.env` (git-ignored) or export them:
 
 ```

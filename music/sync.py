@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -60,6 +61,7 @@ SUNO_LIMITS = {"style": 1000, "exclude_styles": 1000, "lyrics.txt": 5000}   # ch
 AUDIO = {".wav", ".flac", ".aiff", ".aif", ".mp3", ".m4a", ".aac", ".ogg", ".opus"}
 LOSSY = {".mp3", ".m4a", ".aac", ".ogg", ".opus"}
 AUDIO_FILE = "audio.flac"
+PART_BYTES = 64 << 20    # of the files that are uploaded in parts
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 
 
@@ -95,9 +97,10 @@ def sign_v4(method: str, host: str, path: str, headers: dict, payload_sha256: st
 
 
 class Bucket:
-    def __init__(self):
+    def __init__(self, name: str | None = None):
+        """The bucket of the songs, or another one of the same account."""
         load_env_file()
-        missing = [v for v in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET") if not os.environ.get(v)]
+        missing = [v for v in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", *(() if name else ("R2_BUCKET",))) if not os.environ.get(v)]
         endpoint = os.environ.get("R2_ENDPOINT")
         if not endpoint:
             if not os.environ.get("R2_ACCOUNT_ID"):
@@ -108,7 +111,7 @@ class Bucket:
             die(f"missing {', '.join(missing)} (set them in the environment or in {ENV_FILE.relative_to(ROOT.parent)})")
         url = urllib.parse.urlsplit(endpoint)
         self.scheme, self.host = url.scheme, url.netloc
-        self.bucket = os.environ["R2_BUCKET"]
+        self.bucket = name or os.environ["R2_BUCKET"]
         self.access_key = os.environ["R2_ACCESS_KEY_ID"]
         self.secret_key = os.environ["R2_SECRET_ACCESS_KEY"]
         self.region = "auto"   # R2 accepts "auto"; any S3 region name also works
@@ -122,8 +125,11 @@ class Bucket:
         headers["Authorization"] = sign_v4(method, self.host, path, headers, payload_sha256, self.access_key,
                                            self.secret_key, self.region, amz_date, qs)
         url = f"{self.scheme}://{self.host}{urllib.parse.quote(path, safe='/~')}" + (f"?{qs}" if qs else "")
-        req = urllib.request.Request(url, data=body if method == "PUT" else None, headers=headers, method=method)
+        req = urllib.request.Request(url, data=body if method in ("PUT", "POST") else None, headers=headers, method=method)
         return urllib.request.urlopen(req, timeout=300)
+
+    def refused(self):
+        die(f"R2 refuses access to the bucket {self.bucket}: create it, and give the token access to it")
 
     def head(self, key: str) -> dict | None:
         try:
@@ -132,6 +138,8 @@ class Bucket:
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            if e.code == 403:
+                self.refused()
             die(f"HEAD {key}: HTTP {e.code} {e.reason}")
         except urllib.error.URLError as e:
             die(f"cannot reach the bucket: {e.reason}")
@@ -146,6 +154,48 @@ class Bucket:
             die(f"PUT {key}: HTTP {e.code} {e.reason}\n{e.read().decode(errors='replace')}")
         except urllib.error.URLError as e:
             die(f"cannot reach the bucket: {e.reason}")
+
+    def put_parts(self, key: str, path: pathlib.Path, sha256: str, content_type: str, progress=lambda done, total: None,
+                  part_bytes: int = PART_BYTES):
+        """Upload a big file in parts (S3 multipart): only one part is in memory, a part that fails is tried again, and there is no limit of
+        5 GB. Nothing shows up at the key until all of them are there. `progress` is called with the bytes sent and the total."""
+        def call(method, body=b"", extra=None, query=None):
+            for wait in (2, 8, 30, None):
+                try:
+                    with self._request(method, key, body, hashlib.sha256(body).hexdigest(), extra, query) as r:
+                        return r.headers, r.read().decode()
+                except (urllib.error.URLError, OSError) as e:
+                    code = getattr(e, "code", None)
+                    if wait is None or (code is not None and code < 500 and code not in (408, 429)):
+                        if code == 403:
+                            self.refused()
+                        die(f"{method} {key}: " + (f"HTTP {code} {e.reason}" if code else f"cannot reach the bucket: {e}"))
+                    time.sleep(wait)
+
+        total, done, tags = path.stat().st_size, 0, []
+        progress(0, total)
+        _, answer = call("POST", extra={"content-type": content_type, "x-amz-meta-sha256": sha256}, query={"uploads": ""})
+        upload = re.search(r"<UploadId>(.*?)</UploadId>", answer, re.S)[1]
+        try:
+            with open(path, "rb") as f:
+                while (chunk := f.read(part_bytes)) or not tags:
+                    headers, _ = call("PUT", chunk, query={"partNumber": len(tags) + 1, "uploadId": upload})
+                    tags.append(headers["ETag"])
+                    done += len(chunk)
+                    progress(done, total)
+            parts = "".join(f"<Part><PartNumber>{n}</PartNumber><ETag>{tag}</ETag></Part>" for n, tag in enumerate(tags, 1))
+            _, answer = call("POST", f"<CompleteMultipartUpload>{parts}</CompleteMultipartUpload>".encode(), query={"uploadId": upload})
+            if "<Error>" in answer:     # it can fail with a 200
+                die(f"PUT {key}: {answer}")
+        except BaseException:           # also Ctrl+C: R2 would keep the parts for a week
+            try:
+                self._request("DELETE", key, query={"uploadId": upload}).close()
+            except OSError:
+                pass
+            raise
+        there = self.head(key) or {}
+        if there.get("content-length") != str(total) or there.get("x-amz-meta-sha256") != sha256:
+            die(f"PUT {key}: what arrived does not match the file")
 
     def get(self, key: str, dest: pathlib.Path, sha256: str):
         tmp = dest.with_suffix(dest.suffix + ".part")

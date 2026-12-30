@@ -33,6 +33,25 @@ the config next to a clip is not the one of its track any more (so do not use `-
 
 Godot writes a temporary AVI, about 0.5 GB per minute, that cannot be over 4 GB: about 8 minutes.
 
+### In R2
+
+The videos of a workout are about 13 GB, so they are not in git: they go to the `cycling-videos` bucket (or `VIDEO_BUCKET`), as
+`<workout>/backgrounds/<nn>_<track>.mp4`.
+
+```bash
+python3 r2.py push beginner_norway_fjords_electronic_zoe             # upload the finished tracks that are not there yet
+python3 r2.py push beginner_norway_fjords_electronic_zoe "Track 2"   # one: the same as its cloud button in the studio
+python3 r2.py pull beginner_norway_fjords_electronic_zoe             # download the ones missing here
+python3 r2.py status                                                 # what is here and in the bucket
+```
+
+- Only whole tracks rendered from the workout as it is now are uploaded, and none while the workout has `backgrounds_open`.
+- `r2.json`, in git, records the sha256 and size of each video and a checksum of its config. If the track changes or is rendered again, the
+  video in the bucket does not count any more, and the next push replaces it.
+- After a pull, or without the videos on this computer, a track whose video is in the bucket counts as finished.
+- Files go in parts of 64 MB. A part that fails is tried again; an upload that is stopped starts from the beginning.
+- It uses the credentials of `music/sync.py` ([R2 setup](../music/README.md#r2-setup-once)): create the bucket and give the token access to it.
+
 ## A clip by hand
 
 Per-track parameters: `preset`, `seed`, `duration_s`, `speed_kmh` (fixed or keyframes `[[t, kmh], …]`),
