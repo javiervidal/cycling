@@ -35,7 +35,7 @@ const PRESETS := {
 		"tree_right_bias": 0.8, "tree_max_step": 3.6, "forest_clump": -0.05, "tree_near": 0.55,
 		"tree_min_off": 7.0, "tree_clearance": true, "seat_props": true, "foliage_scissor": true, "impostor_dist": 0.0, "supersample": 2.0,
 		"rocks": 90, "rock_models": ["rock_moss_set_01", "rock_moss_set_02"], "rock_scale": [0.3, 4.0], "rock_max_slope": 20.0,
-		"bushes": 140, "bush_models": ["shrub_02", "shrub_03", "fern_02", "tree_stump_01"], "bush_scale": [0.7, 1.7],
+		"bushes": 140, "bush_models": ["shrub_02", "shrub_03", "fern_02", "tree_stump_01"], "bush_scale": [0.7, 1.7], "bush_shoots": {"shrub_02": 8}, "bush_lod_bias": 40.0,
 		"grass_density": 7.0, "grass_base": Color(0.04, 0.08, 0.02), "grass_tip": Color(0.22, 0.36, 0.07),
 		"grass_h": [0.15, 0.42], "grass_max_h": 260.0, "grass_far": 0.5,
 		"snowline": 330.0, "road_y0": 8.0,
@@ -96,6 +96,7 @@ var grass_mesh: ArrayMesh
 var tree_vars: Array = []
 var rock_vars: Array = []
 var bush_vars: Array = []
+const ROOTED := ["shrub_02", "shrub_03", "fern_02"]   # plants whose origin is the base of the stem
 var xs := PackedFloat32Array()   # terrain columns (denser near the path)
 var formations: Array = []       # see _make_formations
 var form_grid: Dictionary = {}
@@ -457,6 +458,7 @@ func _setup_water() -> void:
 
 
 ## Extracts each piece (MeshInstance3D) of a glTF as a variant, centered and resting on the ground.
+## The plants in ROOTED stand on the base of their stem instead: resting on their lowest hanging leaf, they floated.
 func _load_models(names: Array, impostors := false) -> Array:
 	var out: Array = []
 	for n in names:
@@ -465,6 +467,13 @@ func _load_models(names: Array, impostors := false) -> Array:
 		var part: Array = []
 		_collect_meshes(root, Transform3D(), part)
 		root.free()
+		for vd in part:
+			vd.model = n
+			if n in ROOTED:
+				vd.xf = Transform3D((vd.src as Transform3D).basis, Vector3.ZERO)   # the model's origin is the base of its stem
+		if n == "shrub_02":
+			for vd in part:
+				vd.mat = _shrub_material(vd.mesh)
 		if P.get("foliage_scissor", false):
 			for vd in part:
 				_foliage_to_scissor(vd.mesh)
@@ -473,6 +482,15 @@ func _load_models(names: Array, impostors := false) -> Array:
 				_attach_impostor(part[vi], "res://assets/impostors/%s_%d.png" % [n, vi])
 		out.append_array(part)
 	return out
+
+
+func _shrub_material(mesh: Mesh) -> ShaderMaterial:
+	var src := mesh.surface_get_material(0) as BaseMaterial3D
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/shrub.gdshader")
+	mat.set_shader_parameter("albedo_tex", src.albedo_texture)
+	mat.set_shader_parameter("normal_tex", src.normal_texture)
+	return mat
 
 
 ## Alpha-blended foliage (Poly Haven twigs) sorts badly in dense stands and shows streaks:
@@ -521,7 +539,7 @@ func _collect_meshes(n: Node, xf: Transform3D, out: Array) -> void:
 			var a: AABB = t * mi.mesh.get_aabb()
 			var c := a.get_center()
 			var fix := Transform3D(Basis(), Vector3(-c.x, -a.position.y, -c.z))
-			out.append({"mesh": mi.mesh, "xf": fix * t})
+			out.append({"mesh": mi.mesh, "xf": fix * t, "src": t})
 	for ch in n.get_children():
 		_collect_meshes(ch, t, out)
 
@@ -1252,7 +1270,7 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 			continue   # a boulder on a steep slope looks about to roll down
 		if seat and not vdef.has("imp_mesh"):
 			# on a slope, sink to the lowest point under the footprint so nothing floats downhill
-			var r := 0.5 * _footprint(vdef) * s
+			var r := 0.08 * s if vdef.model in ROOTED else 0.5 * _footprint(vdef) * s
 			var rx := road_x(p.z)
 			var ry := road_y(p.z)
 			var lo := p.y
@@ -1278,10 +1296,34 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 			mi.visibility_range_end_margin = 20.0
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		root.add_child(mi)
+		if vdef.model in ROOTED:
+			mi.lod_bias = float(P.get("bush_lod_bias", 1.0))
+			_add_shoots(root, mi, vars, vdef, base, s)
 	for vi in imp:
 		var xf: Array[Transform3D] = []
 		xf.assign(imp[vi])
 		root.add_child(_multimesh(vars[vi].imp_mesh, xf))
+
+
+## More shoots from the same root, turned around it, for plants that are too bare with one (`bush_shoots`: total per model).
+## They have their own random numbers, so the rest of the landscape stays the same.
+func _add_shoots(root: Node3D, first: MeshInstance3D, vars: Array, vdef: Dictionary, base: Vector3, s: float) -> void:
+	var total := int(P.get("bush_shoots", {}).get(vdef.model, 1))
+	if total < 2:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_val, roundi(base.x * 100.0), roundi(base.z * 100.0)])
+	var same := vars.filter(func(v: Dictionary) -> bool: return v.model == vdef.model)
+	var turn := first.transform.basis.get_euler().y
+	for q in range(1, total):
+		var v: Dictionary = same[rng.randi() % same.size()]
+		var a := turn + TAU * (q + rng.randf_range(-0.25, 0.25)) / total
+		var k := s * rng.randf_range(0.6, 0.95)
+		var mi := first.duplicate() as MeshInstance3D
+		mi.mesh = v.mesh
+		var off := Vector3(cos(a), 0, sin(a)) * 0.06 * s
+		mi.transform = Transform3D(Basis(Vector3.UP, a).scaled(Vector3(k, 0.8 * k, k)), base + off) * (v.xf as Transform3D)
+		root.add_child(mi)
 
 
 ## Width of a model on the ground at scale 1, m.

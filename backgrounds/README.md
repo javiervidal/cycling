@@ -58,6 +58,8 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 | `forest_clump`, `tree_near`, `tree_min_off`, `tree_clearance` | trees in clumps with clearings; share of trees near the path; minimum distance; no crowns over the path and full size only beyond ~90 m |
 | `foliage_scissor` | tree and bush foliage as an alpha cutout (alpha-to-coverage) instead of alpha blend: no streaks in dense stands |
 | `seat_props` | rocks and bushes sink to the lowest ground under them, so they never float on slopes or lake banks |
+| `bush_shoots` | total of shoots per bush, by model (`{"shrub_02": 8}` in `norway`): with one, the shrub is a bare twig |
+| `bush_lod_bias` | how far bushes keep their full mesh (40 in `norway`): simplified by Godot, they lost stems and leaves, and filled in as the camera came close |
 | `fence_drop` | wooden rail fence on the water side of the path wherever the bank drops more than this many meters within 15 m (4.5 m: about a third of the route); none on flat stretches |
 | `rock_max_slope` | steepest ground, in degrees, where a rock can lie (20 in `norway`; without it, up to about 53) |
 | `power_line` | share of the route with a wooden power line (poles every 45 m, sagging wires). `norway` has 1, all of it; no tree stands in the wires |
@@ -100,7 +102,7 @@ upscaled, giving blurred frames that are not frozen. Either failure re-renders a
 and the script exits non-zero if it keeps failing.
 Impostors (only with `impostor_dist` over 0): after changing the tree model, bake them again (`tools/bake_impostors.gd`).
 
-Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, impostors),
+Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, shrub, impostors),
 `godot/tools/` (impostor baking), `render.py` (Godot Movie Maker + ffmpeg → H.264 MP4), `fetch_assets.py` (CC0 assets).
 
 ## Tried and dropped
@@ -113,5 +115,7 @@ Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, imp
 - Power line in `monument_valley`: it does not fit Monument Valley.
 - Rocks on steep slopes in `norway`: they looked about to roll down. The slope is measured all around the rock: in two directions only, some stayed on the edge of a slope.
 - Power line along only half of the route in `norway`: a fence can start anywhere, but a line that starts at a pole in the middle of a field looks wrong.
+- The shrub (`shrub_02`) as it comes: dry leaves, and stems thinner than a pixel, so the leaves seemed to float. `shrub.gdshader` turns the leaves
+  green and keeps the stems about a pixel wide. Plants stand on the base of their stem (`ROOTED` in `main.gd`): resting on their lowest hanging leaf, they floated too.
 - Procedural cabins in `norway` (box, slate roof, gable): without windows or variety they looked fake.
 - Fence on a random side of the path: it only makes sense on the water side where the bank drops.
