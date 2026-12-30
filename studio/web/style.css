@@ -217,6 +217,21 @@ table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 13.5
 th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 13px; }
 th, td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
 td:last-child { white-space: normal; min-width: 110px; }
+.assets td { white-space: normal; vertical-align: top; padding-top: 10px; padding-bottom: 10px; }
+.assets td:first-child { min-width: 200px; }
+.assets td:nth-child(2) { min-width: 96px; }
+.assets td:nth-child(3) { min-width: 165px; }
+.assets td:nth-child(4) { min-width: 118px; }
+.assets td:last-child { position: sticky; right: 0; min-width: 0; padding-right: 0; background: var(--bg); }      /* always in view, also on a phone */
+.assets button { white-space: nowrap; }
+.assets small { display: block; color: var(--ink-3); font-size: 12.5px; }
+.assets ul { margin: 0; padding-left: 16px; }
+.assets li + li { margin-top: 3px; }
+.assets .controls { justify-content: flex-end; margin-top: 0; }
+.assets .pill { margin-top: 4px; font-size: 12.5px; }
+.asset { display: flex; align-items: flex-start; gap: 12px; }
+.thumb { flex: none; display: block; width: 72px; height: 54px; border-radius: 8px; overflow: hidden; background: var(--panel); }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 tr.now td { background: var(--raised); }
 td i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
 .song dl { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 8px 12px; margin-top: 10px; }
@@ -337,6 +352,30 @@ summary.genre-row:hover { background: var(--panel); }
 .genre dl { display: grid; grid-template-columns: 110px minmax(0, 80ch); gap: 6px 12px; padding: 4px 8px 18px 30px; }
 .genre dt { color: var(--ink-2); }
 
+/* backgrounds: the landscapes, and the looks of each one */
+.places { display: grid; gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+.places { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.places li { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.places li > div:last-child { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
+.places li:hover { border-color: var(--ink-3); }
+.places a { color: var(--ink); text-decoration: none; }
+.places a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }      /* the whole card opens the background */
+.places a:focus-visible { outline: 0; }
+.places a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: -2px; }
+.places .pill { align-self: flex-start; margin-top: auto; font-size: 13px; }
+.places .meta { margin-bottom: 10px; }
+.scene { position: relative; aspect-ratio: 16 / 9; }
+.scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scene span { position: absolute; left: 12px; bottom: 10px; padding: 1px 10px; border-radius: 999px; background: var(--bg); color: var(--ink-2); font-size: 13px; }
+.look-tabs { flex-wrap: wrap; margin-top: 28px; }
+.look { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 28px; align-items: start; margin-top: 24px; }
+.look .scene { border-radius: 10px; overflow: hidden; }
+.look dl { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 6px 10px; margin: 0; }
+.look dt { color: var(--ink-2); }
+.look dd a { display: block; }
+.part { margin-top: 36px; }
+.part > ul { margin: 6px 0 0; padding-left: 18px; }
+
 /* avatars: the cast, and for each one the 3D view with its controls (or how to make the model) and the facts */
 .cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; max-width: 1040px; }
 .cast li { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; }
@@ -406,7 +445,7 @@ summary.genre-row:hover { background: var(--panel); }
   body { display: block; }
   #sidebar { position: static; height: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; }
   #sidebar .brand { padding: 0 4px; }
-  #sidebar ul { display: flex; }
+  #sidebar ul { display: flex; flex-wrap: wrap; }
   main { padding: 20px 16px 48px; }
   :root { --label: 64px; }
   .controls .push { margin-left: 0; }

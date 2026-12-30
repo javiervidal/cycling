@@ -18,6 +18,21 @@ workout script ──┼─► backgrounds (Godot) ─────────�
                  └─► HUD ──────────────────────────────────┘
 ```
 
+### The order of the steps
+
+| Step | Needs | Gives |
+|---|---|---|
+| 1. Music | the workout script | the final, exact length of each track and of the workout |
+| 2. Backgrounds | the music | one clip per track, rendered at night |
+| 3. Voices | the music | the spoken script of each track, and its audio in every language |
+| 4. Avatars | the voices | the instructor on the bike, one clip per track, with the mouth and the gestures synced with the voice |
+| 5. Assembly | all of the above | the final video: the tracks with their HUD, which is generated here, the [transitions and the credits](#transitions-and-credits-planned) |
+
+The **HUD** is deterministic, like the backgrounds: it is drawn by code from the workout JSON, without AI, so the same workout always
+gives the same HUD.
+
+The studio shows the step each workout is in as its [status](studio/README.md#the-list-of-workouts).
+
 The **studio** is the app where all of it comes together. From the root of the repo:
 
 ```bash
@@ -90,6 +105,21 @@ chill funk / nu-disco); the other tracks use the style itself.
 ("we match the beat in this song"). In the other tracks the cadence is free and the music only gives energy. Rules in
 [workout/README.md](workout/README.md#riding-on-the-beat).
 
+## Transitions and credits (planned)
+
+Both are made in the assembly, which does not exist yet.
+
+**Transitions**: a bumper of about 2 s that covers the last second of a track and the first one of the next, maybe on a solid colour, with only a summary of the next track. The data is
+in the workout: `name`, `type`, `work_method`, length and highest zone. In so little time only two or three of them can be read.
+
+- There is always music: the end of one song and the start of the next are heard under the bumper.
+- The bumper is drawn over the tracks and adds no time, so nothing has to be moved: the video lasts as long as its tracks plus the credits.
+- The instructor is already silent in the first and last 3 s of every track (`EDGE` in `script/check.py`), so no line is covered.
+- To decide: the colour, the exact length, and whether the two songs are crossfaded.
+
+**Credits**: 10-15 s at the end of every video, on solid black. The music is the same in all the videos (to be made) and the text is
+different: it lists the resources that the video uses. They are recorded in [CREDITS.md](CREDITS.md).
+
 ## Variants
 
 Each workout combines several axes: level, landscape, music style, language and avatar. Not every combination is uploaded: **every video must be unique**, to stay clear of
@@ -101,8 +131,8 @@ YouTube's repetitive-content policy. Languages are published as multiple audio t
 - **MVP → feedback iteration:** each subproject starts as an MVP, a video is generated, feedback is
   collected and the next version builds on it.
 - **Look:** realistic landscapes, like a modern rally game, with a stylized toon instructor on top.
-- **Assets:** third-party ones are CC0 (Poly Haven, Quaternius), MIT, Megascans (Fab Standard License) or CC-BY, whose authors are in
-  [CREDITS.md](CREDITS.md) and in the description of each video; the instructor is made in Meshy (paid plan).
+- **Assets:** third-party ones are CC0 (Poly Haven, Quaternius), MIT, Megascans (Fab Standard License), Blendkit (Royalty Free) or CC-BY,
+  whose authors are in [CREDITS.md](CREDITS.md), in the credits and in the description of each video; the instructor is made in Meshy (paid plan).
   None are committed: see each subproject's README for how to get them.
 
 ## Requirements

@@ -18,7 +18,8 @@ python3 track.py beginner_norway_electronic_30 "Track 2" --from 239 --duration 1
 python3 track.py beginner_norway_electronic_30                                      # every track, one after another: a night
 ```
 
-`track.py` writes the config of a track from its segments and calls `render.py`. If the workout changes, run it again. Its rules:
+`track.py` writes the config of a track from its segments and calls `render.py`. If the workout changes, run it again: the studio sees that
+the config next to a clip is not the one of its track any more (so do not use `--config-only` over an old clip). Its rules:
 
 - **Speed**: cadence × 0.31 km/h, less 1 km/h per % of grade (90 rpm on the flat is 28 km/h; 63 rpm at 4%, 15.5 km/h).
 - **Climbs** (`type: climb`) are drawn 5 times steeper than the workout says, 25% at most, with a level camera (`cam_level`), and go flat
@@ -89,7 +90,78 @@ the key that each preset must have, are in `LANDSCAPES` of `workout/validate.py`
 | 11 | Tropical coast | planned | palms, coastal rocks |
 | 12 | Japan in blossom | planned | cherry trees |
 
+### Looks
+
+Each landscape has six **looks**, one for each of its workouts: sky, light, air, ground and map. They are in `landscapes/<landscape>.json`,
+the studio shows each one in a tab of its *Backgrounds* page, and `python3 looks.py` checks the files.
+
+| Field of a look | Meaning |
+|---|---|
+| `seed` | its map. A workout gets the look with its `landscape` and `seed` |
+| `sky`, `light`, `air`, `ground`, `map`, `finish` | what it looks like, in words |
+| `colours` | sky, horizon and ground, shown until there is a picture |
+| `in_use` | the assets it has, or will have when it is made. One sky at most |
+| `proposed` | the ideas for it. The owner moves them to `in_use`, and back, with the buttons of the studio or `looks.py use` |
+| `drawn` | the assets that its render shows today. Empty until the look is made |
+
+**Moving an asset does not change any video**: the generator does not read these files. In a look that is made, the difference between `in_use` and
+`drawn` is the work to do (*To add* and *To take out* in the studio). When it is done, copy the list to `drawn`, add the new assets to
+[CREDITS.md](../CREDITS.md), and save a frame as the picture of the look (`out/` is not in git):
+
+```bash
+ffmpeg -ss 0.5 -i <clip>.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 out/<landscape>/<look>.jpg
+```
+
+`assets` has every asset of the landscape once, by its id: `kind` (`sky`, `texture`, `model` or `built`), `name`, `use`, `rules`, `source`, `url`, `license`
+and `authors`. The ones that the generator draws, like the fence, the power line or the fjord, are `built`: their source is *Made here*, `how` says how they are made, and
+`crop` is where to cut their small picture from the picture of a look. `to_find` lists what has no chosen asset yet.
+
+### Rules of the assets
+
+`rules` says how an asset has to appear, in every look that has it. They are agreed in the chat with Claude, written here, and shown in the studio:
+
+```json
+"rules": [
+  {"text": "Only where the bank drops more than 4.5 m within 15 m…", "in": "fence_drop"},
+  {"text": "Once per track at most"}
+]
+```
+
+`in` is the key of the preset, or the function of `godot/main.gd`, that makes the rule happen; `looks.py` fails if it is not there any more. A rule without `in` is not programmed
+yet: do it when the asset is added, and then write its `in`. If a number changes in `main.gd`, change the text too.
+
+Today only the first looks of `norway` (seed 3) and `monument_valley` (seed 7) are made: they are the presets as they are, approved by the owner.
+The other looks of these two start with the same base in use, without the sky; in the other ten landscapes everything is still proposed.
+`track.py` does not read the looks yet: it draws every workout with the preset of its landscape, whatever its seed.
+
+**No grey, sad days.** Clouds are welcome, but every look needs blue or warm light in its sky, and mist or rain only with sun. As a guide, the upper
+half of the sky has a mean saturation (HSV) of 0.15 or more; the skies of 16 looks were below it and were changed (`kloofendal_overcast`,
+`kloofendal_misty_morning`, `kloofendal_28d_misty`, `farm_field`, `snow_field`, `mud_road`…).
+
+`python3 thumbs.py` gets a small picture of each asset for the studio, from the page of its source or from the picture of a look. They go to `out/thumbs/`, not to git.
+
 In reserve: Guilin (limestone towers by a river), the Moon, Namaqualand in flower. Dropped: the Arizona desert, too close to Monument Valley.
+
+### Where the assets come from
+
+Reviewed in December 2026 through the catalogues of each site. The proposals are in `assets`, with their authors and licenses; none has been downloaded or tested yet.
+
+| Source | License | Good for |
+|---|---|---|
+| [Poly Haven](https://polyhaven.com) | CC0 | skies, grounds, some rocks and plants |
+| [Megascans, on Fab](https://www.fab.com/sellers/Quixel%20Megascans) | Fab Standard License: any engine, no credit needed, never share the files on their own | scanned rocks, cliffs, small plants, ruins, snow, moss. Needs an Epic account. The items proposed come in glTF; its whole trees (Megaplants) only work in Unreal |
+| [PlantCatalog, on Sketchfab](https://sketchfab.com/PlantCatalog) | CC-BY | whole trees and bushes: about 2,300 models of 69 species, from the makers of the PlantCatalog program |
+| [Sketchfab](https://sketchfab.com), other authors | CC-BY or CC0, model by model | what is particular to a place: Norwegian cabins, torii, basalt, boats |
+| [Blendkit](https://www.blendkit.com) (before, BlenderKit) | [Royalty Free](https://www.blenderkit.com/docs/licenses/) or CC0, model by model: commercial use, no credit needed, never resell the models | Mediterranean trees: Italian cypress, pines bent by the wind, tall pines. Only its free models; choose those with glTF |
+| [ambientCG](https://ambientcg.com) | CC0 | grounds: snow, leaves, sand, moss |
+| [EZ-Tree](https://github.com/dgreenheck/ez-tree) | MIT | trees made to measure |
+
+- **Check the origin on Sketchfab.** Some models taken from games are marked CC-BY by people who do not own them (tree packs from racing games, Plants vs. Zombies…):
+  they are not ours to use. Prefer authors who show how they made the model.
+- **Leave out models made with Hunyuan3D**: its license is not allowed (see [AGENTS.md](../AGENTS.md#never-do)), and some are published as CC-BY. Read the description.
+- **Weight.** Scans over about 300,000 faces have to be simplified, and trees need distant versions, like the impostors of Monument Valley.
+- **CC-BY needs credit** in every video that shows the model: see [CREDITS.md](../CREDITS.md).
+- Quaternius, Kenney and KayKit (CC0) are cartoon-like: they do not fit these landscapes.
 
 ## Route map for iterating
 
@@ -122,7 +194,7 @@ the Mac fell asleep between two tracks and a night gave four of eight. The frame
 window covers it, macOS stops drawing it and the video would freeze; `render.py` checks for repeated frames.
 It also checks every frame for blur (ffmpeg `blurdetect`): now and then Godot draws a tiny window that gets
 upscaled, giving blurred frames that are not frozen. Either failure re-renders automatically (`--retries`, default 2)
-and the script exits non-zero if it keeps failing.
+and, if it keeps failing, the script exits non-zero and leaves the video as `<name>_failed.mp4`, which the studio does not count.
 Impostors (only with `impostor_dist` over 0): after changing the tree model, bake them again (`tools/bake_impostors.gd`).
 
 Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, shrub, impostors),

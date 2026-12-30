@@ -1,0 +1,572 @@
+{
+  "description": "A firm sandy track between large dunes, with rocks and small oases.",
+  "looks": [
+    {
+      "id": "golden_dunes",
+      "name": "Golden dunes",
+      "seed": 1,
+      "sky": "Deep, clear blue",
+      "light": "Afternoon sun from one side: each dune has a lit face and a dark one",
+      "air": "Clean",
+      "ground": "Golden sand with sharp ripples",
+      "map": "Winding between tall dunes with clean crests",
+      "colours": [
+        "#4a62b0",
+        "#d4e0f2",
+        "#d9a456"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_puresky",
+        "mudbrick_house_arabian",
+        "camel_eb78",
+        "megascans_dead_shrubs",
+        "megascans_desert_cotton",
+        "megascans_historic_desert_ruin_tower_modular_set",
+        "megascans_historic_desert_ruin_arch_stone_carved_08",
+        "adobe_houses",
+        "sand_rocks_small_01",
+        "Ground097",
+        "Ground080",
+        "aerial_beach_01",
+        "sand_01",
+        "gravelly_sand"
+      ]
+    },
+    {
+      "id": "red_dunes_at_sunrise",
+      "name": "Red dunes at sunrise",
+      "seed": 2,
+      "sky": "Strong blue, white around the sun",
+      "light": "Sun on the horizon, very long shadows",
+      "air": "Clear and still",
+      "ground": "Red-orange sand",
+      "map": "Along the foot of one huge chain of dunes",
+      "colours": [
+        "#3a58a4",
+        "#dfe9f6",
+        "#c0562a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "mpumalanga_veld_puresky",
+        "camel_eb78",
+        "nomads_haven_tent",
+        "megascans_dead_shrubs",
+        "megascans_desert_cotton",
+        "megascans_historic_desert_ruin_tower_modular_set",
+        "megascans_historic_desert_ruin_arch_stone_carved_08",
+        "adobe_houses",
+        "sand_rocks_small_01",
+        "Ground097",
+        "Ground080",
+        "aerial_beach_01",
+        "sand_01",
+        "gravelly_sand"
+      ]
+    },
+    {
+      "id": "oasis",
+      "name": "Oasis",
+      "seed": 3,
+      "sky": "High, broken white clouds",
+      "light": "Bright, slightly veiled sun",
+      "air": "Mild",
+      "ground": "Pale sand, green palms and reeds, small pools",
+      "map": "From palm grove to palm grove, around the water",
+      "colours": [
+        "#6a7fa5",
+        "#e6e8ea",
+        "#c9ac74"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "aristea_wreck_puresky",
+        "mudbrick_house_arabian",
+        "desert_well",
+        "moroccan_tafarnout_oven",
+        "megascans_clay_cup",
+        "camel_eb78",
+        "plantcatalog_date_palm",
+        "plantcatalog_french_tamarisk",
+        "megascans_dead_shrubs",
+        "megascans_desert_cotton",
+        "megascans_historic_desert_ruin_tower_modular_set",
+        "megascans_historic_desert_ruin_arch_stone_carved_08",
+        "adobe_houses",
+        "sand_rocks_small_01",
+        "Ground097",
+        "Ground080",
+        "aerial_beach_01",
+        "sand_01",
+        "gravelly_sand"
+      ]
+    },
+    {
+      "id": "wind_on_the_dunes",
+      "name": "Wind on the dunes",
+      "seed": 4,
+      "sky": "Clear blue, paler near the ground",
+      "light": "High bright sun",
+      "air": "Golden sand blown off the crests and over the track, blue sky above",
+      "ground": "Golden sand, sharp crests",
+      "map": "Low dunes and flat stretches, open to the wind",
+      "colours": [
+        "#6d97cf",
+        "#efe0bd",
+        "#d6a85c"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "pizzo_pernice_puresky",
+        "camel_eb78",
+        "megascans_dead_shrubs",
+        "megascans_desert_cotton",
+        "megascans_historic_desert_ruin_tower_modular_set",
+        "megascans_historic_desert_ruin_arch_stone_carved_08",
+        "adobe_houses",
+        "sand_rocks_small_01",
+        "Ground097",
+        "Ground080",
+        "aerial_beach_01",
+        "sand_01",
+        "gravelly_sand",
+        "blowing_sand"
+      ]
+    },
+    {
+      "id": "blue_dusk",
+      "name": "Blue dusk",
+      "seed": 5,
+      "sky": "Dark blue-grey with one long cloud",
+      "light": "After sunset, soft and cool",
+      "air": "Very clear",
+      "ground": "Violet and pink sand",
+      "map": "Smooth, rounded dunes with wide bends",
+      "colours": [
+        "#7888a6",
+        "#dfe0e6",
+        "#a77f7c"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_dusk_1_puresky",
+        "camel_eb78",
+        "nomads_haven_tent",
+        "megascans_canyon_sandstone_campfire",
+        "megascans_dead_shrubs",
+        "megascans_desert_cotton",
+        "megascans_historic_desert_ruin_tower_modular_set",
+        "megascans_historic_desert_ruin_arch_stone_carved_08",
+        "adobe_houses",
+        "sand_rocks_small_01",
+        "Ground097",
+        "Ground080",
+        "aerial_beach_01",
+        "sand_01",
+        "gravelly_sand"
+      ]
+    },
+    {
+      "id": "rocks_and_sand",
+      "name": "Rocks and sand",
+      "seed": 6,
+      "sky": "Clean blue, white at the horizon",
+      "light": "Strong morning sun",
+      "air": "Dry and sharp",
+      "ground": "Orange sand against black rock towers",
+      "map": "Among rock towers and arches, with sand between them",
+      "colours": [
+        "#466fae",
+        "#dbe8f6",
+        "#b9743c"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "drakensberg_solitary_mountain_puresky",
+        "camel_eb78",
+        "megascans_dead_shrubs",
+        "megascans_desert_cotton",
+        "megascans_historic_desert_ruin_tower_modular_set",
+        "megascans_historic_desert_ruin_arch_stone_carved_08",
+        "adobe_houses",
+        "megascans_rock_sandstone",
+        "namaqualand_boulder_03",
+        "sand_rocks_small_01",
+        "Ground097",
+        "Ground080",
+        "aerial_beach_01",
+        "sand_01",
+        "gravelly_sand"
+      ]
+    }
+  ],
+  "assets": {
+    "pizzo_pernice_puresky": {
+      "kind": "sky",
+      "name": "Pizzo Pernice (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/pizzo_pernice_puresky",
+      "license": "CC0",
+      "authors": [
+        "Andreas Mischok",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_puresky": {
+      "kind": "sky",
+      "name": "Qwantani (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "mpumalanga_veld_puresky": {
+      "kind": "sky",
+      "name": "Mpumalanga Veld (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/mpumalanga_veld_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "aristea_wreck_puresky": {
+      "kind": "sky",
+      "name": "Aristea Wreck (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/aristea_wreck_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_dusk_1_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Dusk 1 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_dusk_1_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "drakensberg_solitary_mountain_puresky": {
+      "kind": "sky",
+      "name": "Drakensberg Solitary Mountain (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/drakensberg_solitary_mountain_puresky",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ]
+    },
+    "mudbrick_house_arabian": {
+      "kind": "model",
+      "name": "Mudbrick House (Arabian)",
+      "use": "mud-brick houses by the palms",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f90bf4a8c481438f934dc3d95b3071aa",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Mondels"
+      ]
+    },
+    "desert_well": {
+      "kind": "model",
+      "name": "Desert Environment Well (first Zbrush asset)",
+      "use": "well",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/45e65e48986141f88d18d0f9ebd18994",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Bhaddou"
+      ]
+    },
+    "moroccan_tafarnout_oven": {
+      "kind": "model",
+      "name": "Moroccan Tafarnout Traditional Bread Baking",
+      "use": "bread oven by the houses",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/02d94bc9ec5b45898b8a1db4af4c07ed",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "zeroual.elmehdi"
+      ]
+    },
+    "megascans_clay_cup": {
+      "kind": "model",
+      "name": "Clay Cup",
+      "use": "clay pots by the houses",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/bdd1e1fc-e7e4-4f69-be89-1cd56dfcd18b",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "camel_eb78": {
+      "kind": "model",
+      "name": "Camel",
+      "use": "camels with blankets; it has a walk animation",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/99af7daa5baf450ea7b809937937e6d5",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "eb78"
+      ]
+    },
+    "nomads_haven_tent": {
+      "kind": "model",
+      "name": "Nomad's Haven",
+      "use": "canvas tent of a desert camp",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/d401552b1f414652a6220f18cc35217f",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "mana5677"
+      ]
+    },
+    "megascans_canyon_sandstone_campfire": {
+      "kind": "model",
+      "name": "Canyon Sandstone Campfire",
+      "use": "fire of the camp",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d889b750-0512-47f3-97ab-33e5644a181f",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "plantcatalog_date_palm": {
+      "kind": "model",
+      "name": "Realistic HD Date palm (17/78)",
+      "use": "date palms of the oasis (78 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/9a6e53a3c4a94c3c8144492709fca607",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "plantcatalog_french_tamarisk": {
+      "kind": "model",
+      "name": "Realistic HD French tamarisk (5/20)",
+      "use": "tamarisks (20 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/495fef9456fc4ac3bd716829484d406c",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "megascans_dead_shrubs": {
+      "kind": "model",
+      "name": "Dead Shrubs",
+      "use": "dry bushes",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d8fbec55-5d03-41ba-bce3-1c7ee42512a4",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_desert_cotton": {
+      "kind": "model",
+      "name": "Desert Cotton",
+      "use": "small plants among the sand",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/1bbbdac5-231e-4720-b65e-054db5f2564c",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_historic_desert_ruin_tower_modular_set": {
+      "kind": "model",
+      "name": "Historic Desert Ruin Tower Modular Set",
+      "use": "ruined towers",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/ce5b8151-15ff-442f-9087-6de9e3b5e38f",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_historic_desert_ruin_arch_stone_carved_08": {
+      "kind": "model",
+      "name": "Historic Desert Ruin Arch Stone Carved 08",
+      "use": "ruined arch",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/8b6404bf-1081-4a7d-ac19-36f46bfd76fc",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "adobe_houses": {
+      "kind": "model",
+      "name": "Adobe Houses",
+      "use": "mud houses",
+      "rules": [
+        {
+          "text": "Simplify first: it has 958,000 faces"
+        },
+        {
+          "text": "Only far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/147a871f80aa47be84fd14f5c42f9b8c",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "gogiart"
+      ]
+    },
+    "megascans_rock_sandstone": {
+      "kind": "model",
+      "name": "Rock Sandstone",
+      "use": "rocks",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/66f241e5-43fa-47c0-a475-07b2d1391f7e",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "namaqualand_boulder_03": {
+      "kind": "model",
+      "name": "Namaqualand Boulder 03",
+      "use": "rocks",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/namaqualand_boulder_03",
+      "license": "CC0",
+      "authors": [
+        "Jenelle van Heerden",
+        "Dario Barresi"
+      ]
+    },
+    "sand_rocks_small_01": {
+      "kind": "model",
+      "name": "Sand Rocks Small 01",
+      "use": "small stones",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/sand_rocks_small_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "Ground097": {
+      "kind": "texture",
+      "name": "Ground097",
+      "use": "sand with ripples",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Ground097",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "Ground080": {
+      "kind": "texture",
+      "name": "Ground080",
+      "use": "fine sand",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Ground080",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "aerial_beach_01": {
+      "kind": "texture",
+      "name": "Aerial Beach 01",
+      "use": "ripples of the dunes",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/aerial_beach_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "sand_01": {
+      "kind": "texture",
+      "name": "Sand 01",
+      "use": "track",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/sand_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "gravelly_sand": {
+      "kind": "texture",
+      "name": "Gravelly Sand",
+      "use": "stony plains",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/gravelly_sand",
+      "license": "CC0",
+      "authors": [
+        "Dario Barresi"
+      ]
+    },
+    "blowing_sand": {
+      "kind": "built",
+      "name": "Blowing sand",
+      "use": "sand blown off the crests",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: particles"
+    }
+  },
+  "to_find": []
+}

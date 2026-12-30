@@ -1,0 +1,687 @@
+{
+  "description": "A path covered in leaves through a forest of oaks, ash and aspens in full colour.",
+  "looks": [
+    {
+      "id": "peak_of_colour",
+      "name": "Peak of colour",
+      "seed": 1,
+      "sky": "Strong blue with a few tiny clouds",
+      "light": "High sun that comes through the crowns in patches",
+      "air": "Clean, some falling leaves",
+      "ground": "Red, orange and yellow leaves over the whole path",
+      "map": "Gentle bends between large, well-spaced oaks",
+      "colours": [
+        "#5b74b4",
+        "#dbe2ee",
+        "#c4661f"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloppenheim_05_puresky",
+        "wooden_log_cabin",
+        "covered_bridge",
+        "log_pile_meerschaum",
+        "plantcatalog_northern_red_oak",
+        "plantcatalog_black_poplar",
+        "oak_trees_pack_17_variations",
+        "maple_trees",
+        "plantcatalog_red_oak_leaf_litter",
+        "plantcatalog_male_fern",
+        "megascans_mossy_log",
+        "tree_stump_01",
+        "fern_02",
+        "root_cluster_01",
+        "dead_tree_trunk",
+        "ez-tree",
+        "leaves_forest_ground",
+        "brown_mud_leaves_01",
+        "falling_leaves"
+      ]
+    },
+    {
+      "id": "rays_in_the_mist",
+      "name": "Rays in the mist",
+      "seed": 2,
+      "sky": "Pale, orange by the horizon",
+      "light": "Low sun ahead, with rays between the trunks",
+      "air": "Golden mist",
+      "ground": "Brown leaves, dark wet trunks",
+      "map": "Straight avenues of tall trees",
+      "colours": [
+        "#9fb0c4",
+        "#f3cd98",
+        "#7d5128"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_sunrise_puresky",
+        "wooden_log_cabin",
+        "old_bridge_noodlepoodle",
+        "log_pile_meerschaum",
+        "realistic_deer",
+        "plantcatalog_northern_red_oak",
+        "plantcatalog_black_poplar",
+        "oak_trees_pack_17_variations",
+        "plantcatalog_red_oak_leaf_litter",
+        "plantcatalog_male_fern",
+        "megascans_mossy_log",
+        "tree_stump_01",
+        "fern_02",
+        "root_cluster_01",
+        "dead_tree_trunk",
+        "ez-tree",
+        "ScatteredLeaves009",
+        "leaves_forest_ground",
+        "brown_mud_leaves_01",
+        "falling_leaves"
+      ]
+    },
+    {
+      "id": "golden_aspens",
+      "name": "Golden aspens",
+      "seed": 3,
+      "sky": "Clear blue",
+      "light": "Warm afternoon sun from one side",
+      "air": "Clear",
+      "ground": "Yellow leaves, white trunks",
+      "map": "Up a hillside of aspens, with open views at the top",
+      "colours": [
+        "#5a82b4",
+        "#eadfc4",
+        "#d9a62b"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_afternoon_puresky",
+        "wooden_log_cabin",
+        "old_hunting_tower",
+        "log_pile_meerschaum",
+        "plantcatalog_black_poplar",
+        "oak_trees_pack_17_variations",
+        "quaking_aspen_trees",
+        "plantcatalog_red_oak_leaf_litter",
+        "plantcatalog_male_fern",
+        "megascans_mossy_log",
+        "tree_stump_01",
+        "fern_02",
+        "root_cluster_01",
+        "dead_tree_trunk",
+        "ez-tree",
+        "ScatteredLeaves008",
+        "leaves_forest_ground",
+        "brown_mud_leaves_01",
+        "falling_leaves"
+      ]
+    },
+    {
+      "id": "sunshine_after_the_rain",
+      "name": "Sunshine after the rain",
+      "seed": 4,
+      "sky": "Blue-green with wide, soft clouds",
+      "light": "Warm low sun through wet leaves",
+      "air": "Clean, with drops that shine and thin steam from the ground",
+      "ground": "Dark red leaves, bright green moss, puddles that reflect the crowns",
+      "map": "Down to a stream and along it",
+      "colours": [
+        "#5f9db3",
+        "#f0dba0",
+        "#9a4422"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "wasteland_clouds_puresky",
+        "wooden_log_cabin",
+        "covered_bridge",
+        "log_pile_meerschaum",
+        "plantcatalog_northern_red_oak",
+        "plantcatalog_black_poplar",
+        "oak_trees_pack_17_variations",
+        "maple_trees",
+        "plantcatalog_red_oak_leaf_litter",
+        "plantcatalog_male_fern",
+        "megascans_bolete_mushrooms",
+        "megascans_mossy_log",
+        "old_bridge_in_graves_park_sheffield",
+        "tree_stump_01",
+        "fern_02",
+        "root_cluster_01",
+        "dead_tree_trunk",
+        "ez-tree",
+        "leaves_forest_ground",
+        "forest_leaves_02",
+        "brown_mud_leaves_01",
+        "falling_leaves"
+      ]
+    },
+    {
+      "id": "last_leaves",
+      "name": "Last leaves",
+      "seed": 5,
+      "sky": "Clear blue with a few thin, streaky clouds",
+      "light": "Warm low sun, with the long shadows of the bare trunks",
+      "air": "Crisp and clear",
+      "ground": "Almost bare trees with some golden leaves, a thick carpet of copper leaves",
+      "map": "Wide valley with small woods and meadows",
+      "colours": [
+        "#5b84b8",
+        "#f3c98b",
+        "#a8683a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "rocky_ridge_puresky",
+        "wooden_log_cabin",
+        "old_hunting_tower",
+        "log_pile_meerschaum",
+        "blendkit_logs_stack_with_tarp",
+        "plantcatalog_black_poplar",
+        "oak_trees_pack_17_variations",
+        "plantcatalog_red_oak_leaf_litter",
+        "plantcatalog_male_fern",
+        "megascans_mossy_log",
+        "tree_stump_01",
+        "fern_02",
+        "root_cluster_01",
+        "dead_tree_trunk",
+        "ez-tree",
+        "ScatteredLeaves009",
+        "leaves_forest_ground",
+        "brown_mud_leaves_01",
+        "falling_leaves"
+      ]
+    },
+    {
+      "id": "early_autumn",
+      "name": "Early autumn",
+      "seed": 6,
+      "sky": "Blue with a field of small clouds",
+      "light": "Bright, with moving shade",
+      "air": "Clean",
+      "ground": "Still green, with the first yellow and red trees",
+      "map": "By a forest lake that reflects the trees",
+      "colours": [
+        "#55709c",
+        "#d8dfe7",
+        "#8a8f35"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_38d_partly_cloudy_puresky",
+        "wooden_log_cabin",
+        "old_bridge_noodlepoodle",
+        "log_pile_meerschaum",
+        "wooden_park_bench",
+        "wooden_picnic_table",
+        "plantcatalog_black_poplar",
+        "oak_trees_pack_17_variations",
+        "plantcatalog_red_oak_leaf_litter",
+        "plantcatalog_male_fern",
+        "megascans_bolete_mushrooms",
+        "megascans_mossy_log",
+        "tree_stump_01",
+        "fern_02",
+        "root_cluster_01",
+        "dead_tree_trunk",
+        "ez-tree",
+        "ScatteredLeaves008",
+        "leaves_forest_ground",
+        "brown_mud_leaves_01",
+        "falling_leaves"
+      ]
+    }
+  ],
+  "assets": {
+    "wasteland_clouds_puresky": {
+      "kind": "sky",
+      "name": "Wasteland Clouds (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wasteland_clouds_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "rocky_ridge_puresky": {
+      "kind": "sky",
+      "name": "Rocky Ridge (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rocky_ridge_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "kloppenheim_05_puresky": {
+      "kind": "sky",
+      "name": "Kloppenheim 05 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloppenheim_05_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_sunrise_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Sunrise (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_afternoon_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Afternoon (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_afternoon_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "kloofendal_38d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "wooden_log_cabin": {
+      "kind": "model",
+      "name": "Wooden Log Cabin",
+      "use": "log cabin in a clearing",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/21bf3df011b147598cdb43fea839cef7",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "donnichols"
+      ]
+    },
+    "covered_bridge": {
+      "kind": "model",
+      "name": "Covered Bridge",
+      "use": "red covered bridge over the stream",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/5c04b38079fc41ec8676619c7abaaa09",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Pavlo_Holubov"
+      ]
+    },
+    "old_bridge_noodlepoodle": {
+      "kind": "model",
+      "name": "Old bridge",
+      "use": "wooden footbridge",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/293190e5169947c1a374a9ec850264d3",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "NoodlePoodle"
+      ]
+    },
+    "old_hunting_tower": {
+      "kind": "model",
+      "name": "Old Hunting Tower",
+      "use": "hunting tower at the edge of a meadow",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/149a450d56c447a5ac45ad3c659d29bf",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "David06"
+      ]
+    },
+    "log_pile_meerschaum": {
+      "kind": "model",
+      "name": "Log Pile (Game Ready / 2K PBR)",
+      "use": "piles of logs by the path",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/3f4205a30a7d4adda50c775fb8cce06c",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Meerschaum Digital"
+      ]
+    },
+    "blendkit_logs_stack_with_tarp": {
+      "kind": "model",
+      "name": "Logs stack with tarp on",
+      "use": "firewood under a cover",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/fa5233f3-4e30-481a-9a50-c0721fb5b311/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Joris LM"
+      ]
+    },
+    "wooden_park_bench": {
+      "kind": "model",
+      "name": "Wooden Park Bench",
+      "use": "bench with a view of the lake",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/e53ad46c604c44e59a98bad27041cb19",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "TheMadraver"
+      ]
+    },
+    "wooden_picnic_table": {
+      "kind": "model",
+      "name": "wooden bench Wooden chair- 15MB",
+      "use": "picnic table by the lake",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/2fea1f718c14460882014d80b4b64ccd",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Mehdi Shahsavan"
+      ]
+    },
+    "realistic_deer": {
+      "kind": "model",
+      "name": "Realistic Deer",
+      "use": "deer between the trees",
+      "rules": [
+        {
+          "text": "Still and far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/76039b75cdc0492a80680c2404725496",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "pighunt3r15"
+      ]
+    },
+    "plantcatalog_northern_red_oak": {
+      "kind": "model",
+      "name": "Realistic HD Northern red oak (37/138)",
+      "use": "red oaks in autumn, wild and forest shapes (138 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/b7ed18f291c3445a8b805da379e3de4f",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "plantcatalog_black_poplar": {
+      "kind": "model",
+      "name": "Realistic HD Black poplar (69/105)",
+      "use": "yellow poplars (105 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/bbcc12deb15a4ec7b288bd6e09777ae8",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "oak_trees_pack_17_variations": {
+      "kind": "model",
+      "name": "Oak trees pack (17 variations)",
+      "use": "oaks for the middle distance, with levels of detail",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/a5e4e64f9f1d4089bdcc6170a9333393",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "LOLIPOP"
+      ]
+    },
+    "maple_trees": {
+      "kind": "model",
+      "name": "Maple Trees",
+      "use": "red maples",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/9f51e08e56cd4e44b35fd02a3ad8d3a6",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Jagobo"
+      ]
+    },
+    "quaking_aspen_trees": {
+      "kind": "model",
+      "name": "Quaking Aspen Trees",
+      "use": "aspens",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/4b5716cb8e3845928e94c93cac6dd526",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Jagobo"
+      ]
+    },
+    "plantcatalog_red_oak_leaf_litter": {
+      "kind": "model",
+      "name": "Realistic HD Red oak leaf litter (15/36)",
+      "use": "piles of leaves at the edge of the path (36 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/177b7fe7587b4b92ba5bd27a69114e8a",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "plantcatalog_male_fern": {
+      "kind": "model",
+      "name": "Realistic HD Male fern (10/50)",
+      "use": "ferns of the undergrowth (50 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/5b2ca5a034be4a0cac63fa4e213e9589",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "megascans_bolete_mushrooms": {
+      "kind": "model",
+      "name": "Bolete Mushrooms",
+      "use": "mushrooms",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/83c5683b-19c3-483f-bf9e-1e2c35de1ba8",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_mossy_log": {
+      "kind": "model",
+      "name": "Mossy Log",
+      "use": "fallen logs",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/3c04459d-c231-4095-be6a-f5ad4e8e922d",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "old_bridge_in_graves_park_sheffield": {
+      "kind": "model",
+      "name": "Old Bridge in Graves Park, Sheffield",
+      "use": "old stone bridge (scan)",
+      "rules": [
+        {
+          "text": "Simplify first: it has 550,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/3b9051a1ac704ea2b127d76e64196804",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Christopher Atkinson BA (Hons) MA"
+      ]
+    },
+    "tree_stump_01": {
+      "kind": "model",
+      "name": "Tree Stump 01",
+      "use": "stumps",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/tree_stump_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "fern_02": {
+      "kind": "model",
+      "name": "Fern 02",
+      "use": "ferns",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/fern_02",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "root_cluster_01": {
+      "kind": "model",
+      "name": "Root Cluster 01",
+      "use": "roots",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/root_cluster_01",
+      "license": "CC0",
+      "authors": [
+        "Jenelle van Heerden",
+        "Rico Cilliers"
+      ]
+    },
+    "dead_tree_trunk": {
+      "kind": "model",
+      "name": "Dead Tree Trunk",
+      "use": "fallen trunks",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "ez-tree": {
+      "kind": "model",
+      "name": "EZ-Tree",
+      "use": "oaks, ash and aspens, generated",
+      "rules": [],
+      "source": "EZ-Tree",
+      "url": "https://github.com/dgreenheck/ez-tree",
+      "license": "MIT",
+      "authors": [
+        "Dan Greenheck"
+      ]
+    },
+    "ScatteredLeaves009": {
+      "kind": "texture",
+      "name": "ScatteredLeaves009",
+      "use": "ground covered with brown leaves",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=ScatteredLeaves009",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "ScatteredLeaves008": {
+      "kind": "texture",
+      "name": "ScatteredLeaves008",
+      "use": "ground covered with yellow leaves",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=ScatteredLeaves008",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "leaves_forest_ground": {
+      "kind": "texture",
+      "name": "Leaves Forest Ground",
+      "use": "ground",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/leaves_forest_ground",
+      "license": "CC0",
+      "authors": [
+        "Dario Barresi",
+        "Dimitrios Savva"
+      ]
+    },
+    "forest_leaves_02": {
+      "kind": "texture",
+      "name": "Forest Leaves 02",
+      "use": "mossy ground",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/forest_leaves_02",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "brown_mud_leaves_01": {
+      "kind": "texture",
+      "name": "Brown Mud Leaves 01",
+      "use": "path",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/brown_mud_leaves_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "falling_leaves": {
+      "kind": "built",
+      "name": "Falling leaves",
+      "use": "leaves in the air",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: particles"
+    }
+  },
+  "to_find": []
+}

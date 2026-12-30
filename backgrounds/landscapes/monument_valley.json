@@ -1,0 +1,693 @@
+{
+  "description": "A sandy path across a red desert, winding between buttes, spires and mesas.",
+  "looks": [
+    {
+      "id": "low_sun_clear_sky",
+      "name": "Low sun, clear sky",
+      "seed": 7,
+      "sky": "Deep blue, without a cloud, paler at the horizon",
+      "light": "Warm sun, 18° high, behind the rider and 30° to one side. Long shadows, and the grooves of the rock stand out",
+      "air": "Dry and clear, with a thin pinkish haze far away",
+      "ground": "Red soil and sand, sparse dry tufts and boulders. No trees or bushes",
+      "map": "Wide bends of about 1.5 km, each one around a butte, a spire or a mesa. Sandstone knolls near the path and a plateau at the end",
+      "colours": [
+        "#2f5a94",
+        "#a9b9c4",
+        "#a5482a"
+      ],
+      "finish": "Vivid colours, darker corners and a soft glow. The camera leans into the bends",
+      "drawn": [
+        "syferfontein_18d_clear_puresky",
+        "buttes",
+        "sandstone_knolls",
+        "dry_tufts",
+        "red_laterite_soil_stones",
+        "terrain_red_01",
+        "red_dirt_mud_01",
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "in_use": [
+        "syferfontein_18d_clear_puresky",
+        "buttes",
+        "sandstone_knolls",
+        "dry_tufts",
+        "red_laterite_soil_stones",
+        "terrain_red_01",
+        "red_dirt_mud_01",
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "proposed": [
+        "navajo_hogan",
+        "old_wooden_wagon",
+        "megascans_modular_fence",
+        "vintage_wind_turbine",
+        "megascans_australian_desolation_rusty_vehicle",
+        "megascans_ram_skull",
+        "horse_victorberdugo1",
+        "western_juniper",
+        "megascans_dead_shrubs",
+        "megascans_grass_clumps",
+        "megascans_huge_canyon_sandstone_mesa",
+        "megascans_canyon_sandstone_hoodoo",
+        "megascans_desert_western_cliff_layered_xxl_02"
+      ]
+    },
+    {
+      "id": "sunrise_between_the_buttes",
+      "name": "Sunrise between the buttes",
+      "seed": 2,
+      "sky": "Dark blue above, a gold line at the horizon",
+      "light": "The sun has just come up, ahead: buttes in silhouette with bright edges",
+      "air": "Fine dust that glows around the sun",
+      "ground": "Dark red soil, almost purple in the shade",
+      "map": "Buttes on both sides, like gates, and straight stretches towards the sun",
+      "colours": [
+        "#4a6a96",
+        "#f2c46a",
+        "#6e3428"
+      ],
+      "drawn": [],
+      "in_use": [
+        "buttes",
+        "sandstone_knolls",
+        "dry_tufts",
+        "red_laterite_soil_stones",
+        "terrain_red_01",
+        "red_dirt_mud_01",
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "proposed": [
+        "syferfontein_1d_clear_puresky",
+        "navajo_hogan",
+        "old_wooden_wagon",
+        "megascans_modular_fence",
+        "vintage_wind_turbine",
+        "megascans_australian_desolation_rusty_vehicle",
+        "megascans_ram_skull",
+        "horse_victorberdugo1",
+        "western_juniper",
+        "megascans_dead_shrubs",
+        "megascans_grass_clumps",
+        "megascans_huge_canyon_sandstone_mesa",
+        "megascans_canyon_sandstone_hoodoo",
+        "megascans_desert_western_cliff_layered_xxl_02"
+      ]
+    },
+    {
+      "id": "white_midday",
+      "name": "White midday",
+      "seed": 3,
+      "sky": "Clear, washed-out blue",
+      "light": "Hard sun from above, very short shadows",
+      "air": "Heat haze at the horizon",
+      "ground": "Orange and pale sand, with cracked, dry pans",
+      "map": "Open valley: fewer, more distant mesas and long views",
+      "colours": [
+        "#6d97cf",
+        "#e6ecf2",
+        "#cc8352"
+      ],
+      "drawn": [],
+      "in_use": [
+        "buttes",
+        "sandstone_knolls",
+        "dry_tufts",
+        "red_laterite_soil_stones",
+        "terrain_red_01",
+        "red_dirt_mud_01",
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "proposed": [
+        "pizzo_pernice_puresky",
+        "navajo_hogan",
+        "old_wooden_wagon",
+        "megascans_modular_fence",
+        "vintage_wind_turbine",
+        "megascans_australian_desolation_rusty_vehicle",
+        "megascans_ram_skull",
+        "horse_victorberdugo1",
+        "western_juniper",
+        "megascans_dead_shrubs",
+        "megascans_grass_clumps",
+        "megascans_huge_canyon_sandstone_mesa",
+        "megascans_canyon_sandstone_hoodoo",
+        "megascans_desert_western_cliff_layered_xxl_02",
+        "cracked_red_ground"
+      ]
+    },
+    {
+      "id": "rainbow_after_the_storm",
+      "name": "Rainbow after the storm",
+      "seed": 4,
+      "sky": "Strong blue with large white clouds moving away",
+      "light": "Low warm sun on the buttes, against the last clouds",
+      "air": "Very clean after the rain, with a rainbow",
+      "ground": "Deep, wet red, with puddles that reflect the sky",
+      "map": "Tall, thin spires close to the path, with short bends between them",
+      "colours": [
+        "#4a63b0",
+        "#e6ebf1",
+        "#a5401f"
+      ],
+      "drawn": [],
+      "in_use": [
+        "buttes",
+        "sandstone_knolls",
+        "dry_tufts",
+        "red_laterite_soil_stones",
+        "terrain_red_01",
+        "red_dirt_mud_01",
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "proposed": [
+        "table_mountain_2_puresky",
+        "navajo_hogan",
+        "old_wooden_wagon",
+        "megascans_modular_fence",
+        "vintage_wind_turbine",
+        "megascans_australian_desolation_rusty_vehicle",
+        "megascans_ram_skull",
+        "horse_victorberdugo1",
+        "western_juniper",
+        "megascans_dead_shrubs",
+        "megascans_grass_clumps",
+        "megascans_huge_canyon_sandstone_mesa",
+        "megascans_canyon_sandstone_hoodoo",
+        "megascans_desert_western_cliff_layered_xxl_02",
+        "rainbow"
+      ]
+    },
+    {
+      "id": "violet_sunset",
+      "name": "Violet sunset",
+      "seed": 5,
+      "sky": "Violet clouds with a strip of fire at the horizon",
+      "light": "Very low orange sun to one side, soft violet shade",
+      "air": "Violet haze that softens the mesas",
+      "ground": "Burnt orange in the light, plum in the shade",
+      "map": "Long mesas in rows on one side, open desert on the other",
+      "colours": [
+        "#8f7fa6",
+        "#f5b35a",
+        "#93412f"
+      ],
+      "drawn": [],
+      "in_use": [
+        "buttes",
+        "sandstone_knolls",
+        "dry_tufts",
+        "red_laterite_soil_stones",
+        "terrain_red_01",
+        "red_dirt_mud_01",
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "proposed": [
+        "belfast_sunset_puresky",
+        "navajo_hogan",
+        "old_wooden_wagon",
+        "megascans_modular_fence",
+        "vintage_wind_turbine",
+        "megascans_australian_desolation_rusty_vehicle",
+        "megascans_ram_skull",
+        "horse_victorberdugo1",
+        "western_juniper",
+        "megascans_dead_shrubs",
+        "megascans_grass_clumps",
+        "megascans_huge_canyon_sandstone_mesa",
+        "megascans_canyon_sandstone_hoodoo",
+        "megascans_desert_western_cliff_layered_xxl_02"
+      ]
+    },
+    {
+      "id": "big_white_clouds",
+      "name": "Big white clouds",
+      "seed": 6,
+      "sky": "Blue full of small, round white clouds",
+      "light": "Bright midday sun, high",
+      "air": "Clean",
+      "ground": "Red soil with more dry grass, yellow-green after the rains",
+      "map": "Rolling ground: more knolls, more ups and downs, and short, wide buttes",
+      "colours": [
+        "#5a87a8",
+        "#e2e6e6",
+        "#b2603a"
+      ],
+      "drawn": [],
+      "in_use": [
+        "buttes",
+        "sandstone_knolls",
+        "dry_tufts",
+        "red_laterite_soil_stones",
+        "terrain_red_01",
+        "red_dirt_mud_01",
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "proposed": [
+        "sunflowers_puresky",
+        "navajo_hogan",
+        "old_wooden_wagon",
+        "megascans_modular_fence",
+        "vintage_wind_turbine",
+        "megascans_australian_desolation_rusty_vehicle",
+        "megascans_ram_skull",
+        "horse_victorberdugo1",
+        "western_juniper",
+        "megascans_dead_shrubs",
+        "megascans_grass_clumps",
+        "megascans_huge_canyon_sandstone_mesa",
+        "megascans_canyon_sandstone_hoodoo",
+        "megascans_desert_western_cliff_layered_xxl_02"
+      ]
+    }
+  ],
+  "assets": {
+    "table_mountain_2_puresky": {
+      "kind": "sky",
+      "name": "Table Mountain 2 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/table_mountain_2_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "syferfontein_18d_clear_puresky": {
+      "kind": "sky",
+      "name": "Syferfontein 18d Clear (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/syferfontein_18d_clear_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "syferfontein_1d_clear_puresky": {
+      "kind": "sky",
+      "name": "Syferfontein 1d Clear (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/syferfontein_1d_clear_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "pizzo_pernice_puresky": {
+      "kind": "sky",
+      "name": "Pizzo Pernice (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/pizzo_pernice_puresky",
+      "license": "CC0",
+      "authors": [
+        "Andreas Mischok",
+        "Jarod Guest"
+      ]
+    },
+    "belfast_sunset_puresky": {
+      "kind": "sky",
+      "name": "Belfast Sunset (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ]
+    },
+    "sunflowers_puresky": {
+      "kind": "sky",
+      "name": "Sunflowers (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/sunflowers_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "buttes": {
+      "kind": "built",
+      "name": "Buttes, spires and mesas",
+      "use": "the big rocks of the valley",
+      "rules": [
+        {
+          "text": "Each big bend goes around one",
+          "in": "_make_formations"
+        },
+        {
+          "text": "Different sizes and outlines, from the seed of the map",
+          "in": "_new_form"
+        }
+      ],
+      "source": "Made here",
+      "how": "Drawn by the generator: walls with ledges and grooves, on a slope of debris",
+      "crop": [
+        "low_sun_clear_sky",
+        200,
+        0,
+        420,
+        315
+      ]
+    },
+    "sandstone_knolls": {
+      "kind": "built",
+      "name": "Sandstone knolls",
+      "use": "small hills that hide the path behind the bends",
+      "rules": [
+        {
+          "text": "On both sides, 15 to 80 m from the path",
+          "in": "knolls_h"
+        }
+      ],
+      "source": "Made here",
+      "how": "Ground made from noise",
+      "crop": [
+        "low_sun_clear_sky",
+        690,
+        250,
+        260,
+        90
+      ]
+    },
+    "dry_tufts": {
+      "kind": "built",
+      "name": "Dry tufts of grass",
+      "use": "sparse dry grass",
+      "rules": [
+        {
+          "text": "Very sparse: the ground has to show",
+          "in": "grass_density"
+        }
+      ],
+      "source": "Made here",
+      "how": "Blades drawn by the generator, moved by a shader",
+      "crop": [
+        "low_sun_clear_sky",
+        960,
+        400,
+        300,
+        225
+      ]
+    },
+    "red_laterite_soil_stones": {
+      "kind": "texture",
+      "name": "Red Laterite Soil Stones",
+      "use": "ground",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/red_laterite_soil_stones",
+      "license": "CC0",
+      "authors": [
+        "Amal Kumar"
+      ]
+    },
+    "terrain_red_01": {
+      "kind": "texture",
+      "name": "Terrain Red 01",
+      "use": "buttes and mesas",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/terrain_red_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "red_dirt_mud_01": {
+      "kind": "texture",
+      "name": "Red Dirt Mud 01",
+      "use": "path",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/red_dirt_mud_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "boulder_01": {
+      "kind": "model",
+      "name": "Boulder 01",
+      "use": "rocks",
+      "rules": [
+        {
+          "text": "Same red rock as the buttes",
+          "in": "rock_props_terrain_mat"
+        },
+        {
+          "text": "Only small ones next to the path",
+          "in": "_place_models"
+        },
+        {
+          "text": "Sinks into the ground on a slope, so that it never floats",
+          "in": "seat_props"
+        }
+      ],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0",
+      "authors": [
+        "Rico Cilliers"
+      ]
+    },
+    "namaqualand_boulder_02": {
+      "kind": "model",
+      "name": "Namaqualand Boulder 02",
+      "use": "rocks",
+      "rules": [
+        {
+          "text": "Same red rock as the buttes",
+          "in": "rock_props_terrain_mat"
+        },
+        {
+          "text": "Only small ones next to the path",
+          "in": "_place_models"
+        },
+        {
+          "text": "Sinks into the ground on a slope, so that it never floats",
+          "in": "seat_props"
+        }
+      ],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/namaqualand_boulder_02",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Rico Cilliers"
+      ]
+    },
+    "navajo_hogan": {
+      "kind": "model",
+      "name": "Navajo hogan, CR 1",
+      "use": "ruins of a Navajo hogan, half buried, a scan made in Utah",
+      "rules": [
+        {
+          "text": "Simplify first: it has 262,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/4b3df97cecc84eabb22df735ce6792ac",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "DSWscience"
+      ]
+    },
+    "old_wooden_wagon": {
+      "kind": "model",
+      "name": "Old wooden Wagon",
+      "use": "abandoned wagon by the path",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/8e92e18ae53d484ab334eede6421f0d5",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Peter Nox"
+      ]
+    },
+    "megascans_modular_fence": {
+      "kind": "model",
+      "name": "Modular Fence",
+      "use": "ranch fence of rough poles",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/3edf5987-336e-42d4-95ef-4abbc71a03cf",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "vintage_wind_turbine": {
+      "kind": "model",
+      "name": "Vintage Wind Turbine - GameAsset - Free Download",
+      "use": "wind pump of a ranch",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/3e0ca3c6fdf14badbb5750220e6ca7ee",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "David Falke"
+      ]
+    },
+    "megascans_australian_desolation_rusty_vehicle": {
+      "kind": "model",
+      "name": "Urban Australian Desolation Vehicle Metal Rusty",
+      "use": "rusty old truck",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/614d49ee-df24-4492-b422-266d242ab70a",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_ram_skull": {
+      "kind": "model",
+      "name": "Ram Skull",
+      "use": "skull by the path",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/32ad44d9-0bea-4aef-aced-91d92873103a",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "horse_victorberdugo1": {
+      "kind": "model",
+      "name": "Horse",
+      "use": "horses",
+      "rules": [
+        {
+          "text": "Still and far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/2f4639623e684c44acb68922585d7a09",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "victorberdugo1"
+      ]
+    },
+    "western_juniper": {
+      "kind": "model",
+      "name": "Western Juniper",
+      "use": "junipers, the only trees of the valley",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/e5caa88a902a4ad1a75307718fe2a695",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Valery.Li"
+      ]
+    },
+    "megascans_dead_shrubs": {
+      "kind": "model",
+      "name": "Dead Shrubs",
+      "use": "dry scrub, instead of the bushes that look like mossy rocks",
+      "rules": [
+        {
+          "text": "It must not look like a mossy rock, like the bushes that were dropped"
+        }
+      ],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d8fbec55-5d03-41ba-bce3-1c7ee42512a4",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_grass_clumps": {
+      "kind": "model",
+      "name": "Grass Clumps",
+      "use": "tufts of grass",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d22b2fc3-9389-4d39-894c-5369a7e49ddf",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_huge_canyon_sandstone_mesa": {
+      "kind": "model",
+      "name": "Huge Canyon Sandstone Mesa",
+      "use": "mesas close to the path",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/00f2f56b-e640-4a2d-810b-e2e440279808",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_canyon_sandstone_hoodoo": {
+      "kind": "model",
+      "name": "Canyon Sandstone Hoodoo",
+      "use": "hoodoos close to the path",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/1891f0d5-7835-4a03-863c-a770747ace37",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_desert_western_cliff_layered_xxl_02": {
+      "kind": "model",
+      "name": "Desert Western Cliff Layered XXL 02",
+      "use": "layered cliffs",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/bf28f27b-37be-469e-acc3-4bd422d1a646",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "cracked_red_ground": {
+      "kind": "texture",
+      "name": "Cracked Red Ground",
+      "use": "dry pans of White midday",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/cracked_red_ground",
+      "license": "CC0",
+      "authors": [
+        "Amal Kumar"
+      ]
+    },
+    "rainbow": {
+      "kind": "built",
+      "name": "Rainbow",
+      "use": "rainbow over the buttes",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: a shader in the sky"
+    }
+  },
+  "to_find": [
+    "Whole Navajo hogan: the scan is a ruin"
+  ]
+}

@@ -24,6 +24,7 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | Path | What it is |
 |---|---|
 | `backgrounds/` | Landscape clip generator. `godot/main.gd` is the generator, `render.py` the CLI. |
+| `backgrounds/landscapes/` | One JSON per landscape: its six looks (sky, light, map…), each with its assets in use and proposed, and the assets with their rules and authors. `looks.py` checks them. |
 | `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
 | `workout/` | Workout scripts: one JSON file per workout (`workouts/`) and `validate.py` (rules, summary, profile chart). |
@@ -36,7 +37,7 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | `.claude/skills/cycling-script/` | Skill: writes the instructor's lines of a track, timed to its song and ready for ElevenLabs. |
 | `.claude/skills/cycling-lyrics/` | Skill: writes or rewrites only the lyrics of a song (English, and their Spanish translation). Needs a complete `song.json`. |
 | `.claude/skills/cycling-suno/` | Skill: makes a whole song for a track of a workout, and links it to the track: brief (genre from `music/sounds.json`), lyrics (through `cycling-lyrics`), style and excluded styles. Then it creates the song in Suno, through its connector. |
-| `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: workouts, tracks and songs, what the instructor says, the books, the avatars with their 3D view, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
+| `studio/` | Cycling Studio, the general app of the project (`serve.py` + `web/`), over the files of the other subprojects. Today: workouts, tracks and songs, what the instructor says, the books, the backgrounds with their looks and assets, the avatars with their 3D view, analyzing a song and adapting the script. The video subprojects get their place here too: do not make separate apps for them. |
 
 Planned subprojects (`voice/`, `hud/`, `assembly/`, `publish/`) do not exist yet.
 Create the directory only when that subproject starts.
@@ -85,6 +86,12 @@ python3 backgrounds/render.py --preset norway --duration 60 --speed 28 --seed 3 
 python3 backgrounds/track.py <workout> "Track 2" [--from 239 --duration 12]   # without a track, all of them: a night
 # Route map for iterating (PNG + JSON)
 python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 27 --seed 7 --map --out backgrounds/out/map_monument_valley
+```
+
+### Looks of the backgrounds
+```bash
+python3 backgrounds/looks.py   # check backgrounds/landscapes/ and list the looks
+python3 backgrounds/thumbs.py  # fetch the missing pictures of the assets, for the studio
 ```
 
 ### Workout scripts
@@ -230,9 +237,13 @@ None yet.
 ### Always Do
 - Keep output deterministic and seed-driven.
 - Update the subproject README when behaviour or CLI flags change.
-- Use only assets with an approved license: CC0, MIT, Megascans (Fab Standard License) or CC-BY. Ask before using any other,
-  CC-BY-NC, CC-BY-SA and CC-BY-ND included.
-- Add every CC-BY asset to [CREDITS.md](CREDITS.md) in the same change that starts using it.
+- When the owner gives a rule for an asset of a background ("sheep in herds of 5 to 10"), write it in its `rules` in `backgrounds/landscapes/`:
+  see [Rules of the assets](backgrounds/README.md#rules-of-the-assets).
+- Use only assets with an approved license: CC0, MIT, Megascans (Fab Standard License), Blendkit's Royalty Free
+  or CC-BY. Ask before using any other, CC-BY-NC, CC-BY-SA and CC-BY-ND included.
+- Add every asset or tool that ends up in a video to [CREDITS.md](CREDITS.md) in the same change that starts using it, whatever its
+  license: the credits at the end of each video are written from it. CC-BY assets also go in its CC-BY table.
+  Assets of a landscape also go in `backgrounds/landscapes/<landscape>.json`, with their authors.
 
 ### Ask First
 - Adding a dependency (pip package, npm package, new external service or paid tool).
@@ -242,7 +253,8 @@ None yet.
 
 ### Never Do
 - Commit downloaded assets, renders or large binaries (`assets/`, `out/`, `.godot/`).
-- Publish or share the source files of Megascans assets: their license forbids redistributing them on their own.
+- Publish, share or sell the source files of Megascans or Blendkit assets, modified or not: Megascans' license forbids redistributing
+  them on their own, and Blendkit's reselling them.
 - Use assets whose license forbids use in the EU/UK (e.g. Hunyuan3D) or requires terms that were not approved.
 - Switch engines (e.g. to Unreal) without an explicit decision.
 
@@ -316,6 +328,7 @@ N/A.
 - Godot Movie Maker: https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html
 - Poly Haven license: https://polyhaven.com/license
 - Fab Standard License (Megascans): https://www.fab.com/eula
+- Blendkit licenses (Royalty Free and CC0): https://www.blenderkit.com/docs/licenses/
 - Quaternius Universal Animation Library: https://opengameart.org/content/universal-animation-library
 
 ### Owners and Contacts

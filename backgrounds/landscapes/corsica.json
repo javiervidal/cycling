@@ -1,0 +1,773 @@
+{
+  "description": "An asphalt road about 100 m above the sea, with a low stone wall, red cliffs and dense scrub.",
+  "looks": [
+    {
+      "id": "turquoise_midday",
+      "name": "Turquoise midday",
+      "seed": 1,
+      "sky": "Bright blue, thin clouds around the sun",
+      "light": "High sun that reaches the sea floor by the shore",
+      "air": "Clean, sharp horizon",
+      "ground": "Red rock, dark green scrub, turquoise water",
+      "map": "Cut into the cliff, in and out of small coves",
+      "colours": [
+        "#4a6fae",
+        "#cfe3ee",
+        "#b4553a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_43d_clear_puresky",
+        "eze_village",
+        "cruising_sailboat",
+        "megascans_modular_metal_guardrail_kit",
+        "blendkit_stone_wall",
+        "blendkit_mediterranean_pine",
+        "blendkit_pinus_pinea_mediterranean",
+        "blendkit_pine_tree_monterey",
+        "blendkit_monterey_pine_tree",
+        "umbrella_pine",
+        "plantcatalog_barbary_fig",
+        "plantcatalog_mediterranean_fan_palm",
+        "megascans_boxwood",
+        "megascans_dead_shrubs",
+        "megascans_nordic_coastal_cliff",
+        "megascans_forest_mediterranean_rock_cliff_stone_medium_01",
+        "megascans_forest_mediterranean_ground_leafy_mixed_medium_02",
+        "fishing_boat",
+        "seagull",
+        "coastal_cliff_04",
+        "searsia_lucida",
+        "shrub_01",
+        "asphalt_04",
+        "rustic_stone_wall",
+        "cliff_side",
+        "coast_land_rocks_01"
+      ]
+    },
+    {
+      "id": "red_rocks_at_sunset",
+      "name": "Red rocks at sunset",
+      "seed": 2,
+      "sky": "Blue-green with rows of small lit clouds",
+      "light": "Low sun over the sea, which sets the cliffs on fire",
+      "air": "Warm and clear",
+      "ground": "Bright red and orange rock, dark blue sea",
+      "map": "Facing the sea, with rock needles by the road",
+      "colours": [
+        "#4f8db0",
+        "#f6dfae",
+        "#c24f2c"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "evening_road_01_puresky",
+        "eze_village",
+        "blendkit_argand_lamp_lighthouse",
+        "megascans_modular_metal_guardrail_kit",
+        "blendkit_stone_wall",
+        "blendkit_mediterranean_pine",
+        "blendkit_pinus_pinea_mediterranean",
+        "blendkit_pine_tree_monterey",
+        "blendkit_monterey_pine_tree",
+        "umbrella_pine",
+        "plantcatalog_barbary_fig",
+        "plantcatalog_mediterranean_fan_palm",
+        "megascans_boxwood",
+        "megascans_dead_shrubs",
+        "megascans_nordic_coastal_cliff",
+        "megascans_forest_mediterranean_rock_cliff_stone_medium_01",
+        "megascans_forest_mediterranean_ground_leafy_mixed_medium_02",
+        "fishing_boat",
+        "seagull",
+        "coastal_cliff_04",
+        "searsia_lucida",
+        "shrub_01",
+        "asphalt_04",
+        "rustic_stone_wall",
+        "cliff_side",
+        "coast_land_rocks_01"
+      ]
+    },
+    {
+      "id": "early_on_the_coast",
+      "name": "Early on the coast",
+      "seed": 3,
+      "sky": "Soft blue with fluffy clouds, some pink",
+      "light": "The sun behind the mountains: the road in the shade, the sea lit",
+      "air": "Thin sea mist",
+      "ground": "Muted red, grey-green scrub",
+      "map": "Large bays, with the next cape always in view",
+      "colours": [
+        "#7fa8bf",
+        "#ead9c0",
+        "#8f6a55"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "citrus_orchard_puresky",
+        "eze_village",
+        "st_peter_on_the_wall",
+        "blendkit_argand_lamp_lighthouse",
+        "megascans_modular_metal_guardrail_kit",
+        "blendkit_stone_wall",
+        "blendkit_mediterranean_pine",
+        "blendkit_pinus_pinea_mediterranean",
+        "blendkit_pine_tree_monterey",
+        "blendkit_monterey_pine_tree",
+        "umbrella_pine",
+        "plantcatalog_barbary_fig",
+        "plantcatalog_mediterranean_fan_palm",
+        "megascans_boxwood",
+        "megascans_dead_shrubs",
+        "megascans_nordic_coastal_cliff",
+        "megascans_forest_mediterranean_rock_cliff_stone_medium_01",
+        "megascans_forest_mediterranean_ground_leafy_mixed_medium_02",
+        "fishing_boat",
+        "seagull",
+        "coastal_cliff_04",
+        "searsia_lucida",
+        "shrub_01",
+        "asphalt_04",
+        "rustic_stone_wall",
+        "cliff_side",
+        "coast_land_rocks_01"
+      ]
+    },
+    {
+      "id": "sea_wind",
+      "name": "Sea wind",
+      "seed": 4,
+      "sky": "Strong blue with large, fast clouds",
+      "light": "Sun and cloud shadows",
+      "air": "Very clear, whitecaps and spray",
+      "ground": "Scrub bent by the wind, dark blue sea with foam",
+      "map": "Around an exposed cape, with a tower at the tip",
+      "colours": [
+        "#4a63b0",
+        "#e6ebf1",
+        "#7d6b46"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "table_mountain_2_puresky",
+        "eze_village",
+        "cruising_sailboat",
+        "megascans_modular_metal_guardrail_kit",
+        "blendkit_stone_wall",
+        "blendkit_mediterranean_pine",
+        "blendkit_pinus_pinea_mediterranean",
+        "blendkit_pine_tree_monterey",
+        "blendkit_monterey_pine_tree",
+        "umbrella_pine",
+        "plantcatalog_barbary_fig",
+        "plantcatalog_mediterranean_fan_palm",
+        "megascans_boxwood",
+        "megascans_dead_shrubs",
+        "megascans_nordic_coastal_cliff",
+        "megascans_forest_mediterranean_rock_cliff_stone_medium_01",
+        "megascans_forest_mediterranean_ground_leafy_mixed_medium_02",
+        "martello_tower_in_dublin",
+        "fishing_boat",
+        "seagull",
+        "coastal_cliff_04",
+        "island_tree_01",
+        "searsia_lucida",
+        "shrub_01",
+        "asphalt_04",
+        "rustic_stone_wall",
+        "cliff_side",
+        "coast_land_rocks_01"
+      ]
+    },
+    {
+      "id": "spring_in_flower",
+      "name": "Spring in flower",
+      "seed": 5,
+      "sky": "Bright blue, small clouds low down",
+      "light": "Warm morning sun",
+      "air": "Clean",
+      "ground": "Yellow broom and white rockrose between the rocks",
+      "map": "Higher up, among pines, with the sea below",
+      "colours": [
+        "#3e72c4",
+        "#cfe0f2",
+        "#a8a038"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "rustig_koppie_puresky",
+        "eze_village",
+        "st_peter_on_the_wall",
+        "megascans_modular_metal_guardrail_kit",
+        "blendkit_stone_wall",
+        "blendkit_corsican_mouflon",
+        "blendkit_mediterranean_pine",
+        "blendkit_pinus_pinea_mediterranean",
+        "blendkit_pine_tree_monterey",
+        "blendkit_monterey_pine_tree",
+        "umbrella_pine",
+        "plantcatalog_barbary_fig",
+        "plantcatalog_mediterranean_fan_palm",
+        "megascans_boxwood",
+        "megascans_dead_shrubs",
+        "megascans_sea_thrift",
+        "megascans_nordic_coastal_cliff",
+        "megascans_forest_mediterranean_rock_cliff_stone_medium_01",
+        "megascans_forest_mediterranean_ground_leafy_mixed_medium_02",
+        "fishing_boat",
+        "seagull",
+        "coastal_cliff_04",
+        "searsia_lucida",
+        "shrub_01",
+        "asphalt_04",
+        "rustic_stone_wall",
+        "cliff_side",
+        "coast_land_rocks_01"
+      ]
+    },
+    {
+      "id": "sparkling_sea",
+      "name": "Sparkling sea",
+      "seed": 6,
+      "sky": "Clear blue-green",
+      "light": "Afternoon sun over the water, with a path of sparkles",
+      "air": "Clear and warm",
+      "ground": "Orange rock, olive green, deep blue sea",
+      "map": "Long descents and climbs between beaches and cliffs",
+      "colours": [
+        "#4585a8",
+        "#f6e3a8",
+        "#b5663a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "lonely_road_afternoon_puresky",
+        "eze_village",
+        "cruising_sailboat",
+        "megascans_modular_metal_guardrail_kit",
+        "blendkit_stone_wall",
+        "blendkit_mediterranean_pine",
+        "blendkit_pinus_pinea_mediterranean",
+        "blendkit_pine_tree_monterey",
+        "blendkit_monterey_pine_tree",
+        "umbrella_pine",
+        "plantcatalog_barbary_fig",
+        "plantcatalog_mediterranean_fan_palm",
+        "megascans_boxwood",
+        "megascans_dead_shrubs",
+        "megascans_nordic_coastal_cliff",
+        "megascans_forest_mediterranean_rock_cliff_stone_medium_01",
+        "megascans_forest_mediterranean_ground_leafy_mixed_medium_02",
+        "fishing_boat",
+        "seagull",
+        "coastal_cliff_04",
+        "searsia_lucida",
+        "shrub_01",
+        "asphalt_04",
+        "rustic_stone_wall",
+        "cliff_side",
+        "coast_land_rocks_01"
+      ]
+    }
+  ],
+  "assets": {
+    "lonely_road_afternoon_puresky": {
+      "kind": "sky",
+      "name": "Lonely Road Afternoon (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/lonely_road_afternoon_puresky",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ]
+    },
+    "kloofendal_43d_clear_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 43d Clear (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal"
+      ]
+    },
+    "evening_road_01_puresky": {
+      "kind": "sky",
+      "name": "Evening Road 01 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/evening_road_01_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "citrus_orchard_puresky": {
+      "kind": "sky",
+      "name": "Citrus Orchard (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/citrus_orchard_puresky",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ]
+    },
+    "table_mountain_2_puresky": {
+      "kind": "sky",
+      "name": "Table Mountain 2 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/table_mountain_2_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "rustig_koppie_puresky": {
+      "kind": "sky",
+      "name": "Rustig Koppie (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rustig_koppie_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "eze_village": {
+      "kind": "model",
+      "name": "Èze Village - France",
+      "use": "village on a rock above the sea (scan made on the French Riviera)",
+      "rules": [
+        {
+          "text": "Simplify first: it has 302,000 faces"
+        },
+        {
+          "text": "Only far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/a18a1449661643e6ab98640a3e7eafc1",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Azad Balabanian"
+      ]
+    },
+    "st_peter_on_the_wall": {
+      "kind": "model",
+      "name": "St Peter-on-the-Wall - Textured Model",
+      "use": "stone chapel above the road",
+      "rules": [
+        {
+          "text": "Simplify first: it has 344,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/6c3c3b99abae46deb73bfe2b24a24818",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Jim....."
+      ]
+    },
+    "blendkit_argand_lamp_lighthouse": {
+      "kind": "model",
+      "name": "Argand lamp powered lighthouse",
+      "use": "lighthouse on the next cape",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/1d3f3ea7-9f93-45dd-9547-1d990c4dd1d2/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Joachim Bornemann"
+      ]
+    },
+    "cruising_sailboat": {
+      "kind": "model",
+      "name": "Cruising Sailboat",
+      "use": "sailing boats out at sea",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/76c953c11a0f4698bc5a9bef9d3ff7c7",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "gogiart"
+      ]
+    },
+    "megascans_modular_metal_guardrail_kit": {
+      "kind": "model",
+      "name": "Modular Metal Guardrail Kit",
+      "use": "guard rail",
+      "rules": [
+        {
+          "text": "Only on the bends without a wall"
+        }
+      ],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/0b951efd-22b0-4c8c-a34b-420bad7e0977",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "blendkit_stone_wall": {
+      "kind": "model",
+      "name": "Stone wall",
+      "use": "low stone wall by the road, with volume",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/d713b841-81f0-4a6f-a092-52f6c003c97b/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "REAL SCANS"
+      ]
+    },
+    "blendkit_corsican_mouflon": {
+      "kind": "model",
+      "name": "Corsican Mouflon - Corentin",
+      "use": "mouflon, the wild sheep of Corsica, on a rock",
+      "rules": [
+        {
+          "text": "Simplify first: it has 749,000 faces"
+        }
+      ],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/fdfadfdf-f585-42e4-9243-cd21a2a0dcd2/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Antoine Bagattini"
+      ]
+    },
+    "blendkit_mediterranean_pine": {
+      "kind": "model",
+      "name": "Mediterranean Pine",
+      "use": "small pines bent by the wind, on the cliffs",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/53200f63-d316-4196-9ed8-38b980078aae/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Jordi Se-Cam"
+      ]
+    },
+    "blendkit_pinus_pinea_mediterranean": {
+      "kind": "model",
+      "name": "Pinus Pinea Mediterranean",
+      "use": "small pines bent by the wind, on the cliffs",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/0e6793c8-43f6-4262-b083-7fefe25330eb/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Jordi Se-Cam"
+      ]
+    },
+    "blendkit_pine_tree_monterey": {
+      "kind": "model",
+      "name": "Pine Tree Monterey",
+      "use": "tall pines above the sea, the closest to maritime ones",
+      "rules": [
+        {
+          "text": "Simplify first: it has 603,000 faces"
+        }
+      ],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/d530844d-3c7c-4741-b061-c10e5f6780d4/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Andrei Petrukovich"
+      ]
+    },
+    "blendkit_monterey_pine_tree": {
+      "kind": "model",
+      "name": "Monterey Pine Tree",
+      "use": "wide pines above the sea",
+      "rules": [
+        {
+          "text": "Simplify first: it has 549,000 faces"
+        }
+      ],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/f2fe9692-6902-46ce-91a2-ce88934aad42/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Andrei Petrukovich"
+      ]
+    },
+    "umbrella_pine": {
+      "kind": "model",
+      "name": "Umbrella pine",
+      "use": "pines above the sea",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/b263487bab864018a92b609882ce7989",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Alwoke"
+      ]
+    },
+    "plantcatalog_barbary_fig": {
+      "kind": "model",
+      "name": "Realistic HD Barbary fig (29/54)",
+      "use": "prickly pears (54 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/0cffc3d107c94786a3b19041374d5781",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "plantcatalog_mediterranean_fan_palm": {
+      "kind": "model",
+      "name": "Realistic HD Mediterranean fan palm (12/30)",
+      "use": "dwarf palms (30 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/feaaead5753b4da58e5ad253f2c408d4",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "megascans_boxwood": {
+      "kind": "model",
+      "name": "Boxwood",
+      "use": "dense scrub",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/ae90090d-cafb-4431-a74f-8cded15f93e1",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_dead_shrubs": {
+      "kind": "model",
+      "name": "Dead Shrubs",
+      "use": "dry scrub",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d8fbec55-5d03-41ba-bce3-1c7ee42512a4",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_sea_thrift": {
+      "kind": "model",
+      "name": "Sea Thrift",
+      "use": "pink flowers",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/c14a3c67-e240-40c4-b381-0252ef0e4bad",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_nordic_coastal_cliff": {
+      "kind": "model",
+      "name": "Nordic Coastal Cliff",
+      "use": "cliffs",
+      "rules": [
+        {
+          "text": "Tinted red"
+        }
+      ],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/f53f0b71-fd1e-4c8b-9e65-bda485469f86",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_forest_mediterranean_rock_cliff_stone_medium_01": {
+      "kind": "model",
+      "name": "Forest Mediterranean Rock Cliff Stone Medium 01",
+      "use": "rocks by the road",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/4c332991-604b-4cdb-81c1-869cfdd924d3",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_forest_mediterranean_ground_leafy_mixed_medium_02": {
+      "kind": "model",
+      "name": "Forest Mediterranean Ground Leafy Mixed Medium 02",
+      "use": "ground under the pines",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/03456408-43a1-4bf4-ba59-586e1f607b0e",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "martello_tower_in_dublin": {
+      "kind": "model",
+      "name": "Martello Tower in Dublin",
+      "use": "round coastal tower, the closest to a Genoese one",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/7047f9f56d5f4037aac19cc64fdc1b25",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Mikhail Volkov"
+      ]
+    },
+    "fishing_boat": {
+      "kind": "model",
+      "name": "Fishing boat",
+      "use": "boats in the coves",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f4b38ccf5ffb46018aa7931c0e106654",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Pabooklas"
+      ]
+    },
+    "seagull": {
+      "kind": "model",
+      "name": "Seagull",
+      "use": "gulls",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/dc42ffc81c86480e9e7f7752fa134174",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Dayvable"
+      ]
+    },
+    "coastal_cliff_04": {
+      "kind": "model",
+      "name": "Coastal Cliff 04",
+      "use": "cliffs near the road",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/coastal_cliff_04",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "island_tree_01": {
+      "kind": "model",
+      "name": "Island Tree 01",
+      "use": "trees bent by the wind",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "searsia_lucida": {
+      "kind": "model",
+      "name": "Searsia Lucida",
+      "use": "scrub",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/searsia_lucida",
+      "license": "CC0",
+      "authors": [
+        "James Ray Cock",
+        "Jenelle van Heerden"
+      ]
+    },
+    "shrub_01": {
+      "kind": "model",
+      "name": "Shrub 01",
+      "use": "scrub",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/shrub_01",
+      "license": "CC0",
+      "authors": [
+        "Rico Cilliers"
+      ]
+    },
+    "asphalt_04": {
+      "kind": "texture",
+      "name": "Asphalt 04",
+      "use": "road",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/asphalt_04",
+      "license": "CC0",
+      "authors": [
+        "Jenelle van Heerden",
+        "Sergej Majboroda"
+      ]
+    },
+    "rustic_stone_wall": {
+      "kind": "texture",
+      "name": "Rustic Stone Wall",
+      "use": "low wall",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rustic_stone_wall",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva"
+      ]
+    },
+    "cliff_side": {
+      "kind": "texture",
+      "name": "Cliff Side",
+      "use": "red cliffs",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0",
+      "authors": [
+        "James Ray Cock",
+        "Jenelle van Heerden",
+        "Dario Barresi"
+      ]
+    },
+    "coast_land_rocks_01": {
+      "kind": "texture",
+      "name": "Coast Land Rocks 01",
+      "use": "slopes",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/coast_land_rocks_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    }
+  },
+  "to_find": [
+    "Real maritime or Corsican pines: the Monterey pines are the closest so far",
+    "Genoese tower: adapt the Martello tower"
+  ]
+}

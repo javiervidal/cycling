@@ -1,0 +1,627 @@
+{
+  "description": "A gravel track over open moorland, with stone walls, lochs and round, bare hills.",
+  "looks": [
+    {
+      "id": "heather_in_bloom",
+      "name": "Heather in bloom",
+      "seed": 1,
+      "sky": "Blue with a field of small white clouds",
+      "light": "Bright high sun",
+      "air": "Clean and breezy",
+      "ground": "Purple heather over green moorland",
+      "map": "Winding track across a wide glen, with stone walls on both sides",
+      "colours": [
+        "#55709c",
+        "#d8dfe7",
+        "#8f5f9a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_38d_partly_cloudy_puresky",
+        "blendkit_barn",
+        "sheep_shed",
+        "ruthven_barracks",
+        "sheep_hendrikreyneke",
+        "highland_cattle_cow",
+        "scots_pine_trees_set",
+        "heather",
+        "megascans_bilberry",
+        "megascans_tundra_grass",
+        "megascans_mossy_stone_wall",
+        "ruins_on_the_law_scotland",
+        "rock_moss_set_01",
+        "grass_medium_01",
+        "Rock064",
+        "mossy_rock",
+        "lichen_rock",
+        "gravel_road",
+        "stacked_stone_wall"
+      ]
+    },
+    {
+      "id": "clouds_lifting_off_the_hills",
+      "name": "Clouds lifting off the hills",
+      "seed": 2,
+      "sky": "Deep blue with scattered white clouds",
+      "light": "Bright sun that opens patches of colour on the slopes",
+      "air": "White scraps of cloud around the tops, clear below",
+      "ground": "Fresh green and gold, wet stones that shine",
+      "map": "High pass between two hills, with views on both sides",
+      "colours": [
+        "#3f6fb5",
+        "#dbe5ef",
+        "#76913d"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_48d_partly_cloudy_puresky",
+        "blendkit_barn",
+        "sheep_shed",
+        "ruthven_barracks",
+        "sheep_hendrikreyneke",
+        "highland_cattle_cow",
+        "scots_pine_trees_set",
+        "megascans_bilberry",
+        "megascans_tundra_grass",
+        "megascans_mossy_stone_wall",
+        "ruins_on_the_law_scotland",
+        "rock_moss_set_01",
+        "grass_medium_01",
+        "Rock064",
+        "mossy_rock",
+        "lichen_rock",
+        "gravel_road",
+        "stacked_stone_wall"
+      ]
+    },
+    {
+      "id": "loch_at_dawn",
+      "name": "Loch at dawn",
+      "seed": 3,
+      "sky": "Small pink and blue clouds all over",
+      "light": "Very soft, from the horizon",
+      "air": "Thin mist on the loch",
+      "ground": "Grey-green grass with dew, dark still water",
+      "map": "Along the shore of a long loch, almost level",
+      "colours": [
+        "#8fa9c0",
+        "#e8c4b4",
+        "#66744f"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "citrus_orchard_road_puresky",
+        "blendkit_barn",
+        "sheep_shed",
+        "ruthven_barracks",
+        "ballymeanoch_stones",
+        "sheep_hendrikreyneke",
+        "scots_pine_trees_set",
+        "megascans_bilberry",
+        "megascans_tundra_grass",
+        "megascans_mossy_stone_wall",
+        "ruins_on_the_law_scotland",
+        "venus_a_shetland_fourareen",
+        "rock_moss_set_01",
+        "grass_medium_01",
+        "Rock064",
+        "mossy_rock",
+        "lichen_rock",
+        "gravel_road",
+        "stacked_stone_wall"
+      ]
+    },
+    {
+      "id": "sun_between_showers",
+      "name": "Sun between showers",
+      "seed": 4,
+      "sky": "Large bright clouds on strong blue",
+      "light": "Strong low sun from one side, long shadows",
+      "air": "Very clear, showers in the distance",
+      "ground": "Vivid green, rust-coloured bracken",
+      "map": "Rolling hills with a wall climbing over each one",
+      "colours": [
+        "#4d6fb8",
+        "#dfe5ee",
+        "#6d8a35"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "table_mountain_1_puresky",
+        "blendkit_barn",
+        "sheep_shed",
+        "ruthven_barracks",
+        "stone_bridge_xplanepilot",
+        "blendkit_telephone_booth",
+        "sheep_hendrikreyneke",
+        "scots_pine_trees_set",
+        "megascans_bracken_fern",
+        "megascans_bilberry",
+        "megascans_tundra_grass",
+        "megascans_mossy_stone_wall",
+        "ruins_on_the_law_scotland",
+        "rock_moss_set_01",
+        "grass_medium_01",
+        "Rock064",
+        "mossy_rock",
+        "lichen_rock",
+        "gravel_road",
+        "stacked_stone_wall"
+      ]
+    },
+    {
+      "id": "golden_autumn_moor",
+      "name": "Golden autumn moor",
+      "seed": 5,
+      "sky": "Blue-green with wide soft clouds",
+      "light": "Warm sun, close to the horizon",
+      "air": "Golden haze in the glens",
+      "ground": "Yellow and orange grass, rust bracken",
+      "map": "Down a long glen, with a stream beside the track",
+      "colours": [
+        "#5f9db3",
+        "#f0dba0",
+        "#b0803a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "wasteland_clouds_puresky",
+        "blendkit_barn",
+        "sheep_shed",
+        "ruthven_barracks",
+        "ballymeanoch_stones",
+        "stone_bridge_xplanepilot",
+        "sheep_hendrikreyneke",
+        "scots_pine_trees_set",
+        "megascans_bracken_fern",
+        "megascans_bilberry",
+        "megascans_tundra_grass",
+        "megascans_mossy_stone_wall",
+        "ruins_on_the_law_scotland",
+        "rock_moss_set_01",
+        "grass_medium_01",
+        "Rock064",
+        "mossy_rock",
+        "lichen_rock",
+        "gravel_road",
+        "stacked_stone_wall"
+      ]
+    },
+    {
+      "id": "winter_light",
+      "name": "Winter light",
+      "seed": 6,
+      "sky": "Pale blue with torn clouds, warm at the horizon",
+      "light": "Weak low sun, long blue shadows",
+      "air": "Cold and sharp",
+      "ground": "Straw-coloured grass, snow on the hilltops and behind the walls",
+      "map": "On the slope of a high ridge, with the whole range in view",
+      "colours": [
+        "#7f9cc0",
+        "#f1dcb8",
+        "#a39a78"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloppenheim_06_puresky",
+        "blendkit_barn",
+        "sheep_shed",
+        "ruthven_barracks",
+        "sheep_hendrikreyneke",
+        "scots_pine_trees_set",
+        "megascans_bilberry",
+        "megascans_tundra_grass",
+        "megascans_mossy_stone_wall",
+        "ruins_on_the_law_scotland",
+        "rock_moss_set_01",
+        "grass_medium_01",
+        "Rock064",
+        "mossy_rock",
+        "lichen_rock",
+        "gravel_road",
+        "stacked_stone_wall"
+      ]
+    }
+  ],
+  "assets": {
+    "kloofendal_48d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "kloofendal_38d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "citrus_orchard_road_puresky": {
+      "kind": "sky",
+      "name": "Citrus Orchard Road (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/citrus_orchard_road_puresky",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ]
+    },
+    "table_mountain_1_puresky": {
+      "kind": "sky",
+      "name": "Table Mountain 1 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/table_mountain_1_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "wasteland_clouds_puresky": {
+      "kind": "sky",
+      "name": "Wasteland Clouds (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/wasteland_clouds_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "kloppenheim_06_puresky": {
+      "kind": "sky",
+      "name": "Kloppenheim 06 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "blendkit_barn": {
+      "kind": "model",
+      "name": "Barn",
+      "use": "whole stone barn, as cottage or bothy",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/974eb0ee-a9b4-405f-ade4-2f8418915b0c/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Jan Holinka"
+      ]
+    },
+    "sheep_shed": {
+      "kind": "model",
+      "name": "Sheep shed",
+      "use": "low stone shed for sheep",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/024cd7a8d35147c8b3e3064685c6bf4b",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Maria Stashko"
+      ]
+    },
+    "ruthven_barracks": {
+      "kind": "model",
+      "name": "Ruthven Barracks, Scotland",
+      "use": "ruined castle on a hill, scanned in Scotland",
+      "rules": [
+        {
+          "text": "Simplify first: it has 1.3 million faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/320d6a35b32e4ef7bb77805dad191025",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Cillín Farrell"
+      ]
+    },
+    "ballymeanoch_stones": {
+      "kind": "model",
+      "name": "Ballymeanoch Stones",
+      "use": "standing stones, scanned in Scotland",
+      "rules": [
+        {
+          "text": "Simplify first: it has 273,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/b5cec262cbb743a482e446a421c5270f",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "megalitharchive"
+      ]
+    },
+    "stone_bridge_xplanepilot": {
+      "kind": "model",
+      "name": "Stone Bridge",
+      "use": "stone bridge over the stream",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/38879ba7169d4944ac3ef85580f5b1a5",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "xplanepilot"
+      ]
+    },
+    "blendkit_telephone_booth": {
+      "kind": "model",
+      "name": "Telephone Booth",
+      "use": "red telephone box",
+      "rules": [
+        {
+          "text": "Once per track at most"
+        },
+        {
+          "text": "Alone by the track"
+        }
+      ],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/e8f0a15e-460c-4e7d-b078-1a6f9946cffa/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "3dhub"
+      ]
+    },
+    "sheep_hendrikreyneke": {
+      "kind": "model",
+      "name": "Sheep",
+      "use": "sheep",
+      "rules": [
+        {
+          "text": "In herds of 5 to 10"
+        },
+        {
+          "text": "Still and far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/67abff7459f34afca11e3effab62c761",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "hendrikReyneke"
+      ]
+    },
+    "highland_cattle_cow": {
+      "kind": "model",
+      "name": "Highland Cattle cow",
+      "use": "highland cow",
+      "rules": [
+        {
+          "text": "Simplify first: it has 1.8 million faces"
+        },
+        {
+          "text": "Still and far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/0a6d02847afa44f1adc4576971b200d3",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Brian Trepanier"
+      ]
+    },
+    "scots_pine_trees_set": {
+      "kind": "model",
+      "name": "Scots Pine Trees Set",
+      "use": "Scots pines",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/422b961ff3d14e7baa7e9077572b2247",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Maksim Batyrev"
+      ]
+    },
+    "heather": {
+      "kind": "model",
+      "name": "Heather",
+      "use": "heather in flower",
+      "rules": [
+        {
+          "text": "Simplify first: it has 252,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/109204e9a5c74ec390f374ac62e92196",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Arnau Rocher Alcayde"
+      ]
+    },
+    "megascans_bracken_fern": {
+      "kind": "model",
+      "name": "Bracken Fern",
+      "use": "bracken",
+      "rules": [
+        {
+          "text": "Tinted, for the rust colour"
+        }
+      ],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/b4bf4ef7-f341-48ee-b851-c3297909485d",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_bilberry": {
+      "kind": "model",
+      "name": "Bilberry",
+      "use": "low scrub among the heather",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/0fe0b0f0-c39a-4162-808a-4aafea7a1d7b",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_tundra_grass": {
+      "kind": "model",
+      "name": "Tundra Grass",
+      "use": "moor grass",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/3d87458a-9492-4098-94e9-e45cc593f00f",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_mossy_stone_wall": {
+      "kind": "model",
+      "name": "Mossy Stone Wall",
+      "use": "dry stone walls",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/07b675fd-f92a-4f1b-a221-f9df72ec7b2f",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "ruins_on_the_law_scotland": {
+      "kind": "model",
+      "name": "Ruins on The Law, Scotland",
+      "use": "ruined stone cottage, a scan made in Scotland",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/53227ffa850443d5ad7cbba531b4ab81",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Mikhail Volkov"
+      ]
+    },
+    "venus_a_shetland_fourareen": {
+      "kind": "model",
+      "name": "Venus, a Shetland fourareen",
+      "use": "rowing boat by the loch",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/ce4d6915e1d041459e08f2d8da521e86",
+      "license": "CC0",
+      "authors": [
+        "Scottish Maritime Museum"
+      ]
+    },
+    "rock_moss_set_01": {
+      "kind": "model",
+      "name": "Rock Moss Set 01",
+      "use": "rocks",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0",
+      "authors": [
+        "Kless Gyzen"
+      ]
+    },
+    "grass_medium_01": {
+      "kind": "model",
+      "name": "Grass Medium 01",
+      "use": "tufts of grass",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "Rock064": {
+      "kind": "texture",
+      "name": "Rock064",
+      "use": "mossy rock",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Rock064",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "mossy_rock": {
+      "kind": "texture",
+      "name": "Mossy Rock",
+      "use": "rocky slopes",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/mossy_rock",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "lichen_rock": {
+      "kind": "texture",
+      "name": "Lichen Rock",
+      "use": "outcrops",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/lichen_rock",
+      "license": "CC0",
+      "authors": [
+        "Rico Cilliers"
+      ]
+    },
+    "gravel_road": {
+      "kind": "texture",
+      "name": "Gravel Road",
+      "use": "track",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/gravel_road",
+      "license": "CC0",
+      "authors": [
+        "Amal Kumar"
+      ]
+    },
+    "stacked_stone_wall": {
+      "kind": "texture",
+      "name": "Stacked Stone Wall",
+      "use": "stone walls",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/stacked_stone_wall",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva"
+      ]
+    }
+  },
+  "to_find": []
+}

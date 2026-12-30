@@ -8,6 +8,7 @@ subprojects, and each of them gets its place here as it is built.
 | Workouts and their scripts | Done |
 | Music: songs, lyrics, Suno prompts, analysis, adapting the script | Done |
 | What the instructor says in each track | Done |
+| Backgrounds: the looks of each landscape, with their assets and rules | Done |
 | Avatars: their facts and 3D view | Done |
 | Videos: backgrounds, avatar timeline, voice, HUD, assembly, publishing | Not started |
 
@@ -27,7 +28,7 @@ If the port is taken, the studio is probably running already (Claude Code starts
 
 ## How it works
 
-It reads the JSON files in `workout/workouts/`, `music/songs/`, `music/books/`, `music/sounds.json`, `script/scripts/` and `avatar/characters/` and keeps no data of its own. Edit the files or run
+It reads the JSON files in `workout/workouts/`, `music/songs/`, `music/books/`, `music/sounds.json`, `script/scripts/`, `backgrounds/landscapes/` and `avatar/characters/` and keeps no data of its own. Edit the files or run
 the scripts as usual: the page notices within 2 seconds. Standard-library Python and plain JavaScript, no build step.
 
 ## What it shows
@@ -37,7 +38,7 @@ one (*Hard Dance*); their names come from `workout/validate.py` and `music/sound
 that tell you what to run or edit.
 
 The sidebar on the left has the main sections. **Workouts** has the workouts of `workout/workouts/`, one
-workout per file, **Books** the books the songs are about, **Music** the library of genres, and **Avatars** the instructors. A new section is one more entry in `SECTIONS` of `web/app.js`, plus
+workout per file, **Books** the books the songs are about, **Music** the library of genres, **Backgrounds** the landscapes, and **Avatars** the instructors. A new section is one more entry in `SECTIONS` of `web/app.js`, plus
 its page.
 
 ### The list of workouts
@@ -48,17 +49,23 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 - **Search**: finds the workouts with all the words in the title.
 - **Filters**: level, music, landscape, instructor and status. They add up with the search. The search, the filters and the page are
   in the URL, so *Back* and bookmarks keep them.
-- **Status**, worked out from the files:
+- **Status**: the step the workout is in, in the order of the [pipeline](../README.md#the-order-of-the-steps), worked out from the files:
 
   | Status | Meaning |
   |---|---|
   | Not started | no track has a song, or the workout is a skeleton without tracks |
-  | In progress | some tracks have a song, at least initialized |
-  | Music ready | every track has a song, the script is adapted to all of them and the workout passes `validate.py` |
+  | Music | some track has a song, at least initialized, but not all of them have their final length |
+  | Backgrounds | the music is finished: every track has a song, the script is adapted to all of them and the workout passes `validate.py`. Next, the background of each track |
+  | Voices | every track has its background on this computer, rendered from the script as it is now. Next, what the instructor says and its audio |
+  | Avatars | the voices are finished. Next, the instructor on the bike, synced with them |
+  | Assembly | the avatars are finished. Next, the final video |
+  | Done | the final video is finished |
   | Cannot be read | the JSON is broken; open the workout to see the error |
 
-  A red *Breaks its rules* pill marks the workouts that do not pass `validate.py`. There is no "finished" status yet: it
-  needs the subprojects that do not exist (voice, HUD, assembly).
+  A red *Breaks its rules* pill marks the workouts that do not pass `validate.py`. Today no workout goes past
+  *Voices*: nothing makes the voices, the avatars of a workout or the final video yet. Each of those subprojects adds its check to
+  `stage_of()` of `serve.py` when it starts. A workout goes back to *Backgrounds* when the script of a track changes after
+  its render. How many tracks have a background is in the header of the workout.
 
 ### A workout
 
@@ -137,6 +144,23 @@ genre suits, its BPM range and the songs that use it; click it to see its recipe
 Categories without genres say so. The steps are a summary of the
 [`cycling-suno`](../.claude/skills/cycling-suno/SKILL.md) skill, written in `STEPS` of `web/app.js`: if the skill changes, change them too.
 
+### Backgrounds
+
+The landscapes of the workouts, from [`backgrounds/landscapes/`](../backgrounds/README.md#looks): a card for each one, with a picture when there is one.
+The page of a landscape, which the header of a workout links to, has a tab for each of its looks, with:
+
+- **What it is like**: its picture (or its colours, until it is made), sky, light, air, ground and map, and the workout that has it.
+- **In use**: the assets it has, or will have when it is made, including the ones that the generator draws, like the fence. *Remove* moves one back to the
+  proposed ones. *Copy credits* copies a line for each one that its video shows and somebody else made.
+- **Proposed**: the ideas for it. *Use* moves one to the ones in use. A look has one sky: using another one moves the one it had to the proposed ones.
+
+Each asset has what it is for, its [rules](../backgrounds/README.md#rules-of-the-assets), and where it comes from. The rules cannot be changed here: ask for them in the chat with Claude.
+Moving an asset only changes the list, not the video: in a look that is already made, *To add* and *To take out* mark what is still to do in the generator.
+
+The pictures of the assets come from `python3 backgrounds/thumbs.py`, which has to be run again when there are new ones.
+
+If a file breaks the rules of `backgrounds/looks.py`, its page lists the problems.
+
 ### Avatars
 
 The cast, from `avatar/characters/`: a card for each avatar with its status, worked out from its files:
@@ -173,6 +197,7 @@ The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_p
 | Delete book | deletes the book, after asking, if no song uses it | `python3 music/books.py remove <book>` |
 | Initialize | creates the song of the track, from the book and chapter chosen, and links it to the track | |
 | Reset song | deletes the song, after asking: its audio from R2 and its directory (to the Trash). The track goes back to choosing a book and a chapter | |
+| Use, Remove | puts an asset of a look in use, or back with the proposed ones | `python3 backgrounds/looks.py use <landscape> <look> <asset>`, with `--undo` |
 | Analyze song | if there is a new WAV in the song's directory, converts it and records it in `song.json` as the song's audio; then measures the song (about 10 s) and writes `analysis.json` ([what it does](../music/README.md#analyzepy)) | `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>` |
 | Adapt script | writes the previewed script to the workout file | `python3 workout/fit.py … --apply` |
 | Cloud button of an adapted track | uploads the song to R2, in the folder of its workout, and records it in `song.json`. If R2 has another audio for the song, it asks before replacing it for good | `python3 music/sync.py push <song>`, with `--replace` if you accept |

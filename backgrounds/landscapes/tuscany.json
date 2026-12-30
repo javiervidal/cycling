@@ -1,0 +1,657 @@
+{
+  "description": "A white gravel road over soft hills, with rows of cypresses, olive groves and stone farmhouses.",
+  "looks": [
+    {
+      "id": "green_spring",
+      "name": "Green spring",
+      "seed": 1,
+      "sky": "Blue with many small white clouds",
+      "light": "Bright midday sun, with cloud shadows on the hills",
+      "air": "Clean",
+      "ground": "Bright green wheat with red poppies",
+      "map": "From hilltop to hilltop, along rows of cypresses",
+      "colours": [
+        "#6793b4",
+        "#e3e8ea",
+        "#7da33c"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "sunflowers_puresky",
+        "villa_tizeta",
+        "blendkit_barn",
+        "megascans_roof_tile",
+        "blendkit_chapel",
+        "megascans_old_stone_well",
+        "megascans_flower_pot",
+        "blendkit_bougainvillea_in_terracotta_pot",
+        "blendkit_italian_pine_cypress",
+        "cypress_tree",
+        "old_olive_tree",
+        "umbrella_pine",
+        "plantcatalog_lombardy_poplar",
+        "plantcatalog_common_fig_tree",
+        "megascans_field_poppy",
+        "megascans_wheat",
+        "grass_medium_01",
+        "Ground037",
+        "gravel_road",
+        "grass_path_2",
+        "rustic_stone_wall"
+      ]
+    },
+    {
+      "id": "golden_wheat",
+      "name": "Golden wheat",
+      "seed": 2,
+      "sky": "Clear, deep blue",
+      "light": "High, strong sun",
+      "air": "Heat haze far away",
+      "ground": "Ripe yellow wheat, cut fields with bales",
+      "map": "Wide open hills with one farmhouse on each",
+      "colours": [
+        "#5c84bb",
+        "#e8e6dc",
+        "#d8b04a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_noon_puresky",
+        "villa_tizeta",
+        "blendkit_barn",
+        "megascans_roof_tile",
+        "blendkit_chapel",
+        "megascans_old_stone_well",
+        "ferguson_te20_tractor",
+        "megascans_historic_medieval_farm_wagon",
+        "megascans_flower_pot",
+        "blendkit_italian_pine_cypress",
+        "cypress_tree",
+        "old_olive_tree",
+        "umbrella_pine",
+        "plantcatalog_lombardy_poplar",
+        "plantcatalog_common_fig_tree",
+        "megascans_wheat",
+        "megascans_round_hay_bale",
+        "grass_medium_01",
+        "Ground037",
+        "gravel_road",
+        "dry_ground_01",
+        "grass_path_2",
+        "rustic_stone_wall"
+      ]
+    },
+    {
+      "id": "mist_in_the_valleys",
+      "name": "Mist in the valleys",
+      "seed": 3,
+      "sky": "Grey-blue, cream at the horizon",
+      "light": "Before the sun: soft and warm",
+      "air": "White mist between the hills, only the tops come out",
+      "ground": "Grey-green grass with dew",
+      "map": "Along a ridge, above the mist",
+      "colours": [
+        "#8791a5",
+        "#f3e1c2",
+        "#7f8a5c"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_dawn_puresky",
+        "villa_tizeta",
+        "blendkit_barn",
+        "megascans_roof_tile",
+        "blendkit_chapel",
+        "megascans_old_stone_well",
+        "megascans_flower_pot",
+        "blendkit_italian_pine_cypress",
+        "cypress_tree",
+        "old_olive_tree",
+        "umbrella_pine",
+        "plantcatalog_lombardy_poplar",
+        "plantcatalog_common_fig_tree",
+        "grass_medium_01",
+        "Ground037",
+        "gravel_road",
+        "grass_path_2",
+        "rustic_stone_wall"
+      ]
+    },
+    {
+      "id": "vineyards_in_october",
+      "name": "Vineyards in October",
+      "seed": 4,
+      "sky": "Clear blue-green",
+      "light": "Very low warm sun from one side",
+      "air": "Golden",
+      "ground": "Vines in red and orange, brown earth",
+      "map": "Between vineyards, along walls and terraces",
+      "colours": [
+        "#4585a8",
+        "#f6e3a8",
+        "#b5602a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "lonely_road_afternoon_puresky",
+        "villa_tizeta",
+        "blendkit_barn",
+        "megascans_roof_tile",
+        "blendkit_chapel",
+        "megascans_old_stone_well",
+        "grapevine_plant",
+        "ferguson_te20_tractor",
+        "megascans_historic_medieval_farm_wagon",
+        "megascans_flower_pot",
+        "blendkit_italian_pine_cypress",
+        "cypress_tree",
+        "old_olive_tree",
+        "umbrella_pine",
+        "plantcatalog_lombardy_poplar",
+        "plantcatalog_common_fig_tree",
+        "grass_medium_01",
+        "Ground037",
+        "gravel_road",
+        "dry_ground_01",
+        "grass_path_2",
+        "rustic_stone_wall"
+      ]
+    },
+    {
+      "id": "sunflowers",
+      "name": "Sunflowers",
+      "seed": 5,
+      "sky": "Blue with a few tiny clouds",
+      "light": "High sun",
+      "air": "Clean and warm",
+      "ground": "Fields of sunflowers up to the road",
+      "map": "Flat valley floor with long bends, and a village on a hill",
+      "colours": [
+        "#5b74b4",
+        "#dbe2ee",
+        "#d9a21f"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloppenheim_05_puresky",
+        "villa_tizeta",
+        "blendkit_barn",
+        "megascans_roof_tile",
+        "blendkit_chapel",
+        "megascans_old_stone_well",
+        "megascans_flower_pot",
+        "blendkit_bougainvillea_in_terracotta_pot",
+        "blendkit_italian_pine_cypress",
+        "cypress_tree",
+        "old_olive_tree",
+        "umbrella_pine",
+        "plantcatalog_lombardy_poplar",
+        "plantcatalog_common_fig_tree",
+        "megascans_sunflower",
+        "grass_medium_01",
+        "Ground037",
+        "gravel_road",
+        "grass_path_2",
+        "rustic_stone_wall"
+      ]
+    },
+    {
+      "id": "sunset_among_olives",
+      "name": "Sunset among olives",
+      "seed": 6,
+      "sky": "Blue with fine bands of lit cloud",
+      "light": "Low orange sun ahead, trees against the light",
+      "air": "Warm haze",
+      "ground": "Silver olive leaves, dry grass",
+      "map": "Through old olive groves on a slope",
+      "colours": [
+        "#6a7fb8",
+        "#f7cf96",
+        "#8d8650"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_sunset_puresky",
+        "villa_tizeta",
+        "blendkit_barn",
+        "megascans_roof_tile",
+        "blendkit_chapel",
+        "megascans_old_stone_well",
+        "megascans_flower_pot",
+        "blendkit_italian_pine_cypress",
+        "cypress_tree",
+        "old_olive_tree",
+        "umbrella_pine",
+        "plantcatalog_lombardy_poplar",
+        "plantcatalog_common_fig_tree",
+        "grass_medium_01",
+        "Ground037",
+        "gravel_road",
+        "grass_path_2",
+        "rustic_stone_wall"
+      ]
+    }
+  ],
+  "assets": {
+    "sunflowers_puresky": {
+      "kind": "sky",
+      "name": "Sunflowers (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/sunflowers_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "qwantani_noon_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Noon (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_noon_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_dawn_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Dawn (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_dawn_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "lonely_road_afternoon_puresky": {
+      "kind": "sky",
+      "name": "Lonely Road Afternoon (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/lonely_road_afternoon_puresky",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ]
+    },
+    "kloppenheim_05_puresky": {
+      "kind": "sky",
+      "name": "Kloppenheim 05 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloppenheim_05_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_sunset_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Sunset (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_sunset_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "villa_tizeta": {
+      "kind": "model",
+      "name": "villa",
+      "use": "Italian country house on a hill",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/92859eb82a344134806b37cc209927c6",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "TiZeta"
+      ]
+    },
+    "blendkit_barn": {
+      "kind": "model",
+      "name": "Barn",
+      "use": "stone farm building",
+      "rules": [
+        {
+          "text": "With roof tiles instead of slate"
+        }
+      ],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/974eb0ee-a9b4-405f-ade4-2f8418915b0c/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Jan Holinka"
+      ]
+    },
+    "megascans_roof_tile": {
+      "kind": "model",
+      "name": "Roof Tile",
+      "use": "clay tiles for the roofs",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d2d20427-ce69-4e41-bc55-55fcb9fe11fe",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "blendkit_chapel": {
+      "kind": "model",
+      "name": "Chapel",
+      "use": "small chapel on a hill, between cypresses",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/4d88d1f7-eee4-457e-ba4c-044c714d9bef/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Kyb3r Project"
+      ]
+    },
+    "megascans_old_stone_well": {
+      "kind": "model",
+      "name": "Old Stone Well",
+      "use": "stone well by the houses",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/41c8f2a3-71c0-4a42-922c-db4ec1c429a1",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "grapevine_plant": {
+      "kind": "model",
+      "name": "Day 219: Grapevine plant - 1scanaday",
+      "use": "vines (scan of a real plant)",
+      "rules": [
+        {
+          "text": "In rows, on posts and wires"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f59fa3cd369941af8bab9716aac768e2",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Emm"
+      ]
+    },
+    "ferguson_te20_tractor": {
+      "kind": "model",
+      "name": "Old tractor - Ferguson TE20",
+      "use": "old tractor in the fields",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/604cb70b362846ba8a3e835bff65ae7b",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Fredrik Johansen"
+      ]
+    },
+    "megascans_historic_medieval_farm_wagon": {
+      "kind": "model",
+      "name": "Historic Medieval Farm Wagon Wood 02",
+      "use": "wooden farm wagon",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/4908a992-5818-4632-ad97-3ab3ba550796",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_flower_pot": {
+      "kind": "model",
+      "name": "Flower Pot",
+      "use": "clay pots by the doors",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/0c9129fc-39d6-447d-9dc1-22c1a3050864",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "blendkit_bougainvillea_in_terracotta_pot": {
+      "kind": "model",
+      "name": "Bougainvillea in Terracotta Pot",
+      "use": "bougainvillea by the doors",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/bfe61fc2-9d2c-459a-ac9e-b3f5b2efc9b3/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "suman kumar phuyal"
+      ]
+    },
+    "blendkit_italian_pine_cypress": {
+      "kind": "model",
+      "name": "Italian Pine Cypress",
+      "use": "cypresses, 10.6 m tall",
+      "rules": [
+        {
+          "text": "In rows"
+        }
+      ],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/4dec7bbd-7c17-4ee8-91ea-8377e1a40519/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Jeronimo Rodriguez"
+      ]
+    },
+    "cypress_tree": {
+      "kind": "model",
+      "name": "Cypress tree",
+      "use": "cypresses",
+      "rules": [
+        {
+          "text": "In rows"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/249d8cb553a8469e9d645713f8e96ed1",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "ElectroNick"
+      ]
+    },
+    "old_olive_tree": {
+      "kind": "model",
+      "name": "Old olive tree",
+      "use": "olive trees",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/6328df8a0f214143a880a72b86db2ab4",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "massive-graphisme"
+      ]
+    },
+    "umbrella_pine": {
+      "kind": "model",
+      "name": "Umbrella pine",
+      "use": "umbrella pines",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/b263487bab864018a92b609882ce7989",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Alwoke"
+      ]
+    },
+    "plantcatalog_lombardy_poplar": {
+      "kind": "model",
+      "name": "Realistic HD Lombardy poplar (1/75)",
+      "use": "poplars (75 versions to choose from)",
+      "rules": [
+        {
+          "text": "Along the roads"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/9a7f3416eacd47c3b731bf171c4ae5db",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "plantcatalog_common_fig_tree": {
+      "kind": "model",
+      "name": "Realistic HD Common fig tree (26/30)",
+      "use": "fig trees by the houses (30 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/3a0e18aff86f4b0daf02ff75745a0ae0",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "megascans_field_poppy": {
+      "kind": "model",
+      "name": "Field Poppy",
+      "use": "poppies",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/66cb2706-bc30-4f26-92ec-cad48723bd4a",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_sunflower": {
+      "kind": "model",
+      "name": "Sunflower",
+      "use": "fields of sunflowers",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/c6ba9469-a345-4965-82b5-a2d780448bfd",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_wheat": {
+      "kind": "model",
+      "name": "Wheat",
+      "use": "wheat fields",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/927ec1d0-e08e-46fc-bd23-42237cb49d68",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_round_hay_bale": {
+      "kind": "model",
+      "name": "Round Hay Bale",
+      "use": "hay bales",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/fc0388e8-5443-4e54-b618-65790804779b",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "grass_medium_01": {
+      "kind": "model",
+      "name": "Grass Medium 01",
+      "use": "grass",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "Ground037": {
+      "kind": "texture",
+      "name": "Ground037",
+      "use": "dry grass and earth",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Ground037",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "gravel_road": {
+      "kind": "texture",
+      "name": "Gravel Road",
+      "use": "road",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/gravel_road",
+      "license": "CC0",
+      "authors": [
+        "Amal Kumar"
+      ]
+    },
+    "dry_ground_01": {
+      "kind": "texture",
+      "name": "Dry Ground 01",
+      "use": "ploughed fields",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/dry_ground_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "grass_path_2": {
+      "kind": "texture",
+      "name": "Grass Path 2",
+      "use": "verges",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/grass_path_2",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "rustic_stone_wall": {
+      "kind": "texture",
+      "name": "Rustic Stone Wall",
+      "use": "walls and houses",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rustic_stone_wall",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva"
+      ]
+    }
+  },
+  "to_find": [
+    "Whole Tuscan farmhouse: the villa and the stone barn are the closest so far"
+  ]
+}

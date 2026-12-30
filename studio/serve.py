@@ -22,13 +22,15 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
-sys.path[:0] = [str(REPO / "workout"), str(REPO / "music"), str(REPO / "script")]
+sys.path[:0] = [str(REPO / "workout"), str(REPO / "music"), str(REPO / "script"), str(REPO / "backgrounds")]
 
 import analyze   # noqa: E402  (music/)
 import books     # noqa: E402  (music/)
 import check     # noqa: E402  (script/)
 import fit       # noqa: E402  (workout/)
+import looks     # noqa: E402  (backgrounds/)
 import sync      # noqa: E402  (music/)
+import track as backgrounds  # noqa: E402  (backgrounds/)
 import validate  # noqa: E402  (workout/)
 
 WORKOUTS = REPO / "workout" / "workouts"
@@ -45,6 +47,7 @@ STYLE_PICTURE = "assets/reference/cast_style.png"      # Alicia from the front: 
 SHARED_FILES = [("assets/meshy/spin_bike.glb", "Spin bike"), ("assets/quaternius/ual1/UAL1_Standard_UE.glb", "Animation clips, library 1"),
                 ("assets/quaternius/ual2/UAL2_Standard.glb", "Animation clips, library 2"),
                 ("assets/quaternius/ual2/Mannequin_F.glb", "Mannequin the clips were made for")]
+PICTURE_RE = re.compile(r"^/background/(\w+)/([\w-]+)$")      # a frame of a look, or thumbs/ and the picture of an asset
 COVER_RE = re.compile(r"^/cover/([\w-]+)$")
 LOCK = threading.Lock()     # one analysis or write at a time
 DIGESTS: dict = {}          # path -> (its stat, its sha256)
@@ -69,10 +72,13 @@ def library_revision() -> str:
     h = hashlib.sha256()
     files = [sync.SOUNDS, *WORKOUTS.glob("*.json"), *sync.SONGS.glob("*/*/*"), *books.BOOKS.glob("*/book.json"),
              *CHARACTERS.iterdir(), *AVATAR.glob("assets/meshy/*.glb"), *AVATAR.glob("out/*/*_portrait.png"),
-             *AVATAR.glob("assets/reference/*"), *check.ROOT.glob("scripts/*/*.json")]
+             *AVATAR.glob("assets/reference/*"), *check.ROOT.glob("scripts/*/*.json"),
+             *looks.LANDSCAPES.glob("*.json"), looks.CREDITS, *(backgrounds.ROOT / "out").glob("*/*.jpg")]
     for f in sorted(files):
         st = f.stat()
         h.update(f"{f}{st.st_mtime_ns}{st.st_size}".encode())
+    for f in sorted((backgrounds.ROOT / "out").glob("*/[0-9][0-9]_*")):     # not their sizes: they grow while they render
+        h.update(f"{f}{backgrounds.seconds(f) if f.suffix == '.mp4' else ''}{f.read_text() if f.suffix == '.json' else ''}".encode())
     return h.hexdigest()[:16]
 
 
@@ -148,6 +154,17 @@ def track_view(track: dict, start: int) -> dict:
     return {**track, "start_s": start, "length_s": seconds, "state": state, "song": song}
 
 
+def stage_of(tracks: list, adapted: int, rendered: int, errors: list) -> str:
+    """The step a workout is in: new, music, backgrounds, voices, avatars, assembly or done (README.md, "The order of the steps").
+    Nothing makes the voices, the avatars or the final video yet, so it stops at voices: each of them adds its check here when its
+    subproject starts."""
+    if not any(t["song"] for t in tracks):
+        return "new"
+    if adapted < len(tracks) or errors:
+        return "music"
+    return "voices" if rendered == len(tracks) else "backgrounds"
+
+
 def workout_view(path: pathlib.Path) -> dict:
     base = {"id": path.stem, "file": str(path.relative_to(REPO)), "revision": revision(path)}
     try:
@@ -158,13 +175,14 @@ def workout_view(path: pathlib.Path) -> dict:
             speech = scripts.get(track["name"])
             tracks.append(track_view(track, t) | {"speech": speech and speech_view(*speech, track, c["languages"])})
             t += tracks[-1]["length_s"]
+        rendered = sum(backgrounds.rendered(c, i) for i in range(len(tracks)))
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         return {**base, "title": path.stem, "stage": "broken", "errors": [f"cannot read the file: {e!r}"], "tracks": []}
     songs = sum(x["state"] not in ("no_song", "missing", "to_write") for x in tracks)
     adapted = sum(x["state"] in ("adapted", "synced") for x in tracks)
-    stage = "ready" if tracks and adapted == len(tracks) and not errors else "progress" if any(x["song"] for x in tracks) else "new"
     return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t,
-            "errors": errors, "songs": songs, "adapted": adapted, "stage": stage}
+            "errors": errors, "songs": songs, "adapted": adapted, "backgrounds": rendered,
+            "stage": stage_of(tracks, adapted, rendered, errors)}
 
 
 def summary(path: pathlib.Path) -> dict:
@@ -255,6 +273,39 @@ def avatar_list() -> dict:
                 "workouts": used.get(who, []), "prompt": prompt.read_text().strip() if prompt.exists() else None}
 
     return {"avatars": [view(p) for p in sorted(CHARACTERS.glob("*.json"))], "style": url(STYLE_PICTURE)}
+
+
+def background_list() -> dict:
+    """The landscapes of the workouts, with the looks and the assets of backgrounds/landscapes/. The seed of a workout is its
+    map, so it says which look the workout has."""
+    played = {}
+    for path in sorted(WORKOUTS.glob("*.json")):
+        try:
+            c = json.loads(path.read_text())
+            played.setdefault((c["landscape"], c["seed"]), []).append({"id": path.stem, "title": c.get("title") or path.stem})
+        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
+            continue        # its own page says what is wrong
+
+    def link(f: pathlib.Path) -> str | None:
+        return f"/background/{f.parent.name}/{f.stem}?{f.stat().st_mtime_ns}" if f.exists() else None
+
+    def view(landscape: str, name: str) -> dict:
+        base = {"id": landscape, "name": name}
+        try:
+            data = looks.load(landscape)
+            return {**base, **data, "problems": looks.problems(landscape, data), "looks": [
+                {**x, "picture": link(looks.picture(landscape, x["id"])), "workouts": played.get((landscape, x["seed"]), [])} for x in data["looks"]],
+                "assets": {k: {**a, "picture": link(looks.thumbnail(k))} for k, a in data["assets"].items()}}
+        except (looks.LookError, ValueError, KeyError, TypeError, AttributeError) as e:
+            return {**base, "description": "", "looks": [], "assets": {}, "to_find": [], "problems": [f"cannot read its file: {e}"]}
+
+    return {"backgrounds": [view(*x) for x in validate.LANDSCAPES.items()]}
+
+
+def use_asset(q: dict) -> dict:
+    if not isinstance(q.get("in_use"), bool):
+        raise ApiError("say whether the look uses the asset")
+    return {"before": looks.use(q.get("background"), q.get("look"), q.get("asset"), q["in_use"])}
 
 
 def add_book(q: dict) -> dict:
@@ -401,7 +452,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def answer(self, call, *args):
         try:
             self.send_json(call(*args))
-        except (ApiError, fit.FitError, books.BookError) as e:
+        except (ApiError, fit.FitError, books.BookError, looks.LookError) as e:
             self.send_json({"error": str(e)}, 400)
         except SystemExit as e:     # sync.die()
             self.send_json({"error": str(e.code).removeprefix("error: ")}, 400)
@@ -426,6 +477,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.answer(book_view, dict(urllib.parse.parse_qsl(url.query)).get("id"))
         if url.path == "/api/avatars":
             return self.answer(avatar_list)
+        if url.path == "/api/backgrounds":
+            return self.answer(background_list)
         if url.path == "/api/workout":
             return self.answer(lambda: workout_view(workout_file(dict(urllib.parse.parse_qsl(url.query)).get("id"))))
         if url.path == "/api/revision":
@@ -436,6 +489,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.audio(sync.SONGS / m.group(1) / sync.AUDIO_FILE)
         if m := AVATAR_FILE_RE.match(url.path):
             return self.avatar_file(m.group(1))
+        if m := PICTURE_RE.match(url.path):
+            path = looks.picture(*m.groups())
+            return self.send(200, path.read_bytes(), "image/jpeg") if path.exists() else self.send_json({"error": "not found"}, 404)
         if m := COVER_RE.match(url.path):
             try:
                 return self.send(200, books.cover(m.group(1)).read_bytes(), "image/jpeg")
@@ -450,7 +506,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not self.local() or self.headers.get("Content-Type") != "application/json":
             return self.send_json({"error": "forbidden"}, 403)
         calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song, "/api/songs/start": start_song,
-                 "/api/songs/reset": reset_song,
+                 "/api/songs/reset": reset_song, "/api/looks/use": use_asset,
                  "/api/books/add": add_book, "/api/books/delete": delete_book}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)

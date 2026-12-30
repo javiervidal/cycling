@@ -128,6 +128,9 @@ def main() -> int:
             return 0
         left = a.retries - attempt
         print(f"ERROR: {err}" + (f"; retrying ({left} left)" if left else ""), file=sys.stderr, flush=True)
+    bad = out.with_name(f"{out.stem}_failed.mp4")
+    out.replace(bad)        # so that a video with the name of its track is always a good one
+    print(f"the bad video is in {bad}", file=sys.stderr)
     return 1
 
 

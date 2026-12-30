@@ -5,21 +5,25 @@
 //   #books                                      the books of the songs, from /api/books
 //   #books/<book>/<chapter>                     one book, from /api/book
 //   #music                                      the library of genres, from /api/music
+//   #backgrounds                                the landscapes, from /api/backgrounds
+//   #backgrounds/<landscape>/<look>             one landscape: a tab for each look, with its assets
 //   #avatars                                    the avatars, from /api/avatars
 //   #avatars/<avatar>                           one avatar
 
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 const view = {
-  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, avatar: null, avatars: null, refused: null, workout: null, track: 0, tab: 'song', proposal: null, problem: null, missing: null, pick: null, busy: false, drawn: 0,
+  lib: null, section: 'workouts', query: {}, music: null, books: null, book: null, avatar: null, avatars: null, background: null, backgrounds: null, look: null, refused: null, workout: null, track: 0, tab: 'song', proposal: null, problem: null, missing: null, pick: null, busy: false, drawn: 0,
   list: { hash: '#workouts', scroll: 0 },     // the list as it was left, to go back to it
 };
 
-const SECTIONS = [['workouts', 'Workouts'], ['books', 'Books'], ['music', 'Music'], ['avatars', 'Avatars']];    // the sidebar
+const SECTIONS = [['workouts', 'Workouts'], ['books', 'Books'], ['music', 'Music'], ['backgrounds', 'Backgrounds'], ['avatars', 'Avatars']];    // the sidebar
 const TABS = [['song', 'Song'], ['lyrics', 'Lyrics'], ['script', 'Script']];     // under a track
 const PAGE_SIZE = 50;
 
-const STAGES = [['progress', 'In progress'], ['new', 'Not started'], ['ready', 'Music ready'], ['broken', 'Cannot be read']];
+// The status of a workout: the step it is in, in order. The server works it out (stage_of() in serve.py).
+const STAGES = [['new', 'Not started'], ['music', 'Music'], ['backgrounds', 'Backgrounds'], ['voices', 'Voices'], ['avatars', 'Avatars'],
+  ['assembly', 'Assembly'], ['done', 'Done'], ['broken', 'Cannot be read']];
 const STATES = {
   no_song: 'No song yet', missing: 'Song not found', to_write: 'Song to write', no_audio: 'Song without audio',
   new_audio: 'New audio to analyze', not_analyzed: 'Song to analyze', to_adapt: 'Script to adapt', not_local: 'Audio not on this computer',
@@ -121,14 +125,15 @@ function route() {
   if (section === 'music') return { section };
   if (section === 'books') return { section, id, n };
   if (section === 'avatars') return { section, id };
+  if (section === 'backgrounds') return { section, id, look: n };
   return section === 'workouts' && id ? { section, id, n, tab } : { section: 'workouts', query: Object.fromEntries(new URLSearchParams(search)) };
 }
 
 /** Reads what the URL asks for and draws it. */
 async function open() {
   const ticket = ++view.drawn;
-  const { section, id, n, tab, query } = route();
-  const next = { section, music: null, books: null, book: null, avatar: null, avatars: null, workout: null, track: 0, proposal: null, problem: null, missing: null,
+  const { section, id, n, tab, query, look } = route();
+  const next = { section, music: null, books: null, book: null, avatar: null, avatars: null, background: null, backgrounds: null, look: null, workout: null, track: 0, proposal: null, problem: null, missing: null,
     tab: TABS.some(([key]) => key === tab) ? tab : 'song' };
   if (section === 'music') {
     try {
@@ -143,6 +148,13 @@ async function open() {
       next.avatars = await api('/api/avatars');
       next.avatar = id && next.avatars.avatars.find((a) => a.id === id);
       if (id && !next.avatar) next.missing = `There is no avatar “${id}”.`;
+    } catch (e) { next.missing = e.message; }
+  } else if (section === 'backgrounds') {
+    try {
+      next.backgrounds = (await api('/api/backgrounds')).backgrounds;
+      next.background = id && next.backgrounds.find((b) => b.id === id);
+      next.look = look;
+      if (id && !next.background) next.missing = `There is no background “${id}”.`;
     } catch (e) { next.missing = e.message; }
   } else if (id) {
     try {
@@ -228,32 +240,34 @@ const resetButton = (song) => el('button.copy', { disabled: Boolean(view.busy), 
 function draw() {
   $('tip').hidden = true;
   drawSidebar();
-  const s = workout();
-  document.title = `${(s ?? view.book)?.title ?? view.avatar?.name ?? Object.fromEntries(SECTIONS)[view.section]} · Cycling Studio`;
+  const s = workout(), onTab = document.activeElement?.closest('.tabs');
+  document.title = `${(s ?? view.book)?.title ?? view.avatar?.name ?? view.background?.name ?? Object.fromEntries(SECTIONS)[view.section]} · Cycling Studio`;
   if (view.section === 'music') {
     drawMusic();
   } else if (view.section === 'books') {
     if (view.book) drawBook(view.book); else drawBooks();
   } else if (view.section === 'avatars') {
     if (view.avatar) drawAvatar(view.avatar); else drawAvatars();
+  } else if (view.section === 'backgrounds') {
+    if (view.background) drawBackground(view.background); else drawBackgrounds();
   } else if (s) {
-    const scroll = document.querySelector('.overview')?.scrollLeft ?? 0, onTab = document.activeElement?.closest('.tabs');
+    const scroll = document.querySelector('.overview')?.scrollLeft ?? 0;
     $('main').replaceChildren(...[back(view.list.hash, 'Workouts'), header(s), overview(s), s.tracks.length ? trackPanel(s, track())
       : s.stage === 'broken' ? '' : el('p.note', {}, 'This workout is planned. Its tracks are not written yet.')]);
     const strip = document.querySelector('.overview');
     if (strip) strip.scrollLeft = scroll;
-    if (onTab) document.querySelector('.tabs [aria-current]')?.focus({ preventScroll: true });
   } else if (view.missing) {
     $('main').replaceChildren(back(view.list.hash, 'Workouts'), el('h1', {}, 'Cannot open this workout'), el('p.note', {}, view.missing));
   } else {
     drawList();
   }
+  if (onTab) document.querySelector('.tabs [aria-current="page"]')?.focus({ preventScroll: true });
   setAudio();
   tick();
 }
 
 function drawSidebar() {
-  const current = (key) => (key !== view.section ? {} : { 'aria-current': workout() || view.book || view.avatar || view.missing ? 'true' : 'page' });
+  const current = (key) => (key !== view.section ? {} : { 'aria-current': workout() || view.book || view.avatar || view.background || view.missing ? 'true' : 'page' });
   $('sidebar').replaceChildren(el('p.brand', {}, 'Cycling Studio'), el('ul', {}, SECTIONS.map(([key, name]) => el('li', {},
     el('a', { href: `#${key}`, ...current(key) }, name)))));
 }
@@ -352,14 +366,14 @@ function pager(page, pages) {
 
 function header(s) {
   const lib = view.lib;
-  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape], categoryPill(s.music_style), s.avatar && el('a', { href: `#avatars/${s.avatar}` }, capital(s.avatar)),
+  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape] && el('a', { href: `#backgrounds/${s.landscape}` }, lib.landscapes[s.landscape]), categoryPill(s.music_style), s.avatar && el('a', { href: `#avatars/${s.avatar}` }, capital(s.avatar)),
     s.languages?.map(language).join(', '), s.seed !== undefined && `seed ${s.seed}`].filter(Boolean);
   const range = lib.levels[s.level]?.duration;
   return el('header', {},
     el('h1', {}, s.title),
     el('p.meta', {}, bits.flatMap((b, i) => (i ? [' · ', b] : [b]))),
     s.length_s ? el('p.meta', {}, `${mmss(s.length_s)} long${range ? ` (allowed ${mmss(range[0])}–${mmss(range[1])})` : ''}, `
-      + `${s.tracks.length} tracks, ${s.songs} with a song, ${s.adapted} adapted`) : null,
+      + `${s.tracks.length} tracks, ${s.songs} with a song, ${s.adapted} adapted, ${s.backgrounds} with a background`) : null,
     s.errors.length ? el('div.errors', {}, el('b', {}, 'This workout breaks its rules'),
       el('ul', {}, s.errors.map((e) => el('li', {}, e)))) : null);
 }
@@ -920,6 +934,78 @@ function genre(key, id, s, songs, unfolded) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Backgrounds: the landscapes, with their looks (backgrounds/landscapes/)
+
+/** A frame of a look. Until it is made, its three colours: sky, horizon and ground. */
+const scene = (look, text) => (look?.picture ? el('div.scene', {}, el('img', { src: look.picture, alt: '', loading: 'lazy' }))
+  : el('div.scene', { style: { background: look ? `linear-gradient(${look.colours[0]}, ${look.colours[1]} 56%, ${look.colours[2]} 58%)` : 'var(--panel)' } }, text && el('span', {}, text)));
+const isMade = (look) => look.drawn.length > 0;
+const HERE = 'Made here';       // the source of what the generator draws (backgrounds/looks.py)
+
+function drawBackgrounds() {
+  const list = view.backgrounds ?? [];
+  $('main').replaceChildren(...(view.missing ? [route().id ? back('#backgrounds', 'Backgrounds') : '', el('h1', {}, 'Backgrounds'), el('p.note.bad', {}, view.missing)] : [
+    el('h1', {}, 'Backgrounds'), el('p.meta', {}, 'The landscapes of the workouts, each with several looks.'),
+    el('ul.places', {}, list.map((b) => el('li', {}, scene(b.looks.find((l) => l.picture) ?? b.looks[0], 'No picture yet'), el('div', {},
+      el('h2', {}, el('a', { href: `#backgrounds/${b.id}` }, b.name)), el('p.meta', {}, b.description),
+      b.problems.length ? el('span.pill.bad', {}, 'Breaks its rules') : null))))]));
+}
+
+function drawBackground(b) {
+  const l = b.looks.find((x) => x.id === view.look) ?? b.looks[0];
+  $('main').replaceChildren(back('#backgrounds', 'Backgrounds'), el('h1', {}, b.name), el('p.meta', {}, b.description),
+    b.problems.length ? el('div.errors', {}, el('b', {}, 'This background breaks its rules'), el('ul', {}, b.problems.map((e) => el('li', {}, e)))) : '',
+    b.looks.length ? el('nav.tabs.look-tabs', { 'aria-label': `Looks of ${b.name}` }, b.looks.map((x) => el('a', {
+      href: `#backgrounds/${b.id}/${x.id}`, 'aria-current': x === l ? 'page' : 'false' }, x.name))) : '',
+    ...(l ? lookPanel(b, l) : []),
+    b.to_find.length ? el('section.part', {}, el('h2', {}, 'Still to find'), el('p.meta', {}, `For any look of ${b.name}.`), el('ul', {}, b.to_find.map((t) => el('li', {}, t)))) : '');
+}
+
+const creditLine = (a) => `"${a.name}" by ${a.authors.join(', ')} (${a.url}), ${a.license}`;
+
+/** One look: its picture and what it is like, and its two lists of assets. */
+function lookPanel(b, l) {
+  const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
+  const drawn = l.drawn.map((id) => b.assets[id]).filter((a) => a && a.source !== HERE), made = isMade(l);
+  return [
+    el('section.look', {}, scene(l, made ? 'No picture on this computer' : 'Not made yet'),
+      el('dl', {}, row('Sky', l.sky), row('Light', l.light), row('Air', l.air), row('Ground', l.ground), row('Map', `${l.map} (seed ${l.seed})`), row('Finish', l.finish),
+        row('Workout', l.workouts.length ? l.workouts.map((w) => el('a', { href: `#workouts/${w.id}`, 'aria-label': w.title }, w.title.replace(` · ${b.name}`, ''))) : 'No workout has this map yet'))),
+    el('section.part', {}, el('h2', {}, `In use (${l.in_use.length})`),
+      el('p.meta', {}, made ? 'What this look has. “To add” means that it is not in the video yet.' : 'What this look will have when it is made.'),
+      l.in_use.length ? assetTable(b, l, l.in_use, true) : el('p.note', {}, 'None yet. Choose them from the proposed ones.'),
+      drawn.length ? el('div.controls', {}, copyButton('Copy credits', drawn.map(creditLine).join('\n'))) : null),
+    el('section.part', {}, el('h2', {}, `Proposed (${l.proposed.length})`), el('p.meta', {}, 'Ideas for this look. Nothing here is used until you move it.'),
+      l.proposed.length ? assetTable(b, l, l.proposed, false) : el('p.note', {}, 'None left.'))];
+}
+
+/** The picture of an asset (backgrounds/thumbs.py), with a link to its page if it has one. */
+const thumb = (a) => el(a.url ? 'a.thumb' : 'span.thumb', { ...(a.url && { href: a.url, target: '_blank', rel: 'noopener', tabindex: -1 }), 'aria-hidden': true },
+  a.picture ? el('img', { src: a.picture, alt: '', loading: 'lazy' }) : null);
+
+/** What an asset is waiting for in a look that is made: the video still shows it as it was. */
+const pending = (l, id, used) => (!isMade(l) || used === l.drawn.includes(id) ? null : el('span.pill', {}, used ? 'To add' : 'To take out'));
+
+function assetTable(b, l, ids, used) {
+  const move = (id, a) => act(`asset ${id}`, async () => {
+    const { before } = await api('/api/looks/use', { background: b.id, look: l.id, asset: id, in_use: !used });
+    if (before) toast(`${a.name} is the sky now. ${b.assets[before].name} is proposed again`);
+    return before ? false : undefined;
+  }, used ? `${a.name} is proposed again` : `${a.name} is in use`);
+  const line = ([id, a]) => el('tr', {},
+    el('td', {}, el('div.asset', {}, thumb(a), el('div', {}, a.url ? el('a', { href: a.url, target: '_blank', rel: 'noopener' }, a.name) : el('span', {}, a.name),
+      el('small', {}, a.kind === 'built' ? HERE : capital(a.kind)), pending(l, id, used)))),
+    el('td', {}, capital(a.use)),
+    el('td', {}, a.rules.length ? el('ul', {}, a.rules.map((r) => el('li', {}, r.text))) : '–'),
+    el('td', {}, a.how ?? [a.license.startsWith(a.source) ? a.license : `${a.source}, ${a.license}`, el('small', {}, `By ${a.authors.join(', ')}`)]),
+    el('td', {}, el('div.controls', {}, el('button', { disabled: Boolean(view.busy), 'aria-label': used ? `Move ${a.name} back to proposed` : `Use ${a.name}`, onclick: () => move(id, a) },
+      label(`asset ${id}`, used ? 'Remove' : 'Use', 'Moving…')))));
+  return el('div.scroll', {}, el('table.assets', {},
+    el('thead', {}, el('tr', {}, ['Asset', 'Used for', 'Rules', 'Where it comes from'].map((h) => el('th', { scope: 'col' }, h)), el('th', { scope: 'col', 'aria-label': 'Move' }))),
+    el('tbody', {}, ids.map((id) => [id, b.assets[id]]).filter(([, a]) => a).map(line))));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Avatars: the 3D view is the viewer of avatar/web/, embedded; the server serves it, so its `viewer` can be used from here
 
 const viewer = () => $('avatar-viewer')?.contentWindow?.viewer;
@@ -1109,7 +1195,7 @@ audio.onpause = audio.onseeked = audio.onended = tick;
 // ---------------------------------------------------------------------------------------------------------------
 
 history.scrollRestoration = 'manual';
-const place = () => (view.section === 'music' ? '#music' : view.section === 'avatars' ? `#avatars/${view.avatar?.id ?? ''}` : view.section === 'books' ? `#books/${view.book?.id ?? ''}` : workout()?.id ?? view.missing);      // nothing on the list
+const place = () => (view.section === 'music' ? '#music' : view.section === 'avatars' ? `#avatars/${view.avatar?.id ?? ''}` : view.section === 'backgrounds' ? `#backgrounds/${view.background?.id ?? ''}` : view.section === 'books' ? `#books/${view.book?.id ?? ''}` : workout()?.id ?? view.missing);      // nothing on the list
 addEventListener('hashchange', async () => {
   if (!view.lib) return;
   const from = place(), { hash } = view.list;

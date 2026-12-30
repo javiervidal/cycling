@@ -1,0 +1,631 @@
+{
+  "description": "A dark gravel track over lava fields covered in moss, between volcanoes and glacier rivers.",
+  "looks": [
+    {
+      "id": "green_moss",
+      "name": "Green moss",
+      "seed": 1,
+      "sky": "Deep blue with scattered white clouds",
+      "light": "Bright sun, with cloud shadows on the lava",
+      "air": "Clean and fresh",
+      "ground": "Black lava under bright green moss",
+      "map": "Winding through an old lava field, with a cone at the end",
+      "colours": [
+        "#3f6fb5",
+        "#cfdde9",
+        "#7aa534"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_48d_partly_cloudy_puresky",
+        "church_at_hvalsnes",
+        "old_farm_house_iceland",
+        "happiness_cairn",
+        "horse_victorberdugo1",
+        "megascans_icelandic_mossy_rock_formation",
+        "megascans_icelandic_moss_clusters",
+        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
+        "megascans_huge_icelandic_lava_cliff",
+        "megascans_icelandic_lava_outcrop",
+        "iceland_basalt_canyon",
+        "fingal_s_cave",
+        "moss_01",
+        "Moss002",
+        "Rock035",
+        "dark_rock",
+        "dark_rock_02",
+        "lichen_rock",
+        "gravelly_sand",
+        "basalt_columns",
+        "waterfalls"
+      ]
+    },
+    {
+      "id": "midnight_sun",
+      "name": "Midnight sun",
+      "seed": 2,
+      "sky": "Clear blue with an orange line at the horizon",
+      "light": "Golden light at ground level, endless shadows",
+      "air": "Transparent",
+      "ground": "Golden moss, black sand",
+      "map": "Open black plain, with table mountains far away",
+      "colours": [
+        "#5f7fc0",
+        "#f6c27a",
+        "#5b5236"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "syferfontein_0d_clear_puresky",
+        "church_at_hvalsnes",
+        "old_farm_house_iceland",
+        "happiness_cairn",
+        "horse_victorberdugo1",
+        "megascans_icelandic_mossy_rock_formation",
+        "megascans_icelandic_moss_clusters",
+        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
+        "megascans_huge_icelandic_lava_cliff",
+        "megascans_icelandic_lava_outcrop",
+        "iceland_basalt_canyon",
+        "fingal_s_cave",
+        "moss_01",
+        "Moss002",
+        "Rock035",
+        "dark_rock",
+        "dark_rock_02",
+        "lichen_rock",
+        "gravelly_sand",
+        "basalt_columns",
+        "waterfalls"
+      ]
+    },
+    {
+      "id": "black_sand_and_glacier",
+      "name": "Black sand and glacier",
+      "seed": 3,
+      "sky": "Half deep blue, half thin bright cloud",
+      "light": "Clear, cool, medium shadows",
+      "air": "Cold and sharp",
+      "ground": "Black sand, pale streams, white ice",
+      "map": "Across a plain of glacier rivers, with the ice cap ahead",
+      "colours": [
+        "#5a7199",
+        "#dfe3e8",
+        "#34363a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "aristea_wreck_puresky",
+        "church_at_hvalsnes",
+        "piaggio_p_166_wreck",
+        "happiness_cairn",
+        "megascans_icelandic_mossy_rock_formation",
+        "megascans_icelandic_moss_clusters",
+        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
+        "megascans_huge_icelandic_lava_cliff",
+        "megascans_icelandic_lava_outcrop",
+        "iceland_basalt_canyon",
+        "fingal_s_cave",
+        "moss_01",
+        "Moss002",
+        "Rock035",
+        "dark_rock",
+        "dark_rock_02",
+        "lichen_rock",
+        "gravelly_sand",
+        "basalt_columns",
+        "waterfalls"
+      ]
+    },
+    {
+      "id": "steam_in_the_sun",
+      "name": "Steam in the sun",
+      "seed": 4,
+      "sky": "Soft blue, bright around the sun",
+      "light": "Low sun behind the steam, which glows",
+      "air": "White and golden steam from the ground, beside the track",
+      "ground": "Ochre, orange and yellow earth, without grass",
+      "map": "Among low hills with vents and warm streams",
+      "colours": [
+        "#5d93b5",
+        "#f0ead2",
+        "#c9853f"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "quarry_04_puresky",
+        "church_at_hvalsnes",
+        "happiness_cairn",
+        "megascans_icelandic_mossy_rock_formation",
+        "megascans_icelandic_moss_clusters",
+        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
+        "megascans_huge_icelandic_lava_cliff",
+        "megascans_icelandic_lava_outcrop",
+        "iceland_basalt_canyon",
+        "fingal_s_cave",
+        "moss_01",
+        "Moss002",
+        "Rock035",
+        "dark_rock",
+        "dark_rock_02",
+        "lichen_rock",
+        "gravelly_sand",
+        "basalt_columns",
+        "steam",
+        "waterfalls"
+      ]
+    },
+    {
+      "id": "snow_on_lava",
+      "name": "Snow on lava",
+      "seed": 5,
+      "sky": "Clear, cold blue",
+      "light": "Low warm sun from one side",
+      "air": "Very clean",
+      "ground": "Black rock drawn on thin snow",
+      "map": "Up and down the side of a volcano, with craters",
+      "colours": [
+        "#5a7fae",
+        "#e8dcc8",
+        "#8f949b"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_late_afternoon_puresky",
+        "church_at_hvalsnes",
+        "happiness_cairn",
+        "megascans_icelandic_mossy_rock_formation",
+        "megascans_icelandic_moss_clusters",
+        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
+        "megascans_huge_icelandic_lava_cliff",
+        "megascans_icelandic_lava_outcrop",
+        "iceland_basalt_canyon",
+        "fingal_s_cave",
+        "moss_01",
+        "Moss002",
+        "Rock035",
+        "Snow012",
+        "dark_rock",
+        "dark_rock_02",
+        "lichen_rock",
+        "gravelly_sand",
+        "basalt_columns",
+        "waterfalls"
+      ]
+    },
+    {
+      "id": "wind_on_the_black_beach",
+      "name": "Wind on the black beach",
+      "seed": 6,
+      "sky": "Strong blue with large, fast white clouds",
+      "light": "Sun and cloud shadows, with white surf against the black sand",
+      "air": "Very clear, sea spray",
+      "ground": "Black sand and bright green moss",
+      "map": "Between a black beach and tall cliffs",
+      "colours": [
+        "#4a63b0",
+        "#e6ebf1",
+        "#34363a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "table_mountain_2_puresky",
+        "church_at_hvalsnes",
+        "old_fishermans_house_iceland",
+        "point_reyes_shipwreck",
+        "happiness_cairn",
+        "megascans_icelandic_mossy_rock_formation",
+        "megascans_icelandic_moss_clusters",
+        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
+        "megascans_huge_icelandic_lava_cliff",
+        "megascans_icelandic_lava_outcrop",
+        "iceland_basalt_canyon",
+        "fingal_s_cave",
+        "moss_01",
+        "Moss002",
+        "Rock035",
+        "dark_rock",
+        "dark_rock_02",
+        "lichen_rock",
+        "gravelly_sand",
+        "basalt_columns",
+        "waterfalls"
+      ]
+    }
+  ],
+  "assets": {
+    "table_mountain_2_puresky": {
+      "kind": "sky",
+      "name": "Table Mountain 2 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/table_mountain_2_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "quarry_04_puresky": {
+      "kind": "sky",
+      "name": "Quarry 04 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/quarry_04_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "kloofendal_48d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "syferfontein_0d_clear_puresky": {
+      "kind": "sky",
+      "name": "Syferfontein 0d Clear (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/syferfontein_0d_clear_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "aristea_wreck_puresky": {
+      "kind": "sky",
+      "name": "Aristea Wreck (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/aristea_wreck_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_late_afternoon_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Late Afternoon (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_late_afternoon_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "church_at_hvalsnes": {
+      "kind": "model",
+      "name": "The church at Hvalsnes",
+      "use": "stone church, scanned in Iceland",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/ed26a84c678f49428d956258520d4e9c",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "VisitReykjanes"
+      ]
+    },
+    "old_farm_house_iceland": {
+      "kind": "model",
+      "name": "Old Farm House",
+      "use": "old farm, scanned in Iceland",
+      "rules": [
+        {
+          "text": "Simplify first: it has 830,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/8567d39795814f06865a9e94e16f65ed",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Pers Scans"
+      ]
+    },
+    "old_fishermans_house_iceland": {
+      "kind": "model",
+      "name": "Old Fisherman's House",
+      "use": "fisherman's house, scanned in an Icelandic fjord",
+      "rules": [
+        {
+          "text": "Simplify first: it has 1 million faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/06e8855e09144812b12e1d65f4a63ae4",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Arhidrona"
+      ]
+    },
+    "point_reyes_shipwreck": {
+      "kind": "model",
+      "name": "Point Reyes Shipwreck - Marin County",
+      "use": "stranded fishing boat",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/b93140adf486475db064eab7da4a675a",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "David Antalek"
+      ]
+    },
+    "piaggio_p_166_wreck": {
+      "kind": "model",
+      "name": "Piaggio P-166 Portofino wrecked Airplane",
+      "use": "plane wreck on the black sand, like the one of Sólheimasandur",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/c2594a2d3a5d45868923264237085457",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "robertmasiboda"
+      ]
+    },
+    "happiness_cairn": {
+      "kind": "model",
+      "name": "Happiness cairn",
+      "use": "cairns that mark the track",
+      "rules": [
+        {
+          "text": "Simplify first: it has 344,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/5859b9b7c733414e8d1f64e719bbb8be",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "alban"
+      ]
+    },
+    "horse_victorberdugo1": {
+      "kind": "model",
+      "name": "Horse",
+      "use": "horses",
+      "rules": [
+        {
+          "text": "Still and far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/2f4639623e684c44acb68922585d7a09",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "victorberdugo1"
+      ]
+    },
+    "megascans_icelandic_mossy_rock_formation": {
+      "kind": "model",
+      "name": "Icelandic Mossy Rock Formation",
+      "use": "mossy rocks scanned in Iceland",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/2e8acbe5-1428-4af8-87e2-e54fdac74bd2",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_icelandic_moss_clusters": {
+      "kind": "model",
+      "name": "Icelandic Moss Clusters",
+      "use": "thick cushions of moss",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d97d55d3-4dbb-4afd-be86-b42519f8ddb0",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_tundra_icelandic_rock_mossy_volcanic_large_05": {
+      "kind": "model",
+      "name": "Tundra Icelandic Rock Mossy Volcanic Large 05",
+      "use": "big mossy rocks",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/c8ac8157-a859-4f96-beef-be9d1a7b8c7a",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_huge_icelandic_lava_cliff": {
+      "kind": "model",
+      "name": "Huge Icelandic Lava Cliff",
+      "use": "lava cliffs",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/0dc86e6d-a171-4a74-8733-168214cd8842",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_icelandic_lava_outcrop": {
+      "kind": "model",
+      "name": "Icelandic Lava Outcrop",
+      "use": "lava at the edge of the path",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/750b0be4-f026-480a-b88f-60d1bf15aee6",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "iceland_basalt_canyon": {
+      "kind": "model",
+      "name": "Iceland Basalt Canyon",
+      "use": "canyon of basalt columns (scan)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/8a1440f9f4fb4998a7a3cb4cecfa868f",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Sircher"
+      ]
+    },
+    "fingal_s_cave": {
+      "kind": "model",
+      "name": "Fingal's Cave",
+      "use": "wall of basalt columns (scan)",
+      "rules": [
+        {
+          "text": "Simplify first: it has 472,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f90c5e21087543238daa195828ea7800",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "megalitharchive"
+      ]
+    },
+    "moss_01": {
+      "kind": "model",
+      "name": "Moss 01",
+      "use": "moss near the path",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/moss_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "Moss002": {
+      "kind": "texture",
+      "name": "Moss002",
+      "use": "moss on the lava",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Moss002",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "Rock035": {
+      "kind": "texture",
+      "name": "Rock035",
+      "use": "black rock",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Rock035",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "Snow012": {
+      "kind": "texture",
+      "name": "Snow012",
+      "use": "snow on lava",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Snow012",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "dark_rock": {
+      "kind": "texture",
+      "name": "Dark Rock",
+      "use": "lava",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/dark_rock",
+      "license": "CC0",
+      "authors": [
+        "Amal Kumar"
+      ]
+    },
+    "dark_rock_02": {
+      "kind": "texture",
+      "name": "Dark Rock 02",
+      "use": "cliffs",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/dark_rock_02",
+      "license": "CC0",
+      "authors": [
+        "Amal Kumar"
+      ]
+    },
+    "lichen_rock": {
+      "kind": "texture",
+      "name": "Lichen Rock",
+      "use": "old lava",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/lichen_rock",
+      "license": "CC0",
+      "authors": [
+        "Rico Cilliers"
+      ]
+    },
+    "gravelly_sand": {
+      "kind": "texture",
+      "name": "Gravelly Sand",
+      "use": "track",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/gravelly_sand",
+      "license": "CC0",
+      "authors": [
+        "Dario Barresi"
+      ]
+    },
+    "basalt_columns": {
+      "kind": "built",
+      "name": "Basalt columns",
+      "use": "cliffs of columns that repeat well",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: drawn by the generator, with the scans as reference"
+    },
+    "steam": {
+      "kind": "built",
+      "name": "Steam",
+      "use": "steam from the ground",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: particles"
+    },
+    "waterfalls": {
+      "kind": "built",
+      "name": "Waterfalls",
+      "use": "waterfalls on the cliffs",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: a moving texture"
+    }
+  },
+  "to_find": []
+}

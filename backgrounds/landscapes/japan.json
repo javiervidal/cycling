@@ -1,0 +1,729 @@
+{
+  "description": "A quiet path under cherry trees in blossom, by rivers, old walls and wooden temples.",
+  "looks": [
+    {
+      "id": "full_bloom",
+      "name": "Full bloom",
+      "seed": 1,
+      "sky": "Bright blue, small clouds low down",
+      "light": "Clear morning sun through the flowers",
+      "air": "Clean, some petals in the air",
+      "ground": "Pale pink crowns, fresh green grass",
+      "map": "Under a tunnel of cherry trees along a river",
+      "colours": [
+        "#3e72c4",
+        "#e6dbe8",
+        "#efb9c8"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "rustig_koppie_puresky",
+        "japanese_village_house",
+        "japanese_red_bridge",
+        "japanese_garden_bench",
+        "cherry_blossom_trees",
+        "japanese_cherry_tree_medium_poly",
+        "japanese_torii_gate_game_asset",
+        "torii_gate_at_kinosaki_japan",
+        "japanese_stone_lanterns",
+        "megascans_japanese_stone_lantern",
+        "megascans_japanese_stone_bridge",
+        "nachi_three_story_pagoda",
+        "megascans_japanese_mossy_boulder",
+        "rock_moss_set_01",
+        "japanese_stone_wall",
+        "flower_scattered_dirt",
+        "falling_petals"
+      ]
+    },
+    {
+      "id": "petal_rain",
+      "name": "Petal rain",
+      "seed": 2,
+      "sky": "Thin white clouds with blue",
+      "light": "Soft, slightly veiled",
+      "air": "Many petals on the wind",
+      "ground": "The path pink with petals",
+      "map": "Wide park with ponds and small bridges",
+      "colours": [
+        "#8c9ab5",
+        "#efe6ea",
+        "#e2a5b8"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "aristea_wreck_puresky",
+        "japanese_red_bridge",
+        "megascans_japanese_park_stairs",
+        "japanese_garden_bench",
+        "cherry_blossom_trees",
+        "japanese_cherry_tree_medium_poly",
+        "japanese_torii_gate_game_asset",
+        "torii_gate_at_kinosaki_japan",
+        "japanese_stone_lanterns",
+        "megascans_japanese_stone_lantern",
+        "megascans_japanese_stone_bridge",
+        "nachi_three_story_pagoda",
+        "horyu_ji_temple",
+        "megascans_japanese_mossy_boulder",
+        "rock_moss_set_01",
+        "japanese_stone_wall",
+        "flower_scattered_dirt",
+        "falling_petals"
+      ]
+    },
+    {
+      "id": "temple_at_first_light",
+      "name": "Temple at first light",
+      "seed": 3,
+      "sky": "Pale blue, gold at the horizon",
+      "light": "Low sun, with rays between the trees",
+      "air": "Thin golden mist among the trunks",
+      "ground": "Bright moss, wet stone, red torii",
+      "map": "Up a wooded hill, past gates and lanterns",
+      "colours": [
+        "#9fb0c4",
+        "#f3cd98",
+        "#6d8a45"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_sunrise_puresky",
+        "kasa_jizo",
+        "megascans_japanese_komainu_statue",
+        "megascans_japanese_park_stairs",
+        "megascans_japanese_shrine_stone_floor",
+        "cherry_blossom_trees",
+        "japanese_cherry_tree_medium_poly",
+        "japanese_torii_gate_game_asset",
+        "torii_gate_at_kinosaki_japan",
+        "japanese_stone_lanterns",
+        "megascans_japanese_stone_lantern",
+        "megascans_japanese_stone_bridge",
+        "siramori_jinja",
+        "nachi_three_story_pagoda",
+        "horyu_ji_temple",
+        "sh_k_ji_temple_gate_kyoto_japan",
+        "megascans_japanese_mossy_boulder",
+        "moss_01",
+        "rock_moss_set_01",
+        "japanese_stone_wall",
+        "stone_pathway"
+      ]
+    },
+    {
+      "id": "mountain_and_lake",
+      "name": "Mountain and lake",
+      "seed": 4,
+      "sky": "Clear, clean blue",
+      "light": "Bright morning sun",
+      "air": "Transparent",
+      "ground": "Pink trees, blue water, a snowy volcano",
+      "map": "Around a lake, with the volcano almost always in view",
+      "colours": [
+        "#5f86bd",
+        "#e3e9f1",
+        "#c9a3ad"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_mid_morning_puresky",
+        "blendkit_japanese_l_house",
+        "megascans_wooden_boat",
+        "cherry_blossom_trees",
+        "japanese_cherry_tree_medium_poly",
+        "japanese_torii_gate_game_asset",
+        "torii_gate_at_kinosaki_japan",
+        "japanese_stone_lanterns",
+        "megascans_japanese_stone_lantern",
+        "megascans_japanese_stone_bridge",
+        "nachi_three_story_pagoda",
+        "megascans_japanese_mossy_boulder",
+        "rock_moss_set_01",
+        "japanese_stone_wall"
+      ]
+    },
+    {
+      "id": "evening_lanterns",
+      "name": "Evening lanterns",
+      "seed": 5,
+      "sky": "Blue-grey, still bright at the horizon",
+      "light": "Dusk, with warm lanterns along the path",
+      "air": "Calm",
+      "ground": "Flowers lit from below, dark wood",
+      "map": "Streets of an old village and its canal",
+      "colours": [
+        "#66769a",
+        "#e2d6cf",
+        "#a57f7a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_dusk_1_puresky",
+        "japanese_village_house",
+        "blendkit_japanese_house",
+        "megascans_japanese_wooden_lamp",
+        "megascans_wooden_boat",
+        "cherry_blossom_trees",
+        "japanese_cherry_tree_medium_poly",
+        "japanese_torii_gate_game_asset",
+        "torii_gate_at_kinosaki_japan",
+        "japanese_stone_lanterns",
+        "megascans_japanese_stone_lantern",
+        "megascans_japanese_stone_bridge",
+        "japanese_house_minka",
+        "blendkit_japanese_zen_shrine",
+        "nachi_three_story_pagoda",
+        "megascans_japanese_mossy_boulder",
+        "rock_moss_set_01",
+        "japanese_stone_wall",
+        "stone_pathway"
+      ]
+    },
+    {
+      "id": "bamboo_and_rice_fields",
+      "name": "Bamboo and rice fields",
+      "seed": 6,
+      "sky": "Blue with a field of small white clouds",
+      "light": "Bright sun, green light inside the bamboo",
+      "air": "Clean and mild",
+      "ground": "Very green bamboo, flooded fields that reflect the blue sky, few cherry trees",
+      "map": "Terraces of rice, then a tunnel of bamboo",
+      "colours": [
+        "#55709c",
+        "#d8dfe7",
+        "#6f9f4a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_38d_partly_cloudy_puresky",
+        "blendkit_japanese_l_house",
+        "nakata_rice_terraces",
+        "kasa_jizo",
+        "cherry_blossom_trees",
+        "japanese_cherry_tree_medium_poly",
+        "free_bamboo_set",
+        "japanese_torii_gate_game_asset",
+        "torii_gate_at_kinosaki_japan",
+        "japanese_stone_lanterns",
+        "megascans_japanese_stone_lantern",
+        "megascans_japanese_stone_bridge",
+        "japanese_house_minka",
+        "nachi_three_story_pagoda",
+        "megascans_japanese_mossy_boulder",
+        "rock_moss_set_01",
+        "japanese_stone_wall",
+        "rice_field_water"
+      ]
+    }
+  ],
+  "assets": {
+    "qwantani_sunrise_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Sunrise (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "kloofendal_38d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "rustig_koppie_puresky": {
+      "kind": "sky",
+      "name": "Rustig Koppie (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rustig_koppie_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "aristea_wreck_puresky": {
+      "kind": "sky",
+      "name": "Aristea Wreck (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/aristea_wreck_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_mid_morning_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Mid Morning (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_mid_morning_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_dusk_1_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Dusk 1 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_dusk_1_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "japanese_village_house": {
+      "kind": "model",
+      "name": "Japanese Village House",
+      "use": "large village house with paper doors",
+      "rules": [
+        {
+          "text": "Simplify first: it has 344,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/2f1124bd921540d7816391f79eb436ea",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "tris.blend"
+      ]
+    },
+    "blendkit_japanese_l_house": {
+      "kind": "model",
+      "name": "Japanese L House Kagi Engawa House",
+      "use": "country house with a veranda",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/bef8a89f-5b9f-48fa-b134-c7f5f4283d67/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "supartwi archai"
+      ]
+    },
+    "blendkit_japanese_house": {
+      "kind": "model",
+      "name": "Japanese house",
+      "use": "old houses of the village street",
+      "rules": [],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/cc49adb8-f86d-4f19-808c-f50538c818c6/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "ali alipour"
+      ]
+    },
+    "japanese_red_bridge": {
+      "kind": "model",
+      "name": "Japanese Red Bridge",
+      "use": "red bridge over the pond",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/4ec6ccdf477b4f8fade42326122cc6bb",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Bhargav Limje"
+      ]
+    },
+    "nakata_rice_terraces": {
+      "kind": "model",
+      "name": "2～4月調査　中田の棚田　両生爬虫類哺乳類その他",
+      "use": "rice terraces, scanned in Japan, as a model for ours",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/53fcd1ff03a245f9ab921c5b6eb5eafe",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "amphi"
+      ]
+    },
+    "kasa_jizo": {
+      "kind": "model",
+      "name": "Kasa Jizō (笠地蔵), O-jizo-sama(お地蔵さま), Ksitigarbha",
+      "use": "small stone statues by the path",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/33d62e3ed1bb4d7e854e2bf2cf5b5982",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "pierreparfait01"
+      ]
+    },
+    "megascans_japanese_komainu_statue": {
+      "kind": "model",
+      "name": "Japanese Komainu Statue",
+      "use": "guardian lions at the gate",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/d2a0a9bf-017e-467e-ad81-d3832aa728fd",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_japanese_park_stairs": {
+      "kind": "model",
+      "name": "Japanese Park Stairs",
+      "use": "stone steps up to the temple",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/7e92f52a-ae1e-4ba8-aa58-28580a36e58e",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_japanese_shrine_stone_floor": {
+      "kind": "model",
+      "name": "Japanese Shrine Stone Floor",
+      "use": "paving near the temples",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/a79ac890-8596-4a0d-aaf7-e3152b836b59",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_japanese_wooden_lamp": {
+      "kind": "model",
+      "name": "Japanese Wooden Lamp",
+      "use": "lit wooden lamps along the path",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/24a4bf0f-e0ce-4481-ae62-3e2b226b8fff",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_wooden_boat": {
+      "kind": "model",
+      "name": "Wooden Boat",
+      "use": "rowing boats on the lake and the canal",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/44ddaeb1-fe4c-4db5-bdec-fa58d5e82622",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "japanese_garden_bench": {
+      "kind": "model",
+      "name": "Japanese Garden Bench",
+      "use": "benches under the cherry trees",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/df71b965d0ba4a9596375133ac785e21",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Anastasiia Shevchenko"
+      ]
+    },
+    "cherry_blossom_trees": {
+      "kind": "model",
+      "name": "Cherry Blossom Trees",
+      "use": "cherry trees in blossom",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f69be55d2e4f4f73b568ebb185bd8496",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Jagobo"
+      ]
+    },
+    "japanese_cherry_tree_medium_poly": {
+      "kind": "model",
+      "name": "Japanese Cherry Tree (medium-Poly)",
+      "use": "cherry trees for the middle distance",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/e0306a4402b44fa08f55aa58518dcb9c",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Sereib"
+      ]
+    },
+    "free_bamboo_set": {
+      "kind": "model",
+      "name": "Free Bamboo Set",
+      "use": "bamboo forest",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/e9f9fa5397814f81bf85ad06acf5bf30",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "JonhGillessen"
+      ]
+    },
+    "japanese_torii_gate_game_asset": {
+      "kind": "model",
+      "name": "Japanese Torii gate Game Asset",
+      "use": "red torii",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/e12d2fa1b2b94928b8b87cb7787e2462",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Bazylonator"
+      ]
+    },
+    "torii_gate_at_kinosaki_japan": {
+      "kind": "model",
+      "name": "Torii gate at Kinosaki, Japan",
+      "use": "stone torii (scan)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/3ed35b9d45014164a25484043aadd8d1",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "HoangHiepVu"
+      ]
+    },
+    "japanese_stone_lanterns": {
+      "kind": "model",
+      "name": "Japanese stone lanterns",
+      "use": "five stone lanterns along the path",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/bc153f0de79442289c449141834703c0",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "patrakeevasveta"
+      ]
+    },
+    "megascans_japanese_stone_lantern": {
+      "kind": "model",
+      "name": "Japanese Stone Lantern",
+      "use": "mossy stone lantern",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/3435efc6-08eb-452a-9c3a-b145c1d24f14",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_japanese_stone_bridge": {
+      "kind": "model",
+      "name": "Japanese Stone Bridge",
+      "use": "stone bridge",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/686407e6-a6ea-4f57-962e-1401bcfd7140",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "japanese_house_minka": {
+      "kind": "model",
+      "name": "Japanese house 'minka'",
+      "use": "country houses with thatched roofs",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/1b757cde000240cb84d571032946bfe6",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "kolya5561"
+      ]
+    },
+    "siramori_jinja": {
+      "kind": "model",
+      "name": "SIRAMORI JINJA",
+      "use": "small old wooden shrine by the path",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/abcca5433f9e4a1193c8f50a55c7492e",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Kazz"
+      ]
+    },
+    "blendkit_japanese_zen_shrine": {
+      "kind": "model",
+      "name": "Japanese Zen Shrine - Asian Temple",
+      "use": "wooden shrine with lit paper doors",
+      "rules": [
+        {
+          "text": "Simplify first: it has 335,000 faces"
+        }
+      ],
+      "source": "Blendkit",
+      "url": "https://www.blendkit.com/asset-gallery-detail/e4c4756e-f6df-4e9f-a8f2-67da11ac510b/",
+      "license": "Blendkit Royalty Free",
+      "authors": [
+        "Digi Motion Studio by Viet Luan Tran"
+      ]
+    },
+    "nachi_three_story_pagoda": {
+      "kind": "model",
+      "name": "Nachi Three-story Pagoda Model (Modular)",
+      "use": "pagoda, above the cherry trees",
+      "rules": [
+        {
+          "text": "Only far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/c08c18b4665f48eb814198e98da67064",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "ReeTesh_7338"
+      ]
+    },
+    "horyu_ji_temple": {
+      "kind": "model",
+      "name": "Japanese Hōryū-ji Temple (Replica)",
+      "use": "large temple hall",
+      "rules": [
+        {
+          "text": "Simplify first: it has 2.5 million faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/a764899f1e7c45e6a2a3d8911ab436d3",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "ReeTesh_7338"
+      ]
+    },
+    "sh_k_ji_temple_gate_kyoto_japan": {
+      "kind": "model",
+      "name": "Shōkōji Temple Gate - Kyoto, Japan",
+      "use": "temple gate (scan)",
+      "rules": [
+        {
+          "text": "Simplify first: it has 879,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/ab21b6e16f4f4e139bc68455934bbf8e",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Azad Balabanian"
+      ]
+    },
+    "megascans_japanese_mossy_boulder": {
+      "kind": "model",
+      "name": "Japanese Mossy Boulder",
+      "use": "mossy rocks",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/eb51bbdc-7038-4142-9184-af26e0fb2280",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "moss_01": {
+      "kind": "model",
+      "name": "Moss 01",
+      "use": "moss",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/moss_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "rock_moss_set_01": {
+      "kind": "model",
+      "name": "Rock Moss Set 01",
+      "use": "rocks",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0",
+      "authors": [
+        "Kless Gyzen"
+      ]
+    },
+    "japanese_stone_wall": {
+      "kind": "texture",
+      "name": "Japanese Stone Wall",
+      "use": "walls",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/japanese_stone_wall",
+      "license": "CC0",
+      "authors": [
+        "Rico Cilliers",
+        "Charlotte Baglioni",
+        "Dario Barresi"
+      ]
+    },
+    "stone_pathway": {
+      "kind": "texture",
+      "name": "Stone Pathway",
+      "use": "path near the temples",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/stone_pathway",
+      "license": "CC0",
+      "authors": [
+        "Amal Kumar"
+      ]
+    },
+    "flower_scattered_dirt": {
+      "kind": "texture",
+      "name": "Flower Scattered Dirt",
+      "use": "path with petals",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/flower_scattered_dirt",
+      "license": "CC0",
+      "authors": [
+        "Dimitrios Savva"
+      ]
+    },
+    "rice_field_water": {
+      "kind": "built",
+      "name": "Water of the rice fields",
+      "use": "flooded fields that reflect the sky",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: a plane of water on each terrace, with the scanned ones as reference"
+    },
+    "falling_petals": {
+      "kind": "built",
+      "name": "Falling petals",
+      "use": "petals in the air",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: particles"
+    }
+  },
+  "to_find": []
+}

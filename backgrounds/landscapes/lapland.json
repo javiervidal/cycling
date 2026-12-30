@@ -1,0 +1,680 @@
+{
+  "description": "A packed snow trail through a white forest, over frozen lakes and low, round fells.",
+  "looks": [
+    {
+      "id": "blue_sky_after_the_snowfall",
+      "name": "Blue sky after the snowfall",
+      "seed": 1,
+      "sky": "Clean, bright blue",
+      "light": "Low sun, long blue shadows, sparkling snow",
+      "air": "Icy and transparent",
+      "ground": "Fresh, untouched snow, firs completely white",
+      "map": "Through a dense forest with small clearings",
+      "colours": [
+        "#3f7fc0",
+        "#cfe6f7",
+        "#eef3f7"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "autumn_field_puresky",
+        "snowy_wooden_hut",
+        "old_summer_cabin_in_the_snow",
+        "sledge",
+        "wooden_fence_mehdi_shahsavan",
+        "snowy_log_pile",
+        "plantcatalog_norway_spruce",
+        "plantcatalog_black_spruce",
+        "snow_covered_deadwood",
+        "low_poly_swedish_cottage",
+        "megascans_snow_embankment",
+        "megascans_snow_pile",
+        "megascans_snowy_stump",
+        "megascans_modular_snow_road",
+        "fir_tree_01",
+        "pine_tree_01",
+        "Snow010A",
+        "snow_03",
+        "snow_floor",
+        "snow_field_aerial",
+        "snow_on_branches"
+      ]
+    },
+    {
+      "id": "northern_lights",
+      "name": "Northern lights",
+      "seed": 2,
+      "sky": "Dark blue with stars and green aurora",
+      "light": "Moonlight: the snow keeps the trail easy to see",
+      "air": "Still and very clear",
+      "ground": "Blue-white snow, dark firs",
+      "map": "Across a wide frozen lake, with the forest all around",
+      "colours": [
+        "#153a63",
+        "#4fbf8f",
+        "#8fa9c6"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_moonrise_puresky",
+        "snowy_wooden_hut",
+        "old_summer_cabin_in_the_snow",
+        "paleolithic_animal_hide_tent",
+        "campfire_mandrake",
+        "sledge",
+        "wooden_fence_mehdi_shahsavan",
+        "snowy_log_pile",
+        "plantcatalog_norway_spruce",
+        "plantcatalog_black_spruce",
+        "snow_covered_deadwood",
+        "low_poly_swedish_cottage",
+        "megascans_snow_embankment",
+        "megascans_snow_pile",
+        "megascans_snowy_stump",
+        "megascans_modular_snow_road",
+        "fir_tree_01",
+        "pine_tree_01",
+        "Snow010A",
+        "Ice002",
+        "snow_03",
+        "snow_floor",
+        "snow_field_aerial",
+        "snow_on_branches",
+        "aurora"
+      ]
+    },
+    {
+      "id": "polar_twilight",
+      "name": "Polar twilight",
+      "seed": 3,
+      "sky": "Pink and violet, the sun below the horizon",
+      "light": "No shadows, pink from the horizon",
+      "air": "Frozen mist near the ground",
+      "ground": "Snow in pink and lilac",
+      "map": "Low fells with few, small trees and long views",
+      "colours": [
+        "#8e86b0",
+        "#f0bcb4",
+        "#d5cbdc"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_dusk_2_puresky",
+        "snowy_wooden_hut",
+        "old_summer_cabin_in_the_snow",
+        "paleolithic_animal_hide_tent",
+        "campfire_mandrake",
+        "sledge",
+        "reindeer_3d",
+        "wooden_fence_mehdi_shahsavan",
+        "snowy_log_pile",
+        "plantcatalog_norway_spruce",
+        "plantcatalog_black_spruce",
+        "snow_covered_deadwood",
+        "low_poly_swedish_cottage",
+        "megascans_snow_embankment",
+        "megascans_snow_pile",
+        "megascans_snowy_stump",
+        "megascans_modular_snow_road",
+        "fir_tree_01",
+        "pine_tree_01",
+        "Snow010A",
+        "snow_03",
+        "snow_floor",
+        "snow_field_aerial",
+        "snow_on_branches"
+      ]
+    },
+    {
+      "id": "sun_and_snowflakes",
+      "name": "Sun and snowflakes",
+      "seed": 4,
+      "sky": "Blue between small white clouds",
+      "light": "Low sun, with flakes that shine as they fall",
+      "air": "A few snowflakes in the sunlight, views still open",
+      "ground": "Deep, sparkling snow, buried fences and rocks",
+      "map": "Narrow trail with firs close on both sides",
+      "colours": [
+        "#55709c",
+        "#e3e9f0",
+        "#eaf0f6"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_38d_partly_cloudy_puresky",
+        "snowy_wooden_hut",
+        "old_summer_cabin_in_the_snow",
+        "sledge",
+        "wooden_fence_mehdi_shahsavan",
+        "snowy_log_pile",
+        "plantcatalog_norway_spruce",
+        "plantcatalog_black_spruce",
+        "snow_covered_deadwood",
+        "low_poly_swedish_cottage",
+        "megascans_snow_embankment",
+        "megascans_snow_pile",
+        "megascans_snowy_stump",
+        "megascans_modular_snow_road",
+        "fir_tree_01",
+        "pine_tree_01",
+        "Snow010A",
+        "snow_03",
+        "snow_floor",
+        "snow_field_aerial",
+        "snow_on_branches",
+        "falling_snow"
+      ]
+    },
+    {
+      "id": "midwinter_sun",
+      "name": "Midwinter sun",
+      "seed": 5,
+      "sky": "Blue-green above, gold at the horizon",
+      "light": "The sun just over the horizon, ahead, through the trees",
+      "air": "Golden ice dust in the air",
+      "ground": "White snow with orange light and blue shade",
+      "map": "Along a frozen river with wide bends",
+      "colours": [
+        "#4d86a6",
+        "#f5d888",
+        "#e6dccb"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "quarry_01_puresky",
+        "snowy_wooden_hut",
+        "old_summer_cabin_in_the_snow",
+        "sledge",
+        "reindeer_3d",
+        "wooden_fence_mehdi_shahsavan",
+        "snowy_log_pile",
+        "snowy_bridge",
+        "plantcatalog_norway_spruce",
+        "plantcatalog_black_spruce",
+        "snow_covered_deadwood",
+        "low_poly_swedish_cottage",
+        "megascans_snow_embankment",
+        "megascans_snow_pile",
+        "megascans_snowy_stump",
+        "megascans_modular_snow_road",
+        "fir_tree_01",
+        "pine_tree_01",
+        "Snow010A",
+        "Ice002",
+        "snow_03",
+        "snow_floor",
+        "snow_field_aerial",
+        "snow_on_branches"
+      ]
+    },
+    {
+      "id": "spring_thaw",
+      "name": "Spring thaw",
+      "seed": 6,
+      "sky": "Bright blue, thin clouds around the sun",
+      "light": "High, strong sun, short shadows",
+      "air": "Clear and mild",
+      "ground": "Wet snow with patches of moss, grass and dark rock, open streams",
+      "map": "Hilly, going in and out of the forest",
+      "colours": [
+        "#4a6fae",
+        "#d9e3f0",
+        "#c3c5b2"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_43d_clear_puresky",
+        "snowy_wooden_hut",
+        "old_summer_cabin_in_the_snow",
+        "sledge",
+        "wooden_fence_mehdi_shahsavan",
+        "snowy_log_pile",
+        "snowy_bridge",
+        "plantcatalog_norway_spruce",
+        "plantcatalog_black_spruce",
+        "snow_covered_deadwood",
+        "low_poly_swedish_cottage",
+        "megascans_snow_embankment",
+        "megascans_snow_pile",
+        "megascans_snowy_stump",
+        "megascans_modular_snow_road",
+        "fir_tree_01",
+        "pine_tree_01",
+        "Snow010A",
+        "Snow014",
+        "snow_03",
+        "snow_floor",
+        "snow_field_aerial",
+        "snow_on_branches"
+      ]
+    }
+  ],
+  "assets": {
+    "kloofendal_38d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "autumn_field_puresky": {
+      "kind": "sky",
+      "name": "Autumn Field (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/autumn_field_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "qwantani_moonrise_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Moonrise (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_moonrise_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_dusk_2_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Dusk 2 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "quarry_01_puresky": {
+      "kind": "sky",
+      "name": "Quarry 01 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/quarry_01_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+      ]
+    },
+    "kloofendal_43d_clear_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 43d Clear (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal"
+      ]
+    },
+    "snowy_wooden_hut": {
+      "kind": "model",
+      "name": "Snowy Wooden Hut",
+      "use": "log hut with snow on the roof and lit windows",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/857c02ab61834df8a8d125ccce6fec2a",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "gecko0307"
+      ]
+    },
+    "old_summer_cabin_in_the_snow": {
+      "kind": "model",
+      "name": "Old summer cabin in the snow",
+      "use": "red cabin in the snow, a scan made in Sweden",
+      "rules": [
+        {
+          "text": "Simplify first: it has 999,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/357d03263ace45c59077690f399b8272",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Tricky_E"
+      ]
+    },
+    "paleolithic_animal_hide_tent": {
+      "kind": "model",
+      "name": "Paleolithic Animal Hide Tent",
+      "use": "tent of hides by the lake",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/080f7ff0eeb04e1dbc800c4fa02e66f3",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "naomimoore"
+      ]
+    },
+    "campfire_mandrake": {
+      "kind": "model",
+      "name": "Campfire",
+      "use": "fire by the tent",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/1f6834effb514d4c8a0fd34accb88251",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Mandrake"
+      ]
+    },
+    "sledge": {
+      "kind": "model",
+      "name": "Sledge",
+      "use": "sledge by the hut",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f8d0d883356b4e2fb9d9817ae63050cd",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Kroko.blend"
+      ]
+    },
+    "reindeer_3d": {
+      "kind": "model",
+      "name": "Reindeer 3D",
+      "use": "reindeer",
+      "rules": [
+        {
+          "text": "Still and far away"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/c98bb7b411274b4887bb6d12b4a657f2",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "soufiane oujihi"
+      ]
+    },
+    "wooden_fence_mehdi_shahsavan": {
+      "kind": "model",
+      "name": "Wooden fence -19MB",
+      "use": "fences half buried in the snow",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/c59c953b026743e898c59e009c9811b4",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Mehdi Shahsavan"
+      ]
+    },
+    "snowy_log_pile": {
+      "kind": "model",
+      "name": "Snowy Log Pile",
+      "use": "pile of logs with snow",
+      "rules": [
+        {
+          "text": "Simplify first: it has 300,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/4e2528365b7b480ab867c15ebebb4b59",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Aidan"
+      ]
+    },
+    "snowy_bridge": {
+      "kind": "model",
+      "name": "Snowy bridge",
+      "use": "wooden bridge over the river",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/1df9cfa691e144ea988bac99e07af98c",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "NoodlePoodle"
+      ]
+    },
+    "plantcatalog_norway_spruce": {
+      "kind": "model",
+      "name": "Realistic HD Norway spruce (17/43)",
+      "use": "spruces; the snow on their branches by shader (43 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/652321a0e80c4bb3a36dbe6c9542e3cb",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "plantcatalog_black_spruce": {
+      "kind": "model",
+      "name": "Realistic HD Black spruce (23/38)",
+      "use": "thin northern spruces; the snow on their branches by shader (38 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f492784f604747c0a6ab4d7bdd3ed66a",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "snow_covered_deadwood": {
+      "kind": "model",
+      "name": "Snow covered deadwood",
+      "use": "dead tree with real snow (scan)",
+      "rules": [
+        {
+          "text": "Simplify first: it has 660,000 faces"
+        }
+      ],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/269e5c5fd2bf44f48f180f76d2d77439",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Lassi Kaukonen"
+      ]
+    },
+    "low_poly_swedish_cottage": {
+      "kind": "model",
+      "name": "Low Poly Swedish Cottage",
+      "use": "red wooden cabin",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/1744964a82f04f8485fc68acfc8e540e",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "AnatomyOfDecay"
+      ]
+    },
+    "megascans_snow_embankment": {
+      "kind": "model",
+      "name": "Snow Embankment",
+      "use": "snow banks at the edge of the path",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/3d107ff1-74c8-47ae-82b5-c5e9e2146beb",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_snow_pile": {
+      "kind": "model",
+      "name": "Snow Pile",
+      "use": "snow mounds",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/8e55612b-1f02-4262-aad4-f1a00dfa7c62",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_snowy_stump": {
+      "kind": "model",
+      "name": "Snowy Stump",
+      "use": "stumps with snow",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/5d3de8ae-5274-4cd5-8246-b1a6d75ba246",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_modular_snow_road": {
+      "kind": "model",
+      "name": "Modular Snow Road",
+      "use": "path with packed snow",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/fbf01d52-b9f4-410a-a906-bab060c8f100",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "fir_tree_01": {
+      "kind": "model",
+      "name": "Fir Tree 01",
+      "use": "trees",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/fir_tree_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "pine_tree_01": {
+      "kind": "model",
+      "name": "Pine Tree 01",
+      "use": "trees",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/pine_tree_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "Snow010A": {
+      "kind": "texture",
+      "name": "Snow010A",
+      "use": "fresh snow",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Snow010A",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "Snow014": {
+      "kind": "texture",
+      "name": "Snow014",
+      "use": "melting snow",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Snow014",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "Ice002": {
+      "kind": "texture",
+      "name": "Ice002",
+      "use": "ice of the lake",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Ice002",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "snow_03": {
+      "kind": "texture",
+      "name": "Snow 03",
+      "use": "ground",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/snow_03",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "snow_floor": {
+      "kind": "texture",
+      "name": "Snow Floor",
+      "use": "trail",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/snow_floor",
+      "license": "CC0",
+      "authors": [
+        "eye-candy.xyz"
+      ]
+    },
+    "snow_field_aerial": {
+      "kind": "texture",
+      "name": "Snow Field Aerial",
+      "use": "open slopes",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/snow_field_aerial",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "snow_on_branches": {
+      "kind": "built",
+      "name": "Snow on the branches",
+      "use": "snow on the spruces",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: a shader. No free tree has it well done"
+    },
+    "aurora": {
+      "kind": "built",
+      "name": "Aurora",
+      "use": "northern lights",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: a shader in the sky"
+    },
+    "falling_snow": {
+      "kind": "built",
+      "name": "Falling snow",
+      "use": "flakes that shine in the sun",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: particles"
+    }
+  },
+  "to_find": []
+}

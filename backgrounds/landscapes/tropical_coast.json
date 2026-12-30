@@ -1,0 +1,637 @@
+{
+  "description": "A sandy path under coconut palms, next to a white beach and a clear, shallow sea.",
+  "looks": [
+    {
+      "id": "postcard_noon",
+      "name": "Postcard noon",
+      "seed": 1,
+      "sky": "Deep blue with scattered white clouds",
+      "light": "High sun, clean shadows of palms on the path",
+      "air": "Clean",
+      "ground": "White sand, turquoise water, bright green",
+      "map": "Along a curved beach, palms on the land side",
+      "colours": [
+        "#3f6fb5",
+        "#cfe4ee",
+        "#e8d9b0"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_48d_partly_cloudy_puresky",
+        "canoe_outrigged",
+        "fishingboat_godot2000",
+        "vietnamese_hammock",
+        "free_surfboards_saritasa",
+        "realistic_palm_tree_2_free",
+        "plantcatalog_royal_palm",
+        "megascans_tropical_palm",
+        "plantcatalog_chinese_hibiscus",
+        "plantcatalog_frangipani_tree",
+        "bamboo_hut",
+        "megascans_thai_beach_rocks",
+        "megascans_coconut",
+        "coast_line_01",
+        "island_tree_02",
+        "Ground093A",
+        "aerial_sand",
+        "coast_sand_01",
+        "waves"
+      ]
+    },
+    {
+      "id": "pink_sunrise",
+      "name": "Pink sunrise",
+      "seed": 2,
+      "sky": "Lilac and pink",
+      "light": "Very soft, from the sea",
+      "air": "Calm and clear",
+      "ground": "Pink sand, a sea like a mirror",
+      "map": "From bay to bay, on low ground by the water",
+      "colours": [
+        "#8e86b0",
+        "#f2b9b0",
+        "#cfa99a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_dusk_2_puresky",
+        "canoe_outrigged",
+        "fishingboat_godot2000",
+        "rustic_wooden_dock",
+        "realistic_palm_tree_2_free",
+        "plantcatalog_royal_palm",
+        "megascans_tropical_palm",
+        "plantcatalog_chinese_hibiscus",
+        "plantcatalog_frangipani_tree",
+        "bamboo_hut",
+        "atap_straw_house",
+        "megascans_thai_beach_rocks",
+        "megascans_coconut",
+        "coast_line_01",
+        "island_tree_02",
+        "Ground093A",
+        "aerial_sand",
+        "coast_sand_01",
+        "waves"
+      ]
+    },
+    {
+      "id": "jungle_and_cliffs",
+      "name": "Jungle and cliffs",
+      "seed": 3,
+      "sky": "Blue with a field of small clouds",
+      "light": "Sun in patches between the leaves",
+      "air": "Humid, blue in the distance",
+      "ground": "Dark green jungle, black rock, red earth",
+      "map": "Up and down between the jungle and the cliffs, with sudden sea views",
+      "colours": [
+        "#55709c",
+        "#d8dfe7",
+        "#3f6b35"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "kloofendal_38d_partly_cloudy_puresky",
+        "canoe_outrigged",
+        "fishingboat_godot2000",
+        "realistic_palm_tree_2_free",
+        "plantcatalog_royal_palm",
+        "tropical_plants_pack_m02p",
+        "megascans_tropical_palm",
+        "megascans_taro",
+        "plantcatalog_chinese_hibiscus",
+        "plantcatalog_frangipani_tree",
+        "bamboo_hut",
+        "megascans_thai_beach_rocks",
+        "megascans_coconut",
+        "coast_rocks_01",
+        "coast_line_01",
+        "island_tree_02",
+        "Ground093A",
+        "aerial_sand",
+        "coast_sand_01",
+        "waves"
+      ]
+    },
+    {
+      "id": "rainbow_over_the_sea",
+      "name": "Rainbow over the sea",
+      "seed": 4,
+      "sky": "Strong blue with large, bright clouds",
+      "light": "Strong sun on the beach",
+      "air": "Clean, with a shower far out at sea and its rainbow",
+      "ground": "Bright green, golden sand",
+      "map": "Windy side of the island, with palms bent over the path",
+      "colours": [
+        "#4d6fb8",
+        "#dfe5ee",
+        "#5f9a4a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "table_mountain_1_puresky",
+        "canoe_outrigged",
+        "fishingboat_godot2000",
+        "wooden_shack",
+        "fishing_net",
+        "realistic_palm_tree_2_free",
+        "plantcatalog_royal_palm",
+        "megascans_tropical_palm",
+        "plantcatalog_chinese_hibiscus",
+        "plantcatalog_frangipani_tree",
+        "bamboo_hut",
+        "megascans_thai_beach_rocks",
+        "megascans_coconut",
+        "coast_rocks_01",
+        "coast_line_01",
+        "island_tree_02",
+        "Ground093A",
+        "aerial_sand",
+        "coast_sand_01",
+        "waves",
+        "rainbow"
+      ]
+    },
+    {
+      "id": "tropical_sunset",
+      "name": "Tropical sunset",
+      "seed": 5,
+      "sky": "Violet with a strip of fire",
+      "light": "Orange sun on the water, palms in silhouette",
+      "air": "Warm, with some haze",
+      "ground": "Orange sand, violet sea",
+      "map": "A long, straight beach with a pier",
+      "colours": [
+        "#8f7fa6",
+        "#f5b35a",
+        "#7a5a4a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "belfast_sunset_puresky",
+        "canoe_outrigged",
+        "fishingboat_godot2000",
+        "wooden_shack",
+        "realistic_palm_tree_2_free",
+        "plantcatalog_royal_palm",
+        "megascans_tropical_palm",
+        "plantcatalog_chinese_hibiscus",
+        "plantcatalog_frangipani_tree",
+        "bamboo_hut",
+        "megascans_thai_beach_rocks",
+        "megascans_coconut",
+        "coast_line_01",
+        "island_tree_02",
+        "modular_wooden_pier",
+        "Ground093A",
+        "aerial_sand",
+        "coast_sand_01",
+        "waves"
+      ]
+    },
+    {
+      "id": "lagoon",
+      "name": "Lagoon",
+      "seed": 6,
+      "sky": "Soft, clear blue",
+      "light": "Morning sun, medium shadows",
+      "air": "Very clear",
+      "ground": "Pale sand, water in bands of green and blue",
+      "map": "On a strip of sand with water on both sides",
+      "colours": [
+        "#5e83ae",
+        "#e4ebf0",
+        "#d8c99a"
+      ],
+      "drawn": [],
+      "in_use": [],
+      "proposed": [
+        "qwantani_morning_puresky",
+        "canoe_outrigged",
+        "fishingboat_godot2000",
+        "rustic_wooden_dock",
+        "vietnamese_hammock",
+        "realistic_palm_tree_2_free",
+        "plantcatalog_royal_palm",
+        "megascans_tropical_palm",
+        "plantcatalog_chinese_hibiscus",
+        "plantcatalog_frangipani_tree",
+        "bamboo_hut",
+        "atap_straw_house",
+        "megascans_thai_beach_rocks",
+        "megascans_coconut",
+        "coast_line_01",
+        "island_tree_02",
+        "Ground093A",
+        "aerial_sand",
+        "coast_sand_01",
+        "waves"
+      ]
+    }
+  ],
+  "assets": {
+    "table_mountain_1_puresky": {
+      "kind": "sky",
+      "name": "Table Mountain 1 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/table_mountain_1_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "kloofendal_48d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_dusk_2_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Dusk 2 (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "kloofendal_38d_partly_cloudy_puresky": {
+      "kind": "sky",
+      "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ]
+    },
+    "belfast_sunset_puresky": {
+      "kind": "sky",
+      "name": "Belfast Sunset (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "license": "CC0",
+      "authors": [
+        "Greg Zaal",
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ]
+    },
+    "qwantani_morning_puresky": {
+      "kind": "sky",
+      "name": "Qwantani Morning (Pure Sky)",
+      "use": "sky",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/qwantani_morning_puresky",
+      "license": "CC0",
+      "authors": [
+        "Jarod Guest"
+      ]
+    },
+    "canoe_outrigged": {
+      "kind": "model",
+      "name": "Canoe Outrigged",
+      "use": "outrigger canoe on the sand",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/1f9c4d08a8a34107a0593976429b2c77",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "dwiseftiaji"
+      ]
+    },
+    "fishingboat_godot2000": {
+      "kind": "model",
+      "name": "FishingBoat",
+      "use": "painted fishing boat by the shore",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/cc4200e4018843f28ddca72adc61e887",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Godot2000"
+      ]
+    },
+    "wooden_shack": {
+      "kind": "model",
+      "name": "Wooden Shack",
+      "use": "fisherman's hut",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/b0bc474f7803488dbe0fa5aeef2e9ace",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Dominic Baker"
+      ]
+    },
+    "rustic_wooden_dock": {
+      "kind": "model",
+      "name": "Rustic Wooden Dock",
+      "use": "small dock over the shallow water",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/a2d3be37c4184bc79480912a625a50f1",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Evan16"
+      ]
+    },
+    "vietnamese_hammock": {
+      "kind": "model",
+      "name": "Traditional Vietnamese Hammock",
+      "use": "hammock between two palms",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/35282e45dd3842f1911666afa3135426",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Khoa Nguyen"
+      ]
+    },
+    "free_surfboards_saritasa": {
+      "kind": "model",
+      "name": "Game Ready | Free Surfboards",
+      "use": "surfboards by the beach hut",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/e79d7347ea4e4d6fbb649200d4911592",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Saritasa"
+      ]
+    },
+    "fishing_net": {
+      "kind": "model",
+      "name": "fishing net",
+      "use": "nets drying by the boats",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/cbb4bfc4e5654500a70dfe72ffc0ce0a",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "cozee4sure"
+      ]
+    },
+    "realistic_palm_tree_2_free": {
+      "kind": "model",
+      "name": "Realistic Palm Tree 2 Free",
+      "use": "coconut palms, many shapes",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/d05c8ffb6ec64a7184c4b673e21f7224",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "Next Spring"
+      ]
+    },
+    "plantcatalog_royal_palm": {
+      "kind": "model",
+      "name": "Realistic HD Royal palm (17/25)",
+      "use": "royal palms (25 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/58d2ec78aed74fd793779c602f62aa8b",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "tropical_plants_pack_m02p": {
+      "kind": "model",
+      "name": "Tropical Plants Pack M02P",
+      "use": "large-leaved plants",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/2f093afb792742438f0f7ba7eaab90f0",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "MozzarellaARC"
+      ]
+    },
+    "megascans_tropical_palm": {
+      "kind": "model",
+      "name": "Tropical Palm",
+      "use": "low palms of the undergrowth",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/a14792bb-cc06-4bfc-b657-ea85cca903d7",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_taro": {
+      "kind": "model",
+      "name": "Taro",
+      "use": "big leaves close to the path",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/237e6d64-548d-427c-b07b-bd019ee85742",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "plantcatalog_chinese_hibiscus": {
+      "kind": "model",
+      "name": "Realistic HD Chinese hibiscus (7/20)",
+      "use": "hibiscus in flower (20 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/4517d6f8a28e492494e03cf1bee12ecf",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "plantcatalog_frangipani_tree": {
+      "kind": "model",
+      "name": "Realistic HD Frangipani tree (13/50)",
+      "use": "frangipani trees (50 versions to choose from)",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/6afe1892d9fb419993cdfe54721110e9",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "PlantCatalog"
+      ]
+    },
+    "bamboo_hut": {
+      "kind": "model",
+      "name": "Bamboo hut",
+      "use": "beach hut",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/e54643cc881d40c9907d533540913cfa",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "iGauravRajput"
+      ]
+    },
+    "atap_straw_house": {
+      "kind": "model",
+      "name": "Atap (straw) house",
+      "use": "house on stilts",
+      "rules": [],
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/3d-models/f6dc892674be4265b0151f1534bee511",
+      "license": "CC-BY 4.0",
+      "authors": [
+        "1catalogue"
+      ]
+    },
+    "megascans_thai_beach_rocks": {
+      "kind": "model",
+      "name": "Thai Beach Rocks",
+      "use": "rocks of the beach",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/bf1cf231-d846-4045-82f0-448d572345be",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "megascans_coconut": {
+      "kind": "model",
+      "name": "Coconut",
+      "use": "coconuts on the sand",
+      "rules": [],
+      "source": "Fab (Megascans)",
+      "url": "https://www.fab.com/listings/34f5ce10-a334-42cd-9bad-7f2b4644912c",
+      "license": "Fab Standard License",
+      "authors": [
+        "Quixel Megascans"
+      ]
+    },
+    "coast_rocks_01": {
+      "kind": "model",
+      "name": "Coast Rocks 01",
+      "use": "rocks by the sea",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/coast_rocks_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "coast_line_01": {
+      "kind": "model",
+      "name": "Coast Line 01",
+      "use": "shore",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/coast_line_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "island_tree_02": {
+      "kind": "model",
+      "name": "Island Tree 02",
+      "use": "trees",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ]
+    },
+    "modular_wooden_pier": {
+      "kind": "model",
+      "name": "Modular Wooden Pier",
+      "use": "pier",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/modular_wooden_pier",
+      "license": "CC0",
+      "authors": [
+        "Rico Cilliers"
+      ]
+    },
+    "Ground093A": {
+      "kind": "texture",
+      "name": "Ground093A",
+      "use": "sand with ripples",
+      "rules": [],
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Ground093A",
+      "license": "CC0",
+      "authors": [
+        "Lennart Demes"
+      ]
+    },
+    "aerial_sand": {
+      "kind": "texture",
+      "name": "Aerial Sand",
+      "use": "beach",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/aerial_sand",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "coast_sand_01": {
+      "kind": "texture",
+      "name": "Coast Sand 01",
+      "use": "path",
+      "rules": [],
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/a/coast_sand_01",
+      "license": "CC0",
+      "authors": [
+        "Rob Tuytel"
+      ]
+    },
+    "waves": {
+      "kind": "built",
+      "name": "Waves",
+      "use": "waves that break on the shore",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: a shader on the water"
+    },
+    "rainbow": {
+      "kind": "built",
+      "name": "Rainbow",
+      "use": "rainbow over the sea",
+      "rules": [],
+      "source": "Made here",
+      "how": "To make: a shader in the sky"
+    }
+  },
+  "to_find": []
+}

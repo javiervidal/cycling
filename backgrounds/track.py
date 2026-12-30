@@ -10,6 +10,7 @@ Examples:
 Writes out/<workout>/<nn>_<track>.mp4 and its .json next to it (a piece adds its seconds to the name). render.py does the rendering.
 """
 import argparse
+import functools
 import json
 import pathlib
 import re
@@ -72,6 +73,40 @@ def config(workout: dict, index: int) -> dict:
     }
 
 
+def clip(workout: dict, index: int) -> pathlib.Path:
+    """The video of a whole track."""
+    return ROOT / "out" / workout["id"] / f"{index + 1:02d}_{re.sub(r'[^a-z0-9]+', '_', workout['tracks'][index]['name'].lower())}.mp4"
+
+
+@functools.lru_cache(maxsize=None)
+def _seconds(path: pathlib.Path, _mtime: int, _size: int) -> float | None:
+    try:
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                                    capture_output=True, text=True).stdout)
+    except (OSError, ValueError):
+        return None
+
+
+def seconds(path: pathlib.Path) -> float | None:
+    """Length of a video; None without one, or while it is being encoded. Read again only when the file changes."""
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    return _seconds(path, st.st_mtime_ns, st.st_size)
+
+
+def rendered(workout: dict, index: int) -> bool:
+    """Whether the whole track has its video, made from the workout as it is now, and is not being rendered again."""
+    out = clip(workout, index)
+    try:
+        saved = json.loads(out.with_suffix(".json").read_text())
+    except (OSError, ValueError):
+        return False
+    cfg, length = json.loads(json.dumps(config(workout, index))), seconds(out)
+    return saved == cfg and length is not None and abs(length - cfg["duration_s"]) < 0.1 and not out.with_suffix(".avi").exists()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("workout", help="id of the workout, or its JSON")
@@ -108,11 +143,10 @@ def render(workout: dict, index: int, a: argparse.Namespace) -> int:
     cfg = config(workout, index)
     total = cfg["duration_s"]
     length = a.duration if a.duration is not None else total - a.clip_from
-    name = f"{index + 1:02d}_{re.sub(r'[^a-z0-9]+', '_', workout['tracks'][index]['name'].lower())}"
+    out = clip(workout, index)
     if length < total:
         cfg.update(duration_s=length, clip_from_s=a.clip_from)
-        name += f"_{a.clip_from:g}-{a.clip_from + length:g}s"
-    out = ROOT / "out" / workout["id"] / f"{name}.mp4"
+        out = out.with_name(f"{out.stem}_{a.clip_from:g}-{a.clip_from + length:g}s.mp4")
     out.parent.mkdir(parents=True, exist_ok=True)
     path = out.with_suffix(".json")
     path.write_text(json.dumps(cfg, indent=2))
