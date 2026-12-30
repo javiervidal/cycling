@@ -10,6 +10,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import http.server
 import json
@@ -31,6 +32,7 @@ import fit       # noqa: E402  (workout/)
 import looks     # noqa: E402  (backgrounds/)
 import sync      # noqa: E402  (music/)
 import track as backgrounds  # noqa: E402  (backgrounds/)
+import r2         # noqa: E402  (backgrounds/)
 import validate  # noqa: E402  (workout/)
 
 WORKOUTS = REPO / "workout" / "workouts"
@@ -50,6 +52,8 @@ SHARED_FILES = [("assets/meshy/spin_bike.glb", "Spin bike"), ("assets/quaternius
 PICTURE_RE = re.compile(r"^/background/(\w+)/([\w-]+)$")      # a frame of a look, or thumbs/ and the picture of an asset
 COVER_RE = re.compile(r"^/cover/([\w-]+)$")
 LOCK = threading.Lock()     # one analysis or write at a time
+UPLOADS = {}                # {(workout, index of the track): {"percent"} or {"error"}}: the backgrounds on their way to R2
+UPLOADER = concurrent.futures.ThreadPoolExecutor(1)      # one at a time
 DIGESTS: dict = {}          # path -> (its stat, its sha256)
 
 
@@ -73,12 +77,13 @@ def library_revision() -> str:
     files = [sync.SOUNDS, *WORKOUTS.glob("*.json"), *sync.SONGS.glob("*/*/*"), *books.BOOKS.glob("*/book.json"),
              *CHARACTERS.iterdir(), *AVATAR.glob("assets/meshy/*.glb"), *AVATAR.glob("out/*/*_portrait.png"),
              *AVATAR.glob("assets/reference/*"), *check.ROOT.glob("scripts/*/*.json"),
-             *looks.LANDSCAPES.glob("*.json"), looks.CREDITS, *(backgrounds.ROOT / "out").glob("*/*.jpg")]
+             *looks.LANDSCAPES.glob("*.json"), looks.CREDITS, *([r2.MANIFEST] if r2.MANIFEST.exists() else []), *(backgrounds.ROOT / "out").glob("*/*.jpg")]
     for f in sorted(files):
         st = f.stat()
         h.update(f"{f}{st.st_mtime_ns}{st.st_size}".encode())
     for f in sorted((backgrounds.ROOT / "out").glob("*/[0-9][0-9]_*")):     # not their sizes: they grow while they render
         h.update(f"{f}{backgrounds.seconds(f) if f.suffix == '.mp4' else ''}{f.read_text() if f.suffix == '.json' else ''}".encode())
+    h.update(repr(UPLOADS).encode())        # the page follows the uploads
     return h.hexdigest()[:16]
 
 
@@ -139,6 +144,16 @@ def speech_view(script: dict | None, errors: list, track: dict, languages: list)
             "lines": [{"text": line["text"], "times": {lang: check.times(line, lang) for lang in languages}} for line in script["lines"]]}
 
 
+def in_r2(song: dict) -> bool:
+    """Whether a song is in the folder of every workout that uses it. A workout that cannot be read is left out, so that the others
+    can still be shown; sync.py does stop there, because it deletes from R2."""
+    keys = song["song"]["audio"].get("keys", [])
+    try:
+        return set(sync.places(song["id"])) <= set(keys)
+    except (ValueError, AttributeError):
+        return bool(keys)
+
+
 def track_view(track: dict, start: int) -> dict:
     song, seconds = song_view(track), fit.length(track)
     if song is None:
@@ -147,11 +162,18 @@ def track_view(track: dict, start: int) -> dict:
         state = song["state"]
     elif seconds != round(song["analysis"]["duration_s"]):
         state = "to_adapt"
-    elif set(sync.places(song["id"])) <= set(song["song"]["audio"].get("keys", [])):
+    elif in_r2(song):
         state = "synced"
     else:
         state = "adapted" if song["local"] else "not_local"
     return {**track, "start_s": start, "length_s": seconds, "state": state, "song": song}
+
+
+def track_parts(state: str, background: str) -> dict:
+    """How far each part of the video of a track is: 'synced' (in R2), 'local' (finished on this computer) or 'none'. The voices, the
+    avatars and the final videos do not exist yet: each of them works out its own state here when its subproject starts."""
+    return {"music": {"synced": "synced", "adapted": "local"}.get(state, "none"), "background": background,
+            "voices": "none", "avatar": "none", "video": "none"}
 
 
 def stage_of(tracks: list, adapted: int, rendered: int, errors: list, backgrounds_open: bool) -> str:
@@ -175,13 +197,18 @@ def workout_view(path: pathlib.Path) -> dict:
             speech = scripts.get(track["name"])
             tracks.append(track_view(track, t) | {"speech": speech and speech_view(*speech, track, c["languages"])})
             t += tracks[-1]["length_s"]
-        rendered = sum(backgrounds.rendered(c, i) for i in range(len(tracks)))
+        manifest = r2.load()
+        clips = [r2.state(c, i, manifest) for i in range(len(tracks))]
+        rendered = sum(clip != "none" for clip in clips)
+        for i, (track, clip) in enumerate(zip(tracks, clips)):
+            track |= {"parts": track_parts(track["state"], clip), "uploading": UPLOADS.get((path.stem, i))}
     except (json.JSONDecodeError, KeyError, TypeError) as e:
         return {**base, "title": path.stem, "stage": "broken", "errors": [f"cannot read the file: {e!r}"], "tracks": []}
     songs = sum(x["state"] not in ("no_song", "missing", "to_write") for x in tracks)
     adapted = sum(x["state"] in ("adapted", "synced") for x in tracks)
     return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t,
             "errors": errors, "songs": songs, "adapted": adapted, "backgrounds": rendered,
+            "parts": {"credits": "none", "video": "none"},      # of the whole workout: nothing makes them yet
             "stage": stage_of(tracks, adapted, rendered, errors, bool(c.get("backgrounds_open")))}
 
 
@@ -416,6 +443,33 @@ def sync_song(q: dict) -> dict:
     return {"result": result}
 
 
+def upload_background(q: dict) -> dict:
+    """Leave the video of a track in the queue to R2. It takes minutes, so it is not done here: the page follows it in `uploading`."""
+    path, index = workout_file(q.get("workout")), q.get("track")
+    c = json.loads(path.read_text())
+    if not isinstance(index, int) or not 0 <= index < len(c["tracks"]):
+        raise ApiError("no such track")
+    if c.get("backgrounds_open"):
+        raise ApiError("the backgrounds of this workout are not finished")
+    if r2.state(c, index, r2.load()) != "local":
+        raise ApiError("there is nothing to upload")
+    if UPLOADS.get((path.stem, index), {}).get("error", "-") == "-" and (path.stem, index) in UPLOADS:
+        raise ApiError("it is uploading already")
+    UPLOADS[path.stem, index] = {"percent": 0}
+    UPLOADER.submit(run_upload, path, index)
+    return {"ok": True}
+
+
+def run_upload(path: pathlib.Path, index: int):
+    def progress(done: int, total: int):
+        UPLOADS[path.stem, index] = {"percent": 5 * (20 * done // max(total, 1))}       # in steps: each one draws the page again
+    try:
+        r2.upload(json.loads(path.read_text()), index, progress)
+        del UPLOADS[path.stem, index]
+    except (Exception, SystemExit) as e:        # sync.die() is a SystemExit
+        UPLOADS[path.stem, index] = {"error": str(e).removeprefix("error: ") or type(e).__name__}
+
+
 def analyze_song(q: dict) -> dict:
     d = song_dir(q.get("song"))
     song = sync.load(d)
@@ -506,7 +560,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not self.local() or self.headers.get("Content-Type") != "application/json":
             return self.send_json({"error": "forbidden"}, 403)
         calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song, "/api/songs/start": start_song,
-                 "/api/songs/reset": reset_song, "/api/looks/use": use_asset,
+                 "/api/songs/reset": reset_song, "/api/looks/use": use_asset, "/api/backgrounds/upload": upload_background,
                  "/api/books/add": add_book, "/api/books/delete": delete_book}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)

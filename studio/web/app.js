@@ -4,7 +4,7 @@
 //   #workouts/<workout>/<track>/<tab>             one workout, from /api/workout; the tabs are in TABS
 //   #books                                      the books of the songs, from /api/books
 //   #books/<book>/<chapter>                     one book, from /api/book
-//   #music                                      the library of genres, from /api/music
+//   #music/<category>/<genre>                   the library of genres, from /api/music; each category is a tab
 //   #backgrounds                                the landscapes, from /api/backgrounds
 //   #backgrounds/<landscape>/<look>             one landscape: a tab for each look, with its assets
 //   #avatars                                    the avatars, from /api/avatars
@@ -23,14 +23,16 @@ const PAGE_SIZE = 50;
 
 // The status of a workout: the step it is in, in order. The server works it out (stage_of() in serve.py).
 const STAGES = [['new', 'Not started'], ['music', 'Music'], ['backgrounds', 'Backgrounds'], ['voices', 'Voices'], ['avatars', 'Avatars'],
-  ['assembly', 'Assembly'], ['done', 'Done'], ['broken', 'Cannot be read']];
+  ['assembly', 'Assembly'], ['done', 'Done']];
 const STATES = {
   no_song: 'No song yet', missing: 'Song not found', to_write: 'Song to write', no_audio: 'Song without audio',
   new_audio: 'New audio to analyze', not_analyzed: 'Song to analyze', to_adapt: 'Script to adapt', not_local: 'Audio not on this computer',
   adapted: 'Adapted to its song, not in R2 yet', synced: 'Adapted to its song, and the song is in R2',
 };
-// The status of a track on the chart. Everything before the script is adapted is pending; the tooltip says what is missing.
-const STATUS = { adapted: 'Adapted', synced: 'Synced' };
+const isAdapted = (t) => t.state === 'adapted' || t.state === 'synced';
+// The parts of the video, which all end up in R2 (track_parts() in serve.py): a row for each one under the tracks, and the ones of the whole workout.
+const PARTS = [['music', 'Music'], ['background', 'Background'], ['voices', 'Voices'], ['avatar', 'Avatar'], ['video', 'Track video']];
+const WORKOUT_PARTS = [['credits', 'Credits'], ['video', 'Final video']];
 const ICONS = {
   adapted: 'M3 8.5l3.2 3.2L13 5',
   synced: 'M4.6 12.5a3.1 3.1 0 0 1-.3-6.2 4 4 0 0 1 7.7.9 2.7 2.7 0 0 1-.4 5.3zM6 9.3l1.5 1.5 2.6-2.8',
@@ -44,9 +46,11 @@ const total = (segments) => segments.reduce((sum, s) => sum + s.duration_s, 0);
 const TRACK_NAMES = { warmup: 'Warm-up', cooldown: 'Cool down' };
 const trackName = (type) => TRACK_NAMES[type] ?? capital(type);
 const language = (code) => new Intl.DisplayNames(['en'], { type: 'language' }).of(code);
-// The page shows names, never the ids of the files: a category always in a pink pill, and a genre in a blue one.
-const categoryPill = (id) => id && el('span.pill.category-pill', {}, view.lib.styles[id] ?? capital(id));
-const genrePill = (category, id) => id && el('span.pill', {}, view.lib.genres?.[category]?.[id] ?? capital(id.replaceAll('_', ' ')));
+// The page shows names, never the ids of the files. In the workouts, categories and genres are links to Music.
+const categoryName = (id) => view.lib.styles[id] ?? capital(id);
+const genreName = (category, id) => view.lib.genres?.[category]?.[id] ?? capital(id.replaceAll('_', ' '));
+const categoryLink = (id) => id && el('a', { href: `#music/${id}` }, categoryName(id));
+const genreLink = (category, id) => id && el('a', { href: `#music/${category}/${id}` }, genreName(category, id));
 const onBeat = (t) => Boolean(t.music?.on_beat);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -122,7 +126,7 @@ async function load() {
 function route() {
   const [path, search] = location.hash.slice(1).split('?');
   const [section, id, n, tab] = path.split('/');
-  if (section === 'music') return { section };
+  if (section === 'music') return { section, id };
   if (section === 'books') return { section, id, n };
   if (section === 'avatars') return { section, id };
   if (section === 'backgrounds') return { section, id, look: n };
@@ -179,7 +183,7 @@ async function open() {
       } catch (e) { next.problem = e.message; }
     }
   } else {
-    view.query = query;
+    view.query = { ...DEFAULTS, ...query };
     view.list.hash = location.hash || '#workouts';
   }
   if (ticket !== view.drawn) return;    // something else was opened meanwhile
@@ -283,8 +287,12 @@ const FILTERS = [
   ['music', 'All music', 'music_style', () => view.lib.styles],
   ['landscape', 'All landscapes', 'landscape', () => view.lib.landscapes],
   ['instructor', 'All instructors', 'avatar', () => Object.fromEntries([...new Set(view.lib.workouts.map((s) => s.avatar).filter(Boolean))].sort().map((a) => [a, capital(a)]))],
-  ['status', 'Any status', 'stage', () => Object.fromEntries(STAGES)],
+  ['status', 'Any status', 'stage', () => ({ progress: 'In progress', ...Object.fromEntries(STAGES) })],
 ];
+const DEFAULTS = { status: 'progress' };     // the filters when the URL does not say
+const ALL = { status: 'any' };                // how the URL says “no filter” where there is a default
+// In progress: started and not done. It is only in the filter, over the steps in between.
+const hasValue = (s, field, value) => (field === 'stage' && value === 'progress' ? !['new', 'done', 'broken'].includes(s.stage) : s[field] === value);
 const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const listHash = (query) => {
   const search = new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString();
@@ -303,7 +311,7 @@ const activeFilters = () => FILTERS.filter(([key, , , choices]) => Object.hasOwn
 
 function matches() {
   const words = plain(view.query.q ?? '').split(/\s+/).filter(Boolean), filters = activeFilters();
-  return view.lib.workouts.filter((s) => filters.every(([field, value]) => s[field] === value)
+  return view.lib.workouts.filter((s) => filters.every(([field, value]) => hasValue(s, field, value))
     && words.every((w) => plain(s.title).includes(w)))
     .sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }) || a.id.localeCompare(b.id));
 }
@@ -317,15 +325,16 @@ function drawList() {
           oninput: (e) => refine({ q: e.target.value }) }),
         FILTERS.map(([key, all, , choices]) => el('select', { id: `f-${key}`, 'aria-label': capital(key),
           onchange: (e) => refine({ [key]: e.target.value }) },
-        el('option', { value: '' }, all), Object.entries(choices()).map(([value, name]) => el('option', { value }, name)))),
-        el('button', { id: 'clear', onclick: () => { refine({ q: null, ...Object.fromEntries(FILTERS.map(([key]) => [key, null])) }); $('q').focus(); } }, 'Clear filters')),
+        el('option', { value: ALL[key] ?? '' }, all), Object.entries(choices()).map(([value, name]) => el('option', { value }, name)))),
+        el('button', { id: 'clear', onclick: () => { refine({ q: null, ...Object.fromEntries(FILTERS.map(([key]) => [key, ALL[key]])) }); $('q').focus(); } }, 'Clear filters')),
       el('div', { id: 'results', tabindex: -1 }));
   }
   const { q = '' } = view.query;
   if ($('q').value !== q) $('q').value = q;
   for (const [key, , , choices] of FILTERS) {
-    const value = view.query[key] ?? '';
-    $(`f-${key}`).value = Object.hasOwn(choices(), value) ? value : '';
+    const value = view.query[key] ?? '', on = Object.hasOwn(choices(), value), select = $(`f-${key}`);
+    select.value = on ? value : ALL[key] ?? '';
+    select.classList.toggle('on', on);
   }
   $('clear').hidden = !q && !activeFilters().length;
 
@@ -349,9 +358,9 @@ function workoutsTable(workouts) {
       // the parts of the title, one per column; a file that cannot be read only has its name
       s.stage === 'broken' ? el('td', { colspan: 3 }, el('a', { href: `#workouts/${s.id}` }, s.title)) : [
         el('td', {}, el('a', { href: `#workouts/${s.id}`, 'aria-label': s.title }, view.lib.level_names[s.level] ?? s.level)),
-        el('td', {}, view.lib.landscapes[s.landscape] ?? s.landscape), el('td', {}, categoryPill(s.music_style))],
+        el('td', {}, view.lib.landscapes[s.landscape] ?? s.landscape), el('td', {}, s.music_style ? categoryName(s.music_style) : '–')],
       [s.avatar ? capital(s.avatar) : '–', s.length_s ? mmss(s.length_s) : '–', count(s, s.songs), count(s, s.adapted)].map((v) => el('td', {}, v)),
-      el('td', {}, s.stage === 'broken' ? el('span.pill.bad', {}, stages.broken)
+      el('td', {}, s.stage === 'broken' ? el('span.pill.bad', {}, 'Cannot be read')
         : [stages[s.stage], s.errors.length ? el('span.pill.bad.after', {}, 'Breaks its rules') : null]))))));
 }
 
@@ -366,14 +375,13 @@ function pager(page, pages) {
 
 function header(s) {
   const lib = view.lib;
-  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape] && el('a', { href: `#backgrounds/${s.landscape}` }, lib.landscapes[s.landscape]), categoryPill(s.music_style), s.avatar && el('a', { href: `#avatars/${s.avatar}` }, capital(s.avatar)),
+  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape] && el('a', { href: `#backgrounds/${s.landscape}` }, lib.landscapes[s.landscape]), categoryLink(s.music_style), s.avatar && el('a', { href: `#avatars/${s.avatar}` }, capital(s.avatar)),
     s.languages?.map(language).join(', '), s.seed !== undefined && `seed ${s.seed}`].filter(Boolean);
   const range = lib.levels[s.level]?.duration;
   return el('header', {},
     el('h1', {}, s.title),
     el('p.meta', {}, bits.flatMap((b, i) => (i ? [' · ', b] : [b]))),
-    s.length_s ? el('p.meta', {}, `${mmss(s.length_s)} long${range ? ` (allowed ${mmss(range[0])}–${mmss(range[1])})` : ''}, `
-      + `${s.tracks.length} tracks, ${s.songs} with a song, ${s.adapted} adapted, ${s.backgrounds} with a background`) : null,
+    s.length_s ? el('p.meta', {}, `${mmss(s.length_s)} long${range ? ` (allowed ${mmss(range[0])}–${mmss(range[1])})` : ''}`) : null,
     s.backgrounds_open ? el('p.note', {}, el('b', {}, 'Backgrounds not finished. '), s.backgrounds_open) : null,
     s.errors.length ? el('div.errors', {}, el('b', {}, 'This workout breaks its rules'),
       el('ul', {}, s.errors.map((e) => el('li', {}, e)))) : null);
@@ -385,19 +393,21 @@ const describe = (s) => `Zone ${s.zone}, ${resistance(s)} resistance, ${s.positi
 
 function overview(s) {
   if (!s.tracks.length) return '';
-  const columns = s.tracks.map((t, i) => el('div.ov-column', { style: { flexGrow: t.length_s } }, status(t), el('button.ov-track', {
+  const columns = s.tracks.map((t, i) => el('div.ov-column', { style: { flexGrow: t.length_s } }, el('button.ov-track', {
     'aria-pressed': i === view.track,
     onclick: () => { location.hash = trackHash(s, i, view.tab); },
-    tip: `${t.name}\n${mmss(t.start_s)}–${mmss(t.start_s + t.length_s)} (${mmss(t.length_s)})\n${t.work_method}\n${onBeat(t) ? 'Ridden on the beat\n' : ''}${STATES[t.state]}`,
+    tip: `${t.name}\n${mmss(t.start_s)}–${mmss(t.start_s + t.length_s)} (${mmss(t.length_s)})\n${t.work_method}\n${onBeat(t) ? 'Ridden on the beat\n' : ''}${STATES[t.state]}${approved(t) ? `\nApproved by hand: ${t.approved_by_hand}` : ''}`,
   },
   el('span.ov-bars', {}, t.segments.map((g) => el(`span.z${g.zone}${g.position === 'standing' ? '.standing' : ''}`,
     { style: { flex: `${g.duration_s} 1 0`, height: `${g.zone * 20}%` } }))),
-  el('span.ov-text', {}, el('span.ov-name', {}, el('b', {}, t.name), onBeat(t) ? el('span.pill', {}, 'On the beat') : null), el('span', {}, mmss(t.length_s)),
-    el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title || STATES[t.state])))));
+  el('span.ov-text', {}, el('span.ov-name', {}, el('b', {}, t.name), onBeat(t) ? el('span.pill', {}, 'On the beat') : null,
+    approved(t) ? el('span.approved', { role: 'img', 'aria-label': 'Approved by hand' }, icon('approved')) : null), el('span', {}, mmss(t.length_s)),
+    el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title || STATES[t.state]))), PARTS.map(([key, name]) => partCell(s, i, t, key, name))));
   return el('section', { 'aria-label': 'Whole workout' },
-    el('div.overview', {}, el('div.overview-in', {}, columns)),
     el('div.legend', {}, [1, 2, 3, 4, 5].filter((z) => z <= (view.lib.levels[s.level]?.max_zone ?? 5))
-      .map((z) => el('span', {}, el(`i.z${z}`), `Zone ${z}`)), el('span', {}, el('i.standing'), 'Standing')));
+      .map((z) => el('span', {}, el(`i.z${z}`), `Zone ${z}`)), el('span', {}, el('i.standing'), 'Standing')),
+    el('div.overview', {}, el('div.overview-in', {}, el('div.ov-names', { 'aria-hidden': true }, PARTS.map(([, name]) => el('span', {}, name))), columns)),
+    el('div.whole', {}, WORKOUT_PARTS.map(([key, name]) => el('div', {}, el('span', { 'aria-hidden': true }, name), partIcon(s.parts[key], name)))));
 }
 
 const icon = (name) => svg(16, 16, ['path', { d: ICONS[name] }]);
@@ -405,18 +415,28 @@ const icon = (name) => svg(16, 16, ['path', { d: ICONS[name] }]);
 /** Whether the approval of the script still holds: `fit.py` ignores it when the song has another length. */
 const approved = (t) => Boolean(t.approved_by_hand) && t.song?.state === 'analyzed' && t.state !== 'to_adapt';
 
-/** Above each track of the chart: pending, adapted or synced (only its green cloud), and the button that uploads the song of an adapted one. */
-function status(t) {
-  const name = STATUS[t.state], uploading = t.song && view.busy === `sync ${t.song.id}`;
-  return el('div.ov-status', {},
-    t.state === 'synced' ? el('span.status.synced', { role: 'img', 'aria-label': name, tip: STATES.synced }, icon('synced'))
-      : el(`span.status${name ? `.${t.state}` : ''}`, { tip: STATES[t.state] }, name ? icon(t.state) : null, el('span', {}, name ?? 'Pending')),
-    t.state === 'adapted' ? el(`button.upload${uploading ? '.working' : ''}`, {
-      disabled: Boolean(view.busy), onclick: () => upload(t.song),
-      'aria-label': `${uploading ? 'Uploading' : 'Upload'} the song of ${t.name} to R2`,
-      tip: uploading ? 'Uploading the song to R2…' : 'Upload the song to R2',
-    }, uploading ? spinner() : icon('upload')) : null,
-    approved(t) ? el('span.status.approved', { role: 'img', 'aria-label': 'Approved by hand', tip: `Adjusted and approved by hand\n${t.approved_by_hand}` }, icon('approved')) : null);
+const PART_STATES = { synced: 'In R2', local: 'On this computer, not in R2 yet', none: 'Not made yet', failed: 'Not uploaded' };
+
+/** The state of a part of the video: a green cloud when it is in R2, a grey check when it is only on this computer, a dot until it is made. */
+const partIcon = (state, name, detail) => el(`span.part-state.${state}`, { role: 'img', 'aria-label': `${name}: ${PART_STATES[state]}`, tip: `${name}\n${detail ?? PART_STATES[state]}` },
+  state === 'none' ? null : state === 'failed' ? '!' : icon(state === 'synced' ? 'synced' : 'adapted'));
+
+/** One cell under a track of the chart, with the button that uploads what is finished: its song, or its background. */
+function partCell(s, i, t, key, name) {
+  const send = (what, busy, onclick) => el(`button.upload${busy ? '.working' : ''}`, { disabled: Boolean(view.busy), onclick,
+    'aria-label': `${busy ? 'Uploading' : 'Upload'} the ${what} of ${t.name} to R2`, tip: busy ? `Uploading the ${what} to R2…` : `Upload the ${what} to R2` }, busy ? spinner() : icon('upload'));
+  let detail = null, more = null;
+  if (key === 'music') {
+    detail = STATES[t.state];
+    if (t.state === 'adapted') more = send('song', t.song && view.busy === `sync ${t.song.id}`, () => upload(t.song));
+  } else if (key === 'background' && t.parts.background === 'local') {
+    const { percent, error } = t.uploading ?? {}, what = `background ${i}`;
+    if (percent !== undefined) more = el('span.sending', { tip: 'On its way to R2. Keep the studio running' }, spinner(), `${percent}%`);
+    else if (!s.backgrounds_open) more = send('background', view.busy === what, () => act(what, () => api('/api/backgrounds/upload', { workout: s.id, track: i }), `The background of ${t.name} is on its way to R2`));
+    detail = error ? `Not uploaded: ${error}` : s.backgrounds_open ? 'On this computer. It can be uploaded when the backgrounds of the workout are finished' : null;
+    if (error) return el('div.ov-part', {}, partIcon('failed', `${name} of ${t.name}`, detail), more);
+  }
+  return el('div.ov-part', {}, partIcon(t.parts[key], `${name} of ${t.name}`, detail), more);
 }
 
 function trackPanel(s, t) {
@@ -465,7 +485,7 @@ function facts(t) {
   const planned = t.song.song.bpm;
   return el('dl.facts', {},
     fact('Song length', `${Math.floor(a.duration_s / 60)}:${(a.duration_s % 60).toFixed(2).padStart(5, '0')}`,
-      STATUS[t.state] ? 'same as the script' : `script is ${mmss(t.length_s)}`),
+      isAdapted(t) ? 'same as the script' : `script is ${mmss(t.length_s)}`),
     fact('Real tempo', `${a.bpm} BPM`, [a.bpm_range[0] !== a.bpm_range[1] && `drifts ${a.bpm_range.join('–')}`,
       planned && planned !== a.bpm && `prompt asked for ${planned}`].filter(Boolean).join(', ')),
     fact('With a strong beat', `${Math.round(100 * kick / a.duration_s)}%`, `${mmss(kick)} of the song`));
@@ -569,7 +589,7 @@ function notes(s, t, changed) {
   const fail = (...text) => out.push(el('p.note.bad', {}, ...text));
   if (song?.error) fail(song.error);
   if (!song) {
-    say(`No song yet. It needs about ${mmss(t.length_s)} of ${t.music.mood ? `${t.music.mood} ` : ''}`, categoryPill(s.music_style), ` music at ${t.music.bpm} BPM${onBeat(t) ? ', with a clear, steady beat to pedal on' : ''}. `,
+    say(`No song yet. It needs about ${mmss(t.length_s)} of ${t.music.mood ? `${t.music.mood} ` : ''}`, categoryLink(s.music_style), ` music at ${t.music.bpm} BPM${onBeat(t) ? ', with a clear, steady beat to pedal on' : ''}. `,
       view.pick?.book ? 'To start it, choose the book and the chapter it will be about.' : '');
     if (view.pick) out.push(startForm(s, t));
   } else if (song.state === 'to_write') {
@@ -705,7 +725,7 @@ function songCard(item) {
   const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
   return el('section.song', {}, el('div.card-head', {}, el('h3', {}, song.title ? `Song: ${song.title}` : 'Song'), resetButton(item)),
     el('h4', {}, 'Brief'), el('p.meta', {}, state === 'to_write' ? 'What is known of the song so far' : 'What the song must be'),
-    el('dl', {}, row('Category', categoryPill(song.category)), row('Genre', genrePill(song.category, song.genre)),
+    el('dl', {}, row('Category', categoryLink(song.category)), row('Genre', genreLink(song.category, song.genre)),
       row('Based on', book && [el('a', { href: `#books/${book.id}/${ref.chapter}` }, `${book.title}, ${book.author}, chapter ${ref.chapter}`), ' · ', gutenberg(book),
         started && !view.pick ? el('button.copy.after', { onclick: () => changeChapter(workout()) }, 'Change') : null]),
       row('Moment', ref.focus),
@@ -752,7 +772,7 @@ function speechCard(s, t) {
   const command = `/cycling-script ${s.id} "${t.name}"`;
   const run = (...text) => [el('p.note', {}, ...text), el('div.copyable.command', {}, el('code', {}, command), copyButton('Copy command', command))];
   if (!t.speech) {
-    return el('section.speech', {}, el('h3', {}, 'Script'), STATUS[t.state]
+    return el('section.speech', {}, el('h3', {}, 'Script'), isAdapted(t)
       ? run(`${capital(s.avatar)} has nothing to say in this track yet. To write it, run this in Claude Code:`)
       : el('p.note', {}, 'Not written yet. First adapt the track to its song: that changes its times.'));
   }
@@ -900,13 +920,26 @@ function drawMusic() {
     $('main').replaceChildren(el('h1', {}, 'Music'), el('p.note.bad', {}, `Cannot read the library of genres: ${view.problem}`));
     return;
   }
+  const { id } = route(), current = Object.hasOwn(view.lib.styles, id ?? '') ? id : Object.keys(view.lib.styles)[0];
   const unfolded = new Set([...document.querySelectorAll('.genre[open]')].map((d) => d.dataset.genre));
   $('main').replaceChildren(el('h1', {}, 'Music'),
     el('p.meta', {}, 'The music categories, and the library of genres that turns a category into a Suno prompt. ', el('code', {}, m.file)),
     m.problems.length ? el('div.errors', {}, el('b', {}, 'The library has problems'), el('ul', {}, m.problems.map((p) => el('li', {}, p)))) : '',
     el('section.steps', {}, el('h2', {}, 'From a category to a prompt'),
       el('ol', {}, STEPS().map(([name, ...text]) => el('li', {}, el('h3', {}, name), el('p', {}, ...text))))),
-    ...Object.keys(view.lib.styles).map((key) => category(m, key, unfolded)));
+    el('section.library', {}, el('h2', {}, 'Genres'),
+      el('nav.tabs', { 'aria-label': 'Music categories' }, Object.keys(view.lib.styles).map((key) => el('a', {
+        href: `#music/${key}`, 'aria-current': key === current ? 'page' : 'false' }, categoryName(key)))),
+      category(m, current, unfolded)));
+}
+
+/** Goes to the category or the genre of the URL, with the genre unfolded. Changing tab does not scroll. */
+function showGenre(onPage = false) {
+  const [section, key, id] = location.hash.slice(1).split('/');
+  const box = section === 'music' && key ? $(`music-${key}`) : null, row = box && id ? box.querySelector(`[data-genre="${CSS.escape(`${key}/${id}`)}"]`) : null;
+  if (row) row.open = true;
+  if (row) row.scrollIntoView({ block: 'center' }); else if (box && !onPage) box.closest('.library').scrollIntoView();
+  return Boolean(box);
 }
 
 function category(m, key, unfolded) {
@@ -916,8 +949,8 @@ function category(m, key, unfolded) {
     el('div.genres', {}, el('div.genre-row.genre-head', { 'aria-hidden': true }, ['Genre', 'Tracks', 'BPM', 'Used by'].map((h) => el('span', {}, h))),
       list.map(([id, s]) => genre(key, id, s, songs.filter((x) => x.genre === id), unfolded)))] : []);
   const chill = ([, s]) => s.track_types.every((t) => CHILL.includes(t));
-  return el('section.category', {},
-    el('h2', {}, categoryPill(key)), el('p.meta', {}, [genres.length ? count(genres.length, 'genre') : 'No library yet', count(songs.length, 'song')].join(' · ')),
+  return el('section.category', { id: `music-${key}` },
+    el('p.meta', {}, [genres.length ? count(genres.length, 'genre') : 'No library yet', count(songs.length, 'song')].join(' · ')),
     genres.length ? [group('Intense tracks', m.avoid.intense, genres.filter((g) => !chill(g))), group('Chill tracks', m.avoid.chill, genres.filter(chill))]
       .flat() : el('p.note', {}, el('code', {}, '/cycling-suno'), ' adds its genres here as it makes the first songs.'));
 }
@@ -926,7 +959,7 @@ function genre(key, id, s, songs, unfolded) {
   const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
   return el('details.genre', { 'data-genre': `${key}/${id}`, open: unfolded.has(`${key}/${id}`) },
     el('summary.genre-row', {},
-      el('span.genre-name', {}, svg(16, 16, ['path', { d: 'M6 3l5 5-5 5' }]), el('span', {}, genrePill(key, id), el('small', {}, capital(s.mood)))),
+      el('span.genre-name', {}, svg(16, 16, ['path', { d: 'M6 3l5 5-5 5' }]), el('span', {}, el('b', {}, genreName(key, id)), el('small', {}, capital(s.mood)))),
       el('span', {}, s.track_types.map(trackName).join(', ')),
       el('span', {}, s.bpm.join('–')),
       el('span', {}, songs.map((x) => x.title).join(', ') || '–')),
@@ -1204,7 +1237,7 @@ addEventListener('hashchange', async () => {
   view.refused = null;
   await open();
   const to = place();
-  if (showChapter()) return;
+  if (showChapter() || showGenre(from === to)) return;
   if (to && to === from) return;      // another track of the same workout: stay where you are
   scrollTo(0, from && !to && location.hash === hash ? view.list.scroll : 0);
   if (!from && !to) $('results').focus({ preventScroll: true });
@@ -1222,4 +1255,4 @@ setInterval(async () => {
   } catch { /* the server is stopped or restarting: try again later */ }
 }, 2000);
 
-load().then(showChapter).catch((e) => { $('main').replaceChildren(el('h1', {}, 'Cannot load the studio'), el('p.note', {}, e.message)); });
+load().then(() => showChapter() || showGenre()).catch((e) => { $('main').replaceChildren(el('h1', {}, 'Cannot load the studio'), el('p.note', {}, e.message)); });

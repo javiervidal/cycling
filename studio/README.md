@@ -33,8 +33,8 @@ the scripts as usual: the page notices within 2 seconds. Standard-library Python
 
 ## What it shows
 
-The studio shows names, never the ids of the files. A music category is always a pink pill (*Electronic*) and a genre a blue
-one (*Hard Dance*); their names come from `workout/validate.py` and `music/sounds.json`. File paths only show up in the notes
+The studio shows names, never the ids of the files. In the workouts, music categories (*Electronic*) and
+genres (*Hard Dance*) are plain links to **Music**. Their names come from `workout/validate.py` and `music/sounds.json`. File paths only show up in the notes
 that tell you what to run or edit.
 
 The sidebar on the left has the main sections. **Workouts** has the workouts of `workout/workouts/`, one
@@ -48,7 +48,8 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 
 - **Search**: finds the workouts with all the words in the title.
 - **Filters**: level, music, landscape, instructor and status. They add up with the search. The search, the filters and the page are
-  in the URL, so *Back* and bookmarks keep them.
+  in the URL, so *Back* and bookmarks keep them. The status filter also has *In progress*: every workout from *Music* to *Assembly*. It is
+  the one chosen when you open the list; *Any status* or *Clear filters* shows them all. The filters in use have a thick border.
 - **Status**: the step the workout is in, in the order of the [pipeline](../README.md#the-order-of-the-steps), worked out from the files:
 
   | Status | Meaning |
@@ -60,9 +61,9 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
   | Avatars | the voices are finished. Next, the instructor on the bike, synced with them |
   | Assembly | the avatars are finished. Next, the final video |
   | Done | the final video is finished |
-  | Cannot be read | the JSON is broken; open the workout to see the error |
 
-  A red *Breaks its rules* pill marks the workouts that do not pass `validate.py`. Today no workout goes past
+  Two red pills are errors, not statuses: *Cannot be read*, instead of the status, when the JSON is broken (open the workout to see the
+  error), and *Breaks its rules* when the workout does not pass `validate.py`. Today no workout goes past
   *Voices*: nothing makes the voices, the avatars of a workout or the final video yet. Each of those subprojects adds its check to
   `stage_of()` of `serve.py` when it starts. A workout goes back to *Backgrounds* when the script of a track changes after
   its render. It also stays there, with all its videos, while it has
@@ -71,14 +72,22 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 ### A workout
 
 - **The header**: level, landscape, music category, avatar, languages and seed, and the length against the allowed range.
-- **The whole workout**: zones over time, one column per track. Click a track to open it.
-  Above each one is its status; point at it to see the detail:
+- **The whole workout**: zones over time, with their colors above, one column per track. Click a track to open it. A blue icon
+  next to its name means that its script was [approved by hand](../workout/README.md). Under the tracks there is a row for each part of the video, which
+  all have to end up in R2: music, background, voices, avatar and the video of the track. Below them, the two of the whole workout: credits and final video.
+  Point at an icon to see the detail:
 
-  | Status | Meaning |
+  | Icon | Meaning |
   |---|---|
-  | Pending | something is missing before the script follows a real song: the song, its lyrics and prompt, its audio, the analysis or the adaptation |
-  | Adapted | the song is on this computer, analyzed, and the script is adapted to it. The cloud button uploads it to R2 |
-  | Synced (a green cloud, without the word) | adapted, and the song is in R2 in the folder of every workout that uses it (`audio.keys` in its `song.json`) |
+  | A dot | not made yet. For the music, something is missing before the script follows a real song: the song, its lyrics and prompt, its audio, the analysis or the adaptation |
+  | A grey check | finished, but only on this computer. The cloud button next to it uploads the song or the background |
+  | A percentage | the background is on its way to R2, one at a time. Keep the studio running until it ends |
+  | A red ! | the background was not uploaded: the tooltip says why, and the cloud button tries again |
+  | A green cloud | in R2. For the music, in the folder of every workout that uses the song (`audio.keys` in its `song.json`) |
+
+  The backgrounds have no upload button while the workout has `backgrounds_open`, since they are going to change ([how they are
+  uploaded](../backgrounds/README.md#in-r2)). Nothing makes the other parts yet: each
+  subproject adds its state to `track_parts()` of `serve.py` when it starts.
 
 - **A track**: the song's phases, level and tempo above the script, on the same time axis, so it is easy to see
   whether an effort lands on a change in the music. Press *Play song* (or the space bar) to hear it with a playhead;
@@ -87,7 +96,7 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 - **Song and Script**: in the chart and in the tables, *Song* is the script the song asks for and *Script* is the one in
   the workout file. When they are the same, *Script* is not repeated: it shows a green check.
   A track [approved by hand](../workout/README.md) has a blue *Approved by hand* pill, what was adjusted, and a blue icon
-  above it in the chart of the whole workout. If its script is not the one the song asks for, both are shown.
+  next to its name in the chart of the whole workout. If its script is not the one the song asks for, both are shown.
 - **Buttons**: only the ones with something to do. *Analyze song* shows up when the audio is new or was never analyzed (the analysis
   keeps the checksum of its audio), and *Adapt script* when the script is not the one the song asks for and is not approved by hand.
 
@@ -138,8 +147,8 @@ with the percentage used, of the chapters long enough for a song.
 
 ### Music
 
-For information only: how `/cycling-suno` goes from a category to a Suno prompt, in five steps, and then each music category
-with the genres it can choose from, read from [`music/sounds.json`](../music/README.md#the-library-of-genres). Genres for
+For information only: how `/cycling-suno` goes from a category to a Suno prompt, in five steps, and then a tab for each music
+category with the genres it can choose from (the tab is in the URL), read from [`music/sounds.json`](../music/README.md#the-library-of-genres). Genres for
 intense tracks and for chill tracks are apart, each with what their songs always avoid. A row shows the types of track a
 genre suits, its BPM range and the songs that use it; click it to see its recipe, in the order it goes in the prompt.
 Categories without genres say so. The steps are a summary of the
