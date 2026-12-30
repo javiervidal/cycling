@@ -1,0 +1,12 @@
+{
+  "id": "beginner_autumn_forest_latin_max",
+  "title": "Beginner · Autumn Forest · Latin · Max",
+  "level": "beginner",
+  "landscape": "autumn_forest",
+  "music_style": "latin",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

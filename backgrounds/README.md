@@ -13,9 +13,9 @@ python3 render.py --preset monument_valley --duration 60 --speed 0:22,30:30,60:2
 ## From a workout
 
 ```bash
-python3 track.py beginner_norway_electronic_30 "Track 2"                            # the whole track, into out/<workout>/
-python3 track.py beginner_norway_electronic_30 "Track 2" --from 239 --duration 12   # a piece of it
-python3 track.py beginner_norway_electronic_30                                      # every track, one after another: a night
+python3 track.py beginner_norway_fjords_electronic_zoe "Track 2"                            # the whole track, into out/<workout>/
+python3 track.py beginner_norway_fjords_electronic_zoe "Track 2" --from 239 --duration 12   # a piece of it
+python3 track.py beginner_norway_fjords_electronic_zoe                                      # every track, one after another: a night
 ```
 
 `track.py` writes the config of a track from its segments and calls `render.py`. If the workout changes, run it again: the studio sees that

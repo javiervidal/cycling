@@ -2,8 +2,8 @@
 """Validate a workout script, print a per-track summary and draw its profile.
 
 Examples:
-  python3 validate.py workouts/beginner_norway_electronic_30.json
-  python3 validate.py workouts/beginner_norway_electronic_30.json --out out/beginner_norway_electronic_30
+  python3 validate.py workouts/beginner_norway_fjords_electronic_zoe.json
+  python3 validate.py workouts/beginner_norway_fjords_electronic_zoe.json --out out/beginner_norway_fjords_electronic_zoe
 
 Writes <out>/profile.svg (zones over time, standing stretches, cadence, track boundaries), and profile.png when
 rsvg-convert is installed. Exits 1 if the workout breaks a rule; every problem is listed.
@@ -12,6 +12,7 @@ import argparse
 import html
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -92,6 +93,12 @@ def title(c: dict) -> str:
     return " · ".join([LEVEL_NAMES[c["level"]], LANDSCAPES[c["landscape"]], MUSIC_STYLES[c["music_style"]], AVATARS[c["avatar"]]])
 
 
+def workout_id(c: dict) -> str:
+    """The name of its file: the title in one word, except that Norwegian Fjords is norway_fjords (the owner's choice)."""
+    place = "norway_fjords" if c["landscape"] == "norway" else re.sub(r"[^a-z0-9]+", "_", LANDSCAPES[c["landscape"]].lower())
+    return f"{c['level']}_{place}_{c['music_style']}_{c['avatar']}"
+
+
 def validate(c: dict) -> list:
     err = []
 
@@ -116,10 +123,14 @@ def validate(c: dict) -> list:
         err.append(f"workout: unknown avatar '{c['avatar']}' ({', '.join(sorted(AVATARS))})")
     if not isinstance(c["seed"], int):
         err.append("workout: seed must be an integer")
+    if not isinstance(why := c.get("backgrounds_open", "-"), str) or not why.strip():
+        err.append("workout: backgrounds_open must be a text that says what is still to do")
     if c["landscape"] in LANDSCAPES and c["music_style"] in MUSIC_STYLES and c["avatar"] in AVATARS:
         want = title(c)
         if c["title"] != want:
             err.append(f"workout: title should be \"{want}\"")
+        if c["id"] != workout_id(c):
+            err.append(f"workout: id, and the name of its file, should be {workout_id(c)}")
 
     tracks = c["tracks"]
     if not tracks:      # a skeleton: planned, its tracks are not written yet

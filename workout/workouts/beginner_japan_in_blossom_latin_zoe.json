@@ -1,0 +1,12 @@
+{
+  "id": "beginner_japan_in_blossom_latin_zoe",
+  "title": "Beginner · Japan in Blossom · Latin · Zoe",
+  "level": "beginner",
+  "landscape": "japan",
+  "music_style": "latin",
+  "avatar": "zoe",
+  "languages": ["es", "en"],
+  "seed": 2,
+  "tracks": [
+  ]
+}

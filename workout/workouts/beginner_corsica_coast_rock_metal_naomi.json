@@ -1,0 +1,12 @@
+{
+  "id": "beginner_corsica_coast_rock_metal_naomi",
+  "title": "Beginner · Corsica Coast · Rock & Metal · Naomi",
+  "level": "beginner",
+  "landscape": "corsica",
+  "music_style": "rock_metal",
+  "avatar": "naomi",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+  ]
+}

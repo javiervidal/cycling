@@ -1,0 +1,12 @@
+{
+  "id": "advanced_scottish_highlands_funk_disco_zoe",
+  "title": "Advanced · Scottish Highlands · Funk & Disco · Zoe",
+  "level": "advanced",
+  "landscape": "scottish_highlands",
+  "music_style": "funk_disco",
+  "avatar": "zoe",
+  "languages": ["es", "en"],
+  "seed": 2,
+  "tracks": [
+  ]
+}

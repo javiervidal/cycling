@@ -5,8 +5,8 @@ The track names its accepted song in "music": {"song": "<book>/<song>"}. The son
 measured with music/analyze.py. Prints the proposed segments; --apply writes them to the workout file.
 
 Examples:
-  python3 fit.py workouts/beginner_norway_electronic_30.json --track "Track 1"
-  python3 fit.py workouts/beginner_norway_electronic_30.json --track "Track 1" --apply
+  python3 fit.py workouts/beginner_norway_fjords_electronic_zoe.json --track "Track 1"
+  python3 fit.py workouts/beginner_norway_fjords_electronic_zoe.json --track "Track 1" --apply
 
 The script always follows the song: one segment per phase, loud phases get the hardest efforts the track already has,
 quiet phases the easiest. In a song that is loud throughout, its least loud phases count as quiet. The track keeps its vocabulary (zones, cadence, grade, cues), not its timings. A track ridden

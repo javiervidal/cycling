@@ -1,0 +1,12 @@
+{
+  "id": "beginner_norway_fjords_funk_disco_alicia",
+  "title": "Beginner · Norwegian Fjords · Funk & Disco · Alicia",
+  "level": "beginner",
+  "landscape": "norway",
+  "music_style": "funk_disco",
+  "avatar": "alicia",
+  "languages": ["es", "en"],
+  "seed": 1,
+  "tracks": [
+  ]
+}

@@ -2,10 +2,10 @@
 """Render the background of a track of a workout: its config comes from the segments of the track.
 
 Examples:
-  python3 backgrounds/track.py beginner_norway_electronic_30                                    # every track, one after another: a night
-  python3 backgrounds/track.py beginner_norway_electronic_30 "Track 2"                          # the whole track
-  python3 backgrounds/track.py beginner_norway_electronic_30 "Track 2" --from 239 --duration 12 # a piece, to look at it
-  python3 backgrounds/track.py beginner_norway_electronic_30 "Track 2" --config-only            # only write the JSON
+  python3 backgrounds/track.py beginner_norway_fjords_electronic_zoe                                    # every track, one after another: a night
+  python3 backgrounds/track.py beginner_norway_fjords_electronic_zoe "Track 2"                          # the whole track
+  python3 backgrounds/track.py beginner_norway_fjords_electronic_zoe "Track 2" --from 239 --duration 12 # a piece, to look at it
+  python3 backgrounds/track.py beginner_norway_fjords_electronic_zoe "Track 2" --config-only            # only write the JSON
 
 Writes out/<workout>/<nn>_<track>.mp4 and its .json next to it (a piece adds its seconds to the name). render.py does the rendering.
 """

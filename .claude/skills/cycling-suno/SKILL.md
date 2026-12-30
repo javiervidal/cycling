@@ -1,6 +1,6 @@
 ---
 name: cycling-suno
-description: Make a whole workout song ready for Suno, from a track of a workout or from the path of a song - creates the song and links it to the track, completes the brief (scene of the book, genre, structure…), gets the lyrics with the cycling-lyrics skill, writes the style and the excluded styles, and creates it in Suno through its connector. Use when the user passes a workout and a track that needs a song (beginner_norway_electronic_30 "Track 2"), or the path of a song in music/songs/, and wants the song or its Suno prompt, or asks to write, redo or improve the prompt, the genre or the style of a song. To change only the words of a finished song, use the cycling-lyrics skill.
+description: Make a whole workout song ready for Suno, from a track of a workout or from the path of a song - creates the song and links it to the track, completes the brief (scene of the book, genre, structure…), gets the lyrics with the cycling-lyrics skill, writes the style and the excluded styles, and creates it in Suno through its connector. Use when the user passes a workout and a track that needs a song (beginner_norway_fjords_electronic_zoe "Track 2"), or the path of a song in music/songs/, and wants the song or its Suno prompt, or asks to write, redo or improve the prompt, the genre or the style of a song. To change only the words of a finished song, use the cycling-lyrics skill.
 argument-hint: <workout> "<track>" | <path to the song, e.g. music/songs/gatsby/green_light> [what you want]
 ---
 
@@ -9,8 +9,8 @@ argument-hint: <workout> "<track>" | <path to the song, e.g. music/songs/gatsby/
 Arguments: `$ARGUMENTS`. First, what to make the song for; anything after it is what the user wants from the song (the book,
 the scene, the genre, who sings…). It can be:
 
-- **A workout and a track**: `beginner_norway_electronic_30 "Track 2"` is the track with that `name` in
-  `workout/workouts/beginner_norway_electronic_30.json`. If the track already has a `song` in its `music`, work on that song;
+- **A workout and a track**: `beginner_norway_fjords_electronic_zoe "Track 2"` is the track with that `name` in
+  `workout/workouts/beginner_norway_fjords_electronic_zoe.json`. If the track already has a `song` in its `music`, work on that song;
   without a `title`, it is one that the user started in the studio: see "A song started in the studio". If it has none, make a new
   one: see "A new song for a track".
 - **A song**: its directory, its `song.json`, or `<book>/<song>`. It may not exist yet, or only have some fields.

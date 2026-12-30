@@ -1,0 +1,12 @@
+{
+  "id": "advanced_sahara_dunes_latin_naomi",
+  "title": "Advanced · Sahara Dunes · Latin · Naomi",
+  "level": "advanced",
+  "landscape": "sahara",
+  "music_style": "latin",
+  "avatar": "naomi",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+  ]
+}

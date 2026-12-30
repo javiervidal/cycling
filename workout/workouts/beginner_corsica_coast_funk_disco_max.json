@@ -1,0 +1,12 @@
+{
+  "id": "beginner_corsica_coast_funk_disco_max",
+  "title": "Beginner · Corsica Coast · Funk & Disco · Max",
+  "level": "beginner",
+  "landscape": "corsica",
+  "music_style": "funk_disco",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

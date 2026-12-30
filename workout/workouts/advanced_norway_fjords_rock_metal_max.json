@@ -1,0 +1,12 @@
+{
+  "id": "advanced_norway_fjords_rock_metal_max",
+  "title": "Advanced · Norwegian Fjords · Rock & Metal · Max",
+  "level": "advanced",
+  "landscape": "norway",
+  "music_style": "rock_metal",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

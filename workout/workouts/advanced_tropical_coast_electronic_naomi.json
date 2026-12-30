@@ -1,0 +1,12 @@
+{
+  "id": "advanced_tropical_coast_electronic_naomi",
+  "title": "Advanced · Tropical Coast · Electronic · Naomi",
+  "level": "advanced",
+  "landscape": "tropical_coast",
+  "music_style": "electronic",
+  "avatar": "naomi",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "workout": "beginner_norway_fjords_electronic_zoe",
+  "track": "Track 2",
+  "lines": [
+    {"at_s": 4, "text": {
+      "es": "[upbeat] Primera subida del día: cuatro minutos hasta la cima, casi todos sin levantarnos del sillín.",
+      "en": "[upbeat] First climb of the day: four minutes to the top, nearly all of them in the saddle."}},
+    {"at_s": 13, "text": {
+      "es": "Son cuatro tramos en zona tres y, entre uno y otro, un respiro en zona dos.",
+      "en": "There are four stretches in zone three, with a breather in zone two between them."}},
+    {"at_s": 22, "text": {
+      "es": "Vamos con el primero: zona tres, resistencia media. Añade hasta que los pedales empiecen a pesar.",
+      "en": "Here's the first one: zone three, moderate resistance. Add until the pedals start to feel heavy."}},
+    {"at_s": 33, "text": {
+      "es": "Esta la hacemos al ritmo de la canción. Cada golpe de bombo es una pisada: una con la derecha, la siguiente con la izquierda.",
+      "en": "We ride this one on the beat. Every hit of the kick drum is one foot down: one for the right, the next for the left."}},
+    {"at_s": 45, "text": {
+      "es": "[calm] Hombros abajo, manos sueltas.",
+      "en": "[calm] Shoulders down, loose hands."}},
+    {"end_s": 62, "text": {
+      "es": "Respiro corto: quita un toque. Zona dos, todavía resistencia media. Tres... dos... uno.",
+      "en": "Short breather: take a touch off. Zone two, still moderate resistance. Three... two... one."}},
+    {"at_s": 64, "text": {
+      "es": "[softly] Quince segundos. Suelta el aire.",
+      "en": "[softly] Fifteen seconds. Let the air out."}},
+    {"end_s": 77, "text": {
+      "es": "Vuelve la cuesta. Zona tres, resistencia alta: añade hasta que tengas que empujar.",
+      "en": "The hill's back. Zone three, heavy resistance: add until you have to push."}},
+    {"at_s": 88, "text": {
+      "es": "Empuja los pedales con todo el pie, no solo con la punta. El talón, tranquilo.",
+      "en": "Push the pedals with your whole foot, not just the toes. Keep that heel quiet."}},
+    {"at_s": 95.5, "text": {
+      "es": "Subir así, despacio y con peso, trabaja la fuerza de las piernas.",
+      "en": "Climbing like this, slow and heavy, works the strength in your legs."}},
+    {"at_s": 103, "text": {
+      "es": "[playful] La canción no tiene prisa, así que tú tampoco. Mismo ritmo, más peso.",
+      "en": "[playful] The song's not in a hurry, so neither are you. Same beat, more weight."}},
+    {"end_s": 123, "text": {
+      "es": "Aguanta un poquito más... y quita: zona dos, resistencia media.",
+      "en": "Hold it a little longer... and take some off: zone two, moderate resistance."}},
+    {"at_s": 125, "text": {
+      "es": "Treinta segundos suaves. Si tienes sed, ahora.",
+      "en": "Thirty easy seconds. If you're thirsty, now's the time."}},
+    {"at_s": 133, "text": {
+      "es": "Lo siguiente es nuevo: nos levantamos. Manos a la parte de delante del manillar, y la cadera encima del sillín.",
+      "en": "Next one's new: we're standing up. Hands to the front of the handlebar, hips over the saddle."}},
+    {"end_s": 154, "text": {
+      "es": "Primero añade: resistencia alta, para que los pedales te sostengan. Zona tres... ¡y arriba!",
+      "en": "First, add: heavy resistance, so the pedals can hold you up. Zone three... and up!"}},
+    {"at_s": 161, "text": {
+      "es": "[encouraging] El peso, en los pies. Las manos solo acompañan.",
+      "en": "[encouraging] Your weight's in your feet. Your hands are just along for the ride."}},
+    {"at_s": 170, "text": {
+      "es": "¿Demasiado? Siéntate y sigue. La montaña no se chiva.",
+      "en": "Too much? Sit down and keep going. The mountain won't tell."}},
+    {"end_s": 185, "text": {
+      "es": "Siéntate despacio, sin desplomarte, y quita: zona dos, resistencia media.",
+      "en": "Sit down slowly, no flopping, and take some off: zone two, moderate resistance."}},
+    {"at_s": 187, "text": {
+      "es": "[warmly] Tu primer rato de pie, hecho. Mueve un poco los dedos.",
+      "en": "[warmly] Your first time standing, done. Wiggle your fingers."}},
+    {"end_s": 203, "text": {
+      "es": "Último empujón, sin levantarnos. Añade: zona tres, resistencia alta, ¡y a por la cima!",
+      "en": "One last push, and we stay seated. Add: zone three, heavy resistance, and off to the top!"}},
+    {"at_s": 229, "text": {
+      "es": "[determined] Veinte segundos. Mira donde el camino se junta con el cielo: ahí está la cima.",
+      "en": "[determined] Twenty seconds. See where the path meets the sky? That's the top."}},
+    {"end_s": 247, "text": {
+      "es": "Tres... dos... uno... [laughs softly] ¡cima! Lo que viene ahora es agua.",
+      "en": "Three... two... one... [laughs softly] and that's the top! Next up: water."}}
+  ]
+}

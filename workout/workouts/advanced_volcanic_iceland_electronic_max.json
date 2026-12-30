@@ -1,0 +1,12 @@
+{
+  "id": "advanced_volcanic_iceland_electronic_max",
+  "title": "Advanced · Volcanic Iceland · Electronic · Max",
+  "level": "advanced",
+  "landscape": "iceland",
+  "music_style": "electronic",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

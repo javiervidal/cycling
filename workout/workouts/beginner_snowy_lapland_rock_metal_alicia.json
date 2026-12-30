@@ -1,0 +1,12 @@
+{
+  "id": "beginner_snowy_lapland_rock_metal_alicia",
+  "title": "Beginner · Snowy Lapland · Rock & Metal · Alicia",
+  "level": "beginner",
+  "landscape": "lapland",
+  "music_style": "rock_metal",
+  "avatar": "alicia",
+  "languages": ["es", "en"],
+  "seed": 1,
+  "tracks": [
+  ]
+}

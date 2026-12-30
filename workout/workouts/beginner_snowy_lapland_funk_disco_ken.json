@@ -1,0 +1,12 @@
+{
+  "id": "beginner_snowy_lapland_funk_disco_ken",
+  "title": "Beginner · Snowy Lapland · Funk & Disco · Ken",
+  "level": "beginner",
+  "landscape": "lapland",
+  "music_style": "funk_disco",
+  "avatar": "ken",
+  "languages": ["es", "en"],
+  "seed": 6,
+  "tracks": [
+  ]
+}

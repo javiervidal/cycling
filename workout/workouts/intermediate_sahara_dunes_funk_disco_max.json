@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_sahara_dunes_funk_disco_max",
+  "title": "Intermediate · Sahara Dunes · Funk & Disco · Max",
+  "level": "intermediate",
+  "landscape": "sahara",
+  "music_style": "funk_disco",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

@@ -374,6 +374,7 @@ function header(s) {
     el('p.meta', {}, bits.flatMap((b, i) => (i ? [' · ', b] : [b]))),
     s.length_s ? el('p.meta', {}, `${mmss(s.length_s)} long${range ? ` (allowed ${mmss(range[0])}–${mmss(range[1])})` : ''}, `
       + `${s.tracks.length} tracks, ${s.songs} with a song, ${s.adapted} adapted, ${s.backgrounds} with a background`) : null,
+    s.backgrounds_open ? el('p.note', {}, el('b', {}, 'Backgrounds not finished. '), s.backgrounds_open) : null,
     s.errors.length ? el('div.errors', {}, el('b', {}, 'This workout breaks its rules'),
       el('ul', {}, s.errors.map((e) => el('li', {}, e)))) : null);
 }

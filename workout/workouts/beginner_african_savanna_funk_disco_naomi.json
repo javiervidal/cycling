@@ -1,0 +1,12 @@
+{
+  "id": "beginner_african_savanna_funk_disco_naomi",
+  "title": "Beginner · African Savanna · Funk & Disco · Naomi",
+  "level": "beginner",
+  "landscape": "african_savanna",
+  "music_style": "funk_disco",
+  "avatar": "naomi",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+  ]
+}

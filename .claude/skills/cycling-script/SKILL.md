@@ -1,6 +1,6 @@
 ---
 name: cycling-script
-description: Write what the instructor says in a track of a workout, in every language of the workout, timed to the track and its song and ready for ElevenLabs (audio tags, voice of the avatar). Use when the user passes a workout and a track (beginner_norway_electronic_30 "Track 2") and wants the spoken script, the instructor's lines or the ElevenLabs text, or asks to write, redo, improve or change a line of them, or the voice or personality of an instructor.
+description: Write what the instructor says in a track of a workout, in every language of the workout, timed to the track and its song and ready for ElevenLabs (audio tags, voice of the avatar). Use when the user passes a workout and a track (beginner_norway_fjords_electronic_zoe "Track 2") and wants the spoken script, the instructor's lines or the ElevenLabs text, or asks to write, redo, improve or change a line of them, or the voice or personality of an instructor.
 argument-hint: <workout> ["<track>"] [what you want]
 ---
 

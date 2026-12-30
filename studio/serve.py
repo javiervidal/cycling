@@ -154,15 +154,15 @@ def track_view(track: dict, start: int) -> dict:
     return {**track, "start_s": start, "length_s": seconds, "state": state, "song": song}
 
 
-def stage_of(tracks: list, adapted: int, rendered: int, errors: list) -> str:
+def stage_of(tracks: list, adapted: int, rendered: int, errors: list, backgrounds_open: bool) -> str:
     """The step a workout is in: new, music, backgrounds, voices, avatars, assembly or done (README.md, "The order of the steps").
     Nothing makes the voices, the avatars or the final video yet, so it stops at voices: each of them adds its check here when its
-    subproject starts."""
+    subproject starts. Rendered backgrounds are not finished while the workout has `backgrounds_open`."""
     if not any(t["song"] for t in tracks):
         return "new"
     if adapted < len(tracks) or errors:
         return "music"
-    return "voices" if rendered == len(tracks) else "backgrounds"
+    return "voices" if rendered == len(tracks) and not backgrounds_open else "backgrounds"
 
 
 def workout_view(path: pathlib.Path) -> dict:
@@ -182,7 +182,7 @@ def workout_view(path: pathlib.Path) -> dict:
     adapted = sum(x["state"] in ("adapted", "synced") for x in tracks)
     return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t,
             "errors": errors, "songs": songs, "adapted": adapted, "backgrounds": rendered,
-            "stage": stage_of(tracks, adapted, rendered, errors)}
+            "stage": stage_of(tracks, adapted, rendered, errors, bool(c.get("backgrounds_open")))}
 
 
 def summary(path: pathlib.Path) -> dict:

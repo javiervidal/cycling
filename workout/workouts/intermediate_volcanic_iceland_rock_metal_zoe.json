@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_volcanic_iceland_rock_metal_zoe",
+  "title": "Intermediate · Volcanic Iceland · Rock & Metal · Zoe",
+  "level": "intermediate",
+  "landscape": "iceland",
+  "music_style": "rock_metal",
+  "avatar": "zoe",
+  "languages": ["es", "en"],
+  "seed": 2,
+  "tracks": [
+  ]
+}

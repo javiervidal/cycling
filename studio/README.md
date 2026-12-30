@@ -56,7 +56,7 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
   | Not started | no track has a song, or the workout is a skeleton without tracks |
   | Music | some track has a song, at least initialized, but not all of them have their final length |
   | Backgrounds | the music is finished: every track has a song, the script is adapted to all of them and the workout passes `validate.py`. Next, the background of each track |
-  | Voices | every track has its background on this computer, rendered from the script as it is now. Next, what the instructor says and its audio |
+  | Voices | every track has its background on this computer, rendered from the script as it is now, and the workout has no `backgrounds_open`. Next, what the instructor says and its audio |
   | Avatars | the voices are finished. Next, the instructor on the bike, synced with them |
   | Assembly | the avatars are finished. Next, the final video |
   | Done | the final video is finished |
@@ -65,7 +65,8 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
   A red *Breaks its rules* pill marks the workouts that do not pass `validate.py`. Today no workout goes past
   *Voices*: nothing makes the voices, the avatars of a workout or the final video yet. Each of those subprojects adds its check to
   `stage_of()` of `serve.py` when it starts. A workout goes back to *Backgrounds* when the script of a track changes after
-  its render. How many tracks have a background is in the header of the workout.
+  its render. It also stays there, with all its videos, while it has
+  [`backgrounds_open`](../workout/README.md#format). How many tracks have a background is in the header of the workout, with that reason.
 
 ### A workout
 

@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_snowy_lapland_latin_max",
+  "title": "Intermediate · Snowy Lapland · Latin · Max",
+  "level": "intermediate",
+  "landscape": "lapland",
+  "music_style": "latin",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

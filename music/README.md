@@ -26,7 +26,7 @@ the library will grow past what a git repository should hold.
    command, ready to copy, once the song is initialized:
 
    ```
-   /cycling-suno beginner_norway_electronic_30 "Track 2"
+   /cycling-suno beginner_norway_fjords_electronic_zoe "Track 2"
    ```
 
    It chooses a scene of the chapter and the title, names the directory of the song after it, completes the brief (with a genre
@@ -35,7 +35,7 @@ the library will grow past what a git repository should hold.
    paste. If you have something in mind, write it after the command:
 
    ```
-   /cycling-suno beginner_norway_electronic_30 "Track 2" the party scene, sung by a woman
+   /cycling-suno beginner_norway_fjords_electronic_zoe "Track 2" the party scene, sung by a woman
    ```
 
    On a track that was not initialized, it also picks the chapter, from a book that no other song of the workout uses.
@@ -219,7 +219,7 @@ python3 music/sync.py selftest                          # check request signing 
   match fails, and the audio in the bucket is only overwritten with `--replace`.
 - **In the bucket, by workout:** `<workout>/<NN>_<track type>_<title>_<bpm>bpm.flac`, with `NN` the position of the track
   in the workout (01 = the warm-up) and the bpm of the track. Green Light, Track 1 of the first workout:
-  `beginner_norway_electronic_30/02_flat_green-light_129bpm.flac`. A song used by two workouts is in both folders; a
+  `beginner_norway_fjords_electronic_zoe/02_flat_green-light_129bpm.flac`. A song used by two workouts is in both folders; a
   song that no track uses is not uploaded. When a track moves, changes its bpm or takes another song, the next push puts
   the audio at its new key (copied inside the bucket if it is not on this computer) and removes it from the old one.
 - **No dependencies:** the client is standard-library Python (S3 API with Signature V4). It reads the bucket's XML

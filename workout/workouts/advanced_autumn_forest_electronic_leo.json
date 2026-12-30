@@ -1,0 +1,12 @@
+{
+  "id": "advanced_autumn_forest_electronic_leo",
+  "title": "Advanced · Autumn Forest · Electronic · Leo",
+  "level": "advanced",
+  "landscape": "autumn_forest",
+  "music_style": "electronic",
+  "avatar": "leo",
+  "languages": ["es", "en"],
+  "seed": 4,
+  "tracks": [
+  ]
+}

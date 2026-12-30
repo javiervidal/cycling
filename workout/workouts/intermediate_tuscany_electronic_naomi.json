@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_tuscany_electronic_naomi",
+  "title": "Intermediate · Tuscany · Electronic · Naomi",
+  "level": "intermediate",
+  "landscape": "tuscany",
+  "music_style": "electronic",
+  "avatar": "naomi",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_monument_valley_electronic_max",
+  "title": "Intermediate · Monument Valley · Electronic · Max",
+  "level": "intermediate",
+  "landscape": "monument_valley",
+  "music_style": "electronic",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}

@@ -2,9 +2,9 @@
 """Check what the instructor says in the tracks of a workout, and print it over the track.
 
 Examples:
-  python3 script/check.py beginner_norway_electronic_30                       # every track that has a script
-  python3 script/check.py beginner_norway_electronic_30 --track "Track 2"
-  python3 script/check.py beginner_norway_electronic_30 --track "Track 2" --prompt es   # only the text for ElevenLabs
+  python3 script/check.py beginner_norway_fjords_electronic_zoe                       # every track that has a script
+  python3 script/check.py beginner_norway_fjords_electronic_zoe --track "Track 2"
+  python3 script/check.py beginner_norway_fjords_electronic_zoe --track "Track 2" --prompt es   # only the text for ElevenLabs
 
 Exits 1 if a rule is broken; every problem is listed. How long a line takes is an estimate until it has a voice.
 """

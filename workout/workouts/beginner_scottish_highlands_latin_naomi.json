@@ -1,0 +1,12 @@
+{
+  "id": "beginner_scottish_highlands_latin_naomi",
+  "title": "Beginner · Scottish Highlands · Latin · Naomi",
+  "level": "beginner",
+  "landscape": "scottish_highlands",
+  "music_style": "latin",
+  "avatar": "naomi",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+  ]
+}

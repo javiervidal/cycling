@@ -1,0 +1,12 @@
+{
+  "id": "advanced_corsica_coast_rock_metal_zoe",
+  "title": "Advanced · Corsica Coast · Rock & Metal · Zoe",
+  "level": "advanced",
+  "landscape": "corsica",
+  "music_style": "rock_metal",
+  "avatar": "zoe",
+  "languages": ["es", "en"],
+  "seed": 2,
+  "tracks": [
+  ]
+}

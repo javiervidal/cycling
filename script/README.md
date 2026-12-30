@@ -1,11 +1,11 @@
 # Spoken script
 
 What the instructor says in each track, in every language of the workout, timed to the track and written for ElevenLabs. The
-`cycling-script` skill writes it: in Claude Code, `/cycling-script beginner_norway_electronic_30 "Track 2"`.
+`cycling-script` skill writes it: in Claude Code, `/cycling-script beginner_norway_fjords_electronic_zoe "Track 2"`.
 
 ```bash
-python3 script/check.py beginner_norway_electronic_30 --track "Track 2"               # rules, and the lines over the track and its music
-python3 script/check.py beginner_norway_electronic_30 --track "Track 2" --prompt es   # only the text for ElevenLabs
+python3 script/check.py beginner_norway_fjords_electronic_zoe --track "Track 2"               # rules, and the lines over the track and its music
+python3 script/check.py beginner_norway_fjords_electronic_zoe --track "Track 2" --prompt es   # only the text for ElevenLabs
 ```
 
 The studio shows it too, with the same rules: the *Script* tab of a track in *Workouts*.
@@ -19,7 +19,7 @@ longer announced.
 
 ```json
 {
-  "workout": "beginner_norway_electronic_30",
+  "workout": "beginner_norway_fjords_electronic_zoe",
   "track": "Track 2",
   "lines": [
     {"at_s": 4, "text": {"es": "[upbeat] Primera subida del día.", "en": "[upbeat] First climb of the day."}},

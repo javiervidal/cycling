@@ -1,0 +1,12 @@
+{
+  "id": "advanced_monument_valley_rock_metal_naomi",
+  "title": "Advanced · Monument Valley · Rock & Metal · Naomi",
+  "level": "advanced",
+  "landscape": "monument_valley",
+  "music_style": "rock_metal",
+  "avatar": "naomi",
+  "languages": ["es", "en"],
+  "seed": 3,
+  "tracks": [
+  ]
+}

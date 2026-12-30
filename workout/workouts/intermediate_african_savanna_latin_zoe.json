@@ -1,0 +1,12 @@
+{
+  "id": "intermediate_african_savanna_latin_zoe",
+  "title": "Intermediate · African Savanna · Latin · Zoe",
+  "level": "intermediate",
+  "landscape": "african_savanna",
+  "music_style": "latin",
+  "avatar": "zoe",
+  "languages": ["es", "en"],
+  "seed": 2,
+  "tracks": [
+  ]
+}

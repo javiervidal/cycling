@@ -1,0 +1,12 @@
+{
+  "id": "advanced_japan_in_blossom_funk_disco_max",
+  "title": "Advanced · Japan in Blossom · Funk & Disco · Max",
+  "level": "advanced",
+  "landscape": "japan",
+  "music_style": "funk_disco",
+  "avatar": "max",
+  "languages": ["es", "en"],
+  "seed": 5,
+  "tracks": [
+  ]
+}
