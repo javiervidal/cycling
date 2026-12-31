@@ -209,6 +209,7 @@
   ],
   "assets": {
     "pizzo_pernice_puresky": {
+      "id": "dfef038",
       "kind": "sky",
       "name": "Pizzo Pernice (Pure Sky)",
       "use": "sky",
@@ -222,6 +223,7 @@
       ]
     },
     "qwantani_puresky": {
+      "id": "d47b009",
       "kind": "sky",
       "name": "Qwantani (Pure Sky)",
       "use": "sky",
@@ -235,6 +237,7 @@
       ]
     },
     "mpumalanga_veld_puresky": {
+      "id": "8f30445",
       "kind": "sky",
       "name": "Mpumalanga Veld (Pure Sky)",
       "use": "sky",
@@ -248,6 +251,7 @@
       ]
     },
     "aristea_wreck_puresky": {
+      "id": "34c4361",
       "kind": "sky",
       "name": "Aristea Wreck (Pure Sky)",
       "use": "sky",
@@ -261,6 +265,7 @@
       ]
     },
     "qwantani_dusk_1_puresky": {
+      "id": "588b15f",
       "kind": "sky",
       "name": "Qwantani Dusk 1 (Pure Sky)",
       "use": "sky",
@@ -274,6 +279,7 @@
       ]
     },
     "drakensberg_solitary_mountain_puresky": {
+      "id": "730d9c3",
       "kind": "sky",
       "name": "Drakensberg Solitary Mountain (Pure Sky)",
       "use": "sky",
@@ -287,6 +293,7 @@
       ]
     },
     "mudbrick_house_arabian": {
+      "id": "08f40d5",
       "kind": "model",
       "name": "Mudbrick House (Arabian)",
       "use": "mud-brick houses by the palms",
@@ -299,6 +306,7 @@
       ]
     },
     "desert_well": {
+      "id": "dfe553a",
       "kind": "model",
       "name": "Desert Environment Well (first Zbrush asset)",
       "use": "well",
@@ -311,6 +319,7 @@
       ]
     },
     "moroccan_tafarnout_oven": {
+      "id": "22969b2",
       "kind": "model",
       "name": "Moroccan Tafarnout Traditional Bread Baking",
       "use": "bread oven by the houses",
@@ -323,6 +332,7 @@
       ]
     },
     "megascans_clay_cup": {
+      "id": "1273f7c",
       "kind": "model",
       "name": "Clay Cup",
       "use": "clay pots by the houses",
@@ -335,6 +345,7 @@
       ]
     },
     "camel_eb78": {
+      "id": "1102f47",
       "kind": "model",
       "name": "Camel",
       "use": "camels with blankets; it has a walk animation",
@@ -347,6 +358,7 @@
       ]
     },
     "nomads_haven_tent": {
+      "id": "51a00a6",
       "kind": "model",
       "name": "Nomad's Haven",
       "use": "canvas tent of a desert camp",
@@ -359,6 +371,7 @@
       ]
     },
     "megascans_canyon_sandstone_campfire": {
+      "id": "63cd7ba",
       "kind": "model",
       "name": "Canyon Sandstone Campfire",
       "use": "fire of the camp",
@@ -371,6 +384,7 @@
       ]
     },
     "plantcatalog_date_palm": {
+      "id": "71a15d4",
       "kind": "model",
       "name": "Realistic HD Date palm (17/78)",
       "use": "date palms of the oasis (78 versions to choose from)",
@@ -383,6 +397,7 @@
       ]
     },
     "plantcatalog_french_tamarisk": {
+      "id": "1f1d29c",
       "kind": "model",
       "name": "Realistic HD French tamarisk (5/20)",
       "use": "tamarisks (20 versions to choose from)",
@@ -395,6 +410,7 @@
       ]
     },
     "megascans_dead_shrubs": {
+      "id": "f8606d7",
       "kind": "model",
       "name": "Dead Shrubs",
       "use": "dry bushes",
@@ -407,6 +423,7 @@
       ]
     },
     "megascans_desert_cotton": {
+      "id": "93f1877",
       "kind": "model",
       "name": "Desert Cotton",
       "use": "small plants among the sand",
@@ -419,6 +436,7 @@
       ]
     },
     "megascans_historic_desert_ruin_tower_modular_set": {
+      "id": "785f288",
       "kind": "model",
       "name": "Historic Desert Ruin Tower Modular Set",
       "use": "ruined towers",
@@ -431,6 +449,7 @@
       ]
     },
     "megascans_historic_desert_ruin_arch_stone_carved_08": {
+      "id": "92f5d1b",
       "kind": "model",
       "name": "Historic Desert Ruin Arch Stone Carved 08",
       "use": "ruined arch",
@@ -443,6 +462,7 @@
       ]
     },
     "adobe_houses": {
+      "id": "b22ac1e",
       "kind": "model",
       "name": "Adobe Houses",
       "use": "mud houses",
@@ -462,6 +482,7 @@
       ]
     },
     "megascans_rock_sandstone": {
+      "id": "8a7358a",
       "kind": "model",
       "name": "Rock Sandstone",
       "use": "rocks",
@@ -474,6 +495,7 @@
       ]
     },
     "namaqualand_boulder_03": {
+      "id": "90aa42b",
       "kind": "model",
       "name": "Namaqualand Boulder 03",
       "use": "rocks",
@@ -487,6 +509,7 @@
       ]
     },
     "sand_rocks_small_01": {
+      "id": "232f80c",
       "kind": "model",
       "name": "Sand Rocks Small 01",
       "use": "small stones",
@@ -500,6 +523,7 @@
       ]
     },
     "Ground097": {
+      "id": "428bfb3",
       "kind": "texture",
       "name": "Ground097",
       "use": "sand with ripples",
@@ -512,6 +536,7 @@
       ]
     },
     "Ground080": {
+      "id": "fc24e2c",
       "kind": "texture",
       "name": "Ground080",
       "use": "fine sand",
@@ -524,6 +549,7 @@
       ]
     },
     "aerial_beach_01": {
+      "id": "e567f09",
       "kind": "texture",
       "name": "Aerial Beach 01",
       "use": "ripples of the dunes",
@@ -536,6 +562,7 @@
       ]
     },
     "sand_01": {
+      "id": "3432e1a",
       "kind": "texture",
       "name": "Sand 01",
       "use": "track",
@@ -548,6 +575,7 @@
       ]
     },
     "gravelly_sand": {
+      "id": "aaa9969",
       "kind": "texture",
       "name": "Gravelly Sand",
       "use": "stony plains",
@@ -560,6 +588,7 @@
       ]
     },
     "blowing_sand": {
+      "id": "ea3cd6a",
       "kind": "built",
       "name": "Blowing sand",
       "use": "sand blown off the crests",

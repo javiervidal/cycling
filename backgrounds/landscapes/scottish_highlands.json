@@ -231,6 +231,7 @@
   ],
   "assets": {
     "kloofendal_48d_partly_cloudy_puresky": {
+      "id": "483c7cc",
       "kind": "sky",
       "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -244,6 +245,7 @@
       ]
     },
     "kloofendal_38d_partly_cloudy_puresky": {
+      "id": "2f94aa5",
       "kind": "sky",
       "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -257,6 +259,7 @@
       ]
     },
     "citrus_orchard_road_puresky": {
+      "id": "bad7164",
       "kind": "sky",
       "name": "Citrus Orchard Road (Pure Sky)",
       "use": "sky",
@@ -270,6 +273,7 @@
       ]
     },
     "table_mountain_1_puresky": {
+      "id": "69c6b50",
       "kind": "sky",
       "name": "Table Mountain 1 (Pure Sky)",
       "use": "sky",
@@ -283,6 +287,7 @@
       ]
     },
     "wasteland_clouds_puresky": {
+      "id": "bd45229",
       "kind": "sky",
       "name": "Wasteland Clouds (Pure Sky)",
       "use": "sky",
@@ -296,6 +301,7 @@
       ]
     },
     "kloppenheim_06_puresky": {
+      "id": "02c825f",
       "kind": "sky",
       "name": "Kloppenheim 06 (Pure Sky)",
       "use": "sky",
@@ -309,6 +315,7 @@
       ]
     },
     "blendkit_barn": {
+      "id": "40f84db",
       "kind": "model",
       "name": "Barn",
       "use": "whole stone barn, as cottage or bothy",
@@ -321,6 +328,7 @@
       ]
     },
     "sheep_shed": {
+      "id": "763a6f1",
       "kind": "model",
       "name": "Sheep shed",
       "use": "low stone shed for sheep",
@@ -333,6 +341,7 @@
       ]
     },
     "ruthven_barracks": {
+      "id": "60cca65",
       "kind": "model",
       "name": "Ruthven Barracks, Scotland",
       "use": "ruined castle on a hill, scanned in Scotland",
@@ -349,6 +358,7 @@
       ]
     },
     "ballymeanoch_stones": {
+      "id": "34c70c9",
       "kind": "model",
       "name": "Ballymeanoch Stones",
       "use": "standing stones, scanned in Scotland",
@@ -365,6 +375,7 @@
       ]
     },
     "stone_bridge_xplanepilot": {
+      "id": "aa77e1f",
       "kind": "model",
       "name": "Stone Bridge",
       "use": "stone bridge over the stream",
@@ -377,6 +388,7 @@
       ]
     },
     "blendkit_telephone_booth": {
+      "id": "68c595f",
       "kind": "model",
       "name": "Telephone Booth",
       "use": "red telephone box",
@@ -396,6 +408,7 @@
       ]
     },
     "sheep_hendrikreyneke": {
+      "id": "60926ec",
       "kind": "model",
       "name": "Sheep",
       "use": "sheep",
@@ -415,6 +428,7 @@
       ]
     },
     "highland_cattle_cow": {
+      "id": "7482f7f",
       "kind": "model",
       "name": "Highland Cattle cow",
       "use": "highland cow",
@@ -434,6 +448,7 @@
       ]
     },
     "scots_pine_trees_set": {
+      "id": "b8410bc",
       "kind": "model",
       "name": "Scots Pine Trees Set",
       "use": "Scots pines",
@@ -446,6 +461,7 @@
       ]
     },
     "heather": {
+      "id": "403d097",
       "kind": "model",
       "name": "Heather",
       "use": "heather in flower",
@@ -462,6 +478,7 @@
       ]
     },
     "megascans_bracken_fern": {
+      "id": "6be14e4",
       "kind": "model",
       "name": "Bracken Fern",
       "use": "bracken",
@@ -478,6 +495,7 @@
       ]
     },
     "megascans_bilberry": {
+      "id": "8cf0404",
       "kind": "model",
       "name": "Bilberry",
       "use": "low scrub among the heather",
@@ -490,6 +508,7 @@
       ]
     },
     "megascans_tundra_grass": {
+      "id": "9c494a7",
       "kind": "model",
       "name": "Tundra Grass",
       "use": "moor grass",
@@ -502,6 +521,7 @@
       ]
     },
     "megascans_mossy_stone_wall": {
+      "id": "addcc42",
       "kind": "model",
       "name": "Mossy Stone Wall",
       "use": "dry stone walls",
@@ -514,6 +534,7 @@
       ]
     },
     "ruins_on_the_law_scotland": {
+      "id": "c722f63",
       "kind": "model",
       "name": "Ruins on The Law, Scotland",
       "use": "ruined stone cottage, a scan made in Scotland",
@@ -526,6 +547,7 @@
       ]
     },
     "venus_a_shetland_fourareen": {
+      "id": "60ac8d8",
       "kind": "model",
       "name": "Venus, a Shetland fourareen",
       "use": "rowing boat by the loch",
@@ -538,6 +560,7 @@
       ]
     },
     "rock_moss_set_01": {
+      "id": "0bf6317",
       "kind": "model",
       "name": "Rock Moss Set 01",
       "use": "rocks",
@@ -550,6 +573,7 @@
       ]
     },
     "grass_medium_01": {
+      "id": "3a0c70b",
       "kind": "model",
       "name": "Grass Medium 01",
       "use": "tufts of grass",
@@ -563,6 +587,7 @@
       ]
     },
     "Rock064": {
+      "id": "b1aa59e",
       "kind": "texture",
       "name": "Rock064",
       "use": "mossy rock",
@@ -575,6 +600,7 @@
       ]
     },
     "mossy_rock": {
+      "id": "d449516",
       "kind": "texture",
       "name": "Mossy Rock",
       "use": "rocky slopes",
@@ -587,6 +613,7 @@
       ]
     },
     "lichen_rock": {
+      "id": "2ce1bca",
       "kind": "texture",
       "name": "Lichen Rock",
       "use": "outcrops",
@@ -599,6 +626,7 @@
       ]
     },
     "gravel_road": {
+      "id": "1070449",
       "kind": "texture",
       "name": "Gravel Road",
       "use": "track",
@@ -611,6 +639,7 @@
       ]
     },
     "stacked_stone_wall": {
+      "id": "2890bf4",
       "kind": "texture",
       "name": "Stacked Stone Wall",
       "use": "stone walls",

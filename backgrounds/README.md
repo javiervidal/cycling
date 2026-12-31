@@ -120,7 +120,7 @@ the studio shows each one in a tab of its *Backgrounds* page, and `python3 looks
 | `sky`, `light`, `air`, `ground`, `map`, `finish` | what it looks like, in words |
 | `colours` | sky, horizon and ground, shown until there is a picture |
 | `in_use` | the assets it has, or will have when it is made. One sky at most |
-| `proposed` | the ideas for it. The owner moves them to `in_use`, and back, with the buttons of the studio or `looks.py use` |
+| `proposed` | the ideas for it. The owner asks in the chat to move them to `in_use`, or back: `looks.py use` |
 | `drawn` | the assets that its render shows today. Empty until the look is made |
 
 **Moving an asset does not change any video**: the generator does not read these files. In a look that is made, the difference between `in_use` and
@@ -131,9 +131,21 @@ the studio shows each one in a tab of its *Backgrounds* page, and `python3 looks
 ffmpeg -ss 0.5 -i <clip>.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 out/<landscape>/<look>.jpg
 ```
 
-`assets` has every asset of the landscape once, by its id: `kind` (`sky`, `texture`, `model` or `built`), `name`, `use`, `rules`, `source`, `url`, `license`
+`assets` has every asset of the landscape once, by its name: `id`, `kind` (`sky`, `texture`, `model` or `built`), `name`, `use`, `rules`, `source`, `url`, `license`
 and `authors`. The ones that the generator draws, like the fence, the power line or the fjord, are `built`: their source is *Made here*, `how` says how they are made, and
 `crop` is where to cut their small picture from the picture of a look. `to_find` lists what has no chosen asset yet.
+
+### Ids of the assets
+
+Each asset of a landscape has a random `id`, like a short commit of GitHub (`1c8db33`). The owner copies it from the studio to name the asset in the
+chat. It says the landscape too: a model that two landscapes have has two ids, since its rules may be different. An id never changes.
+
+```bash
+python3 looks.py find 1c8db33                    # which asset it is, its looks and its rules
+python3 looks.py use 1c8db33 sunny_mist          # put it in use in a look of its landscape (a look has one sky: the one it had is proposed again)
+python3 looks.py use 1c8db33 sunny_mist --undo   # back to the proposed ones
+python3 looks.py ids                             # after adding assets to a file: gives them their id
+```
 
 ### Rules of the assets
 

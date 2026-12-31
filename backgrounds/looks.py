@@ -4,13 +4,16 @@ the assets.
 
 Examples:
   python3 looks.py                                              # check every file, and list the looks
-  python3 looks.py use norway sunny_mist norwegian_house        # the studio does the same with a button
-  python3 looks.py use norway sunny_mist norwegian_house --undo # back to the proposed ones
+  python3 looks.py find 1c8db33                                 # which asset has this id, its looks and its rules
+  python3 looks.py use 1c8db33 sunny_mist                       # put it in use in a look of its landscape
+  python3 looks.py use 1c8db33 sunny_mist --undo                # back to the proposed ones
+  python3 looks.py ids                                          # give an id to the new assets
 """
 import argparse
 import json
 import pathlib
 import re
+import secrets
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -34,6 +37,45 @@ def load(landscape: str) -> dict:
     if not re.fullmatch(r"\w+", str(landscape)) or not path.exists():
         raise LookError(f"no background '{landscape}'")
     return json.loads(path.read_text())
+
+
+def save(landscape: str, data: dict) -> None:
+    (LANDSCAPES / f"{landscape}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def by_id() -> dict[str, list[tuple[str, str]]]:
+    """Every id, with the (landscape, asset) that have it: one, unless something is wrong."""
+    out = {}
+    for path in sorted(LANDSCAPES.glob("*.json")):
+        for name, a in json.loads(path.read_text())["assets"].items():
+            if a.get("id"):
+                out.setdefault(a["id"], []).append((path.stem, name))
+    return out
+
+
+def find(asset_id: str) -> tuple[str, str]:
+    """The landscape and the name of the asset with this id. The same model in two landscapes has two ids: each has its own rules."""
+    found = by_id().get(asset_id, [])
+    if len(found) != 1:
+        raise LookError(f"{len(found) or 'no'} asset{'s have' if found else ' has'} the id '{asset_id}'")
+    return found[0]
+
+
+def add_ids() -> int:
+    """Give a random id, like a short git commit, to the assets without one. An id never changes: it is how the owner names an asset."""
+    taken, new = set(by_id()), 0
+    for path in sorted(LANDSCAPES.glob("*.json")):
+        data = json.loads(path.read_text())
+        for name, a in data["assets"].items():
+            if a.get("id"):
+                continue
+            while (asset_id := secrets.token_hex(4)[:7]) in taken:
+                pass
+            taken.add(asset_id)
+            data["assets"][name] = {"id": asset_id, **a}
+            new += 1
+        save(path.stem, data)
+    return new
 
 
 def picture(landscape: str, look: str) -> pathlib.Path:
@@ -95,6 +137,8 @@ def look_problems(x: dict, assets: dict) -> list[str]:
 
 
 def asset_problems(a: dict, generator: set[str]) -> list[str]:
+    if not re.fullmatch(r"[0-9a-f]{7}", str(a.get("id", ""))):
+        return ["it has no id: run python3 backgrounds/looks.py ids"]
     here = a.get("source") == HERE
     out = [f"{f} is missing" for f in ("name", "use", "source", *(("how",) if here else ("url", "license", "authors"))) if not a.get(f)]
     if a.get("kind") not in KINDS:
@@ -112,42 +156,56 @@ def asset_problems(a: dict, generator: set[str]) -> list[str]:
 
 
 def use(landscape: str, look: str, asset: str, in_use: bool) -> str | None:
-    """Move an asset of a look to the ones in use, or back to the proposed ones. A look has one sky: the one it had goes back to the
+    """Put an asset of the landscape in use in a look, or among its proposed ones. A look has one sky: the one it had goes back to the
     proposed ones, and its id is returned."""
     data = load(landscape)
     x = next((x for x in data["looks"] if x["id"] == look), None)
     if x is None:
         raise LookError(f"{landscape} has no look '{look}'")
-    if asset not in x["in_use"] + x["proposed"]:
-        raise LookError(f"the look '{look}' has no asset '{asset}'")
     used, assets = set(x["in_use"]) - {asset}, data["assets"]
     before = None
     if in_use:
         if assets[asset]["kind"] == "sky":
             before = next((a for a in used if assets[a]["kind"] == "sky"), None)
         used = used - {before} | {asset}
-    mine = [a for a in assets if a in x["in_use"] + x["proposed"]]          # always in the order of the assets
+    mine = [a for a in assets if a in x["in_use"] + x["proposed"] + [asset]]          # always in the order of the assets
     x["in_use"], x["proposed"] = [a for a in mine if a in used], [a for a in mine if a not in used]
-    (LANDSCAPES / f"{landscape}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    save(landscape, data)
     return before
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command")
-    p = sub.add_parser("use", help="put a proposed asset of a look in use")
-    for name in ("landscape", "look", "asset"):
-        p.add_argument(name)
+    sub.add_parser("ids", help="give an id to the assets without one")
+    sub.add_parser("find", help="show the asset of an id").add_argument("id")
+    p = sub.add_parser("use", help="put an asset in use in a look")
+    p.add_argument("id")
+    p.add_argument("look", help="a look of the landscape of the asset")
     p.add_argument("--undo", action="store_true", help="back to the proposed ones")
     a = ap.parse_args()
-    if a.command == "use":
+    if a.command == "ids":
+        print(f"{add_ids()} new ids")
+        return 0
+    if a.command:
         try:
-            before = use(a.landscape, a.look, a.asset, not a.undo)
+            landscape, name = find(a.id)
+            before = use(landscape, a.look, name, not a.undo) if a.command == "use" else None
         except LookError as e:
             sys.exit(f"error: {e}")
-        print("OK" + (f": {before} is proposed again, because a look has one sky" if before else ""))
+        data = load(landscape)
+        if a.command == "find":
+            print(landscape, name, json.dumps(data["assets"][name], indent=2, ensure_ascii=False))
+            for x in data["looks"]:
+                print(f"  {x['id']}: {', '.join(f for f in LISTS if name in x[f]) or 'not there'}")
+            return 0
+        print(f"OK: {data['assets'][name]['name']} is {'proposed' if a.undo else 'in use'} in {landscape}, {a.look}" + (f": {before} is proposed again, because a look has one sky" if before else ""))
         return 0
     bad = 0
+    for asset_id, found in by_id().items():
+        if len(found) > 1:
+            bad += 1
+            print(f"ERROR: {asset_id} is the id of {len(found)} assets: {', '.join('/'.join(f) for f in found)}")
     for path in sorted(LANDSCAPES.glob("*.json")):
         data = json.loads(path.read_text())
         print(path.stem)

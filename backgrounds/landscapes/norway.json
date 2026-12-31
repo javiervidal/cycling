@@ -369,6 +369,7 @@
   ],
   "assets": {
     "table_mountain_1_puresky": {
+      "id": "520ccc0",
       "kind": "sky",
       "name": "Table Mountain 1 (Pure Sky)",
       "use": "sky",
@@ -382,6 +383,7 @@
       ]
     },
     "qwantani_sunrise_puresky": {
+      "id": "af56daf",
       "kind": "sky",
       "name": "Qwantani Sunrise (Pure Sky)",
       "use": "sky",
@@ -395,6 +397,7 @@
       ]
     },
     "kloofendal_48d_partly_cloudy_puresky": {
+      "id": "f4d18d5",
       "kind": "sky",
       "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -408,6 +411,7 @@
       ]
     },
     "rocky_ridge_puresky": {
+      "id": "3e88b65",
       "kind": "sky",
       "name": "Rocky Ridge (Pure Sky)",
       "use": "sky",
@@ -421,6 +425,7 @@
       ]
     },
     "qwantani_mid_morning_puresky": {
+      "id": "cb92e57",
       "kind": "sky",
       "name": "Qwantani Mid Morning (Pure Sky)",
       "use": "sky",
@@ -434,6 +439,7 @@
       ]
     },
     "rustig_koppie_puresky": {
+      "id": "c5465c5",
       "kind": "sky",
       "name": "Rustig Koppie (Pure Sky)",
       "use": "sky",
@@ -447,6 +453,7 @@
       ]
     },
     "fence": {
+      "id": "952cf26",
       "kind": "built",
       "name": "Wooden fence",
       "use": "safety, above the steep banks",
@@ -479,6 +486,7 @@
       ]
     },
     "power_line": {
+      "id": "b87c2d6",
       "kind": "built",
       "name": "Power line",
       "use": "wooden poles and wires along the path",
@@ -511,6 +519,7 @@
       ]
     },
     "grass": {
+      "id": "84322d8",
       "kind": "built",
       "name": "Grass",
       "use": "grass in the wind on both sides",
@@ -535,6 +544,7 @@
       ]
     },
     "water": {
+      "id": "b857518",
       "kind": "built",
       "name": "Fjord",
       "use": "water of the fjord",
@@ -555,6 +565,7 @@
       ]
     },
     "mountains": {
+      "id": "a8050d6",
       "kind": "built",
       "name": "Mountains",
       "use": "slopes and ranges",
@@ -575,6 +586,7 @@
       ]
     },
     "knolls": {
+      "id": "7281bfd",
       "kind": "built",
       "name": "Knolls",
       "use": "small hills that hide the path behind the bends",
@@ -595,6 +607,7 @@
       ]
     },
     "aerial_grass_rock": {
+      "id": "022b24e",
       "kind": "texture",
       "name": "Aerial Grass Rock",
       "use": "ground",
@@ -607,6 +620,7 @@
       ]
     },
     "rock_face_03": {
+      "id": "78830bc",
       "kind": "texture",
       "name": "Rock Face 03",
       "use": "mountains",
@@ -620,6 +634,7 @@
       ]
     },
     "snow_02": {
+      "id": "6234ec9",
       "kind": "texture",
       "name": "Snow 02",
       "use": "peaks",
@@ -637,6 +652,7 @@
       ]
     },
     "rocky_trail": {
+      "id": "2417d74",
       "kind": "texture",
       "name": "Rocky Trail",
       "use": "path",
@@ -649,6 +665,7 @@
       ]
     },
     "weathered_planks": {
+      "id": "7a7d16a",
       "kind": "texture",
       "name": "Weathered Planks",
       "use": "fence and power poles",
@@ -662,6 +679,7 @@
       ]
     },
     "fir_sapling_medium": {
+      "id": "0b8761d",
       "kind": "model",
       "name": "Fir Sapling Medium",
       "use": "trees",
@@ -700,6 +718,7 @@
       ]
     },
     "rock_moss_set_01": {
+      "id": "b0f0d69",
       "kind": "model",
       "name": "Rock Moss Set 01",
       "use": "rocks",
@@ -725,6 +744,7 @@
       ]
     },
     "rock_moss_set_02": {
+      "id": "5354b00",
       "kind": "model",
       "name": "Rock Moss Set 02",
       "use": "rocks",
@@ -750,6 +770,7 @@
       ]
     },
     "shrub_02": {
+      "id": "e4ce601",
       "kind": "model",
       "name": "Shrub 02",
       "use": "shrubs",
@@ -775,6 +796,7 @@
       ]
     },
     "shrub_03": {
+      "id": "5364ec3",
       "kind": "model",
       "name": "Shrub 03",
       "use": "shrubs",
@@ -792,6 +814,7 @@
       ]
     },
     "fern_02": {
+      "id": "2b5ec6f",
       "kind": "model",
       "name": "Fern 02",
       "use": "ferns",
@@ -810,6 +833,7 @@
       ]
     },
     "tree_stump_01": {
+      "id": "5551a71",
       "kind": "model",
       "name": "Tree Stump 01",
       "use": "stumps",
@@ -827,6 +851,7 @@
       ]
     },
     "norwegian_house": {
+      "id": "aa90abc",
       "kind": "model",
       "name": "Norwegian house",
       "use": "red wooden houses by the fjord",
@@ -843,6 +868,7 @@
       ]
     },
     "norwegian_timber_house_17th_century": {
+      "id": "ae44c82",
       "kind": "model",
       "name": "17th Century Norwegian Timber House",
       "use": "old timber house on a stone base",
@@ -855,6 +881,7 @@
       ]
     },
     "torpo_stave_church": {
+      "id": "071944b",
       "kind": "model",
       "name": "Torpo stavkirke // Torpo Stave Church",
       "use": "stave church",
@@ -871,6 +898,7 @@
       ]
     },
     "red_barn": {
+      "id": "cb507a3",
       "kind": "model",
       "name": "Red Barn",
       "use": "barn on a stone base",
@@ -883,6 +911,7 @@
       ]
     },
     "rustic_wooden_dock": {
+      "id": "e578137",
       "kind": "model",
       "name": "Rustic Wooden Dock",
       "use": "small docks on the shore",
@@ -895,6 +924,7 @@
       ]
     },
     "fishing_boat_masterjack20": {
+      "id": "7058eef",
       "kind": "model",
       "name": "Fishing Boat",
       "use": "fishing boat at anchor",
@@ -907,6 +937,7 @@
       ]
     },
     "signpost": {
+      "id": "486acb4",
       "kind": "model",
       "name": "Signpost",
       "use": "wooden signpost",
@@ -923,6 +954,7 @@
       ]
     },
     "sheep_hendrikreyneke": {
+      "id": "5f674b5",
       "kind": "model",
       "name": "Sheep",
       "use": "sheep in the meadows",
@@ -942,6 +974,7 @@
       ]
     },
     "megascans_rusty_metal_milk_churn": {
+      "id": "545a491",
       "kind": "model",
       "name": "Rusty Metal Milk Churn",
       "use": "milk churns by the farms",
@@ -954,6 +987,7 @@
       ]
     },
     "megascans_wooden_beehive": {
+      "id": "9a69f1b",
       "kind": "model",
       "name": "Wooden Beehive",
       "use": "beehives in the meadows",
@@ -966,6 +1000,7 @@
       ]
     },
     "megascans_historic_medieval_farm_log_pile": {
+      "id": "6a33c36",
       "kind": "model",
       "name": "Historic Medieval Farm Log Pile M",
       "use": "firewood by the houses",
@@ -978,6 +1013,7 @@
       ]
     },
     "five_birch_trees_pack": {
+      "id": "6c49536",
       "kind": "model",
       "name": "Five Birch trees pack",
       "use": "birches",
@@ -990,6 +1026,7 @@
       ]
     },
     "quaking_aspen_trees": {
+      "id": "245f13e",
       "kind": "model",
       "name": "Quaking Aspen Trees",
       "use": "yellow trees with white trunks",
@@ -1002,6 +1039,7 @@
       ]
     },
     "cabin_56_norsk_folkemuseum": {
+      "id": "8c68a43",
       "kind": "model",
       "name": "Cabin 56, Norsk Folkemuseum",
       "use": "cabin with a grass roof (scan)",
@@ -1018,6 +1056,7 @@
       ]
     },
     "cabin_kjone_fra_karlsrud_norsk_folkemuse": {
+      "id": "37debec",
       "kind": "model",
       "name": "Cabin, Kjone fra Karlsrud, Norsk Folkemuseum",
       "use": "wooden storehouse with a grass roof (scan)",
@@ -1034,6 +1073,7 @@
       ]
     },
     "geiranger_center_boathouses": {
+      "id": "05806bc",
       "kind": "model",
       "name": "Geiranger, Center, Boathouses",
       "use": "boathouses of a real fjord (scan)",
@@ -1050,6 +1090,7 @@
       ]
     },
     "oselvar_wooden_boat": {
+      "id": "2d7120f",
       "kind": "model",
       "name": "Oselvar wooden boat.",
       "use": "rowing boat at the shore",
@@ -1062,6 +1103,7 @@
       ]
     },
     "megascans_mossy_birch_log": {
+      "id": "dde718e",
       "kind": "model",
       "name": "Mossy Birch Log",
       "use": "fallen logs",
@@ -1074,6 +1116,7 @@
       ]
     },
     "megascans_nordic_forest_tree_uprooted_small": {
+      "id": "89ea3f7",
       "kind": "model",
       "name": "Nordic Forest Tree Uprooted Small",
       "use": "uprooted trees",
@@ -1086,6 +1129,7 @@
       ]
     },
     "snow_field_aerial": {
+      "id": "049ab0b",
       "kind": "texture",
       "name": "Snow Field Aerial",
       "use": "ground of First snow",
@@ -1098,6 +1142,7 @@
       ]
     },
     "chimney_smoke": {
+      "id": "47b7d0b",
       "kind": "built",
       "name": "Smoke from the chimneys",
       "use": "smoke of the houses",
@@ -1106,6 +1151,7 @@
       "how": "To make: particles"
     },
     "gulls": {
+      "id": "6cd086a",
       "kind": "built",
       "name": "Gulls",
       "use": "gulls over the water",
@@ -1114,6 +1160,7 @@
       "how": "To make: a few flying shapes"
     },
     "rainbow": {
+      "id": "908d23a",
       "kind": "built",
       "name": "Rainbow",
       "use": "rainbow over the fjord",

@@ -236,6 +236,7 @@
   ],
   "assets": {
     "table_mountain_1_puresky": {
+      "id": "e8e85e0",
       "kind": "sky",
       "name": "Table Mountain 1 (Pure Sky)",
       "use": "sky",
@@ -249,6 +250,7 @@
       ]
     },
     "kloofendal_48d_partly_cloudy_puresky": {
+      "id": "862b3b6",
       "kind": "sky",
       "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -262,6 +264,7 @@
       ]
     },
     "qwantani_dusk_2_puresky": {
+      "id": "8372f3e",
       "kind": "sky",
       "name": "Qwantani Dusk 2 (Pure Sky)",
       "use": "sky",
@@ -275,6 +278,7 @@
       ]
     },
     "kloofendal_38d_partly_cloudy_puresky": {
+      "id": "147b637",
       "kind": "sky",
       "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -288,6 +292,7 @@
       ]
     },
     "belfast_sunset_puresky": {
+      "id": "6880235",
       "kind": "sky",
       "name": "Belfast Sunset (Pure Sky)",
       "use": "sky",
@@ -302,6 +307,7 @@
       ]
     },
     "qwantani_morning_puresky": {
+      "id": "616b4ec",
       "kind": "sky",
       "name": "Qwantani Morning (Pure Sky)",
       "use": "sky",
@@ -314,6 +320,7 @@
       ]
     },
     "canoe_outrigged": {
+      "id": "8470124",
       "kind": "model",
       "name": "Canoe Outrigged",
       "use": "outrigger canoe on the sand",
@@ -326,6 +333,7 @@
       ]
     },
     "fishingboat_godot2000": {
+      "id": "53f9da6",
       "kind": "model",
       "name": "FishingBoat",
       "use": "painted fishing boat by the shore",
@@ -338,6 +346,7 @@
       ]
     },
     "wooden_shack": {
+      "id": "a7b7d8c",
       "kind": "model",
       "name": "Wooden Shack",
       "use": "fisherman's hut",
@@ -350,6 +359,7 @@
       ]
     },
     "rustic_wooden_dock": {
+      "id": "208bbbb",
       "kind": "model",
       "name": "Rustic Wooden Dock",
       "use": "small dock over the shallow water",
@@ -362,6 +372,7 @@
       ]
     },
     "vietnamese_hammock": {
+      "id": "ac30b90",
       "kind": "model",
       "name": "Traditional Vietnamese Hammock",
       "use": "hammock between two palms",
@@ -374,6 +385,7 @@
       ]
     },
     "free_surfboards_saritasa": {
+      "id": "3402c5a",
       "kind": "model",
       "name": "Game Ready | Free Surfboards",
       "use": "surfboards by the beach hut",
@@ -386,6 +398,7 @@
       ]
     },
     "fishing_net": {
+      "id": "216e83a",
       "kind": "model",
       "name": "fishing net",
       "use": "nets drying by the boats",
@@ -398,6 +411,7 @@
       ]
     },
     "realistic_palm_tree_2_free": {
+      "id": "07173fa",
       "kind": "model",
       "name": "Realistic Palm Tree 2 Free",
       "use": "coconut palms, many shapes",
@@ -410,6 +424,7 @@
       ]
     },
     "plantcatalog_royal_palm": {
+      "id": "34a9189",
       "kind": "model",
       "name": "Realistic HD Royal palm (17/25)",
       "use": "royal palms (25 versions to choose from)",
@@ -422,6 +437,7 @@
       ]
     },
     "tropical_plants_pack_m02p": {
+      "id": "ea38d4c",
       "kind": "model",
       "name": "Tropical Plants Pack M02P",
       "use": "large-leaved plants",
@@ -434,6 +450,7 @@
       ]
     },
     "megascans_tropical_palm": {
+      "id": "ffaded2",
       "kind": "model",
       "name": "Tropical Palm",
       "use": "low palms of the undergrowth",
@@ -446,6 +463,7 @@
       ]
     },
     "megascans_taro": {
+      "id": "30d8818",
       "kind": "model",
       "name": "Taro",
       "use": "big leaves close to the path",
@@ -458,6 +476,7 @@
       ]
     },
     "plantcatalog_chinese_hibiscus": {
+      "id": "0054b53",
       "kind": "model",
       "name": "Realistic HD Chinese hibiscus (7/20)",
       "use": "hibiscus in flower (20 versions to choose from)",
@@ -470,6 +489,7 @@
       ]
     },
     "plantcatalog_frangipani_tree": {
+      "id": "7ea3475",
       "kind": "model",
       "name": "Realistic HD Frangipani tree (13/50)",
       "use": "frangipani trees (50 versions to choose from)",
@@ -482,6 +502,7 @@
       ]
     },
     "bamboo_hut": {
+      "id": "c4abfdf",
       "kind": "model",
       "name": "Bamboo hut",
       "use": "beach hut",
@@ -494,6 +515,7 @@
       ]
     },
     "atap_straw_house": {
+      "id": "69ef254",
       "kind": "model",
       "name": "Atap (straw) house",
       "use": "house on stilts",
@@ -506,6 +528,7 @@
       ]
     },
     "megascans_thai_beach_rocks": {
+      "id": "2d619ea",
       "kind": "model",
       "name": "Thai Beach Rocks",
       "use": "rocks of the beach",
@@ -518,6 +541,7 @@
       ]
     },
     "megascans_coconut": {
+      "id": "feb5e83",
       "kind": "model",
       "name": "Coconut",
       "use": "coconuts on the sand",
@@ -530,6 +554,7 @@
       ]
     },
     "coast_rocks_01": {
+      "id": "4eac41f",
       "kind": "model",
       "name": "Coast Rocks 01",
       "use": "rocks by the sea",
@@ -543,6 +568,7 @@
       ]
     },
     "coast_line_01": {
+      "id": "8ccd87d",
       "kind": "model",
       "name": "Coast Line 01",
       "use": "shore",
@@ -556,6 +582,7 @@
       ]
     },
     "island_tree_02": {
+      "id": "767d923",
       "kind": "model",
       "name": "Island Tree 02",
       "use": "trees",
@@ -569,6 +596,7 @@
       ]
     },
     "modular_wooden_pier": {
+      "id": "7b74ee5",
       "kind": "model",
       "name": "Modular Wooden Pier",
       "use": "pier",
@@ -581,6 +609,7 @@
       ]
     },
     "Ground093A": {
+      "id": "b0caadf",
       "kind": "texture",
       "name": "Ground093A",
       "use": "sand with ripples",
@@ -593,6 +622,7 @@
       ]
     },
     "aerial_sand": {
+      "id": "0705c50",
       "kind": "texture",
       "name": "Aerial Sand",
       "use": "beach",
@@ -605,6 +635,7 @@
       ]
     },
     "coast_sand_01": {
+      "id": "2be6e81",
       "kind": "texture",
       "name": "Coast Sand 01",
       "use": "path",
@@ -617,6 +648,7 @@
       ]
     },
     "waves": {
+      "id": "c10a45c",
       "kind": "built",
       "name": "Waves",
       "use": "waves that break on the shore",
@@ -625,6 +657,7 @@
       "how": "To make: a shader on the water"
     },
     "rainbow": {
+      "id": "582a919",
       "kind": "built",
       "name": "Rainbow",
       "use": "rainbow over the sea",

@@ -279,6 +279,7 @@
   ],
   "assets": {
     "lonely_road_afternoon_puresky": {
+      "id": "a15fa17",
       "kind": "sky",
       "name": "Lonely Road Afternoon (Pure Sky)",
       "use": "sky",
@@ -292,6 +293,7 @@
       ]
     },
     "kloofendal_43d_clear_puresky": {
+      "id": "c3f245b",
       "kind": "sky",
       "name": "Kloofendal 43d Clear (Pure Sky)",
       "use": "sky",
@@ -304,6 +306,7 @@
       ]
     },
     "evening_road_01_puresky": {
+      "id": "bb2adc6",
       "kind": "sky",
       "name": "Evening Road 01 (Pure Sky)",
       "use": "sky",
@@ -317,6 +320,7 @@
       ]
     },
     "citrus_orchard_puresky": {
+      "id": "ec853cd",
       "kind": "sky",
       "name": "Citrus Orchard (Pure Sky)",
       "use": "sky",
@@ -330,6 +334,7 @@
       ]
     },
     "table_mountain_2_puresky": {
+      "id": "cc08a48",
       "kind": "sky",
       "name": "Table Mountain 2 (Pure Sky)",
       "use": "sky",
@@ -343,6 +348,7 @@
       ]
     },
     "rustig_koppie_puresky": {
+      "id": "f89693c",
       "kind": "sky",
       "name": "Rustig Koppie (Pure Sky)",
       "use": "sky",
@@ -356,6 +362,7 @@
       ]
     },
     "eze_village": {
+      "id": "df6a4b5",
       "kind": "model",
       "name": "Èze Village - France",
       "use": "village on a rock above the sea (scan made on the French Riviera)",
@@ -375,6 +382,7 @@
       ]
     },
     "st_peter_on_the_wall": {
+      "id": "de37cb1",
       "kind": "model",
       "name": "St Peter-on-the-Wall - Textured Model",
       "use": "stone chapel above the road",
@@ -391,6 +399,7 @@
       ]
     },
     "blendkit_argand_lamp_lighthouse": {
+      "id": "6e5d7aa",
       "kind": "model",
       "name": "Argand lamp powered lighthouse",
       "use": "lighthouse on the next cape",
@@ -403,6 +412,7 @@
       ]
     },
     "cruising_sailboat": {
+      "id": "f42e247",
       "kind": "model",
       "name": "Cruising Sailboat",
       "use": "sailing boats out at sea",
@@ -415,6 +425,7 @@
       ]
     },
     "megascans_modular_metal_guardrail_kit": {
+      "id": "6807fa2",
       "kind": "model",
       "name": "Modular Metal Guardrail Kit",
       "use": "guard rail",
@@ -431,6 +442,7 @@
       ]
     },
     "blendkit_stone_wall": {
+      "id": "f3144c1",
       "kind": "model",
       "name": "Stone wall",
       "use": "low stone wall by the road, with volume",
@@ -443,6 +455,7 @@
       ]
     },
     "blendkit_corsican_mouflon": {
+      "id": "c97d871",
       "kind": "model",
       "name": "Corsican Mouflon - Corentin",
       "use": "mouflon, the wild sheep of Corsica, on a rock",
@@ -459,6 +472,7 @@
       ]
     },
     "blendkit_mediterranean_pine": {
+      "id": "dd7cc23",
       "kind": "model",
       "name": "Mediterranean Pine",
       "use": "small pines bent by the wind, on the cliffs",
@@ -471,6 +485,7 @@
       ]
     },
     "blendkit_pinus_pinea_mediterranean": {
+      "id": "15c5cb8",
       "kind": "model",
       "name": "Pinus Pinea Mediterranean",
       "use": "small pines bent by the wind, on the cliffs",
@@ -483,6 +498,7 @@
       ]
     },
     "blendkit_pine_tree_monterey": {
+      "id": "22b369f",
       "kind": "model",
       "name": "Pine Tree Monterey",
       "use": "tall pines above the sea, the closest to maritime ones",
@@ -499,6 +515,7 @@
       ]
     },
     "blendkit_monterey_pine_tree": {
+      "id": "d965f4d",
       "kind": "model",
       "name": "Monterey Pine Tree",
       "use": "wide pines above the sea",
@@ -515,6 +532,7 @@
       ]
     },
     "umbrella_pine": {
+      "id": "c655145",
       "kind": "model",
       "name": "Umbrella pine",
       "use": "pines above the sea",
@@ -527,6 +545,7 @@
       ]
     },
     "plantcatalog_barbary_fig": {
+      "id": "f13dcfb",
       "kind": "model",
       "name": "Realistic HD Barbary fig (29/54)",
       "use": "prickly pears (54 versions to choose from)",
@@ -539,6 +558,7 @@
       ]
     },
     "plantcatalog_mediterranean_fan_palm": {
+      "id": "054b451",
       "kind": "model",
       "name": "Realistic HD Mediterranean fan palm (12/30)",
       "use": "dwarf palms (30 versions to choose from)",
@@ -551,6 +571,7 @@
       ]
     },
     "megascans_boxwood": {
+      "id": "7c565c3",
       "kind": "model",
       "name": "Boxwood",
       "use": "dense scrub",
@@ -563,6 +584,7 @@
       ]
     },
     "megascans_dead_shrubs": {
+      "id": "bf936b3",
       "kind": "model",
       "name": "Dead Shrubs",
       "use": "dry scrub",
@@ -575,6 +597,7 @@
       ]
     },
     "megascans_sea_thrift": {
+      "id": "812e361",
       "kind": "model",
       "name": "Sea Thrift",
       "use": "pink flowers",
@@ -587,6 +610,7 @@
       ]
     },
     "megascans_nordic_coastal_cliff": {
+      "id": "1de25b5",
       "kind": "model",
       "name": "Nordic Coastal Cliff",
       "use": "cliffs",
@@ -603,6 +627,7 @@
       ]
     },
     "megascans_forest_mediterranean_rock_cliff_stone_medium_01": {
+      "id": "2a85ae9",
       "kind": "model",
       "name": "Forest Mediterranean Rock Cliff Stone Medium 01",
       "use": "rocks by the road",
@@ -615,6 +640,7 @@
       ]
     },
     "megascans_forest_mediterranean_ground_leafy_mixed_medium_02": {
+      "id": "9d8654b",
       "kind": "model",
       "name": "Forest Mediterranean Ground Leafy Mixed Medium 02",
       "use": "ground under the pines",
@@ -627,6 +653,7 @@
       ]
     },
     "martello_tower_in_dublin": {
+      "id": "284de6e",
       "kind": "model",
       "name": "Martello Tower in Dublin",
       "use": "round coastal tower, the closest to a Genoese one",
@@ -639,6 +666,7 @@
       ]
     },
     "fishing_boat": {
+      "id": "bc1070f",
       "kind": "model",
       "name": "Fishing boat",
       "use": "boats in the coves",
@@ -651,6 +679,7 @@
       ]
     },
     "seagull": {
+      "id": "70b2f68",
       "kind": "model",
       "name": "Seagull",
       "use": "gulls",
@@ -663,6 +692,7 @@
       ]
     },
     "coastal_cliff_04": {
+      "id": "eb27987",
       "kind": "model",
       "name": "Coastal Cliff 04",
       "use": "cliffs near the road",
@@ -676,6 +706,7 @@
       ]
     },
     "island_tree_01": {
+      "id": "8865637",
       "kind": "model",
       "name": "Island Tree 01",
       "use": "trees bent by the wind",
@@ -689,6 +720,7 @@
       ]
     },
     "searsia_lucida": {
+      "id": "a391be2",
       "kind": "model",
       "name": "Searsia Lucida",
       "use": "scrub",
@@ -702,6 +734,7 @@
       ]
     },
     "shrub_01": {
+      "id": "aa1e7a1",
       "kind": "model",
       "name": "Shrub 01",
       "use": "scrub",
@@ -714,6 +747,7 @@
       ]
     },
     "asphalt_04": {
+      "id": "06b0912",
       "kind": "texture",
       "name": "Asphalt 04",
       "use": "road",
@@ -727,6 +761,7 @@
       ]
     },
     "rustic_stone_wall": {
+      "id": "0d20893",
       "kind": "texture",
       "name": "Rustic Stone Wall",
       "use": "low wall",
@@ -739,6 +774,7 @@
       ]
     },
     "cliff_side": {
+      "id": "0023d67",
       "kind": "texture",
       "name": "Cliff Side",
       "use": "red cliffs",
@@ -753,6 +789,7 @@
       ]
     },
     "coast_land_rocks_01": {
+      "id": "8e7d4c1",
       "kind": "texture",
       "name": "Coast Land Rocks 01",
       "use": "slopes",

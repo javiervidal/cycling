@@ -40,6 +40,13 @@ const ICONS = {
   upload: 'M4.8 11.5a2.9 2.9 0 0 1-.5-5.7 4 4 0 0 1 7.7.9 2.5 2.5 0 0 1-.3 4.8M8 14V8.2M5.9 10.2L8 8.1l2.1 2.1',
 };
 
+// The copy and check icons of GitHub (Octicons, MIT license)
+const GITHUB = {
+  copy: ['M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z',
+    'M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z'],
+  check: ['M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'],
+};
+
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const total = (segments) => segments.reduce((sum, s) => sum + s.duration_s, 0);
@@ -705,18 +712,22 @@ function table(name, segments) {
     })))));
 }
 
-/** A button that copies a text to paste somewhere else. A green tick on it says it is copied, for 10 seconds. */
+/** The copy icon of GitHub, which copies a text to paste somewhere else. It turns into a green tick for 10 seconds when it is copied. */
 function copyButton(label, text) {
-  const tick = el('span.tick', { role: 'status' });
+  const said = el('span.hidden', { role: 'status' });
+  const face = (name) => svg(16, 16, ...GITHUB[name].map((d) => ['path', { d }]));
   let timer;
-  return el('button.copy', { type: 'button', onclick: async () => {
+  const button = el('button.copy-icon', { type: 'button', 'aria-label': label, tip: label, onclick: async () => {
     try {
       await navigator.clipboard.writeText(text);
     } catch (e) { toast(`Cannot copy: ${e.message}`, true); return; }
-    tick.replaceChildren(svg(16, 16, ['path', { d: ICONS.adapted }]), el('span.hidden', {}, 'Copied'));
+    const show = (name) => { button.firstChild.replaceWith(face(name)); button.classList.toggle('copied', name === 'check'); };
+    show('check');
+    said.textContent = 'Copied';
     clearTimeout(timer);
-    timer = setTimeout(() => tick.replaceChildren(), 10000);
-  } }, label, tick);
+    timer = setTimeout(() => { show('copy'); said.textContent = ''; }, 10000);
+  } }, face('copy'), said);
+  return button;
 }
 
 function songCard(item) {
@@ -757,7 +768,7 @@ function lyricsCard({ id, lyrics, sections, translation }) {
       rows.length ? el('div', {}, rows) : null);
   };
   return el('section.lyrics', {},
-    el('div.card-head', {}, el('h3', {}, 'Lyrics'), copyButton('Copy lyrics', lyrics)),
+    el('div.with-copy', {}, el('h3', {}, 'Lyrics'), copyButton('Copy lyrics', lyrics)),
     aligned ? null : el('p.note.bad', {}, translation.length ? 'The translation does not match the lyrics line by line. ' : 'No Spanish translation yet. ',
       'Run ', el('code', {}, `/cycling-lyrics music/songs/${id}`), ' and ask for the translation.'),
     el('div.verse.languages', {}, el('span'), el('div.pair', {}, el('p', {}, 'English'), el('p', {}, 'Spanish'))),
@@ -803,12 +814,12 @@ function speechCard(s, t) {
     return inside.map((line, n) => el(n ? 'tr' : 'tr.first', range(line), n ? null : segment, cells(line)));
   });
   return el('section.speech', {},
-    el('div.card-head', {}, el('h3', {}, `Script: ${capital(s.avatar)}`), el('div.buttons', {}, langs.map((lang) =>
-      copyButton(`Copy ${language(lang)}`, lines.map((line) => line.text[lang]).join('\n\n'))))),
+    el('h3', {}, `Script: ${capital(s.avatar)}`),
     el('p.meta', {}, `${count(lines.length, 'line')}. `, langs.map((lang) => `${language(lang)}: talks ${Math.round(100 * totals[lang].talk)}% of the track, `
       + `${totals[lang].characters.toLocaleString('en')} characters. `), 'Times are estimated until there is a voice.'),
     problems,
-    el('div.scroll', {}, el('table', {}, el('thead', {}, el('tr', {}, ['Segment', 'Time', 'Length', ...langs.map(language)].map((h) => el('th', {}, h)))),
+    el('div.scroll', {}, el('table', {}, el('thead', {}, el('tr', {}, ['Segment', 'Time', 'Length'].map((h) => el('th', {}, h)),
+      langs.map((lang) => el('th', {}, el('span.with-copy', {}, language(lang), copyButton(`Copy ${language(lang)}`, lines.map((line) => line.text[lang]).join('\n\n'))))))),
     el('tbody', {}, rows))));
 }
 
@@ -1007,9 +1018,9 @@ function lookPanel(b, l) {
         row('Workout', l.workouts.length ? l.workouts.map((w) => el('a', { href: `#workouts/${w.id}`, 'aria-label': w.title }, w.title.replace(` · ${b.name}`, ''))) : 'No workout has this map yet'))),
     el('section.part', {}, el('h2', {}, `In use (${l.in_use.length})`),
       el('p.meta', {}, made ? 'What this look has. “To add” means that it is not in the video yet.' : 'What this look will have when it is made.'),
-      l.in_use.length ? assetTable(b, l, l.in_use, true) : el('p.note', {}, 'None yet. Choose them from the proposed ones.'),
-      drawn.length ? el('div.controls', {}, copyButton('Copy credits', drawn.map(creditLine).join('\n'))) : null),
-    el('section.part', {}, el('h2', {}, `Proposed (${l.proposed.length})`), el('p.meta', {}, 'Ideas for this look. Nothing here is used until you move it.'),
+      l.in_use.length ? assetTable(b, l, l.in_use, true) : el('p.note', {}, 'None yet.'),
+      drawn.length ? el('p.with-copy.credits', {}, 'Credits of what its video shows', copyButton('Copy credits', drawn.map(creditLine).join('\n'))) : null),
+    el('section.part', {}, el('h2', {}, `Proposed (${l.proposed.length})`), el('p.meta', {}, 'Ideas for this look. To use one, or take one out, ask Claude in the chat with its id.'),
       l.proposed.length ? assetTable(b, l, l.proposed, false) : el('p.note', {}, 'None left.'))];
 }
 
@@ -1021,21 +1032,15 @@ const thumb = (a) => el(a.url ? 'a.thumb' : 'span.thumb', { ...(a.url && { href:
 const pending = (l, id, used) => (!isMade(l) || used === l.drawn.includes(id) ? null : el('span.pill', {}, used ? 'To add' : 'To take out'));
 
 function assetTable(b, l, ids, used) {
-  const move = (id, a) => act(`asset ${id}`, async () => {
-    const { before } = await api('/api/looks/use', { background: b.id, look: l.id, asset: id, in_use: !used });
-    if (before) toast(`${a.name} is the sky now. ${b.assets[before].name} is proposed again`);
-    return before ? false : undefined;
-  }, used ? `${a.name} is proposed again` : `${a.name} is in use`);
   const line = ([id, a]) => el('tr', {},
     el('td', {}, el('div.asset', {}, thumb(a), el('div', {}, a.url ? el('a', { href: a.url, target: '_blank', rel: 'noopener' }, a.name) : el('span', {}, a.name),
       el('small', {}, a.kind === 'built' ? HERE : capital(a.kind)), pending(l, id, used)))),
     el('td', {}, capital(a.use)),
     el('td', {}, a.rules.length ? el('ul', {}, a.rules.map((r) => el('li', {}, r.text))) : '–'),
     el('td', {}, a.how ?? [a.license.startsWith(a.source) ? a.license : `${a.source}, ${a.license}`, el('small', {}, `By ${a.authors.join(', ')}`)]),
-    el('td', {}, el('div.controls', {}, el('button', { disabled: Boolean(view.busy), 'aria-label': used ? `Move ${a.name} back to proposed` : `Use ${a.name}`, onclick: () => move(id, a) },
-      label(`asset ${id}`, used ? 'Remove' : 'Use', 'Moving…')))));
+    el('td', {}, a.id ? el('span.with-copy.asset-id', {}, el('code', {}, a.id), copyButton(`Copy the id of ${a.name}`, a.id)) : null));
   return el('div.scroll', {}, el('table.assets', {},
-    el('thead', {}, el('tr', {}, ['Asset', 'Used for', 'Rules', 'Where it comes from'].map((h) => el('th', { scope: 'col' }, h)), el('th', { scope: 'col', 'aria-label': 'Move' }))),
+    el('thead', {}, el('tr', {}, ['Asset', 'Used for', 'Rules', 'Where it comes from', 'Id'].map((h) => el('th', { scope: 'col' }, h)))),
     el('tbody', {}, ids.map((id) => [id, b.assets[id]]).filter(([, a]) => a).map(line))));
 }
 
@@ -1089,7 +1094,8 @@ function drawAvatar(a) {
       el('tbody', {}, a.files.map((f) => el('tr', {}, el('td', {}, f.what), el('td', {}, size(f)))))))) : '');
 }
 
-const promptBox = (a) => [el('div.controls', {}, copyButton('Copy prompt', a.prompt)), el('p.prompt', {}, a.prompt)];
+const promptText = (text) => el('div.copyable', {}, el('p.prompt', {}, text), copyButton('Copy prompt', text));
+const promptBox = (a) => [promptText(a.prompt)];
 const askForEyes = (a) => {
   const text = `Clean the edges of the top of ${a.name}, set the eyes and the mouth in the avatar viewer, and take the portrait`;
   return [el('p.note', {}, 'The eyes are painted on the model and the mouth is closed, so somebody has to measure where the irises are and where the lips meet before they can move. Ask Claude Code for it:'),
@@ -1139,9 +1145,9 @@ function making(a) {
           'The irises have their light. If the texture loses it, as in Leo’s third model, the viewer can draw it (glint).'),
         say('If something is wrong, generate again. It is much cheaper than another 3D model.'),
         say('If you like the character but it is drawn more than once, use that picture as the only reference, with the same settings and this prompt:'),
-        el('div.controls', {}, copyButton('Copy prompt', ONLY_FRONT)), el('p.prompt', {}, ONLY_FRONT),
+        promptText(ONLY_FRONT),
         say('To change only the colour of the top, use that picture as the only reference, with this prompt and the colour in place of the brackets:'),
-        el('div.controls', {}, copyButton('Copy prompt', NEW_TOP)), el('p.prompt', {}, NEW_TOP)),
+        promptText(NEW_TOP)),
       step('Make the 3D model', modelled,
         say('Open ', el('b', {}, 'Model'), ' in the sidebar, then the ', el('b', {}, 'Image to 3D'), ' tab, the one on the left (they only have icons). Upload the picture as the main image.'),
         settings(['Model Type', 'High Detail'], ['Model', 'Meshy 7.5 - Flagship'], ['Multi-view', 'On'],

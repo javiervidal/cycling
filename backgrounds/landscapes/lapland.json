@@ -257,6 +257,7 @@
   ],
   "assets": {
     "kloofendal_38d_partly_cloudy_puresky": {
+      "id": "390a160",
       "kind": "sky",
       "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -270,6 +271,7 @@
       ]
     },
     "autumn_field_puresky": {
+      "id": "649b742",
       "kind": "sky",
       "name": "Autumn Field (Pure Sky)",
       "use": "sky",
@@ -283,6 +285,7 @@
       ]
     },
     "qwantani_moonrise_puresky": {
+      "id": "d6d5f66",
       "kind": "sky",
       "name": "Qwantani Moonrise (Pure Sky)",
       "use": "sky",
@@ -296,6 +299,7 @@
       ]
     },
     "qwantani_dusk_2_puresky": {
+      "id": "9ffda0d",
       "kind": "sky",
       "name": "Qwantani Dusk 2 (Pure Sky)",
       "use": "sky",
@@ -309,6 +313,7 @@
       ]
     },
     "quarry_01_puresky": {
+      "id": "1986f8f",
       "kind": "sky",
       "name": "Quarry 01 (Pure Sky)",
       "use": "sky",
@@ -322,6 +327,7 @@
       ]
     },
     "kloofendal_43d_clear_puresky": {
+      "id": "f9e1256",
       "kind": "sky",
       "name": "Kloofendal 43d Clear (Pure Sky)",
       "use": "sky",
@@ -334,6 +340,7 @@
       ]
     },
     "snowy_wooden_hut": {
+      "id": "273157d",
       "kind": "model",
       "name": "Snowy Wooden Hut",
       "use": "log hut with snow on the roof and lit windows",
@@ -346,6 +353,7 @@
       ]
     },
     "old_summer_cabin_in_the_snow": {
+      "id": "8611af8",
       "kind": "model",
       "name": "Old summer cabin in the snow",
       "use": "red cabin in the snow, a scan made in Sweden",
@@ -362,6 +370,7 @@
       ]
     },
     "paleolithic_animal_hide_tent": {
+      "id": "f54ef46",
       "kind": "model",
       "name": "Paleolithic Animal Hide Tent",
       "use": "tent of hides by the lake",
@@ -374,6 +383,7 @@
       ]
     },
     "campfire_mandrake": {
+      "id": "fafb241",
       "kind": "model",
       "name": "Campfire",
       "use": "fire by the tent",
@@ -386,6 +396,7 @@
       ]
     },
     "sledge": {
+      "id": "8f634e5",
       "kind": "model",
       "name": "Sledge",
       "use": "sledge by the hut",
@@ -398,6 +409,7 @@
       ]
     },
     "reindeer_3d": {
+      "id": "fd98403",
       "kind": "model",
       "name": "Reindeer 3D",
       "use": "reindeer",
@@ -414,6 +426,7 @@
       ]
     },
     "wooden_fence_mehdi_shahsavan": {
+      "id": "2569192",
       "kind": "model",
       "name": "Wooden fence -19MB",
       "use": "fences half buried in the snow",
@@ -426,6 +439,7 @@
       ]
     },
     "snowy_log_pile": {
+      "id": "91768ce",
       "kind": "model",
       "name": "Snowy Log Pile",
       "use": "pile of logs with snow",
@@ -442,6 +456,7 @@
       ]
     },
     "snowy_bridge": {
+      "id": "f0f82c2",
       "kind": "model",
       "name": "Snowy bridge",
       "use": "wooden bridge over the river",
@@ -454,6 +469,7 @@
       ]
     },
     "plantcatalog_norway_spruce": {
+      "id": "93534e7",
       "kind": "model",
       "name": "Realistic HD Norway spruce (17/43)",
       "use": "spruces; the snow on their branches by shader (43 versions to choose from)",
@@ -466,6 +482,7 @@
       ]
     },
     "plantcatalog_black_spruce": {
+      "id": "84d19c6",
       "kind": "model",
       "name": "Realistic HD Black spruce (23/38)",
       "use": "thin northern spruces; the snow on their branches by shader (38 versions to choose from)",
@@ -478,6 +495,7 @@
       ]
     },
     "snow_covered_deadwood": {
+      "id": "cf60547",
       "kind": "model",
       "name": "Snow covered deadwood",
       "use": "dead tree with real snow (scan)",
@@ -494,6 +512,7 @@
       ]
     },
     "low_poly_swedish_cottage": {
+      "id": "590fb36",
       "kind": "model",
       "name": "Low Poly Swedish Cottage",
       "use": "red wooden cabin",
@@ -506,6 +525,7 @@
       ]
     },
     "megascans_snow_embankment": {
+      "id": "a15c77f",
       "kind": "model",
       "name": "Snow Embankment",
       "use": "snow banks at the edge of the path",
@@ -518,6 +538,7 @@
       ]
     },
     "megascans_snow_pile": {
+      "id": "11ed631",
       "kind": "model",
       "name": "Snow Pile",
       "use": "snow mounds",
@@ -530,6 +551,7 @@
       ]
     },
     "megascans_snowy_stump": {
+      "id": "8922e31",
       "kind": "model",
       "name": "Snowy Stump",
       "use": "stumps with snow",
@@ -542,6 +564,7 @@
       ]
     },
     "megascans_modular_snow_road": {
+      "id": "1e403f2",
       "kind": "model",
       "name": "Modular Snow Road",
       "use": "path with packed snow",
@@ -554,6 +577,7 @@
       ]
     },
     "fir_tree_01": {
+      "id": "c96e8dd",
       "kind": "model",
       "name": "Fir Tree 01",
       "use": "trees",
@@ -567,6 +591,7 @@
       ]
     },
     "pine_tree_01": {
+      "id": "e3e080b",
       "kind": "model",
       "name": "Pine Tree 01",
       "use": "trees",
@@ -580,6 +605,7 @@
       ]
     },
     "Snow010A": {
+      "id": "8b5a1c1",
       "kind": "texture",
       "name": "Snow010A",
       "use": "fresh snow",
@@ -592,6 +618,7 @@
       ]
     },
     "Snow014": {
+      "id": "8a38567",
       "kind": "texture",
       "name": "Snow014",
       "use": "melting snow",
@@ -604,6 +631,7 @@
       ]
     },
     "Ice002": {
+      "id": "578662d",
       "kind": "texture",
       "name": "Ice002",
       "use": "ice of the lake",
@@ -616,6 +644,7 @@
       ]
     },
     "snow_03": {
+      "id": "a4e5e72",
       "kind": "texture",
       "name": "Snow 03",
       "use": "ground",
@@ -628,6 +657,7 @@
       ]
     },
     "snow_floor": {
+      "id": "5986108",
       "kind": "texture",
       "name": "Snow Floor",
       "use": "trail",
@@ -640,6 +670,7 @@
       ]
     },
     "snow_field_aerial": {
+      "id": "115691e",
       "kind": "texture",
       "name": "Snow Field Aerial",
       "use": "open slopes",
@@ -652,6 +683,7 @@
       ]
     },
     "snow_on_branches": {
+      "id": "d0b9a5c",
       "kind": "built",
       "name": "Snow on the branches",
       "use": "snow on the spruces",
@@ -660,6 +692,7 @@
       "how": "To make: a shader. No free tree has it well done"
     },
     "aurora": {
+      "id": "6a9e45b",
       "kind": "built",
       "name": "Aurora",
       "use": "northern lights",
@@ -668,6 +701,7 @@
       "how": "To make: a shader in the sky"
     },
     "falling_snow": {
+      "id": "7915271",
       "kind": "built",
       "name": "Falling snow",
       "use": "flakes that shine in the sun",

@@ -329,12 +329,6 @@ def background_list() -> dict:
     return {"backgrounds": [view(*x) for x in validate.LANDSCAPES.items()]}
 
 
-def use_asset(q: dict) -> dict:
-    if not isinstance(q.get("in_use"), bool):
-        raise ApiError("say whether the look uses the asset")
-    return {"before": looks.use(q.get("background"), q.get("look"), q.get("asset"), q["in_use"])}
-
-
 def add_book(q: dict) -> dict:
     return {"id": books.add(q.get("link"))}
 
@@ -560,7 +554,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not self.local() or self.headers.get("Content-Type") != "application/json":
             return self.send_json({"error": "forbidden"}, 403)
         calls = {"/api/analyze": analyze_song, "/api/apply": apply, "/api/sync": sync_song, "/api/songs/start": start_song,
-                 "/api/songs/reset": reset_song, "/api/looks/use": use_asset, "/api/backgrounds/upload": upload_background,
+                 "/api/songs/reset": reset_song, "/api/backgrounds/upload": upload_background,
                  "/api/books/add": add_book, "/api/books/delete": delete_book}
         if self.path not in calls:
             return self.send_json({"error": "not found"}, 404)

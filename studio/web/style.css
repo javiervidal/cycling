@@ -227,12 +227,12 @@ td:last-child { white-space: normal; min-width: 110px; }
 .assets td:nth-child(2) { min-width: 96px; }
 .assets td:nth-child(3) { min-width: 165px; }
 .assets td:nth-child(4) { min-width: 118px; }
-.assets td:last-child { position: sticky; right: 0; min-width: 0; padding-right: 0; background: var(--bg); }      /* always in view, also on a phone */
-.assets button { white-space: nowrap; }
 .assets small { display: block; color: var(--ink-3); font-size: 12.5px; }
 .assets ul { margin: 0; padding-left: 16px; }
 .assets li + li { margin-top: 3px; }
-.assets .controls { justify-content: flex-end; margin-top: 0; }
+.assets td:last-child { min-width: 0; padding-right: 0; white-space: nowrap; }
+.asset-id { height: 22px; }      /* a line of text, so that it is level with the name */
+.asset-id code { color: var(--ink-2); font-size: 12.5px; }
 .assets .pill { margin-top: 4px; font-size: 12.5px; }
 .asset { display: flex; align-items: flex-start; gap: 12px; }
 .thumb { flex: none; display: block; width: 72px; height: 54px; border-radius: 8px; overflow: hidden; background: var(--panel); }
@@ -245,7 +245,6 @@ td i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; mar
 .song h4 + .meta { margin-top: 0; font-size: 13px; }
 .song { margin-top: 24px; max-width: 960px; }
 .copyable { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 20px; }
-.copyable .copy { min-width: 158px; }
 .command { align-items: center; width: fit-content; max-width: 100%; margin-top: 10px; padding: 6px 6px 6px 14px; background: var(--panel); border-radius: var(--radius); }
 .command code { color: var(--ink); font-size: 13.5px; }
 .pill { display: inline-block; background: var(--pill); color: var(--pill-ink); border-radius: 999px; padding: 1px 12px; font-weight: 600; }
@@ -258,7 +257,6 @@ h2 .pill { padding: 2px 14px; }
 .tabs a:hover { background: var(--panel); color: var(--ink); }
 .tabs a[aria-current="page"] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 600; }
 .speech { margin-top: 24px; max-width: 1200px; }
-.speech .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .speech table { min-width: 760px; }
 .speech td { vertical-align: top; white-space: normal; }
 .speech td:not(.segment, [lang]) { color: var(--ink-2); white-space: nowrap; }
@@ -287,8 +285,12 @@ h2 .pill { padding: 2px 14px; }
 .copy:hover:not(:disabled) { border-color: var(--ink-3); }
 .copy:disabled { opacity: .5; cursor: default; }
 .copy.after { margin-left: 12px; }
-.tick svg { width: 16px; height: 16px; margin-left: 6px; vertical-align: -3px; }
-.tick path { fill: none; stroke: var(--ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.copy-icon { flex: none; position: relative; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.copy-icon:hover { background: var(--raised); color: var(--ink); }
+.copy-icon svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+.copy-icon.copied { color: var(--ok); }
+.with-copy { display: inline-flex; align-items: center; gap: 4px; }
+.credits { margin-top: 10px; color: var(--ink-2); font-size: 13px; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* only for screen readers */
 .verse { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .verse.silent { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
@@ -459,7 +461,6 @@ summary.genre-row:hover { background: var(--panel); }
   .book { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
   .verse.languages > span { display: none; }
   .pair { padding: 2px 0; gap: 0 16px; }
-  .copyable { flex-direction: column; }
   .genre-head { display: none; }
   .avatar { grid-template-columns: minmax(0, 1fr); }
   .making dl { grid-template-columns: 112px minmax(0, 1fr); }

@@ -108,12 +108,12 @@ Under them, three tabs. The tab is in the URL, and stays when you open another t
   - *For Suno*: what `/cycling-suno` wrote from the brief and the recipe of the genre, which is on the *Music* page. The
     options to set are blue pills (vocal gender, from `vocals`, and duration, from `target_duration_s`); the styles and
     the exclude styles have a copy button.
-- **Lyrics**, in English and Spanish side by side: one block per section, each line next to its translation. *Copy
-  lyrics* copies the English ones with their section tags.
+- **Lyrics**, in English and Spanish side by side: one block per section, each line next to its translation. The copy
+  icon copies the English ones with their section tags.
 - **Script**: what the instructor says, from [`script/`](../script/README.md). The first column has the segments of the script and, next to each one, the
   lines that start in it (its triangle is the grade: up, flat or down; stripes on the zone mean standing; the resistance is
   in the [words the instructor uses](../workout/README.md#zone-and-resistance), also in the tables above), in all the languages of the workout, and when it is
-  said (estimated until there is a voice). The audio tags for the voice are in grey. *Copy Spanish* and *Copy English* copy the text for ElevenLabs. If the script breaks a rule of `script/check.py`, the
+  said (estimated until there is a voice). The audio tags for the voice are in grey. The copy icon next to each language copies its text for ElevenLabs. If the script breaks a rule of `script/check.py`, the
   problems are listed above it. Without a script, the tab has the `/cycling-script` command that writes it.
 
 ### Starting a song
@@ -160,11 +160,12 @@ The landscapes of the workouts, from [`backgrounds/landscapes/`](../backgrounds/
 The page of a landscape, which the header of a workout links to, has a tab for each of its looks, with:
 
 - **What it is like**: its picture (or its colours, until it is made), sky, light, air, ground and map, and the workout that has it.
-- **In use**: the assets it has, or will have when it is made, including the ones that the generator draws, like the fence. *Remove* moves one back to the
-  proposed ones. *Copy credits* copies a line for each one that its video shows and somebody else made.
-- **Proposed**: the ideas for it. *Use* moves one to the ones in use. A look has one sky: using another one moves the one it had to the proposed ones.
+- **In use**: the assets it has, or will have when it is made, including the ones that the generator draws, like the fence. The copy icon next to
+  *Credits* copies a line for each one that its video shows and somebody else made.
+- **Proposed**: the ideas for it.
 
-Each asset has what it is for, its [rules](../backgrounds/README.md#rules-of-the-assets), and where it comes from. The rules cannot be changed here: ask for them in the chat with Claude.
+Each asset has its id, like a short commit of GitHub, with an icon to copy it: use it to name the asset in the chat with Claude, which is where
+assets are added, removed and given rules ([how](../backgrounds/README.md#ids-of-the-assets)). It also has what it is for, its [rules](../backgrounds/README.md#rules-of-the-assets), and where it comes from.
 Moving an asset only changes the list, not the video: in a look that is already made, *To add* and *To take out* mark what is still to do in the generator.
 
 The pictures of the assets come from `python3 backgrounds/thumbs.py`, which has to be run again when there are new ones.
@@ -207,7 +208,6 @@ The facts are in `avatar/characters/<avatar>.json` and the prompt in `<avatar>_p
 | Delete book | deletes the book, after asking, if no song uses it | `python3 music/books.py remove <book>` |
 | Initialize | creates the song of the track, from the book and chapter chosen, and links it to the track | |
 | Reset song | deletes the song, after asking: its audio from R2 and its directory (to the Trash). The track goes back to choosing a book and a chapter | |
-| Use, Remove | puts an asset of a look in use, or back with the proposed ones | `python3 backgrounds/looks.py use <landscape> <look> <asset>`, with `--undo` |
 | Analyze song | if there is a new WAV in the song's directory, converts it and records it in `song.json` as the song's audio; then measures the song (about 10 s) and writes `analysis.json` ([what it does](../music/README.md#analyzepy)) | `python3 music/sync.py push <song> --no-upload` and `python3 music/analyze.py <song>` |
 | Adapt script | writes the previewed script to the workout file | `python3 workout/fit.py … --apply` |
 | Cloud button of an adapted track | uploads the song to R2, in the folder of its workout, and records it in `song.json`. If R2 has another audio for the song, it asks before replacing it for good | `python3 music/sync.py push <song>`, with `--replace` if you accept |

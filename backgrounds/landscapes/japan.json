@@ -225,6 +225,7 @@
   ],
   "assets": {
     "qwantani_sunrise_puresky": {
+      "id": "5732248",
       "kind": "sky",
       "name": "Qwantani Sunrise (Pure Sky)",
       "use": "sky",
@@ -238,6 +239,7 @@
       ]
     },
     "kloofendal_38d_partly_cloudy_puresky": {
+      "id": "76908db",
       "kind": "sky",
       "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -251,6 +253,7 @@
       ]
     },
     "rustig_koppie_puresky": {
+      "id": "88d3cab",
       "kind": "sky",
       "name": "Rustig Koppie (Pure Sky)",
       "use": "sky",
@@ -264,6 +267,7 @@
       ]
     },
     "aristea_wreck_puresky": {
+      "id": "14e2bec",
       "kind": "sky",
       "name": "Aristea Wreck (Pure Sky)",
       "use": "sky",
@@ -277,6 +281,7 @@
       ]
     },
     "qwantani_mid_morning_puresky": {
+      "id": "bd5d3a9",
       "kind": "sky",
       "name": "Qwantani Mid Morning (Pure Sky)",
       "use": "sky",
@@ -290,6 +295,7 @@
       ]
     },
     "qwantani_dusk_1_puresky": {
+      "id": "ad69a90",
       "kind": "sky",
       "name": "Qwantani Dusk 1 (Pure Sky)",
       "use": "sky",
@@ -303,6 +309,7 @@
       ]
     },
     "japanese_village_house": {
+      "id": "c4ccf38",
       "kind": "model",
       "name": "Japanese Village House",
       "use": "large village house with paper doors",
@@ -319,6 +326,7 @@
       ]
     },
     "blendkit_japanese_l_house": {
+      "id": "f56a92c",
       "kind": "model",
       "name": "Japanese L House Kagi Engawa House",
       "use": "country house with a veranda",
@@ -331,6 +339,7 @@
       ]
     },
     "blendkit_japanese_house": {
+      "id": "4900d0c",
       "kind": "model",
       "name": "Japanese house",
       "use": "old houses of the village street",
@@ -343,6 +352,7 @@
       ]
     },
     "japanese_red_bridge": {
+      "id": "bfac21b",
       "kind": "model",
       "name": "Japanese Red Bridge",
       "use": "red bridge over the pond",
@@ -355,6 +365,7 @@
       ]
     },
     "nakata_rice_terraces": {
+      "id": "542b528",
       "kind": "model",
       "name": "2～4月調査　中田の棚田　両生爬虫類哺乳類その他",
       "use": "rice terraces, scanned in Japan, as a model for ours",
@@ -367,6 +378,7 @@
       ]
     },
     "kasa_jizo": {
+      "id": "e0c2695",
       "kind": "model",
       "name": "Kasa Jizō (笠地蔵), O-jizo-sama(お地蔵さま), Ksitigarbha",
       "use": "small stone statues by the path",
@@ -379,6 +391,7 @@
       ]
     },
     "megascans_japanese_komainu_statue": {
+      "id": "8e9225f",
       "kind": "model",
       "name": "Japanese Komainu Statue",
       "use": "guardian lions at the gate",
@@ -391,6 +404,7 @@
       ]
     },
     "megascans_japanese_park_stairs": {
+      "id": "d45e1c0",
       "kind": "model",
       "name": "Japanese Park Stairs",
       "use": "stone steps up to the temple",
@@ -403,6 +417,7 @@
       ]
     },
     "megascans_japanese_shrine_stone_floor": {
+      "id": "015b822",
       "kind": "model",
       "name": "Japanese Shrine Stone Floor",
       "use": "paving near the temples",
@@ -415,6 +430,7 @@
       ]
     },
     "megascans_japanese_wooden_lamp": {
+      "id": "d0e92bd",
       "kind": "model",
       "name": "Japanese Wooden Lamp",
       "use": "lit wooden lamps along the path",
@@ -427,6 +443,7 @@
       ]
     },
     "megascans_wooden_boat": {
+      "id": "58439c1",
       "kind": "model",
       "name": "Wooden Boat",
       "use": "rowing boats on the lake and the canal",
@@ -439,6 +456,7 @@
       ]
     },
     "japanese_garden_bench": {
+      "id": "cd0d98d",
       "kind": "model",
       "name": "Japanese Garden Bench",
       "use": "benches under the cherry trees",
@@ -451,6 +469,7 @@
       ]
     },
     "cherry_blossom_trees": {
+      "id": "4306480",
       "kind": "model",
       "name": "Cherry Blossom Trees",
       "use": "cherry trees in blossom",
@@ -463,6 +482,7 @@
       ]
     },
     "japanese_cherry_tree_medium_poly": {
+      "id": "ee30408",
       "kind": "model",
       "name": "Japanese Cherry Tree (medium-Poly)",
       "use": "cherry trees for the middle distance",
@@ -475,6 +495,7 @@
       ]
     },
     "free_bamboo_set": {
+      "id": "530ff2e",
       "kind": "model",
       "name": "Free Bamboo Set",
       "use": "bamboo forest",
@@ -487,6 +508,7 @@
       ]
     },
     "japanese_torii_gate_game_asset": {
+      "id": "3649609",
       "kind": "model",
       "name": "Japanese Torii gate Game Asset",
       "use": "red torii",
@@ -499,6 +521,7 @@
       ]
     },
     "torii_gate_at_kinosaki_japan": {
+      "id": "52ffff5",
       "kind": "model",
       "name": "Torii gate at Kinosaki, Japan",
       "use": "stone torii (scan)",
@@ -511,6 +534,7 @@
       ]
     },
     "japanese_stone_lanterns": {
+      "id": "79d8144",
       "kind": "model",
       "name": "Japanese stone lanterns",
       "use": "five stone lanterns along the path",
@@ -523,6 +547,7 @@
       ]
     },
     "megascans_japanese_stone_lantern": {
+      "id": "807c544",
       "kind": "model",
       "name": "Japanese Stone Lantern",
       "use": "mossy stone lantern",
@@ -535,6 +560,7 @@
       ]
     },
     "megascans_japanese_stone_bridge": {
+      "id": "a030af8",
       "kind": "model",
       "name": "Japanese Stone Bridge",
       "use": "stone bridge",
@@ -547,6 +573,7 @@
       ]
     },
     "japanese_house_minka": {
+      "id": "08b4405",
       "kind": "model",
       "name": "Japanese house 'minka'",
       "use": "country houses with thatched roofs",
@@ -559,6 +586,7 @@
       ]
     },
     "siramori_jinja": {
+      "id": "a400826",
       "kind": "model",
       "name": "SIRAMORI JINJA",
       "use": "small old wooden shrine by the path",
@@ -571,6 +599,7 @@
       ]
     },
     "blendkit_japanese_zen_shrine": {
+      "id": "9387663",
       "kind": "model",
       "name": "Japanese Zen Shrine - Asian Temple",
       "use": "wooden shrine with lit paper doors",
@@ -587,6 +616,7 @@
       ]
     },
     "nachi_three_story_pagoda": {
+      "id": "f76ea6d",
       "kind": "model",
       "name": "Nachi Three-story Pagoda Model (Modular)",
       "use": "pagoda, above the cherry trees",
@@ -603,6 +633,7 @@
       ]
     },
     "horyu_ji_temple": {
+      "id": "6f00959",
       "kind": "model",
       "name": "Japanese Hōryū-ji Temple (Replica)",
       "use": "large temple hall",
@@ -619,6 +650,7 @@
       ]
     },
     "sh_k_ji_temple_gate_kyoto_japan": {
+      "id": "f3fdbae",
       "kind": "model",
       "name": "Shōkōji Temple Gate - Kyoto, Japan",
       "use": "temple gate (scan)",
@@ -635,6 +667,7 @@
       ]
     },
     "megascans_japanese_mossy_boulder": {
+      "id": "fd8d5eb",
       "kind": "model",
       "name": "Japanese Mossy Boulder",
       "use": "mossy rocks",
@@ -647,6 +680,7 @@
       ]
     },
     "moss_01": {
+      "id": "ba40618",
       "kind": "model",
       "name": "Moss 01",
       "use": "moss",
@@ -659,6 +693,7 @@
       ]
     },
     "rock_moss_set_01": {
+      "id": "4e32e28",
       "kind": "model",
       "name": "Rock Moss Set 01",
       "use": "rocks",
@@ -671,6 +706,7 @@
       ]
     },
     "japanese_stone_wall": {
+      "id": "b8c7b0f",
       "kind": "texture",
       "name": "Japanese Stone Wall",
       "use": "walls",
@@ -685,6 +721,7 @@
       ]
     },
     "stone_pathway": {
+      "id": "431ba90",
       "kind": "texture",
       "name": "Stone Pathway",
       "use": "path near the temples",
@@ -697,6 +734,7 @@
       ]
     },
     "flower_scattered_dirt": {
+      "id": "2d7dbc4",
       "kind": "texture",
       "name": "Flower Scattered Dirt",
       "use": "path with petals",
@@ -709,6 +747,7 @@
       ]
     },
     "rice_field_water": {
+      "id": "600aeaf",
       "kind": "built",
       "name": "Water of the rice fields",
       "use": "flooded fields that reflect the sky",
@@ -717,6 +756,7 @@
       "how": "To make: a plane of water on each terrace, with the scanned ones as reference"
     },
     "falling_petals": {
+      "id": "ff8df6d",
       "kind": "built",
       "name": "Falling petals",
       "use": "petals in the air",

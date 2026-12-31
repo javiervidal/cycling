@@ -269,6 +269,7 @@
   ],
   "assets": {
     "table_mountain_2_puresky": {
+      "id": "98d41b2",
       "kind": "sky",
       "name": "Table Mountain 2 (Pure Sky)",
       "use": "sky",
@@ -282,6 +283,7 @@
       ]
     },
     "syferfontein_18d_clear_puresky": {
+      "id": "8d68fdf",
       "kind": "sky",
       "name": "Syferfontein 18d Clear (Pure Sky)",
       "use": "sky",
@@ -295,6 +297,7 @@
       ]
     },
     "syferfontein_1d_clear_puresky": {
+      "id": "549058c",
       "kind": "sky",
       "name": "Syferfontein 1d Clear (Pure Sky)",
       "use": "sky",
@@ -308,6 +311,7 @@
       ]
     },
     "pizzo_pernice_puresky": {
+      "id": "4f9322a",
       "kind": "sky",
       "name": "Pizzo Pernice (Pure Sky)",
       "use": "sky",
@@ -321,6 +325,7 @@
       ]
     },
     "belfast_sunset_puresky": {
+      "id": "84d2632",
       "kind": "sky",
       "name": "Belfast Sunset (Pure Sky)",
       "use": "sky",
@@ -335,6 +340,7 @@
       ]
     },
     "sunflowers_puresky": {
+      "id": "77adfdc",
       "kind": "sky",
       "name": "Sunflowers (Pure Sky)",
       "use": "sky",
@@ -348,6 +354,7 @@
       ]
     },
     "buttes": {
+      "id": "5f278c6",
       "kind": "built",
       "name": "Buttes, spires and mesas",
       "use": "the big rocks of the valley",
@@ -372,6 +379,7 @@
       ]
     },
     "sandstone_knolls": {
+      "id": "957f5cd",
       "kind": "built",
       "name": "Sandstone knolls",
       "use": "small hills that hide the path behind the bends",
@@ -392,6 +400,7 @@
       ]
     },
     "dry_tufts": {
+      "id": "c999867",
       "kind": "built",
       "name": "Dry tufts of grass",
       "use": "sparse dry grass",
@@ -412,6 +421,7 @@
       ]
     },
     "red_laterite_soil_stones": {
+      "id": "348a9cd",
       "kind": "texture",
       "name": "Red Laterite Soil Stones",
       "use": "ground",
@@ -424,6 +434,7 @@
       ]
     },
     "terrain_red_01": {
+      "id": "4fa246c",
       "kind": "texture",
       "name": "Terrain Red 01",
       "use": "buttes and mesas",
@@ -436,6 +447,7 @@
       ]
     },
     "red_dirt_mud_01": {
+      "id": "90a807a",
       "kind": "texture",
       "name": "Red Dirt Mud 01",
       "use": "path",
@@ -448,6 +460,7 @@
       ]
     },
     "boulder_01": {
+      "id": "a6d8e17",
       "kind": "model",
       "name": "Boulder 01",
       "use": "rocks",
@@ -473,6 +486,7 @@
       ]
     },
     "namaqualand_boulder_02": {
+      "id": "8dd5ae3",
       "kind": "model",
       "name": "Namaqualand Boulder 02",
       "use": "rocks",
@@ -499,6 +513,7 @@
       ]
     },
     "navajo_hogan": {
+      "id": "1387b63",
       "kind": "model",
       "name": "Navajo hogan, CR 1",
       "use": "ruins of a Navajo hogan, half buried, a scan made in Utah",
@@ -515,6 +530,7 @@
       ]
     },
     "old_wooden_wagon": {
+      "id": "1c23085",
       "kind": "model",
       "name": "Old wooden Wagon",
       "use": "abandoned wagon by the path",
@@ -527,6 +543,7 @@
       ]
     },
     "megascans_modular_fence": {
+      "id": "08ea253",
       "kind": "model",
       "name": "Modular Fence",
       "use": "ranch fence of rough poles",
@@ -539,6 +556,7 @@
       ]
     },
     "vintage_wind_turbine": {
+      "id": "1df3d5b",
       "kind": "model",
       "name": "Vintage Wind Turbine - GameAsset - Free Download",
       "use": "wind pump of a ranch",
@@ -551,6 +569,7 @@
       ]
     },
     "megascans_australian_desolation_rusty_vehicle": {
+      "id": "b559c4f",
       "kind": "model",
       "name": "Urban Australian Desolation Vehicle Metal Rusty",
       "use": "rusty old truck",
@@ -563,6 +582,7 @@
       ]
     },
     "megascans_ram_skull": {
+      "id": "97713a6",
       "kind": "model",
       "name": "Ram Skull",
       "use": "skull by the path",
@@ -575,6 +595,7 @@
       ]
     },
     "horse_victorberdugo1": {
+      "id": "a81a261",
       "kind": "model",
       "name": "Horse",
       "use": "horses",
@@ -591,6 +612,7 @@
       ]
     },
     "western_juniper": {
+      "id": "39a0db0",
       "kind": "model",
       "name": "Western Juniper",
       "use": "junipers, the only trees of the valley",
@@ -603,6 +625,7 @@
       ]
     },
     "megascans_dead_shrubs": {
+      "id": "a456291",
       "kind": "model",
       "name": "Dead Shrubs",
       "use": "dry scrub, instead of the bushes that look like mossy rocks",
@@ -619,6 +642,7 @@
       ]
     },
     "megascans_grass_clumps": {
+      "id": "4deded1",
       "kind": "model",
       "name": "Grass Clumps",
       "use": "tufts of grass",
@@ -631,6 +655,7 @@
       ]
     },
     "megascans_huge_canyon_sandstone_mesa": {
+      "id": "25e3f3e",
       "kind": "model",
       "name": "Huge Canyon Sandstone Mesa",
       "use": "mesas close to the path",
@@ -643,6 +668,7 @@
       ]
     },
     "megascans_canyon_sandstone_hoodoo": {
+      "id": "2296394",
       "kind": "model",
       "name": "Canyon Sandstone Hoodoo",
       "use": "hoodoos close to the path",
@@ -655,6 +681,7 @@
       ]
     },
     "megascans_desert_western_cliff_layered_xxl_02": {
+      "id": "0a9041d",
       "kind": "model",
       "name": "Desert Western Cliff Layered XXL 02",
       "use": "layered cliffs",
@@ -667,6 +694,7 @@
       ]
     },
     "cracked_red_ground": {
+      "id": "609275e",
       "kind": "texture",
       "name": "Cracked Red Ground",
       "use": "dry pans of White midday",
@@ -679,6 +707,7 @@
       ]
     },
     "rainbow": {
+      "id": "c1d44df",
       "kind": "built",
       "name": "Rainbow",
       "use": "rainbow over the buttes",

@@ -238,6 +238,7 @@
   ],
   "assets": {
     "wasteland_clouds_puresky": {
+      "id": "410076d",
       "kind": "sky",
       "name": "Wasteland Clouds (Pure Sky)",
       "use": "sky",
@@ -251,6 +252,7 @@
       ]
     },
     "rocky_ridge_puresky": {
+      "id": "4ce030a",
       "kind": "sky",
       "name": "Rocky Ridge (Pure Sky)",
       "use": "sky",
@@ -264,6 +266,7 @@
       ]
     },
     "kloppenheim_05_puresky": {
+      "id": "5bf00f9",
       "kind": "sky",
       "name": "Kloppenheim 05 (Pure Sky)",
       "use": "sky",
@@ -277,6 +280,7 @@
       ]
     },
     "qwantani_sunrise_puresky": {
+      "id": "f656477",
       "kind": "sky",
       "name": "Qwantani Sunrise (Pure Sky)",
       "use": "sky",
@@ -290,6 +294,7 @@
       ]
     },
     "qwantani_afternoon_puresky": {
+      "id": "7a530a8",
       "kind": "sky",
       "name": "Qwantani Afternoon (Pure Sky)",
       "use": "sky",
@@ -303,6 +308,7 @@
       ]
     },
     "kloofendal_38d_partly_cloudy_puresky": {
+      "id": "f4c4622",
       "kind": "sky",
       "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -316,6 +322,7 @@
       ]
     },
     "wooden_log_cabin": {
+      "id": "a4b8a62",
       "kind": "model",
       "name": "Wooden Log Cabin",
       "use": "log cabin in a clearing",
@@ -328,6 +335,7 @@
       ]
     },
     "covered_bridge": {
+      "id": "1460a53",
       "kind": "model",
       "name": "Covered Bridge",
       "use": "red covered bridge over the stream",
@@ -340,6 +348,7 @@
       ]
     },
     "old_bridge_noodlepoodle": {
+      "id": "664dec7",
       "kind": "model",
       "name": "Old bridge",
       "use": "wooden footbridge",
@@ -352,6 +361,7 @@
       ]
     },
     "old_hunting_tower": {
+      "id": "759ebad",
       "kind": "model",
       "name": "Old Hunting Tower",
       "use": "hunting tower at the edge of a meadow",
@@ -364,6 +374,7 @@
       ]
     },
     "log_pile_meerschaum": {
+      "id": "8db30f6",
       "kind": "model",
       "name": "Log Pile (Game Ready / 2K PBR)",
       "use": "piles of logs by the path",
@@ -376,6 +387,7 @@
       ]
     },
     "blendkit_logs_stack_with_tarp": {
+      "id": "a90e37d",
       "kind": "model",
       "name": "Logs stack with tarp on",
       "use": "firewood under a cover",
@@ -388,6 +400,7 @@
       ]
     },
     "wooden_park_bench": {
+      "id": "0ee4d70",
       "kind": "model",
       "name": "Wooden Park Bench",
       "use": "bench with a view of the lake",
@@ -400,6 +413,7 @@
       ]
     },
     "wooden_picnic_table": {
+      "id": "fc6ca69",
       "kind": "model",
       "name": "wooden bench Wooden chair- 15MB",
       "use": "picnic table by the lake",
@@ -412,6 +426,7 @@
       ]
     },
     "realistic_deer": {
+      "id": "1451a77",
       "kind": "model",
       "name": "Realistic Deer",
       "use": "deer between the trees",
@@ -428,6 +443,7 @@
       ]
     },
     "plantcatalog_northern_red_oak": {
+      "id": "a30db7e",
       "kind": "model",
       "name": "Realistic HD Northern red oak (37/138)",
       "use": "red oaks in autumn, wild and forest shapes (138 versions to choose from)",
@@ -440,6 +456,7 @@
       ]
     },
     "plantcatalog_black_poplar": {
+      "id": "464b6f3",
       "kind": "model",
       "name": "Realistic HD Black poplar (69/105)",
       "use": "yellow poplars (105 versions to choose from)",
@@ -452,6 +469,7 @@
       ]
     },
     "oak_trees_pack_17_variations": {
+      "id": "5df129b",
       "kind": "model",
       "name": "Oak trees pack (17 variations)",
       "use": "oaks for the middle distance, with levels of detail",
@@ -464,6 +482,7 @@
       ]
     },
     "maple_trees": {
+      "id": "5445635",
       "kind": "model",
       "name": "Maple Trees",
       "use": "red maples",
@@ -476,6 +495,7 @@
       ]
     },
     "quaking_aspen_trees": {
+      "id": "e3b9d5f",
       "kind": "model",
       "name": "Quaking Aspen Trees",
       "use": "aspens",
@@ -488,6 +508,7 @@
       ]
     },
     "plantcatalog_red_oak_leaf_litter": {
+      "id": "ceb2c59",
       "kind": "model",
       "name": "Realistic HD Red oak leaf litter (15/36)",
       "use": "piles of leaves at the edge of the path (36 versions to choose from)",
@@ -500,6 +521,7 @@
       ]
     },
     "plantcatalog_male_fern": {
+      "id": "7971b2f",
       "kind": "model",
       "name": "Realistic HD Male fern (10/50)",
       "use": "ferns of the undergrowth (50 versions to choose from)",
@@ -512,6 +534,7 @@
       ]
     },
     "megascans_bolete_mushrooms": {
+      "id": "d8ece91",
       "kind": "model",
       "name": "Bolete Mushrooms",
       "use": "mushrooms",
@@ -524,6 +547,7 @@
       ]
     },
     "megascans_mossy_log": {
+      "id": "35b1bf5",
       "kind": "model",
       "name": "Mossy Log",
       "use": "fallen logs",
@@ -536,6 +560,7 @@
       ]
     },
     "old_bridge_in_graves_park_sheffield": {
+      "id": "e162229",
       "kind": "model",
       "name": "Old Bridge in Graves Park, Sheffield",
       "use": "old stone bridge (scan)",
@@ -552,6 +577,7 @@
       ]
     },
     "tree_stump_01": {
+      "id": "9ac2a97",
       "kind": "model",
       "name": "Tree Stump 01",
       "use": "stumps",
@@ -564,6 +590,7 @@
       ]
     },
     "fern_02": {
+      "id": "dac9982",
       "kind": "model",
       "name": "Fern 02",
       "use": "ferns",
@@ -577,6 +604,7 @@
       ]
     },
     "root_cluster_01": {
+      "id": "6f01d83",
       "kind": "model",
       "name": "Root Cluster 01",
       "use": "roots",
@@ -590,6 +618,7 @@
       ]
     },
     "dead_tree_trunk": {
+      "id": "5f85d97",
       "kind": "model",
       "name": "Dead Tree Trunk",
       "use": "fallen trunks",
@@ -602,6 +631,7 @@
       ]
     },
     "ez-tree": {
+      "id": "3d7a9d0",
       "kind": "model",
       "name": "EZ-Tree",
       "use": "oaks, ash and aspens, generated",
@@ -614,6 +644,7 @@
       ]
     },
     "ScatteredLeaves009": {
+      "id": "30ed0fb",
       "kind": "texture",
       "name": "ScatteredLeaves009",
       "use": "ground covered with brown leaves",
@@ -626,6 +657,7 @@
       ]
     },
     "ScatteredLeaves008": {
+      "id": "d3390bd",
       "kind": "texture",
       "name": "ScatteredLeaves008",
       "use": "ground covered with yellow leaves",
@@ -638,6 +670,7 @@
       ]
     },
     "leaves_forest_ground": {
+      "id": "97ab6c5",
       "kind": "texture",
       "name": "Leaves Forest Ground",
       "use": "ground",
@@ -651,6 +684,7 @@
       ]
     },
     "forest_leaves_02": {
+      "id": "ab9dcd8",
       "kind": "texture",
       "name": "Forest Leaves 02",
       "use": "mossy ground",
@@ -663,6 +697,7 @@
       ]
     },
     "brown_mud_leaves_01": {
+      "id": "3a1a33a",
       "kind": "texture",
       "name": "Brown Mud Leaves 01",
       "use": "path",
@@ -675,6 +710,7 @@
       ]
     },
     "falling_leaves": {
+      "id": "08d030d",
       "kind": "built",
       "name": "Falling leaves",
       "use": "leaves in the air",

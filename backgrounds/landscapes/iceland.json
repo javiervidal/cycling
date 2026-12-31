@@ -241,6 +241,7 @@
   ],
   "assets": {
     "table_mountain_2_puresky": {
+      "id": "e610719",
       "kind": "sky",
       "name": "Table Mountain 2 (Pure Sky)",
       "use": "sky",
@@ -254,6 +255,7 @@
       ]
     },
     "quarry_04_puresky": {
+      "id": "2550aad",
       "kind": "sky",
       "name": "Quarry 04 (Pure Sky)",
       "use": "sky",
@@ -267,6 +269,7 @@
       ]
     },
     "kloofendal_48d_partly_cloudy_puresky": {
+      "id": "0ee5abc",
       "kind": "sky",
       "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
       "use": "sky",
@@ -280,6 +283,7 @@
       ]
     },
     "syferfontein_0d_clear_puresky": {
+      "id": "4b76d73",
       "kind": "sky",
       "name": "Syferfontein 0d Clear (Pure Sky)",
       "use": "sky",
@@ -293,6 +297,7 @@
       ]
     },
     "aristea_wreck_puresky": {
+      "id": "f7e143c",
       "kind": "sky",
       "name": "Aristea Wreck (Pure Sky)",
       "use": "sky",
@@ -306,6 +311,7 @@
       ]
     },
     "qwantani_late_afternoon_puresky": {
+      "id": "6ce970f",
       "kind": "sky",
       "name": "Qwantani Late Afternoon (Pure Sky)",
       "use": "sky",
@@ -319,6 +325,7 @@
       ]
     },
     "church_at_hvalsnes": {
+      "id": "3521d3b",
       "kind": "model",
       "name": "The church at Hvalsnes",
       "use": "stone church, scanned in Iceland",
@@ -331,6 +338,7 @@
       ]
     },
     "old_farm_house_iceland": {
+      "id": "2eb7d8f",
       "kind": "model",
       "name": "Old Farm House",
       "use": "old farm, scanned in Iceland",
@@ -347,6 +355,7 @@
       ]
     },
     "old_fishermans_house_iceland": {
+      "id": "18fd7ce",
       "kind": "model",
       "name": "Old Fisherman's House",
       "use": "fisherman's house, scanned in an Icelandic fjord",
@@ -363,6 +372,7 @@
       ]
     },
     "point_reyes_shipwreck": {
+      "id": "85fdbd9",
       "kind": "model",
       "name": "Point Reyes Shipwreck - Marin County",
       "use": "stranded fishing boat",
@@ -375,6 +385,7 @@
       ]
     },
     "piaggio_p_166_wreck": {
+      "id": "a515709",
       "kind": "model",
       "name": "Piaggio P-166 Portofino wrecked Airplane",
       "use": "plane wreck on the black sand, like the one of Sólheimasandur",
@@ -387,6 +398,7 @@
       ]
     },
     "happiness_cairn": {
+      "id": "abc9a1d",
       "kind": "model",
       "name": "Happiness cairn",
       "use": "cairns that mark the track",
@@ -403,6 +415,7 @@
       ]
     },
     "horse_victorberdugo1": {
+      "id": "42494ee",
       "kind": "model",
       "name": "Horse",
       "use": "horses",
@@ -419,6 +432,7 @@
       ]
     },
     "megascans_icelandic_mossy_rock_formation": {
+      "id": "d276e5a",
       "kind": "model",
       "name": "Icelandic Mossy Rock Formation",
       "use": "mossy rocks scanned in Iceland",
@@ -431,6 +445,7 @@
       ]
     },
     "megascans_icelandic_moss_clusters": {
+      "id": "3775db1",
       "kind": "model",
       "name": "Icelandic Moss Clusters",
       "use": "thick cushions of moss",
@@ -443,6 +458,7 @@
       ]
     },
     "megascans_tundra_icelandic_rock_mossy_volcanic_large_05": {
+      "id": "0727799",
       "kind": "model",
       "name": "Tundra Icelandic Rock Mossy Volcanic Large 05",
       "use": "big mossy rocks",
@@ -455,6 +471,7 @@
       ]
     },
     "megascans_huge_icelandic_lava_cliff": {
+      "id": "d044307",
       "kind": "model",
       "name": "Huge Icelandic Lava Cliff",
       "use": "lava cliffs",
@@ -467,6 +484,7 @@
       ]
     },
     "megascans_icelandic_lava_outcrop": {
+      "id": "a9061b3",
       "kind": "model",
       "name": "Icelandic Lava Outcrop",
       "use": "lava at the edge of the path",
@@ -479,6 +497,7 @@
       ]
     },
     "iceland_basalt_canyon": {
+      "id": "26eef05",
       "kind": "model",
       "name": "Iceland Basalt Canyon",
       "use": "canyon of basalt columns (scan)",
@@ -491,6 +510,7 @@
       ]
     },
     "fingal_s_cave": {
+      "id": "b887eab",
       "kind": "model",
       "name": "Fingal's Cave",
       "use": "wall of basalt columns (scan)",
@@ -507,6 +527,7 @@
       ]
     },
     "moss_01": {
+      "id": "2b8ce78",
       "kind": "model",
       "name": "Moss 01",
       "use": "moss near the path",
@@ -519,6 +540,7 @@
       ]
     },
     "Moss002": {
+      "id": "4586d94",
       "kind": "texture",
       "name": "Moss002",
       "use": "moss on the lava",
@@ -531,6 +553,7 @@
       ]
     },
     "Rock035": {
+      "id": "947b9e6",
       "kind": "texture",
       "name": "Rock035",
       "use": "black rock",
@@ -543,6 +566,7 @@
       ]
     },
     "Snow012": {
+      "id": "adf2f44",
       "kind": "texture",
       "name": "Snow012",
       "use": "snow on lava",
@@ -555,6 +579,7 @@
       ]
     },
     "dark_rock": {
+      "id": "6e773fc",
       "kind": "texture",
       "name": "Dark Rock",
       "use": "lava",
@@ -567,6 +592,7 @@
       ]
     },
     "dark_rock_02": {
+      "id": "1814fcf",
       "kind": "texture",
       "name": "Dark Rock 02",
       "use": "cliffs",
@@ -579,6 +605,7 @@
       ]
     },
     "lichen_rock": {
+      "id": "f131a58",
       "kind": "texture",
       "name": "Lichen Rock",
       "use": "old lava",
@@ -591,6 +618,7 @@
       ]
     },
     "gravelly_sand": {
+      "id": "58b05af",
       "kind": "texture",
       "name": "Gravelly Sand",
       "use": "track",
@@ -603,6 +631,7 @@
       ]
     },
     "basalt_columns": {
+      "id": "93c5648",
       "kind": "built",
       "name": "Basalt columns",
       "use": "cliffs of columns that repeat well",
@@ -611,6 +640,7 @@
       "how": "To make: drawn by the generator, with the scans as reference"
     },
     "steam": {
+      "id": "7f9ca61",
       "kind": "built",
       "name": "Steam",
       "use": "steam from the ground",
@@ -619,6 +649,7 @@
       "how": "To make: particles"
     },
     "waterfalls": {
+      "id": "03039ae",
       "kind": "built",
       "name": "Waterfalls",
       "use": "waterfalls on the cliffs",

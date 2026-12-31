@@ -92,6 +92,9 @@ python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 2
 ### Looks of the backgrounds
 ```bash
 python3 backgrounds/looks.py   # check backgrounds/landscapes/ and list the looks
+python3 backgrounds/looks.py find 1c8db33   # the asset with this id: the owner names assets by their id in the chat
+python3 backgrounds/looks.py use 1c8db33 <look> [--undo]   # put it in use in a look, or back in the proposed ones
+python3 backgrounds/looks.py ids   # after adding assets: gives them their id
 python3 backgrounds/thumbs.py  # fetch the missing pictures of the assets, for the studio
 ```
 

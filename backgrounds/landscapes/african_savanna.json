@@ -241,6 +241,7 @@
   ],
   "assets": {
     "table_mountain_1_puresky": {
+      "id": "c95b6d4",
       "kind": "sky",
       "name": "Table Mountain 1 (Pure Sky)",
       "use": "sky",
@@ -254,6 +255,7 @@
       ]
     },
     "qwantani_late_afternoon_puresky": {
+      "id": "9e59902",
       "kind": "sky",
       "name": "Qwantani Late Afternoon (Pure Sky)",
       "use": "sky",
@@ -267,6 +269,7 @@
       ]
     },
     "industrial_sunset_02_puresky": {
+      "id": "d608d0d",
       "kind": "sky",
       "name": "Industrial Sunset 02 (Pure Sky)",
       "use": "sky",
@@ -280,6 +283,7 @@
       ]
     },
     "sunflowers_puresky": {
+      "id": "bf9dc7c",
       "kind": "sky",
       "name": "Sunflowers (Pure Sky)",
       "use": "sky",
@@ -293,6 +297,7 @@
       ]
     },
     "qwantani_sunrise_puresky": {
+      "id": "e075e24",
       "kind": "sky",
       "name": "Qwantani Sunrise (Pure Sky)",
       "use": "sky",
@@ -306,6 +311,7 @@
       ]
     },
     "qwantani_noon_puresky": {
+      "id": "632b1d5",
       "kind": "sky",
       "name": "Qwantani Noon (Pure Sky)",
       "use": "sky",
@@ -319,6 +325,7 @@
       ]
     },
     "hut_itezhi_tezhi_zambia": {
+      "id": "35568ae",
       "kind": "model",
       "name": "Hut_Itezhi_tezhi_Zambia",
       "use": "round hut with a thatched roof, scanned in Zambia",
@@ -331,6 +338,7 @@
       ]
     },
     "hut_with_thatched_pointed_roof": {
+      "id": "ee5f93e",
       "kind": "model",
       "name": "Hut with Thatched Pointed Roof",
       "use": "more huts, for a small village",
@@ -343,6 +351,7 @@
       ]
     },
     "megascans_modular_wooden_fence": {
+      "id": "a0f7ec1",
       "kind": "model",
       "name": "Modular Wooden Fence",
       "use": "fences of branches round the village",
@@ -355,6 +364,7 @@
       ]
     },
     "blendkit_old_farm_windmill": {
+      "id": "b0a9b82",
       "kind": "model",
       "name": "Old Farm Windmill",
       "use": "wind pump by a water hole",
@@ -367,6 +377,7 @@
       ]
     },
     "nomads_haven_tent": {
+      "id": "e811d88",
       "kind": "model",
       "name": "Nomad's Haven",
       "use": "safari tent",
@@ -379,6 +390,7 @@
       ]
     },
     "african_elephant_bull": {
+      "id": "bcc0158",
       "kind": "model",
       "name": "African Elephant Bull - Rigged & Animated",
       "use": "elephants; it has animations",
@@ -395,6 +407,7 @@
       ]
     },
     "giraffe_sdpm_esare": {
+      "id": "2e71197",
       "kind": "model",
       "name": "Giraffe",
       "use": "giraffes",
@@ -411,6 +424,7 @@
       ]
     },
     "zebra_victorberdugo1": {
+      "id": "13eadc2",
       "kind": "model",
       "name": "Zebra",
       "use": "zebras",
@@ -427,6 +441,7 @@
       ]
     },
     "acaciatree_alexis_ramos": {
+      "id": "8761a89",
       "kind": "model",
       "name": "AcaciaTree",
       "use": "acacias with another shape",
@@ -439,6 +454,7 @@
       ]
     },
     "acacia_tree": {
+      "id": "c64e1f2",
       "kind": "model",
       "name": "Acacia tree",
       "use": "acacias with flat crowns",
@@ -451,6 +467,7 @@
       ]
     },
     "african_baobab_med": {
+      "id": "a7fc167",
       "kind": "model",
       "name": "African Baobab Med",
       "use": "baobabs",
@@ -463,6 +480,7 @@
       ]
     },
     "plantcatalog_african_continental_baobab": {
+      "id": "7b792e2",
       "kind": "model",
       "name": "Realistic HD African continental baobab (17/20)",
       "use": "more shapes of baobab (20 versions to choose from)",
@@ -475,6 +493,7 @@
       ]
     },
     "plantcatalog_candelabra_tree": {
+      "id": "7ef6ba1",
       "kind": "model",
       "name": "Realistic HD Candelabra tree (2/40)",
       "use": "candelabra trees of East Africa (39 versions to choose from)",
@@ -487,6 +506,7 @@
       ]
     },
     "megascans_wheat_grass": {
+      "id": "02b6b67",
       "kind": "model",
       "name": "Wheat Grass",
       "use": "tall dry grass",
@@ -503,6 +523,7 @@
       ]
     },
     "megascans_thatching_grass": {
+      "id": "522adbf",
       "kind": "model",
       "name": "Thatching Grass",
       "use": "tall African grass",
@@ -515,6 +536,7 @@
       ]
     },
     "megascans_dry_grass": {
+      "id": "c6f5fce",
       "kind": "model",
       "name": "Dry Grass",
       "use": "dry grass",
@@ -527,6 +549,7 @@
       ]
     },
     "megascans_grassland_african_mound_termite_sand_medium_01": {
+      "id": "95f48f0",
       "kind": "model",
       "name": "Grassland African Mound Termite Sand Medium 01",
       "use": "termite mounds",
@@ -539,6 +562,7 @@
       ]
     },
     "megascans_shrubland_african_rock_layered_sandstone_large": {
+      "id": "5b043ff",
       "kind": "model",
       "name": "Shrubland African Rock Layered Sandstone Large",
       "use": "rock outcrops",
@@ -551,6 +575,7 @@
       ]
     },
     "boulder_01": {
+      "id": "29fa426",
       "kind": "model",
       "name": "Boulder 01",
       "use": "rocky hills",
@@ -563,6 +588,7 @@
       ]
     },
     "searsia_burchellii": {
+      "id": "09a1912",
       "kind": "model",
       "name": "Searsia Burchellii",
       "use": "bushes",
@@ -576,6 +602,7 @@
       ]
     },
     "wild_rooibos_bush": {
+      "id": "be6a17d",
       "kind": "model",
       "name": "Wild Rooibos Bush",
       "use": "bushes",
@@ -589,6 +616,7 @@
       ]
     },
     "Ground085": {
+      "id": "dcbf163",
       "kind": "texture",
       "name": "Ground085",
       "use": "red earth with stones",
@@ -601,6 +629,7 @@
       ]
     },
     "red_laterite_soil_stones": {
+      "id": "83eceb4",
       "kind": "texture",
       "name": "Red Laterite Soil Stones",
       "use": "track",
@@ -613,6 +642,7 @@
       ]
     },
     "dry_ground_rocks": {
+      "id": "4cfa790",
       "kind": "texture",
       "name": "Dry Ground Rocks",
       "use": "plains",
