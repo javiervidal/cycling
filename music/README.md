@@ -56,7 +56,8 @@ the library will grow past what a git repository should hold.
    stops and asks for `/cycling-suno` first.
 5. **Generate in Suno**. With the Suno connector in Claude (*Customize → Connectors → Add custom connector*, `https://api.suno.com/mcp`),
    `/cycling-suno` does it itself: it sends the texts, creates 2 songs (about 10 credits), gives you their links
-   and says how many songs, downloads and days are left until the plan renews. By hand, in
+   and says how many songs, downloads and days are left until the plan renews. The songs go to the workspace of the workout in Suno (its
+   folders), named like the `title` of the workout; the first song of a workout creates it. By hand, in
    custom mode: paste the title, the lyrics, *Style of Music*, and *Exclude Styles* (in *Advanced
    Options*), and set *Vocal Gender* to `vocals` and the duration to `target_duration_s`. The
    [studio](../studio/README.md) shows both and has copy buttons for the texts. If you change a text there, change the file too: the files must describe the song you keep.

@@ -319,7 +319,14 @@ style, ask first. Not at all if the user says so. One call per run, unless the u
 | `duration` | `target_duration_s`, with `duration_strict: false`: otherwise a longer song is cut off |
 | `controls` | `variety: 0`, so that Suno does not rewrite the style |
 | `model` | `v6.1`, the one of the other songs |
+| `workspace_id` | the workspace of the workout: see below |
 | `idempotency_key` | a new one per creation; the same one only to retry a call that did not answer |
+
+**The workspace of the workout**: in Suno, the songs of a workout are together in a workspace (its folders) named exactly like the `title`
+of the workout file ("Beginner · Norwegian Fjords · Electronic · Zoe"). Find it with `workspaces-list` and that title as `query`; if there is
+none, make it with `workspaces-create`, only for the workout of this song. Pass its id in every call that makes a song for the workout: also in new versions and
+covers. A song is in one workspace at most, and the connector cannot rename or delete a workspace: check the title before creating it. A
+song without a workout goes without `workspace_id`.
 
 Never use Max Mode, publish a song or delete one unless the user asks for it.
 
@@ -335,14 +342,14 @@ user sees there which version is in use. Then *Analyze song*, as always.
 
 **When the user likes one except for a part of it** (the intro, a line, an instrument), do not start from zero: correct the files as
 always, and make the new versions from that one. `audio-create` with its id in `reference_audio_ids` and, in `description`, what to change
-between which seconds, and "keep everything else exactly as it is". Only `model` and a new `idempotency_key` go with it: no `lyrics`,
+between which seconds, and "keep everything else exactly as it is". Only `model`, `workspace_id` and a new `idempotency_key` go with it: no `lyrics`,
 `style`, `duration` nor `vocal_gender`. The original stays. Ask `audio-listen` first for the exact seconds, and then whether the rest
 is still the same. It is good for removing or changing words; to take out an instrument it was not: in Shore Road the question of the intro
 went away, but the piano stayed in both versions. For that, generate again from the corrected files, with the instrument in
 `exclude_styles`.
 
 **When the user likes the music of one but wants other words, or another length**: `audio-covers-create` with its `id`, and the new `lyrics`,
-`style`, `negative_style`, `duration`, `model` and `controls` (`variety: 0`, `audio_influence: 0.7`). It sings the song again over the
+`style`, `negative_style`, `duration`, `model`, `workspace_id` and `controls` (`variety: 0`, `audio_influence: 0.7`). It sings the song again over the
 same music. The second Move It Back was made like this. At 0.6-0.7 it also copies the arrangement: the instruments, the backing vocals and even the
 gaps of the drums. To change those, use about 0.3: it keeps the tune, the key and the tempo, and arranges the song again.
 
