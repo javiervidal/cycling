@@ -123,7 +123,7 @@ herd: 10 sheep, at_m 5413, off_m 42, slope before 16, seen from second 80 of the
 - **Lone buildings**: one of each per track, at `[min, max]` meters from the path, with a trail to it. The mountain side is steep, so a gentle meadow
   is made in the slope under each one, and under each herd (`_add_meadow`).
 - **Boats and gulls**: out in the fjord, 120 m or more from any coast (`BOAT_COAST`), seen beyond the hamlet, or without one, where the water is seen best. On a steep climb the water may not be seen, nor they.
-- **Trails**: every one starts in the middle of the path. The fence opens there, and no grass, rock or tree stands on them. The trees also leave
+- **Trails**: every one starts in the middle of the path, with its same gravel (from 25 to 70 m it turns into plain soil). The fence opens there, and no grass, rock or tree stands on them. The trees also leave
   free the view of each thing.
 
 `"debug_at": [at_m, off_m, distance]` in the overrides puts the camera next to one of these places, to look at it up close.

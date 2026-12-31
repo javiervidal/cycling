@@ -408,6 +408,9 @@ func _setup_world() -> void:
 	path_mat.set_shader_parameter("rough_tex", _tex(String(P.path) + "_rough.jpg"))
 	var pt: Color = P.path_tint
 	path_mat.set_shader_parameter("tint", Vector3(pt.r, pt.g, pt.b))
+	for map in ["albedo", "normal", "rough"]:   # the trails to the buildings are drawn by the terrain, with the gravel of the path
+		terrain_mat.set_shader_parameter("trail_" + map, path_mat.get_shader_parameter(map + "_tex"))
+	terrain_mat.set_shader_parameter("trail_tint", Vector3(pt.r, pt.g, pt.b))
 	path_mat.set_shader_parameter("far_width", float(P.get("path_far", 0.0)))
 
 	if P.water:

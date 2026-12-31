@@ -35,6 +35,11 @@ uniform vec2 headland_land = vec2(0.0);   // from its center to the path
 uniform vec4 trails[40];               // trails from the path to every building: x, z of both ends of each piece
 uniform int trail_count = 0;
 uniform vec4 trails_in = vec4(0.0);   // the ground where they all are: min x, z and max x, z
+uniform sampler2D trail_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // the ones of the path
+uniform sampler2D trail_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D trail_rough : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float trail_scale = 0.35;
+uniform vec3 trail_tint = vec3(1.0);
 uniform vec3 far_ground = vec3(1.0);   // times the ground from 400 m on, where no grass is drawn over it
 uniform float near_cut = 0.0;   // >0: don't draw near the camera (far terrain)
 
@@ -170,7 +175,14 @@ void fragment() {
 		td += (vnoise(wpos.xz * 0.7) - 0.5) * 0.8;
 		float wide = max(0.0, dist * 0.004 - 0.4);   // from far it has to be seen too, like the path
 		float trail = 1.0 - smoothstep(0.8 + wide, 1.3 + wide, td);
-		ga = mix(ga, vec3(0.245, 0.17, 0.095) * mix(0.75, 1.1, mac2) * mix(0.8, 1.2, vnoise(wpos.xz * 5.0)), trail);
+		vec3 soil = vec3(0.245, 0.17, 0.095) * mix(0.75, 1.1, mac2) * mix(0.8, 1.2, vnoise(wpos.xz * 5.0));
+		// From near, the gravel of the path: the plain soil looked like sand where a trail leaves it
+		float near = 1.0 - smoothstep(25.0, 70.0, dist);
+		vec2 tuv = wpos.xz * trail_scale;
+		vec3 tn = unpack_n(texture(trail_normal, tuv));
+		ga = mix(ga, mix(soil, texture(trail_albedo, tuv).rgb * trail_tint, near), trail);
+		gn = normalize(mix(gn, vec3(tn.x, tn.z, tn.y), trail * near));
+		gr = mix(gr, texture(trail_rough, tuv).r, trail * near);
 		rw *= 1.0 - trail;
 	}
 
