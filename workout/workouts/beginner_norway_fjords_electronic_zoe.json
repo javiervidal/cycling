@@ -6,7 +6,7 @@
   "music_style": "electronic",
   "avatar": "zoe",
   "languages": ["es", "en"],
-  "seed": 3,
+  "look": "clear_summer_midday",
   "backgrounds_open": "The videos of its tracks are rendered, but its look is going to have more assets.",
   "tracks": [
     {

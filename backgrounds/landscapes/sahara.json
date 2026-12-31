@@ -1,5 +1,22 @@
 {
   "description": "A firm sandy track between large dunes, with rocks and small oases.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "camel_eb78",
+      "megascans_dead_shrubs",
+      "megascans_desert_cotton",
+      "megascans_historic_desert_ruin_tower_modular_set",
+      "megascans_historic_desert_ruin_arch_stone_carved_08",
+      "adobe_houses",
+      "sand_rocks_small_01",
+      "Ground097",
+      "Ground080",
+      "aerial_beach_01",
+      "sand_01",
+      "gravelly_sand"
+    ]
+  },
   "looks": [
     {
       "id": "golden_dunes",
@@ -15,23 +32,11 @@
         "#d4e0f2",
         "#d9a456"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_puresky",
-        "mudbrick_house_arabian",
-        "camel_eb78",
-        "megascans_dead_shrubs",
-        "megascans_desert_cotton",
-        "megascans_historic_desert_ruin_tower_modular_set",
-        "megascans_historic_desert_ruin_arch_stone_carved_08",
-        "adobe_houses",
-        "sand_rocks_small_01",
-        "Ground097",
-        "Ground080",
-        "aerial_beach_01",
-        "sand_01",
-        "gravelly_sand"
+        "mudbrick_house_arabian"
       ]
     },
     {
@@ -48,23 +53,11 @@
         "#dfe9f6",
         "#c0562a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "mpumalanga_veld_puresky",
-        "camel_eb78",
-        "nomads_haven_tent",
-        "megascans_dead_shrubs",
-        "megascans_desert_cotton",
-        "megascans_historic_desert_ruin_tower_modular_set",
-        "megascans_historic_desert_ruin_arch_stone_carved_08",
-        "adobe_houses",
-        "sand_rocks_small_01",
-        "Ground097",
-        "Ground080",
-        "aerial_beach_01",
-        "sand_01",
-        "gravelly_sand"
+        "nomads_haven_tent"
       ]
     },
     {
@@ -81,7 +74,7 @@
         "#e6e8ea",
         "#c9ac74"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "aristea_wreck_puresky",
@@ -89,20 +82,8 @@
         "desert_well",
         "moroccan_tafarnout_oven",
         "megascans_clay_cup",
-        "camel_eb78",
         "plantcatalog_date_palm",
-        "plantcatalog_french_tamarisk",
-        "megascans_dead_shrubs",
-        "megascans_desert_cotton",
-        "megascans_historic_desert_ruin_tower_modular_set",
-        "megascans_historic_desert_ruin_arch_stone_carved_08",
-        "adobe_houses",
-        "sand_rocks_small_01",
-        "Ground097",
-        "Ground080",
-        "aerial_beach_01",
-        "sand_01",
-        "gravelly_sand"
+        "plantcatalog_french_tamarisk"
       ]
     },
     {
@@ -119,22 +100,10 @@
         "#efe0bd",
         "#d6a85c"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "pizzo_pernice_puresky",
-        "camel_eb78",
-        "megascans_dead_shrubs",
-        "megascans_desert_cotton",
-        "megascans_historic_desert_ruin_tower_modular_set",
-        "megascans_historic_desert_ruin_arch_stone_carved_08",
-        "adobe_houses",
-        "sand_rocks_small_01",
-        "Ground097",
-        "Ground080",
-        "aerial_beach_01",
-        "sand_01",
-        "gravelly_sand",
         "blowing_sand"
       ]
     },
@@ -152,24 +121,12 @@
         "#dfe0e6",
         "#a77f7c"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_dusk_1_puresky",
-        "camel_eb78",
         "nomads_haven_tent",
-        "megascans_canyon_sandstone_campfire",
-        "megascans_dead_shrubs",
-        "megascans_desert_cotton",
-        "megascans_historic_desert_ruin_tower_modular_set",
-        "megascans_historic_desert_ruin_arch_stone_carved_08",
-        "adobe_houses",
-        "sand_rocks_small_01",
-        "Ground097",
-        "Ground080",
-        "aerial_beach_01",
-        "sand_01",
-        "gravelly_sand"
+        "megascans_canyon_sandstone_campfire"
       ]
     },
     {
@@ -186,24 +143,12 @@
         "#dbe8f6",
         "#b9743c"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "drakensberg_solitary_mountain_puresky",
-        "camel_eb78",
-        "megascans_dead_shrubs",
-        "megascans_desert_cotton",
-        "megascans_historic_desert_ruin_tower_modular_set",
-        "megascans_historic_desert_ruin_arch_stone_carved_08",
-        "adobe_houses",
         "megascans_rock_sandstone",
-        "namaqualand_boulder_03",
-        "sand_rocks_small_01",
-        "Ground097",
-        "Ground080",
-        "aerial_beach_01",
-        "sand_01",
-        "gravelly_sand"
+        "namaqualand_boulder_03"
       ]
     }
   ],

@@ -17,6 +17,8 @@ import re
 import subprocess
 import sys
 
+import looks
+
 ROOT = pathlib.Path(__file__).resolve().parent
 WORKOUTS = ROOT.parent / "workout" / "workouts"
 HILLY = ("climb", "recovery")   # tracks whose grade has to be seen: drawn steeper, with a level camera
@@ -35,6 +37,11 @@ def speed_kmh(segment: dict) -> float:
     return round(segment["cadence_rpm"] * KMH_PER_RPM - segment["grade_pct"] * KMH_PER_GRADE, 1)
 
 
+def meters(track: dict) -> float:
+    """What the rider covers in a track: its background moves exactly this much along the path. The ramps between speeds add nothing."""
+    return sum(speed_kmh(s) / 3.6 * s["duration_s"] for s in track["segments"])
+
+
 def drawn_grade(track: dict, segment: dict) -> float:
     grade = segment["grade_pct"]
     return min(grade * CLIMB_DRAWN, CLIMB_MAX) if track["type"] in HILLY else grade
@@ -50,6 +57,14 @@ def keyframes(steps: list) -> list:
     return keys
 
 
+def seed(workout: dict) -> int:
+    """The seed of a workout is the one of its look."""
+    for x in looks.load(workout["landscape"])["looks"]:
+        if x["id"] == workout["look"]:
+            return x["seed"]
+    raise looks.LookError(f"{workout['landscape']} has no look '{workout['look']}'")
+
+
 def config(workout: dict, index: int) -> dict:
     track = workout["tracks"][index]
     speeds, grades, t = [], [], 0
@@ -63,9 +78,9 @@ def config(workout: dict, index: int) -> dict:
         grades[-1] = (t - SUMMIT, grades[-1][1])
         grades.append((t, 0))
     # Each track starts about where the one before ended, so no two show the same piece of the route.
-    start = sum(speed_kmh(s) / 3.6 * s["duration_s"] for before in workout["tracks"][:index] for s in before["segments"])
+    start = sum(meters(before) for before in workout["tracks"][:index])
     return {
-        "preset": workout["landscape"], "seed": workout["seed"], "duration_s": t,
+        "preset": workout["landscape"], "seed": seed(workout), "duration_s": t,
         "speed_kmh": keyframes(speeds), "grade_pct": keyframes(grades),
         "cadence_rpm": round(sum(s["cadence_rpm"] * s["duration_s"] for s in track["segments"]) / t, 1),
         "start_m": round(start), "fps": 30,
@@ -123,6 +138,10 @@ def main() -> int:
     presets = re.findall(r'^\t"(\w+)": \{', (ROOT / "godot" / "main.gd").read_text(), re.M)
     if workout["landscape"] not in presets:
         ap.error(f"the landscape '{workout['landscape']}' is not built yet ({', '.join(presets)})")
+    try:
+        seed(workout)
+    except looks.LookError as e:
+        ap.error(str(e))
     if a.track is None:
         if a.clip_from or a.duration is not None:
             ap.error("--from and --duration need a track")

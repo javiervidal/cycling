@@ -6,7 +6,7 @@
   "music_style": "rock_metal",
   "avatar": "alicia",
   "languages": ["es", "en"],
-  "seed": 1,
+  "look": "green_spring",
   "tracks": [
   ]
 }

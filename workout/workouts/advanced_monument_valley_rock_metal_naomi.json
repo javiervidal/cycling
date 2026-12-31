@@ -6,7 +6,7 @@
   "music_style": "rock_metal",
   "avatar": "naomi",
   "languages": ["es", "en"],
-  "seed": 3,
+  "look": "white_midday",
   "tracks": [
   ]
 }

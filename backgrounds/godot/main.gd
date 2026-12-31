@@ -39,7 +39,14 @@ const PRESETS := {
 		"grass_density": 7.0, "grass_base": Color(0.04, 0.08, 0.02), "grass_tip": Color(0.22, 0.36, 0.07),
 		"grass_h": [0.15, 0.42], "grass_max_h": 260.0, "grass_far": 0.5,
 		"snowline": 330.0, "road_y0": 8.0,
-		"fence_drop": 4.5, "power_line": 1.0,
+		"fence_drop": 4.5, "power_line": 1.0, "path_far": 0.0035, "far_ground": Color(0.62, 0.92, 1.25),
+		"hamlet": {"model": "norwegian_house", "wall": "Material.001", "glass": "material_0", "roof": "Material.005",
+			"own_red": [0.64, 0.49, 0.47], "paints": [[0.66, 0.47, 0.18], [0.80, 0.79, 0.74], [0.33, 0.45, 0.53], [0.45, 0.17, 0.11], [0.30, 0.40, 0.32], [0.72, 0.62, 0.42]],
+			"roof_tints": [[0.34, 0.36, 0.40], [0.42, 0.40, 0.40], [0.36, 0.38, 0.42], [0.75, 0.42, 0.32]],
+			"old_house": "norwegian_timber_house_17th_century_ready", "smoke": [1, 2]},
+		"lone": {"red_barn_ready": [32.0, 95.0], "cabin_kjone_fra_karlsrud_norsk_folkemuse_ready": [50.0, 130.0]},
+		"herds": {"model": "sheep_hendrikreyneke_ready", "count": [2, 3], "sheep": [5, 10], "off": [40.0, 130.0], "max_slope": 25.0},
+		"boats": {"model": "fishing_boat_masterjack20_ready", "count": [2, 3]}, "gulls": [5, 10],
 		"cam_h": 1.5, "lane": 0.0, "look_ahead": 15.0, "lean": 0.4, "sway": 0.02, "fov": 68.0, "speed_scale": 1.0,
 	},
 	"monument_valley": {
@@ -111,6 +118,17 @@ var map_labels: Array = []
 var z_start: float = 0.0           # route meter where this track starts
 var map_aerial: SubViewport
 const FAR_CUT := 1250.0          # radius beyond which the far terrain shows
+var hamlet: Dictionary = {}      # the houses by the water of the track (_setup_hamlet); empty: none
+var buildings: Array = []        # {pos, yaw, half} of every building: nothing grows in them
+var meadows: Array[PackedFloat32Array] = []   # gentle ground on the mountain side, see _add_meadow
+var trails: Array[Vector4] = []  # pieces of the trails from the path to the buildings: x, z of both ends
+var gates: Array[float] = []     # route meters where a trail leaves the path: the fence opens
+var views: Array[Vector4] = []   # lines of sight that the trees leave free: x, z of the eye and of what is seen
+var herds: Array[Vector3] = []   # x, z, radius: the grass is short there
+var boats: Array = []            # {node, pos, yaw, phase}
+var gulls: Array = []            # {at, r, tilt, speed, phase, up}
+var gull_mm: MultiMesh
+var clock_mats: Array[ShaderMaterial] = []   # materials with a `clock`, in seconds of the track
 var frame: int = 0
 var z_pos: float = 0.0
 var dist: float = 0.0
@@ -165,6 +183,7 @@ func _process(_delta: float) -> void:
 		return
 	var t := clip_from + frame / float(fps)
 	_place_camera(t)
+	_animate(t)
 	if water_mat:
 		water_mat.uv1_offset = Vector3(t * 0.004, 0.0, t * 0.006)
 	var v := _speed_at(t) / 3.6 * float(P.speed_scale)
@@ -264,14 +283,15 @@ func _ride_to_clip() -> void:
 	y0 -= lowest   # a descent starts higher, so that the path never goes under the water
 
 
-## Height gained from z_start to z. Flat before the track; past its last keyframe, the last grade goes on for 200 m.
+## Height gained from z_start to z. Flat before the track; past its last keyframe, a climb goes on for 200 m. A descent does not:
+## the path that is seen ahead went under the water.
 func _grade_h(z: float) -> float:
 	var u := (z - z_start) / GRADE_STEP
 	var last := grade_y.size() - 1
 	if u <= 0.0:
 		return 0.0
 	if u >= last:
-		return grade_y[last] + float(grade_keys[-1][1]) / 100.0 * minf((u - last) * GRADE_STEP, 200.0)
+		return grade_y[last] + maxf(0.0, float(grade_keys[-1][1])) / 100.0 * minf((u - last) * GRADE_STEP, 200.0)
 	var i := int(u)
 	return lerpf(grade_y[i], grade_y[i + 1], u - i)
 
@@ -368,6 +388,8 @@ func _setup_world() -> void:
 	var rt: Color = P.rock_tint
 	terrain_mat.set_shader_parameter("ground_tint", Vector3(gt.r, gt.g, gt.b))
 	terrain_mat.set_shader_parameter("rock_tint", Vector3(rt.r, rt.g, rt.b))
+	var fg: Color = P.get("far_ground", Color.WHITE)
+	terrain_mat.set_shader_parameter("far_ground", Vector3(fg.r, fg.g, fg.b))
 	terrain_mat.set_shader_parameter("ground_scale", P.ground_tex_scale)
 	terrain_mat.set_shader_parameter("rock_scale", P.rock_tex_scale)
 	terrain_mat.set_shader_parameter("snowline", P.snowline)
@@ -386,6 +408,7 @@ func _setup_world() -> void:
 	path_mat.set_shader_parameter("rough_tex", _tex(String(P.path) + "_rough.jpg"))
 	var pt: Color = P.path_tint
 	path_mat.set_shader_parameter("tint", Vector3(pt.r, pt.g, pt.b))
+	path_mat.set_shader_parameter("far_width", float(P.get("path_far", 0.0)))
 
 	if P.water:
 		_setup_water()
@@ -397,6 +420,7 @@ func _setup_world() -> void:
 			vd.mat = terrain_mat
 	bush_vars = _load_models(P.bush_models)
 	grass_mesh = _make_grass_mesh()
+	_setup_life()
 
 	get_viewport().scaling_3d_scale = float(P.get("supersample", 1.0))
 
@@ -679,21 +703,34 @@ func height(x: float, z: float, rx: float, ry: float) -> float:
 	else:
 		var ad := -d
 		var fl: float = (float(P.water_level) - float(P.floor_drop)) if P.water else (ry - float(P.canyon_depth))
-		var rim: float = P.rim
-		var cv: float = P.get("coast_var", 0.0)
-		if cv > 0.0:   # winding coast: coves and points along the path
-			var cn := 0.5 + 0.5 * noise_b.get_noise_2d(z * 0.9, 300.0)
-			rim = maxf(2.5, rim - 3.5 + cv * cn * cn + 6.0 * noise_c.get_noise_2d(z * 0.25, x * 0.1))
+		var rim := _rim(x, z)
 		var drop := smoothstep(rim, rim + float(P.bank), ad)
 		h = lerpf(base + smoothstep(sh, sh + 8.0, ad) * micro, fl, drop)
 		var far := smoothstep(float(P.lake_w), float(P.lake_w) + float(P.far_rise), ad)
 		h = lerpf(h, fl + _mountains(x, z, P.far_mountain_h), far)
 	h += _knolls(x, z, d)
+	if not hamlet.is_empty():
+		h = maxf(h, _headland(x, z))
+	for m in meadows:
+		if absf(z - m[1]) < m[4] and absf(x - m[0]) < m[4]:
+			var flat := m[2] + (x - m[0]) * m[5] + (z - m[1]) * m[6] + 0.25 * micro
+			var in_it := 1.0 - smoothstep(m[3], m[4], Vector2(x - m[0], z - m[1]).length())
+			h = lerpf(h, flat, in_it * smoothstep(sh + 1.0, sh + 14.0, absf(d)))   # never under the path
 	var tstep: float = P.terrace
 	if tstep > 0.0 and absf(d) > sh + 3.0:
 		var f := floorf(h / tstep)
 		h = (f + smoothstep(0.25, 0.75, h / tstep - f)) * tstep
 	return h
+
+
+## Meters from the path to where the bank starts to go down to the water.
+func _rim(x: float, z: float) -> float:
+	var rim: float = P.rim
+	var cv: float = P.get("coast_var", 0.0)
+	if cv > 0.0:   # winding coast: coves and points along the path
+		var cn := 0.5 + 0.5 * noise_b.get_noise_2d(z * 0.9, 300.0)
+		rim = maxf(2.5, rim - 3.5 + cv * cn * cn + 6.0 * noise_c.get_noise_2d(z * 0.25, x * 0.1))
+	return rim
 
 
 ## Knolls: rounded hillocks a few dozen meters from the path, on the mountain side only (the
@@ -1165,6 +1202,7 @@ func _build_path(za: float, zb: float) -> MeshInstance3D:
 	var v := PackedVector3Array()
 	var n := PackedVector3Array()
 	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()   # across the path, for the shader to widen it far away
 	var idx := PackedInt32Array()
 	var across := 4
 	var z := za
@@ -1180,6 +1218,7 @@ func _build_path(za: float, zb: float) -> MeshInstance3D:
 			v.append(q)
 			n.append(Vector3.UP)
 			uv.append(Vector2(f, 0))
+			uv2.append(Vector2(p.x, p.z) * (2.0 * f - 1.0))
 		if row > 0:
 			var b0 := (row - 1) * (across + 1)
 			var b1 := row * (across + 1)
@@ -1192,6 +1231,7 @@ func _build_path(za: float, zb: float) -> MeshInstance3D:
 	arr[Mesh.ARRAY_VERTEX] = v
 	arr[Mesh.ARRAY_NORMAL] = n
 	arr[Mesh.ARRAY_TEX_UV] = uv
+	arr[Mesh.ARRAY_TEX_UV2] = uv2
 	arr[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
@@ -1265,6 +1305,8 @@ func _place_models(root: Node3D, rng: RandomNumberGenerator, vars: Array, pts: A
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, sy, s))
 		if vdef.has("imp_mesh") and _under_wires(p, float(vdef.imp_size.y) * sy):
 			continue   # after the random draws, so the rest of the landscape stays the same
+		if not buildings.is_empty() and _kept_free(p, vdef.has("imp_mesh")):
+			continue
 		var base := p - Vector3(0, sink * s, 0)
 		if max_slope < 90.0 and _slope_around(p, maxf(2.0, 0.5 * s * _footprint(vdef))) > max_slope:
 			continue   # a boulder on a steep slope looks about to roll down
@@ -1406,6 +1448,11 @@ func _grass_band(rng: RandomNumberGenerator, z0: float, verts: PackedVector3Arra
 			continue
 		var s := rng.randf_range(0.7, 1.4)
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s))
+		if not buildings.is_empty() and (_in_house(x, z, 0.3) or _on_trail(x, z, 0.75)):
+			continue
+		for herd in herds:   # they have grazed it
+			if absf(z - herd.y) < herd.z and Vector2(x - herd.x, z - herd.y).length() < herd.z:
+				b = b.scaled(Vector3(0.6, 0.35, 0.6))
 		xforms.append(Transform3D(b, Vector3(x, h - 0.02, z)))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -1504,6 +1551,9 @@ func _fence_post(k: int) -> Vector3:
 ## Whether post k stands: the bank drops more than fence_drop meters within 15 m beyond the fence
 ## (averaged over ±5 m along the path, so the fence does not flicker on and off), and it is dry.
 func _fence_on(k: int) -> bool:
+	for g in gates:
+		if absf(k * 2.5 - g) < 2.0:
+			return false   # a trail leaves the path here
 	var drop := 0.0
 	for dz in [-5.0, 0.0, 5.0]:
 		var z: float = k * 2.5 + dz
@@ -1590,6 +1640,754 @@ func _under_wires(p: Vector3, tree_h: float) -> bool:
 	var f := p.z / 45.0 - k
 	var w := _pole_top(k).lerp(_pole_top(k + 1), f) - Vector3(0, 0.3 + 4.4 * f * (1.0 - f), 0)
 	return absf(p.x - w.x) < 1.5 and p.y + tree_h > w.y
+
+
+# ---------------------------------------------------------------- life: hamlet, lone buildings, herds, boats, gulls
+
+## People and animals along the track, all optional per preset. Each track has its own: where everything is depends on the seed and on where
+## the track starts, never on the piece that is rendered. Everything looks for places that are seen from the path.
+##   hamlet - see _setup_hamlet
+##   lone   - {model: [min, max]}: one of each, alone, this far from the path, where the ground is not steep, with its own trail
+##   herds  - model, count, sheep (per herd), off (meters from the path), max_slope
+##   boats  - model, count: at anchor, near the hamlet, or anywhere in sight without one
+##   gulls  - [min, max] of the flock that flies around the boats
+func _setup_life() -> void:
+	for key in ["hamlet", "herds", "boats"]:
+		if P.get(key):
+			for part in ["model", "old_house"]:
+				if P[key].has(part):
+					_need_model(P[key][part])
+	for name in P.get("lone", {}):
+		_need_model(name)
+	if P.get("hamlet"):
+		_setup_hamlet(P.hamlet)
+	if P.get("lone"):
+		_setup_lone(P.lone)
+	if P.get("herds"):
+		_setup_herds(P.herds)
+	if P.get("boats"):
+		_setup_boats(P.boats)
+		if P.get("gulls"):
+			_setup_gulls(P.gulls)
+	if trails.is_empty():
+		return
+	var box := Vector4(INF, INF, -INF, -INF)
+	for s in trails:
+		box = Vector4(minf(box.x, minf(s.x, s.z)), minf(box.y, minf(s.y, s.w)), maxf(box.z, maxf(s.x, s.z)), maxf(box.w, maxf(s.y, s.w)))
+	terrain_mat.set_shader_parameter("trails", trails)
+	terrain_mat.set_shader_parameter("trail_count", trails.size())
+	terrain_mat.set_shader_parameter("trails_in", box + Vector4(-8, -8, 8, 8))
+
+
+func _need_model(name: String) -> void:
+	if not ResourceLoader.exists(MOD + "%s/%s.gltf" % [name, name]):
+		printerr("ERROR: the model %s is missing: see 'Downloading from Sketchfab' in backgrounds/README.md" % name)
+		OS.kill(OS.get_process_id())   # quit() would still draw frames
+
+
+func _life_rng(what: String) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_val, roundi(z_start), what])
+	return rng
+
+
+## Route meter where the track ends.
+func _track_end() -> float:
+	var z := z_start
+	for t in int(maxf(clip_from + duration, float(speed_keys[-1][0]))):
+		var d := road_x_d(z)
+		z += _speed_at(t) / 3.6 * float(P.speed_scale) / sqrt(1.0 + d * d)
+	return z
+
+
+## Second of the track when the path passes a route meter.
+func _second_at(z: float) -> float:
+	var at := z_start
+	var t := 0.0
+	while at < z and t < 7200.0:
+		var d := road_x_d(at)
+		at += _speed_at(t) / 3.6 * float(P.speed_scale) / sqrt(1.0 + d * d)
+		t += 1.0
+	return t
+
+
+func _spawn(name: String, pos: Vector3, yaw: float, s := 1.0) -> Node3D:
+	var node := (load(MOD + "%s/%s.gltf" % [name, name]) as PackedScene).instantiate() as Node3D
+	node.transform = Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), pos)
+	add_child(node)
+	return node
+
+
+## Half the width and length of a model on the ground.
+func _half_of(name: String) -> Vector2:
+	var node := (load(MOD + "%s/%s.gltf" % [name, name]) as PackedScene).instantiate()
+	var part: Array = []
+	_collect_meshes(node, Transform3D(), part)
+	node.free()
+	var box: AABB = (part[0].src as Transform3D) * (part[0].mesh as Mesh).get_aabb()
+	for vd in part:
+		box = box.merge((vd.src as Transform3D) * (vd.mesh as Mesh).get_aabb())
+	return Vector2(box.size.x, box.size.z) * 0.5
+
+
+## A place for something that stands on the land: in sight from the path, where it is not steep, and far from the rest.
+## cfg: off [min, max], max_slope, apart (m to the other things), room (m around it that have to be flat), tall (m).
+func _land_spot(rng: RandomNumberGenerator, z0: float, z1: float, cfg: Dictionary, tries := 260) -> Dictionary:
+	var best := {}
+	var top := 0.0
+	for q in tries:
+		var z := rng.randf_range(z0, z1)
+		var side := 1.0 if rng.randf() < 0.65 else -1.0
+		var off: float = side * rng.randf_range(cfg.off[0], cfg.off[1])
+		var x := road_x(z) + off
+		var p := Vector3(x, height(x, z, road_x(z), road_y(z)), z)
+		if P.water and p.y < float(P.water_level) + 4.0:
+			continue
+		var steep := maxf(_slope_around(p, cfg.room), _slope_around(p, 0.5 * float(cfg.room)))
+		if steep > (float(cfg.max_slope) if side > 0.0 else 12.0) or _path_dist(p, 90.0) < float(cfg.off[0]) - 4.0:
+			continue
+		var free := true
+		for o in _taken():
+			if Vector2(x, z).distance_to(Vector2(o.x, o.y)) < o.z + float(cfg.apart):
+				free = false
+				break
+		if not free:
+			continue
+		_add_meadow(p, float(cfg.meadow), float(cfg.keep))   # its edge can hide what is on it
+		var score := 0.0
+		var from := 0.0
+		var backs: Array[float] = []
+		for back: float in [150.0, 120.0, 95.0, 70.0, 50.0]:
+			if z - back < z_start:
+				continue
+			var eye := Vector3(road_x(z - back), road_y(z - back) + float(P.cam_h), z - back)
+			if _seen(eye, p + Vector3(0, float(cfg.tall), 0)):
+				score += 1.0
+				backs.append(back)
+				if from == 0.0 or back > 90.0:
+					from = back
+		meadows.pop_back()
+		if score == 0.0:
+			continue
+		score += 1.5 * (1.0 - steep / float(cfg.max_slope)) + rng.randf()
+		if score > top:
+			top = score
+			best = {"pos": p, "off": off, "from": from, "steep": steep, "backs": backs}
+	return best
+
+
+## Makes the ground around a place gentle, like the natural terraces where the farms of a fjord are: keep is the share of the slope that is left,
+## up to radius meters, and it joins the slope again little by little.
+func _add_meadow(p: Vector3, radius: float, keep: float) -> void:
+	var gx := (height(p.x + 8.0, p.z, road_x(p.z), road_y(p.z)) - height(p.x - 8.0, p.z, road_x(p.z), road_y(p.z))) / 16.0
+	var gz := (height(p.x, p.z + 8.0, road_x(p.z + 8.0), road_y(p.z + 8.0)) - height(p.x, p.z - 8.0, road_x(p.z - 8.0), road_y(p.z - 8.0))) / 16.0
+	meadows.append(PackedFloat32Array([p.x, p.z, p.y, radius, radius + 30.0, gx * keep, gz * keep]))
+
+
+## What is already on the land: x, z and radius.
+func _taken() -> Array[Vector3]:
+	var out: Array[Vector3] = herds.duplicate()
+	for b in buildings:
+		out.append(Vector3(b.pos.x, b.pos.z, 10.0))
+	if not hamlet.is_empty():
+		out.append(Vector3(hamlet.center.x, hamlet.center.y, float(hamlet.r) + 25.0))
+	return out
+
+
+## One building of each model, alone, with a trail that leaves the path before it, so that it is seen where it goes.
+func _setup_lone(cfg: Dictionary) -> void:
+	var rng := _life_rng("lone")
+	var names := _shuffled(cfg.keys(), rng)
+	var z0 := z_start + 70.0
+	var z1 := _track_end() - 20.0
+	for i in names.size():
+		var name: String = names[i]
+		var half := _half_of(name)
+		var want := {"off": cfg[name], "max_slope": 25.0, "apart": 90.0, "room": half.length() + 4.0, "tall": 2.5,
+			"meadow": half.length() + 5.0, "keep": 0.35}
+		var spot := _land_spot(rng, lerpf(z0, z1, i / float(names.size())), lerpf(z0, z1, (i + 1.0) / names.size()), want)
+		if spot.is_empty():   # nowhere in its share of the track
+			spot = _land_spot(rng, z0, z1, want)
+		if spot.is_empty():   # nearer to the other things, farther from the path or on a steeper slope
+			want.merge({"apart": 45.0, "off": [cfg[name][0], float(cfg[name][1]) + 60.0], "max_slope": 31.0}, true)
+			spot = _land_spot(rng, z0, z1, want, 900)
+		if spot.is_empty():
+			push_warning("No place for %s in this track" % name)
+			continue
+		var p: Vector3 = spot.pos
+		var join := p.z - 0.45 * absf(spot.off)
+		var pole := roundf(join / 45.0) * 45.0
+		if spot.off > 0.0 and absf(join - pole) < 5.0:
+			join = pole - 6.0   # not through a pole of the line
+		var road := Vector2(road_x(join), join)
+		var eye := Vector2(road_x(p.z - spot.from), p.z - spot.from)
+		var to := (eye.lerp(road, 0.5) - Vector2(p.x, p.z)).normalized()
+		var yaw := atan2(to.x, to.y) + rng.randf_range(-0.45, 0.45)   # the door more or less towards the path
+		_add_meadow(p, want.meadow, want.keep)
+		p.y = _lowest_under(p, yaw, half)
+		buildings.append({"pos": p, "yaw": yaw, "half": half})
+		_spawn(name, p, yaw)
+		var door := Vector2(p.x, p.z) + Vector2(sin(yaw), cos(yaw)) * half.y
+		var bend := door + Vector2(sin(yaw), cos(yaw)) * door.distance_to(road) * 0.45
+		var from := road
+		for k in range(1, 7):
+			var f := k / 6.0
+			var q := road.lerp(bend, f).lerp(bend.lerp(door, f), f)
+			trails.append(Vector4(from.x, from.y, q.x, q.y))
+			from = q
+		if spot.off < 0.0:
+			gates.append(join)
+		_clear_view(p, spot.backs)
+		print("%s: at_m %.0f, off_m %.0f, slope before %.0f, seen from second %.0f of the track"
+			% [name, p.z, spot.off, spot.steep, _second_at(p.z - spot.from)])
+
+
+func _setup_herds(cfg: Dictionary) -> void:
+	var rng := _life_rng("herds")
+	var part: Array = []
+	var model := (load(MOD + "%s/%s.gltf" % [cfg.model, cfg.model]) as PackedScene).instantiate()
+	_collect_meshes(model, Transform3D(), part)
+	model.free()
+	var count := rng.randi_range(int(cfg.count[0]), int(cfg.count[1]))
+	var z0 := z_start + 60.0
+	var z1 := _track_end() - 20.0
+	var all: Array[Transform3D] = []
+	for i in count:
+		var want := {"off": cfg.off, "max_slope": cfg.max_slope, "apart": 28.0, "room": 8.0, "tall": 0.7,
+			"meadow": 13.0, "keep": 0.65}
+		var spot := _land_spot(rng, lerpf(z0, z1, i / float(count)), lerpf(z0, z1, (i + 1.0) / count), want)
+		if spot.is_empty():
+			spot = _land_spot(rng, z0, z1, want)
+		if spot.is_empty():
+			want.merge({"apart": 14.0, "max_slope": 31.0}, true)
+			spot = _land_spot(rng, z0, z1, want, 900)
+		if spot.is_empty():
+			push_warning("No place for a herd in this track")
+			continue
+		var c: Vector3 = spot.pos
+		var n := rng.randi_range(int(cfg.sheep[0]), int(cfg.sheep[1]))
+		_add_meadow(c, want.meadow, want.keep)
+		var way := rng.randf() * TAU   # most of them graze towards the same side
+		var at: Array[Vector2] = []
+		for q in 300:
+			if at.size() == n:
+				break
+			var a := rng.randf() * TAU
+			var g := Vector2(c.x, c.z) + Vector2(cos(a) * 9.0, sin(a) * 6.5) * sqrt(rng.randf())
+			if at.any(func(o: Vector2) -> bool: return o.distance_to(g) < 1.9) or _on_trail(g.x, g.y, 1.5):
+				continue
+			if _slope_around(Vector3(g.x, height(g.x, g.y, road_x(g.y), road_y(g.y)), g.y), 2.0) > 22.0:
+				continue
+			at.append(g)
+			var yaw := way + rng.randfn(0.0, 0.7)
+			var s := rng.randf_range(1.1, 1.35)
+			var up := Vector3(_ground(g.x - 1.0, g.y) - _ground(g.x + 1.0, g.y), 2.0, _ground(g.x, g.y - 1.0) - _ground(g.x, g.y + 1.0)).normalized()
+			var b := Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, yaw)
+			all.append(Transform3D(b.scaled(Vector3.ONE * s), Vector3(g.x, _ground(g.x, g.y) - 0.03, g.y)))
+		herds.append(Vector3(c.x, c.z, 12.0))
+		_clear_view(c, spot.backs)
+		print("herd: %d sheep, at_m %.0f, off_m %.0f, slope before %.0f, seen from second %.0f of the track"
+			% [at.size(), c.z, spot.off, spot.steep, _second_at(c.z - spot.from)])
+	if all.is_empty():
+		return
+	for vd in part:
+		var xf: Array[Transform3D] = []
+		for t in all:
+			xf.append(t * (vd.src as Transform3D))
+		add_child(_multimesh(vd.mesh, xf))
+
+
+## No trees between a place and the points of the path from where it is seen.
+func _clear_view(p: Vector3, backs: Array[float]) -> void:
+	for back in backs:
+		var eye := _on_path(p.z - back)
+		views.append(Vector4(eye.x, eye.y, p.x, p.z))
+
+
+func _on_path(z: float) -> Vector2:
+	return Vector2(road_x(z), z)
+
+
+## Height of the ground as it is drawn: the terrain mesh goes straight from one of its points to the next.
+func _ground(x: float, z: float) -> float:
+	var za := floorf(z / DZ) * DZ
+	var xr := x - road_x(z)
+	var k := clampi(xs.bsearch(xr) - 1, 0, xs.size() - 2)
+	var fx := clampf((xr - xs[k]) / (xs[k + 1] - xs[k]), 0.0, 1.0)
+	var rows: Array[float] = []
+	for zz: float in [za, za + DZ]:
+		var rx := road_x(zz)
+		var ry := road_y(zz)
+		rows.append(lerpf(height(rx + xs[k], zz, rx, ry), height(rx + xs[k + 1], zz, rx, ry), fx))
+	return lerpf(rows[0], rows[1], (z - za) / DZ)
+
+
+const BOAT_COAST := 120.0  # m of water at least between a boat and any coast
+
+## Boats at anchor out in the fjord, together: by the hamlet but well away from its shore, or without one, anywhere they are seen well.
+func _setup_boats(cfg: Dictionary) -> void:
+	var rng := _life_rng("boats")
+	var count := rng.randi_range(int(cfg.count[0]), int(cfg.count[1]))
+	var z1 := _track_end()
+	var near := Vector2.INF   # they stay together
+	if not hamlet.is_empty():
+		near = hamlet.center
+	for i in count:
+		var best := Vector2.INF
+		var top := 0.0
+		for q in 400 if not hamlet.is_empty() else 500:
+			var g: Vector2
+			if near == Vector2.INF:
+				var z := rng.randf_range(z_start + 120.0, z1)
+				g = Vector2(road_x(z) - rng.randf_range(130.0, 380.0), z)
+			else:
+				var a := rng.randf() * TAU
+				var r0 := float(hamlet.r) + BOAT_COAST if i == 0 and not hamlet.is_empty() else 35.0
+				g = near + Vector2(cos(a), sin(a)) * rng.randf_range(r0, r0 + (150.0 if i == 0 else 60.0))
+			var deep := true
+			for o in 17:   # nothing but water all around
+				var w := g + Vector2.from_angle(o * TAU / 8.0) * (0.0 if o == 16 else (BOAT_COAST if o < 8 else BOAT_COAST * 0.5))
+				if height(w.x, w.y, road_x(w.y), road_y(w.y)) > float(P.water_level):
+					deep = false
+					break
+			if not deep or boats.any(func(b: Dictionary) -> bool: return Vector2(b.pos.x, b.pos.z).distance_to(g) < 35.0):
+				continue
+			var score := rng.randf() * 0.8
+			for back: float in HAMLET_BACK if not hamlet.is_empty() else [450.0, 360.0, 290.0, 230.0, 170.0, 120.0]:
+				var from: float = (hamlet.center.y if not hamlet.is_empty() else g.y) - back
+				if from >= z_start and _seen(Vector3(road_x(from), road_y(from) + float(P.cam_h), from), Vector3(g.x, float(P.water_level) + 2.5, g.y)):
+					score += clampf(150.0 / g.distance_to(_on_path(from)), 0.3, 1.0)
+			if score > top:
+				top = score
+				best = g
+		if best == Vector2.INF:
+			push_warning("No place for a boat in this track")
+			break
+		if i == 0:
+			near = best   # the others anchor around the first one
+		var pos := Vector3(best.x, float(P.water_level), best.y)
+		var yaw := rng.randf() * TAU
+		for back: float in [170.0, 115.0] if not hamlet.is_empty() else [360.0, 230.0, 120.0]:
+			var eye := _on_path((hamlet.center.y if not hamlet.is_empty() else best.y) - back)
+			views.append(Vector4(eye.x, eye.y, best.x, best.y))
+		boats.append({"node": _spawn(cfg.model, pos, yaw), "pos": pos, "yaw": yaw, "phase": rng.randf() * TAU})
+		print("boat: at_m %.0f, off_m %.0f (%.1f)" % [best.y, best.x - road_x(best.y), top])
+
+
+## A flock over the water by the boats: every gull goes around in its own circle, which also drifts.
+func _setup_gulls(count: Array) -> void:
+	if boats.is_empty():
+		return
+	var rng := _life_rng("gulls")
+	var b: Vector3 = boats[0].pos
+	var n := rng.randi_range(int(count[0]), int(count[1]))
+	for i in n:
+		var r := rng.randf_range(7.0, 22.0)
+		gulls.append({"at": b + Vector3(rng.randf_range(-16, 16), rng.randf_range(7, 17), rng.randf_range(-16, 16)), "r": r,
+			"round": rng.randf_range(0.6, 1.0), "speed": rng.randf_range(7.0, 10.0) / r * (1.0 if rng.randf() < 0.7 else -1.0),
+			"phase": rng.randf() * TAU})
+	gull_mm = MultiMesh.new()
+	gull_mm.transform_format = MultiMesh.TRANSFORM_3D
+	gull_mm.use_custom_data = true
+	gull_mm.mesh = _gull_mesh()
+	gull_mm.instance_count = n
+	for i in n:
+		gull_mm.set_instance_custom_data(i, Color(rng.randf(), rng.randf_range(2.2, 3.0), rng.randf_range(0.7, 1.0), 0))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = gull_mm
+	mmi.custom_aabb = AABB(b - Vector3(60, 5, 60), Vector3(120, 45, 120))
+	add_child(mmi)
+	print("gulls: %d" % n)
+
+
+## A gull of 1.4 m from tip to tip, flying to +z: a white body, grey wings and black tips.
+func _gull_mesh() -> ArrayMesh:
+	var white := Color(0.86, 0.87, 0.88)
+	var grey := Color(0.46, 0.5, 0.55)
+	var black := Color(0.05, 0.05, 0.06)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings := [[-0.34, 0.012], [-0.2, 0.045], [0.0, 0.075], [0.14, 0.06], [0.22, 0.045], [0.28, 0.035], [0.33, 0.008]]   # z, radius
+	for q in rings.size() - 1:
+		for k in 8:
+			var a0 := k * TAU / 8.0
+			var a1 := (k + 1) * TAU / 8.0
+			var c: Array[Vector3] = []
+			for pr in [[rings[q], a0], [rings[q], a1], [rings[q + 1], a0], [rings[q + 1], a1]]:
+				c.append(Vector3(cos(pr[1]) * pr[0][1], sin(pr[1]) * pr[0][1], pr[0][0]))
+			st.set_color(white if q < 5 else Color(0.75, 0.5, 0.1))
+			for v in [c[0], c[1], c[2], c[1], c[3], c[2]]:
+				st.add_vertex(v)
+	st.set_color(white)   # tail
+	for v in [Vector3(0, 0.01, -0.28), Vector3(-0.08, 0.01, -0.46), Vector3(0.08, 0.01, -0.46)]:
+		st.add_vertex(v)
+	var wing := [[0.03, 0.12, -0.1, grey], [0.28, 0.17, -0.06, grey], [0.52, 0.08, -0.08, grey], [0.7, -0.08, -0.12, black]]   # x, front z, back z
+	for side: float in [-1.0, 1.0]:
+		for q in wing.size() - 1:
+			var a: Array = wing[q]
+			var b: Array = wing[q + 1]
+			var pts := [[a[0], a[1], a[3]], [b[0], b[1], b[3]], [a[0], a[2], a[3]], [b[0], b[1], b[3]], [b[0], b[2], b[3]], [a[0], a[2], a[3]]]
+			for v in pts:
+				st.set_color(v[2])
+				st.add_vertex(Vector3(side * v[0], 0.03, v[1]))
+	st.generate_normals()
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/gull.gdshader")
+	clock_mats.append(mat)
+	var mesh := st.commit()
+	mesh.surface_set_material(0, mat)
+	return mesh
+
+
+## Smoke that comes out of a chimney.
+func _add_smoke(at: Vector3) -> void:
+	const PUFFS := 34
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/smoke.gdshader")
+	quad.material = mat
+	clock_mats.append(mat)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = quad
+	mm.instance_count = PUFFS
+	for i in PUFFS:
+		mm.set_instance_transform(i, Transform3D())
+		mm.set_instance_custom_data(i, Color(i / float(PUFFS), 0, 0, 0))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.position = at
+	mmi.custom_aabb = AABB(Vector3(-6, -2, -6), Vector3(18, 22, 16))
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mmi)
+
+
+## Moves the boats, the gulls and the smoke to a second of the track.
+func _animate(t: float) -> void:
+	for m in clock_mats:
+		m.set_shader_parameter("clock", t)
+	for b in boats:
+		var ph: float = b.phase
+		var roll := Basis(Vector3(0, 0, 1), 0.035 * sin(t * 1.1 + ph)) * Basis(Vector3(1, 0, 0), 0.015 * sin(t * 0.8 + ph * 2.0))
+		(b.node as Node3D).transform = Transform3D(Basis(Vector3.UP, b.yaw + 0.05 * sin(t * 0.13 + ph)) * roll,
+			b.pos + Vector3(0, 0.07 * sin(t * 0.9 + ph), 0))
+	for i in gulls.size():
+		var g: Dictionary = gulls[i]
+		var a: float = g.phase + t * float(g.speed)
+		var way := signf(g.speed)
+		var p: Vector3 = g.at + Vector3(cos(a) * g.r, 1.3 * sin(t * 0.35 + g.phase * 3.0), sin(a) * g.r * g.round) \
+			+ Vector3(sin(t * 0.07 + g.phase), 0, cos(t * 0.09 + g.phase)) * 7.0
+		var ahead := Vector3(-sin(a) * way, 0.05 * cos(t * 0.35 + g.phase * 3.0), cos(a) * way * g.round).normalized()
+		var b := Basis.looking_at(-ahead, Vector3.UP) * Basis(Vector3(0, 0, 1), 0.45 * way)   # it leans into its circle
+		gull_mm.set_instance_transform(i, Transform3D(b, p))
+
+
+# ---------------------------------------------------------------- hamlet (one per track at most)
+
+const HOUSE_HALF := Vector2(1.36, 1.56)   # half its width and length at scale 1: the walls and their stone base
+const HOUSE_GROUND := -0.75               # height in the model where the ground reaches: the top of the stone base
+const HOUSE_CHIMNEY := Vector3(0.19, 2.2, 0.04)   # top of its chimney at scale 1
+const OLD_CHIMNEY := Vector3(0.78, 9.3, -1.65)    # and of the one of the old timber house, in meters
+const HAMLET_FROM := 15.0                 # it is only seen from this high over the water, m
+const HAMLET_BACK := [230.0, 200.0, 170.0, 140.0, 115.0, 90.0]   # meters before it from which it has to be seen
+
+
+## Puts 3 or 4 houses on a small peninsula, some way ahead. Each track has its own: the size of the rock, the number of houses, where they
+## stand, how they are turned and their colours depend on the seed and on where the track starts. `hamlet` in the preset or the overrides:
+##   model - their folder in assets/models; wall, glass, roof - names of those materials in the model
+##   paints - [[r, g, b], ...] for the walls, sRGB: every house takes a different one
+##   own_red - [r, g, b] over the red walls of the model, which one house in every hamlet keeps, under a dark roof: the sun washes them out
+##   roof_tints - [[r, g, b], ...] times the photo of the roof
+##   old_house - model of the old timber house, one per hamlet
+##   smoke - [min, max] houses with smoke in their chimney
+##   at_m, off_m - route meter and meters from the path of the houses. Without them, the best spot of the track
+func _setup_hamlet(cfg: Dictionary) -> void:
+	var rng := _life_rng("hamlet")
+	var count := rng.randi_range(3, 4) + (1 if cfg.has("old_house") else 0)
+	hamlet = {"r": rng.randf_range(38.0, 45.0)}
+	var places := _hamlet_places(rng, count)
+	hamlet.places = places
+	var spot := [float(cfg.at_m), float(cfg.off_m)] if cfg.has("at_m") else _hamlet_spot()
+	if spot.is_empty():
+		print("hamlet: none, it would not be seen well in this track")
+		hamlet = {}
+		return
+	_put_headland(spot[0], spot[1])
+	var z := z_start
+	var t := 0.0
+	var when := [0.0, 0.0, 0.0]   # how well it is seen, the second and the height
+	while z < spot[0] and t < 7200.0:
+		var d := road_x_d(z)
+		z += _speed_at(t) / 3.6 * float(P.speed_scale) / sqrt(1.0 + d * d)
+		t += 1.0
+		var look := _hamlet_seen(z) if spot[0] - z < 250.0 else 0.0
+		if look > when[0]:
+			when = [look, t, road_y(z) - float(P.water_level)]
+	print("hamlet: at_m %.0f, off_m %.0f, best seen at second %.0f of the track, from %.0f m over the water (%.1f)"
+		% [spot[0], spot[1], when[1], when[2], when[0]])
+
+	var name: String = cfg.model
+	var glass := StandardMaterial3D.new()   # the panes of the model are plain white
+	glass.albedo_color = Color(0.03, 0.04, 0.05)
+	glass.roughness = 0.08
+	var paints := _shuffled(cfg.paints, rng)
+	var tints := _shuffled(cfg.roof_tints, rng)
+	var red_house := -1
+	if cfg.has("own_red"):   # the first house of this model
+		var first := 1 if cfg.has("old_house") else 0
+		red_house = first
+		paints.insert(first, [1.0, 1.0, 1.0])   # not used: the other houses keep their paints
+		tints.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+		tints.insert(first, tints.pop_front())
+	var center: Vector2 = hamlet.center
+	var road := _on_path(spot[0])
+	trails.append(Vector4(road.x, road.y, center.x, center.y))   # from the path, and to each house
+	gates.append(float(spot[0]))
+	for back: float in HAMLET_BACK:
+		var eye := _on_path(center.y - back)
+		views.append(Vector4(eye.x, eye.y, center.x, center.y))
+	var chimneys: Array[Vector3] = []
+	for i in places.size():
+		var c := _place(places[i])
+		trails.append(Vector4(center.x, center.y, c.x, c.y))
+		if i == 0 and cfg.has("old_house"):
+			var old := {"pos": Vector3(c.x, 0, c.y), "yaw": rng.randf() * TAU, "half": _half_of(cfg.old_house) * 0.95}
+			old.pos.y = _highest_under(old)
+			buildings.append(old)
+			_spawn(cfg.old_house, old.pos, old.yaw)
+			chimneys.append(old.pos + Basis(Vector3.UP, old.yaw) * OLD_CHIMNEY)
+			continue
+		var s := rng.randf_range(2.45, 2.85)
+		var hs := {"pos": Vector3(c.x, 0, c.y), "yaw": rng.randf() * TAU, "half": HOUSE_HALF * s}
+		hs.pos.y = _highest_under(hs) - HOUSE_GROUND * s
+		buildings.append(hs)
+		chimneys.append(hs.pos + Basis(Vector3.UP, hs.yaw) * HOUSE_CHIMNEY * s)
+		var paint: Array = paints[i % paints.size()]
+		var tint: Array = tints[i % tints.size()]
+		var wall := ShaderMaterial.new()
+		wall.shader = load("res://shaders/painted_wood.gdshader")
+		wall.set_shader_parameter("albedo_tex", _tex("wood_albedo.jpg"))
+		wall.set_shader_parameter("normal_tex", _tex("wood_normal.png"))
+		wall.set_shader_parameter("paint", Color(paint[0], paint[1], paint[2]))
+		var root := _spawn(name, hs.pos, hs.yaw, s)
+		for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+			for q in mi.mesh.get_surface_count():
+				var mat := mi.mesh.surface_get_material(q)
+				if mat and mat.resource_name == String(cfg.wall):
+					if i == red_house:
+						var own := mat.duplicate() as StandardMaterial3D
+						own.albedo_color = Color(cfg.own_red[0], cfg.own_red[1], cfg.own_red[2])
+						mi.set_surface_override_material(q, own)
+						continue
+					mi.set_surface_override_material(q, wall)
+				elif mat == null or mat.resource_name == String(cfg.glass):
+					mi.set_surface_override_material(q, glass)
+				elif mat.resource_name == String(cfg.roof):
+					var roof := mat.duplicate() as StandardMaterial3D
+					roof.albedo_color = Color(tint[0], tint[1], tint[2])
+					roof.roughness = 0.9
+					mi.set_surface_override_material(q, roof)
+
+	terrain_mat.set_shader_parameter("headland", Vector4(center.x, center.y, hamlet.r, hamlet.off))
+	terrain_mat.set_shader_parameter("headland_land", hamlet.land)
+	if cfg.has("smoke"):
+		var smoking := _shuffled(chimneys, rng)
+		for i in rng.randi_range(int(cfg.smoke[0]), int(cfg.smoke[1])):
+			_add_smoke(smoking[i])
+
+
+func _shuffled(list: Array, rng: RandomNumberGenerator) -> Array:
+	var out := list.duplicate()
+	for i in range(out.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var x = out[i]
+		out[i] = out[j]
+		out[j] = x
+	return out
+
+
+## Where the houses stand: meters along the shore and towards the land. Well apart, and off the trail that comes from the land.
+func _hamlet_places(rng: RandomNumberGenerator, count: int) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for q in 400:
+		if out.size() == count:
+			break
+		var a := rng.randf() * TAU
+		var p := Vector2(cos(a) * 0.62, sin(a) * 0.48) * float(hamlet.r) * sqrt(rng.randf_range(0.15, 1.0))
+		if p.y > 0.0 and absf(p.x) < 7.0:
+			continue
+		if out.all(func(o: Vector2) -> bool: return o.distance_to(p) > 14.5):
+			out.append(p)
+	return out
+
+
+## A place of a house, from its meters along the shore and towards the land.
+func _place(p: Vector2) -> Vector2:
+	var land: Vector2 = hamlet.land
+	return hamlet.center + Vector2(land.y, -land.x) * p.x + land * p.y
+
+
+func _put_headland(z: float, off: float) -> void:
+	var land := _perp(z)
+	hamlet.center = Vector2(road_x(z) + off, z)
+	hamlet.land = Vector2(land.x, land.z)
+	hamlet.off = -off
+
+
+## Height of the peninsula of the hamlet: a low, uneven rock with steep sides, and a neck that widens and goes up to the path.
+func _headland(x: float, z: float) -> float:
+	var d := Vector2(x, z) - (hamlet.center as Vector2)
+	var r: float = hamlet.r
+	var off: float = hamlet.off
+	if d.length() > off + 2.0 * r:
+		return -1e9
+	var v := d.dot(hamlet.land)
+	var e := d.length() / r
+	if v > 0.0:
+		e = minf(e, absf(d.dot((hamlet.land as Vector2).orthogonal())) / (r * lerpf(0.65, 1.2, smoothstep(0.0, off, v))))
+	e /= 1.0 + 0.45 * noise_c.get_noise_2d(x * 1.8, z * 1.8)
+	var ad := road_x(z) - x
+	if e > 1.3 or ad < 3.0:
+		return -1e9
+	var top := float(P.water_level) + 6.0 + 5.0 * clampf(v / r, -0.7, 1.0) + 1.5 * noise_c.get_noise_2d(x * 3.0, z * 3.0)
+	top += smoothstep(0.62, 0.8, e) * 3.0 * absf(noise_c.get_noise_2d(x * 6.0, z * 6.0))   # broken rock at the edge
+	var foot := off - 0.5 * r   # the neck goes down from the edge of the bank to here
+	var edge := minf(_rim(x, z) + 6.0, foot - 12.0)
+	top = lerpf(road_y(z) - 0.6, top, clampf((ad - edge) / (foot - edge), 0.0, 1.0))
+	return lerpf(top, float(P.water_level) - float(P.floor_drop), smoothstep(0.78, 1.3, e))
+
+
+func _highest_under(hs: Dictionary) -> float:
+	var hi := -1e9
+	var b := Basis(Vector3.UP, hs.yaw)
+	for i in 5:
+		for j in 5:
+			var p: Vector3 = hs.pos + b * Vector3(hs.half.x * (i / 2.0 - 1.0), 0, hs.half.y * (j / 2.0 - 1.0))
+			hi = maxf(hi, height(p.x, p.z, road_x(p.z), road_y(p.z)))
+	return hi
+
+
+## Height at which a building without a base has to stand so that no corner floats: a bit over the lowest point under it.
+func _lowest_under(p: Vector3, yaw: float, half: Vector2) -> float:
+	var lo := 1e9
+	var hi := -1e9
+	var b := Basis(Vector3.UP, yaw)
+	for i in 5:
+		for j in 5:
+			var q := p + b * Vector3(half.x * (i / 2.0 - 1.0), 0, half.y * (j / 2.0 - 1.0))
+			var g := _ground(q.x, q.z)
+			lo = minf(lo, g)
+			hi = maxf(hi, g)
+	return lerpf(lo, hi, 0.25)
+
+
+## The spot of the track where a hamlet is best seen, preferably from high above: [route meter, meters from the path].
+## It looks at the whole track, so a piece of it gets the same hamlet.
+func _hamlet_spot() -> Array:
+	var z_end := _track_end()
+	var best := 2.6   # below this, only some roofs are seen, for a moment: better none
+	var spot := []
+	var z := z_start + float(HAMLET_BACK[-1]) + 20.0
+	while z < z_end:
+		for off: float in [-80.0, -95.0, -110.0, -130.0, -150.0, -180.0, -210.0]:
+			_put_headland(z, off)
+			var c: Vector2 = hamlet.center
+			if _path_dist(Vector3(c.x, 0, c.y), 160.0) < float(hamlet.r) + 28.0:
+				continue
+			var land: Vector2 = hamlet.land
+			var top := 0.0   # a slope of the bank over the rock would bury the houses
+			for q in [Vector2.ZERO, land * 20.0, land.orthogonal() * 22.0, land.orthogonal() * -22.0]:
+				var g: Vector2 = c + q
+				top = maxf(top, height(g.x, g.y, road_x(g.y), road_y(g.y)) - _headland(g.x, g.y))
+			if top > 1.0:
+				continue
+			var score := 0.0
+			for back: float in HAMLET_BACK:
+				if z - back >= z_start:   # before, nobody rides
+					score += _hamlet_seen(z - back)
+			if score > best:
+				best = score
+				spot = [z, off]
+		z += 12.0
+	if not spot.is_empty():
+		print("hamlet: score %.1f" % best)
+	return spot
+
+
+## How well the hamlet is seen from this meter of the route: the share of its houses in the picture and not covered by a hill, more if they
+## look big and from high, and if the neck of the peninsula is seen too: without it, it looks like an island. 0 if the path is low there.
+func _hamlet_seen(z: float) -> float:
+	var eye := Vector3(road_x(z), road_y(z) + float(P.cam_h), z)
+	var over := eye.y - float(P.water_level)
+	if over < HAMLET_FROM:
+		return 0.0
+	var seen := 0.0
+	for p: Vector2 in hamlet.places:
+		var c := _place(p)
+		var top := Vector3(c.x, height(c.x, c.y, road_x(c.y), road_y(c.y)) + 3.5, c.y)
+		if _seen(eye, top):
+			seen += clampf(130.0 / eye.distance_to(top), 0.3, 1.0) / hamlet.places.size()
+	if seen == 0.0:
+		return 0.0
+	var n: Vector2 = hamlet.center + (hamlet.land as Vector2) * float(hamlet.off) * 0.5
+	var neck := Vector3(n.x, height(n.x, n.y, road_x(n.y), road_y(n.y)) + 1.0, n.y)
+	return seen * (1.0 + 0.5 * clampf((over - HAMLET_FROM) / 25.0, 0.0, 1.0) + (0.7 if _seen(eye, neck) else 0.0))
+
+
+## Whether a point is well inside the picture from the path, with no hill in front.
+func _seen(eye: Vector3, p: Vector3) -> bool:
+	var zt := eye.z + float(P.look_ahead)
+	var to := p - eye
+	if absf(Vector2(road_x(zt) - eye.x, zt - eye.z).angle_to(Vector2(to.x, to.z))) > deg_to_rad(42.0):
+		return false
+	for q in range(4, 40):   # closer together near the eye: the edge of the bank, with its grass, is what hides the shore
+		var a := eye + to * pow(q / 40.0, 1.8)
+		if height(a.x, a.z, road_x(a.z), road_y(a.z)) + 0.4 > a.y:
+			return false
+	return true
+
+
+func _in_house(x: float, z: float, margin: float) -> bool:
+	for hs: Dictionary in buildings:
+		var d := Vector3(x - hs.pos.x, 0, z - hs.pos.z)
+		if absf(d.x) + absf(d.z) > 30.0:
+			continue
+		d = Basis(Vector3.UP, -hs.yaw) * d
+		if absf(d.x) < hs.half.x + margin and absf(d.z) < hs.half.y + margin:
+			return true
+	return false
+
+
+## Whether a point is this near a trail.
+func _on_trail(x: float, z: float, near: float) -> bool:
+	for s in trails:
+		if z < minf(s.y, s.w) - near or z > maxf(s.y, s.w) + near:
+			continue
+		var p := Vector2(x, z)
+		if Geometry2D.get_closest_point_to_segment(p, Vector2(s.x, s.y), Vector2(s.z, s.w)).distance_to(p) < near:
+			return true
+	return false
+
+
+## Whether something at p would touch a building, a trail or a sheep. The trees also leave free the hamlet and the view of everything
+## from the path.
+func _kept_free(p: Vector3, tree: bool) -> bool:
+	if _in_house(p.x, p.z, 4.0 if tree else 2.0) or _on_trail(p.x, p.z, 3.0 if tree else 1.6):
+		return true
+	var q := Vector2(p.x, p.z)
+	for h in herds:
+		if q.distance_to(Vector2(h.x, h.y)) < h.z:
+			return true
+	if not tree:
+		return false
+	if not hamlet.is_empty() and q.distance_to(hamlet.center) < 0.8 * float(hamlet.r):
+		return true
+	for v in views:
+		if Geometry2D.get_closest_point_to_segment(q, Vector2(v.x, v.y), Vector2(v.z, v.w)).distance_to(q) < 9.0:
+			return true
+	return false
 
 
 ## Soft darkening of the frame corners (full-screen overlay, captured by Movie Maker).
@@ -1815,5 +2613,11 @@ func _place_camera(t: float) -> void:
 	if P.get("debug_look_sun", false):
 		var sun: DirectionalLight3D = find_children("*", "DirectionalLight3D", false, false)[0]
 		cam.look_at_from_position(pos, pos + sun.global_transform.basis.z * 100.0, Vector3.UP)
+	if P.has("debug_at"):   # [route meter, meters from the path, distance]: looks at that spot from the side of the path, to check it up close
+		var x := road_x(float(P.debug_at[0])) + float(P.debug_at[1])
+		var c := Vector3(x, _ground(x, float(P.debug_at[0])), float(P.debug_at[0]))
+		c.y = maxf(c.y, float(P.water_level))
+		var away: float = P.debug_at[2]
+		cam.look_at_from_position(c + Vector3(-0.7 * signf(float(P.debug_at[1])) * away, 0.35 * away, -0.7 * away), c + Vector3(0, 1.5, 0), Vector3.UP)
 	if water and map_out == "":   # in map mode _map_goto_seg places it per segment
 		water.position = Vector3(snappedf(pos.x, 50.0), float(P.water_level), snappedf(pos.z, 50.0))

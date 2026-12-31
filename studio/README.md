@@ -71,7 +71,8 @@ shows 50 workouts per page, sorted by title. Click a row to open the workout.
 
 ### A workout
 
-- **The header**: level, landscape, music category, avatar, languages and seed, and the length against the allowed range.
+- **The header**: level, landscape, look, music category, avatar, languages, the length against the allowed range, and the
+  distance: what the background really rides, from the cadence and the grade (`meters` in `backgrounds/track.py`). Each track shows its own too.
 - **The whole workout**: zones over time, with their colors above, one column per track. Click a track to open it. A blue icon
   next to its name means that its script was [approved by hand](../workout/README.md). Under the tracks there is a row for each part of the video, which
   all have to end up in R2: music, background, voices, avatar and the video of the track. Below them, the two of the whole workout: credits and final video.
@@ -157,16 +158,17 @@ Categories without genres say so. The steps are a summary of the
 ### Backgrounds
 
 The landscapes of the workouts, from [`backgrounds/landscapes/`](../backgrounds/README.md#looks): a card for each one, with a picture when there is one.
-The page of a landscape, which the header of a workout links to, has a tab for each of its looks, with:
+The page of a landscape, which the header of a workout links to, has a *Common* tab, with the assets that all its looks share and what is
+still to find, and a tab for each look, with only what is specific to it, like its sky. They have:
 
-- **What it is like**: its picture (or its colours, until it is made), sky, light, air, ground and map, and the workout that has it.
-- **In use**: the assets it has, or will have when it is made, including the ones that the generator draws, like the fence. The copy icon next to
-  *Credits* copies a line for each one that its video shows and somebody else made.
-- **Proposed**: the ideas for it.
+- **What it is like** (only the looks): its picture (or its colours, until it is made), sky, light, air, ground, map and seed, and the workout that has it.
+- **In use**: the assets agreed, including the ones that the generator draws, like the fence. When the look is made, the copy icon next to
+  *Credits* copies a line for each one that somebody else made, common ones included.
+- **Proposed**: the ideas, not agreed yet.
 
 Each asset has its id, like a short commit of GitHub, with an icon to copy it: use it to name the asset in the chat with Claude, which is where
 assets are added, removed and given rules ([how](../backgrounds/README.md#ids-of-the-assets)). It also has what it is for, its [rules](../backgrounds/README.md#rules-of-the-assets), and where it comes from.
-Moving an asset only changes the list, not the video: in a look that is already made, *To add* and *To take out* mark what is still to do in the generator.
+Moving an asset only changes the list, not the video.
 
 The pictures of the assets come from `python3 backgrounds/thumbs.py`, which has to be run again when there are new ones.
 

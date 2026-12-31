@@ -1,5 +1,27 @@
 {
   "description": "A white gravel road over soft hills, with rows of cypresses, olive groves and stone farmhouses.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "villa_tizeta",
+      "blendkit_barn",
+      "megascans_roof_tile",
+      "blendkit_chapel",
+      "megascans_old_stone_well",
+      "megascans_flower_pot",
+      "blendkit_italian_pine_cypress",
+      "cypress_tree",
+      "old_olive_tree",
+      "umbrella_pine",
+      "plantcatalog_lombardy_poplar",
+      "plantcatalog_common_fig_tree",
+      "grass_medium_01",
+      "Ground037",
+      "gravel_road",
+      "grass_path_2",
+      "rustic_stone_wall"
+    ]
+  },
   "looks": [
     {
       "id": "green_spring",
@@ -15,30 +37,13 @@
         "#e3e8ea",
         "#7da33c"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "sunflowers_puresky",
-        "villa_tizeta",
-        "blendkit_barn",
-        "megascans_roof_tile",
-        "blendkit_chapel",
-        "megascans_old_stone_well",
-        "megascans_flower_pot",
         "blendkit_bougainvillea_in_terracotta_pot",
-        "blendkit_italian_pine_cypress",
-        "cypress_tree",
-        "old_olive_tree",
-        "umbrella_pine",
-        "plantcatalog_lombardy_poplar",
-        "plantcatalog_common_fig_tree",
         "megascans_field_poppy",
-        "megascans_wheat",
-        "grass_medium_01",
-        "Ground037",
-        "gravel_road",
-        "grass_path_2",
-        "rustic_stone_wall"
+        "megascans_wheat"
       ]
     },
     {
@@ -55,32 +60,15 @@
         "#e8e6dc",
         "#d8b04a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_noon_puresky",
-        "villa_tizeta",
-        "blendkit_barn",
-        "megascans_roof_tile",
-        "blendkit_chapel",
-        "megascans_old_stone_well",
         "ferguson_te20_tractor",
         "megascans_historic_medieval_farm_wagon",
-        "megascans_flower_pot",
-        "blendkit_italian_pine_cypress",
-        "cypress_tree",
-        "old_olive_tree",
-        "umbrella_pine",
-        "plantcatalog_lombardy_poplar",
-        "plantcatalog_common_fig_tree",
         "megascans_wheat",
         "megascans_round_hay_bale",
-        "grass_medium_01",
-        "Ground037",
-        "gravel_road",
-        "dry_ground_01",
-        "grass_path_2",
-        "rustic_stone_wall"
+        "dry_ground_01"
       ]
     },
     {
@@ -97,27 +85,10 @@
         "#f3e1c2",
         "#7f8a5c"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
-        "qwantani_dawn_puresky",
-        "villa_tizeta",
-        "blendkit_barn",
-        "megascans_roof_tile",
-        "blendkit_chapel",
-        "megascans_old_stone_well",
-        "megascans_flower_pot",
-        "blendkit_italian_pine_cypress",
-        "cypress_tree",
-        "old_olive_tree",
-        "umbrella_pine",
-        "plantcatalog_lombardy_poplar",
-        "plantcatalog_common_fig_tree",
-        "grass_medium_01",
-        "Ground037",
-        "gravel_road",
-        "grass_path_2",
-        "rustic_stone_wall"
+        "qwantani_dawn_puresky"
       ]
     },
     {
@@ -134,31 +105,14 @@
         "#f6e3a8",
         "#b5602a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "lonely_road_afternoon_puresky",
-        "villa_tizeta",
-        "blendkit_barn",
-        "megascans_roof_tile",
-        "blendkit_chapel",
-        "megascans_old_stone_well",
         "grapevine_plant",
         "ferguson_te20_tractor",
         "megascans_historic_medieval_farm_wagon",
-        "megascans_flower_pot",
-        "blendkit_italian_pine_cypress",
-        "cypress_tree",
-        "old_olive_tree",
-        "umbrella_pine",
-        "plantcatalog_lombardy_poplar",
-        "plantcatalog_common_fig_tree",
-        "grass_medium_01",
-        "Ground037",
-        "gravel_road",
-        "dry_ground_01",
-        "grass_path_2",
-        "rustic_stone_wall"
+        "dry_ground_01"
       ]
     },
     {
@@ -175,29 +129,12 @@
         "#dbe2ee",
         "#d9a21f"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloppenheim_05_puresky",
-        "villa_tizeta",
-        "blendkit_barn",
-        "megascans_roof_tile",
-        "blendkit_chapel",
-        "megascans_old_stone_well",
-        "megascans_flower_pot",
         "blendkit_bougainvillea_in_terracotta_pot",
-        "blendkit_italian_pine_cypress",
-        "cypress_tree",
-        "old_olive_tree",
-        "umbrella_pine",
-        "plantcatalog_lombardy_poplar",
-        "plantcatalog_common_fig_tree",
-        "megascans_sunflower",
-        "grass_medium_01",
-        "Ground037",
-        "gravel_road",
-        "grass_path_2",
-        "rustic_stone_wall"
+        "megascans_sunflower"
       ]
     },
     {
@@ -214,27 +151,10 @@
         "#f7cf96",
         "#8d8650"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
-        "qwantani_sunset_puresky",
-        "villa_tizeta",
-        "blendkit_barn",
-        "megascans_roof_tile",
-        "blendkit_chapel",
-        "megascans_old_stone_well",
-        "megascans_flower_pot",
-        "blendkit_italian_pine_cypress",
-        "cypress_tree",
-        "old_olive_tree",
-        "umbrella_pine",
-        "plantcatalog_lombardy_poplar",
-        "plantcatalog_common_fig_tree",
-        "grass_medium_01",
-        "Ground037",
-        "gravel_road",
-        "grass_path_2",
-        "rustic_stone_wall"
+        "qwantani_sunset_puresky"
       ]
     }
   ],

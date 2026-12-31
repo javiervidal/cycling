@@ -25,6 +25,8 @@ credits. `python3 backgrounds/looks.py` fails if one in use is missing here.
 | Landscape | Source | License | Assets |
 |---|---|---|---|
 | Norwegian Fjords (`norway`) | [Poly Haven](https://polyhaven.com) | CC0 | Sky: `kloofendal_48d_partly_cloudy_puresky`. Textures: `aerial_grass_rock`, `rock_face_03`, `snow_02`, `rocky_trail`, `weathered_planks`. Models: `fir_sapling_medium`, `rock_moss_set_01`, `rock_moss_set_02`, `shrub_02`, `shrub_03`, `fern_02`, `tree_stump_01` |
+| Norwegian Fjords (`norway`) | [Sketchfab](https://sketchfab.com) | CC-BY 4.0 | Models: `norwegian_house`, `norwegian_timber_house_17th_century`, `red_barn`, `fishing_boat_masterjack20`, `sheep_hendrikreyneke`, `cabin_kjone_fra_karlsrud_norsk_folkemuse`. Authors: in [CC-BY assets](#cc-by-assets) |
+| Norwegian Fjords (`norway`) | made here | | Rail fence, power line, chimney smoke and gulls |
 | Monument Valley (`monument_valley`) | [Poly Haven](https://polyhaven.com) | CC0 | Sky: `syferfontein_18d_clear_puresky`. Textures: `red_laterite_soil_stones`, `terrain_red_01`, `red_dirt_mud_01`. Models: `boulder_01`, `namaqualand_boulder_02` |
 
 ## Instructors
@@ -58,5 +60,9 @@ Take the version of the license from the page of the model, and leave out "modif
 
 | Used in | Title | Author | Link | License | Changes |
 |---|---|---|---|---|---|
-
-None yet.
+| `norway` | Norwegian house | Time Machine | https://sketchfab.com/3d-models/e55cc0b48b5143ab9b02fc7e83dbc288 | CC BY 4.0 | walls repainted or darkened, roof tinted, dark window panes |
+| `norway` | 17th Century Norwegian Timber House | Time Machine | https://sketchfab.com/3d-models/305408efddf24852bea24d8587de49bc | CC BY 4.0 | scaled |
+| `norway` | Red Barn | volvor | https://sketchfab.com/3d-models/906b74a1b8d7443eb66545dcc8a1b1c7 | CC BY 4.0 | none, only turned |
+| `norway` | Fishing Boat | masterjack20 | https://sketchfab.com/3d-models/649c006b72e748bf84e7cda011faaff2 | CC BY 4.0 | scaled |
+| `norway` | Sheep | hendrikReyneke | https://sketchfab.com/3d-models/67abff7459f34afca11e3effab62c761 | CC BY 4.0 | scaled |
+| `norway` | Cabin, Kjone fra Karlsrud, Norsk Folkemuseum | Epic_Tree_Store | https://sketchfab.com/3d-models/6536a360615545b5a42cf6e4a4eebfc2 | CC BY 4.0 | ground removed, scaled, fewer faces, smaller texture |

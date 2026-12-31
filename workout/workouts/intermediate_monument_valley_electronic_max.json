@@ -6,7 +6,7 @@
   "music_style": "electronic",
   "avatar": "max",
   "languages": ["es", "en"],
-  "seed": 5,
+  "look": "violet_sunset",
   "tracks": [
   ]
 }

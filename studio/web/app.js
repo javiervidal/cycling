@@ -6,7 +6,7 @@
 //   #books/<book>/<chapter>                     one book, from /api/book
 //   #music/<category>/<genre>                   the library of genres, from /api/music; each category is a tab
 //   #backgrounds                                the landscapes, from /api/backgrounds
-//   #backgrounds/<landscape>/<look>             one landscape: a tab for each look, with its assets
+//   #backgrounds/<landscape>/<look>             one landscape: a tab for the assets that all its looks share (common), and one for each look
 //   #avatars                                    the avatars, from /api/avatars
 //   #avatars/<avatar>                           one avatar
 
@@ -47,6 +47,7 @@ const GITHUB = {
   check: ['M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'],
 };
 
+const km = (m) => `${(m / 1000).toFixed(1)} km`;
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const total = (segments) => segments.reduce((sum, s) => sum + s.duration_s, 0);
@@ -382,13 +383,14 @@ function pager(page, pages) {
 
 function header(s) {
   const lib = view.lib;
-  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape] && el('a', { href: `#backgrounds/${s.landscape}` }, lib.landscapes[s.landscape]), categoryLink(s.music_style), s.avatar && el('a', { href: `#avatars/${s.avatar}` }, capital(s.avatar)),
-    s.languages?.map(language).join(', '), s.seed !== undefined && `seed ${s.seed}`].filter(Boolean);
+  const bits = [lib.level_names[s.level], lib.landscapes[s.landscape] && el('a', { href: `#backgrounds/${s.landscape}` }, lib.landscapes[s.landscape]),
+    lib.looks[s.landscape]?.[s.look] && el('a', { href: `#backgrounds/${s.landscape}/${s.look}` }, lib.looks[s.landscape][s.look]), categoryLink(s.music_style), s.avatar && el('a', { href: `#avatars/${s.avatar}` }, capital(s.avatar)),
+    s.languages?.map(language).join(', ')].filter(Boolean);
   const range = lib.levels[s.level]?.duration;
   return el('header', {},
     el('h1', {}, s.title),
     el('p.meta', {}, bits.flatMap((b, i) => (i ? [' · ', b] : [b]))),
-    s.length_s ? el('p.meta', {}, `${mmss(s.length_s)} long${range ? ` (allowed ${mmss(range[0])}–${mmss(range[1])})` : ''}`) : null,
+    s.length_s ? el('p.meta', {}, `${mmss(s.length_s)} long${range ? ` (allowed ${mmss(range[0])}–${mmss(range[1])})` : ''} · ${km(s.length_m)}`) : null,
     s.backgrounds_open ? el('p.note', {}, el('b', {}, 'Backgrounds not finished. '), s.backgrounds_open) : null,
     s.errors.length ? el('div.errors', {}, el('b', {}, 'This workout breaks its rules'),
       el('ul', {}, s.errors.map((e) => el('li', {}, e)))) : null);
@@ -403,12 +405,12 @@ function overview(s) {
   const columns = s.tracks.map((t, i) => el('div.ov-column', { style: { flexGrow: t.length_s } }, el('button.ov-track', {
     'aria-pressed': i === view.track,
     onclick: () => { location.hash = trackHash(s, i, view.tab); },
-    tip: `${t.name}\n${mmss(t.start_s)}–${mmss(t.start_s + t.length_s)} (${mmss(t.length_s)})\n${t.work_method}\n${onBeat(t) ? 'Ridden on the beat\n' : ''}${STATES[t.state]}${approved(t) ? `\nApproved by hand: ${t.approved_by_hand}` : ''}`,
+    tip: `${t.name}\n${mmss(t.start_s)}–${mmss(t.start_s + t.length_s)} (${mmss(t.length_s)})\nKm ${(t.start_m / 1000).toFixed(1)}–${((t.start_m + t.length_m) / 1000).toFixed(1)} (${km(t.length_m)})\n${t.work_method}\n${onBeat(t) ? 'Ridden on the beat\n' : ''}${STATES[t.state]}${approved(t) ? `\nApproved by hand: ${t.approved_by_hand}` : ''}`,
   },
   el('span.ov-bars', {}, t.segments.map((g) => el(`span.z${g.zone}${g.position === 'standing' ? '.standing' : ''}`,
     { style: { flex: `${g.duration_s} 1 0`, height: `${g.zone * 20}%` } }))),
   el('span.ov-text', {}, el('span.ov-name', {}, el('b', {}, t.name), onBeat(t) ? el('span.pill', {}, 'On the beat') : null,
-    approved(t) ? el('span.approved', { role: 'img', 'aria-label': 'Approved by hand' }, icon('approved')) : null), el('span', {}, mmss(t.length_s)),
+    approved(t) ? el('span.approved', { role: 'img', 'aria-label': 'Approved by hand' }, icon('approved')) : null), el('span', {}, mmss(t.length_s)), el('span', {}, km(t.length_m)),
     el(t.song ? 'span.has-song' : 'span', {}, t.song?.song?.title || STATES[t.state]))), PARTS.map(([key, name]) => partCell(s, i, t, key, name))));
   return el('section', { 'aria-label': 'Whole workout' },
     el('div.legend', {}, [1, 2, 3, 4, 5].filter((z) => z <= (view.lib.levels[s.level]?.max_zone ?? 5))
@@ -453,7 +455,7 @@ function trackPanel(s, t) {
     el('div.track-head', {}, el('div', {}, el('h2', {}, t.name,
       onBeat(t) ? el('span.pill', { tip: 'The instructor announces it: one pedal stroke, right or left, on every beat' }, 'On the beat') : null,
       approved(t) ? el('span.pill.with-icon', { tip: t.approved_by_hand }, icon('approved'), 'Approved by hand') : null),
-      el('p.meta', {}, [...new Set([trackName(t.type), t.work_method]), `starts at ${mmss(t.start_s)}`].join(' · ')))),
+      el('p.meta', {}, [...new Set([trackName(t.type), t.work_method]), `starts at ${mmss(t.start_s)}`, `${km(t.length_m)}, from ${(t.start_m / 1000).toFixed(1)} to ${km(t.start_m + t.length_m)}`].join(' · ')))),
     facts(t),
     lanes(t, p?.segments),
     t.song && t.state !== 'to_write' ? controls(s, t, changed) : null,
@@ -984,7 +986,6 @@ function genre(key, id, s, songs, unfolded) {
 /** A frame of a look. Until it is made, its three colours: sky, horizon and ground. */
 const scene = (look, text) => (look?.picture ? el('div.scene', {}, el('img', { src: look.picture, alt: '', loading: 'lazy' }))
   : el('div.scene', { style: { background: look ? `linear-gradient(${look.colours[0]}, ${look.colours[1]} 56%, ${look.colours[2]} 58%)` : 'var(--panel)' } }, text && el('span', {}, text)));
-const isMade = (look) => look.drawn.length > 0;
 const HERE = 'Made here';       // the source of what the generator draws (backgrounds/looks.py)
 
 function drawBackgrounds() {
@@ -997,44 +998,47 @@ function drawBackgrounds() {
 }
 
 function drawBackground(b) {
-  const l = b.looks.find((x) => x.id === view.look) ?? b.looks[0];
+  const l = b.looks.find((x) => x.id === view.look), tabs = [{ id: 'common', name: 'Common' }, ...b.looks];
   $('main').replaceChildren(back('#backgrounds', 'Backgrounds'), el('h1', {}, b.name), el('p.meta', {}, b.description),
     b.problems.length ? el('div.errors', {}, el('b', {}, 'This background breaks its rules'), el('ul', {}, b.problems.map((e) => el('li', {}, e)))) : '',
-    b.looks.length ? el('nav.tabs.look-tabs', { 'aria-label': `Looks of ${b.name}` }, b.looks.map((x) => el('a', {
-      href: `#backgrounds/${b.id}/${x.id}`, 'aria-current': x === l ? 'page' : 'false' }, x.name))) : '',
-    ...(l ? lookPanel(b, l) : []),
-    b.to_find.length ? el('section.part', {}, el('h2', {}, 'Still to find'), el('p.meta', {}, `For any look of ${b.name}.`), el('ul', {}, b.to_find.map((t) => el('li', {}, t)))) : '');
+    b.looks.length ? el('nav.tabs.look-tabs', { 'aria-label': `Looks of ${b.name}` }, tabs.map((x) => el('a', {
+      href: `#backgrounds/${b.id}/${x.id}`, 'aria-current': x.id === (l?.id ?? 'common') ? 'page' : 'false' }, x.name))) : '',
+    ...(l ? lookPanel(b, l) : b.common ? commonPanel(b) : []));
 }
 
 const creditLine = (a) => `"${a.name}" by ${a.authors.join(', ')} (${a.url}), ${a.license}`;
 
-/** One look: its picture and what it is like, and its two lists of assets. */
+/** The two lists of assets of a look, or of the common ones. */
+const assetLists = (b, x, whose, credited = []) => [
+  el('section.part', {}, el('h2', {}, `In use (${x.in_use.length})`), el('p.meta', {}, `What we have agreed to use in ${whose}.`),
+    x.in_use.length ? assetTable(b, x.in_use) : el('p.note', {}, 'None yet.'),
+    credited.length ? el('p.with-copy.credits', {}, 'Credits', copyButton('Copy credits', credited.map(creditLine).join('\n'))) : null),
+  el('section.part', {}, el('h2', {}, `Proposed (${x.proposed.length})`), el('p.meta', {}, `Ideas for ${whose}, not agreed yet. To use one, or take one out, ask Claude in the chat with its id.`),
+    x.proposed.length ? assetTable(b, x.proposed) : el('p.note', {}, 'None left.'))];
+
+/** What all the looks share. */
+const commonPanel = (b) => [...assetLists(b, b.common, 'every look'),
+  b.to_find.length ? el('section.part', {}, el('h2', {}, 'Still to find'), el('p.meta', {}, `For any look of ${b.name}.`), el('ul', {}, b.to_find.map((t) => el('li', {}, t)))) : ''];
+
+/** One look: its picture and what it is like, and the assets that only it has. Its credits have the common ones too: its video shows them. */
 function lookPanel(b, l) {
   const row = (name, value) => (value ? [el('dt', {}, name), el('dd', {}, value)] : []);
-  const drawn = l.drawn.map((id) => b.assets[id]).filter((a) => a && a.source !== HERE), made = isMade(l);
+  const credited = l.made ? [...b.common.in_use, ...l.in_use].map((id) => b.assets[id]).filter((a) => a && a.source !== HERE) : [];
   return [
-    el('section.look', {}, scene(l, made ? 'No picture on this computer' : 'Not made yet'),
-      el('dl', {}, row('Sky', l.sky), row('Light', l.light), row('Air', l.air), row('Ground', l.ground), row('Map', `${l.map} (seed ${l.seed})`), row('Finish', l.finish),
+    el('section.look', {}, scene(l, l.made ? 'No picture on this computer' : 'Not made yet'),
+      el('dl', {}, row('Sky', l.sky), row('Light', l.light), row('Air', l.air), row('Ground', l.ground), row('Map', l.map), row('Seed', String(l.seed)), row('Finish', l.finish),
         row('Workout', l.workouts.length ? l.workouts.map((w) => el('a', { href: `#workouts/${w.id}`, 'aria-label': w.title }, w.title.replace(` · ${b.name}`, ''))) : 'No workout has this map yet'))),
-    el('section.part', {}, el('h2', {}, `In use (${l.in_use.length})`),
-      el('p.meta', {}, made ? 'What this look has. “To add” means that it is not in the video yet.' : 'What this look will have when it is made.'),
-      l.in_use.length ? assetTable(b, l, l.in_use, true) : el('p.note', {}, 'None yet.'),
-      drawn.length ? el('p.with-copy.credits', {}, 'Credits of what its video shows', copyButton('Copy credits', drawn.map(creditLine).join('\n'))) : null),
-    el('section.part', {}, el('h2', {}, `Proposed (${l.proposed.length})`), el('p.meta', {}, 'Ideas for this look. To use one, or take one out, ask Claude in the chat with its id.'),
-      l.proposed.length ? assetTable(b, l, l.proposed, false) : el('p.note', {}, 'None left.'))];
+    ...assetLists(b, l, 'this look, besides the common ones', credited)];
 }
 
 /** The picture of an asset (backgrounds/thumbs.py), with a link to its page if it has one. */
 const thumb = (a) => el(a.url ? 'a.thumb' : 'span.thumb', { ...(a.url && { href: a.url, target: '_blank', rel: 'noopener', tabindex: -1 }), 'aria-hidden': true },
   a.picture ? el('img', { src: a.picture, alt: '', loading: 'lazy' }) : null);
 
-/** What an asset is waiting for in a look that is made: the video still shows it as it was. */
-const pending = (l, id, used) => (!isMade(l) || used === l.drawn.includes(id) ? null : el('span.pill', {}, used ? 'To add' : 'To take out'));
-
-function assetTable(b, l, ids, used) {
+function assetTable(b, ids) {
   const line = ([id, a]) => el('tr', {},
     el('td', {}, el('div.asset', {}, thumb(a), el('div', {}, a.url ? el('a', { href: a.url, target: '_blank', rel: 'noopener' }, a.name) : el('span', {}, a.name),
-      el('small', {}, a.kind === 'built' ? HERE : capital(a.kind)), pending(l, id, used)))),
+      el('small', {}, a.kind === 'built' ? HERE : capital(a.kind))))),
     el('td', {}, capital(a.use)),
     el('td', {}, a.rules.length ? el('ul', {}, a.rules.map((r) => el('li', {}, r.text))) : '–'),
     el('td', {}, a.how ?? [a.license.startsWith(a.source) ? a.license : `${a.source}, ${a.license}`, el('small', {}, `By ${a.authors.join(', ')}`)]),

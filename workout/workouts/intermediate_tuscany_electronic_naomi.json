@@ -6,7 +6,7 @@
   "music_style": "electronic",
   "avatar": "naomi",
   "languages": ["es", "en"],
-  "seed": 3,
+  "look": "mist_in_the_valleys",
   "tracks": [
   ]
 }

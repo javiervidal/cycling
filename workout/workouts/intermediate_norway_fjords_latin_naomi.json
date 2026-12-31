@@ -6,7 +6,7 @@
   "music_style": "latin",
   "avatar": "naomi",
   "languages": ["es", "en"],
-  "seed": 2,
+  "look": "golden_evening",
   "tracks": [
   ]
 }

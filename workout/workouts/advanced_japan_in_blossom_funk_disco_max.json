@@ -6,7 +6,7 @@
   "music_style": "funk_disco",
   "avatar": "max",
   "languages": ["es", "en"],
-  "seed": 5,
+  "look": "evening_lanterns",
   "tracks": [
   ]
 }

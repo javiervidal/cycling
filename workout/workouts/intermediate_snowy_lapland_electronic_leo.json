@@ -6,7 +6,7 @@
   "music_style": "electronic",
   "avatar": "leo",
   "languages": ["es", "en"],
-  "seed": 4,
+  "look": "sun_and_snowflakes",
   "tracks": [
   ]
 }

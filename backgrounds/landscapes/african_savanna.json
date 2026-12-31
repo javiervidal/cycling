@@ -1,5 +1,28 @@
 {
   "description": "A red earth track across golden plains, with acacias and lone rocky hills.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "hut_itezhi_tezhi_zambia",
+      "hut_with_thatched_pointed_roof",
+      "megascans_modular_wooden_fence",
+      "african_elephant_bull",
+      "giraffe_sdpm_esare",
+      "acaciatree_alexis_ramos",
+      "acacia_tree",
+      "plantcatalog_candelabra_tree",
+      "megascans_wheat_grass",
+      "megascans_thatching_grass",
+      "megascans_dry_grass",
+      "megascans_grassland_african_mound_termite_sand_medium_01",
+      "megascans_shrubland_african_rock_layered_sandstone_large",
+      "boulder_01",
+      "searsia_burchellii",
+      "wild_rooibos_bush",
+      "Ground085",
+      "red_laterite_soil_stones"
+    ]
+  },
   "looks": [
     {
       "id": "golden_grass",
@@ -15,30 +38,12 @@
         "#ecd9b0",
         "#cfa045"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_late_afternoon_puresky",
-        "hut_itezhi_tezhi_zambia",
-        "hut_with_thatched_pointed_roof",
-        "megascans_modular_wooden_fence",
         "blendkit_old_farm_windmill",
-        "african_elephant_bull",
-        "giraffe_sdpm_esare",
-        "zebra_victorberdugo1",
-        "acaciatree_alexis_ramos",
-        "acacia_tree",
-        "plantcatalog_candelabra_tree",
-        "megascans_wheat_grass",
-        "megascans_thatching_grass",
-        "megascans_dry_grass",
-        "megascans_grassland_african_mound_termite_sand_medium_01",
-        "megascans_shrubland_african_rock_layered_sandstone_large",
-        "boulder_01",
-        "searsia_burchellii",
-        "wild_rooibos_bush",
-        "Ground085",
-        "red_laterite_soil_stones"
+        "zebra_victorberdugo1"
       ]
     },
     {
@@ -55,29 +60,11 @@
         "#f5b272",
         "#8d5a2a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "industrial_sunset_02_puresky",
-        "hut_itezhi_tezhi_zambia",
-        "hut_with_thatched_pointed_roof",
-        "megascans_modular_wooden_fence",
-        "nomads_haven_tent",
-        "african_elephant_bull",
-        "giraffe_sdpm_esare",
-        "acaciatree_alexis_ramos",
-        "acacia_tree",
-        "plantcatalog_candelabra_tree",
-        "megascans_wheat_grass",
-        "megascans_thatching_grass",
-        "megascans_dry_grass",
-        "megascans_grassland_african_mound_termite_sand_medium_01",
-        "megascans_shrubland_african_rock_layered_sandstone_large",
-        "boulder_01",
-        "searsia_burchellii",
-        "wild_rooibos_bush",
-        "Ground085",
-        "red_laterite_soil_stones"
+        "nomads_haven_tent"
       ]
     },
     {
@@ -94,29 +81,11 @@
         "#e3e8ea",
         "#7f9c3d"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "sunflowers_puresky",
-        "hut_itezhi_tezhi_zambia",
-        "hut_with_thatched_pointed_roof",
-        "megascans_modular_wooden_fence",
-        "african_elephant_bull",
-        "giraffe_sdpm_esare",
-        "zebra_victorberdugo1",
-        "acaciatree_alexis_ramos",
-        "acacia_tree",
-        "plantcatalog_candelabra_tree",
-        "megascans_wheat_grass",
-        "megascans_thatching_grass",
-        "megascans_dry_grass",
-        "megascans_grassland_african_mound_termite_sand_medium_01",
-        "megascans_shrubland_african_rock_layered_sandstone_large",
-        "boulder_01",
-        "searsia_burchellii",
-        "wild_rooibos_bush",
-        "Ground085",
-        "red_laterite_soil_stones"
+        "zebra_victorberdugo1"
       ]
     },
     {
@@ -133,29 +102,11 @@
         "#e6ebf1",
         "#d0a740"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "table_mountain_1_puresky",
-        "hut_itezhi_tezhi_zambia",
-        "hut_with_thatched_pointed_roof",
-        "megascans_modular_wooden_fence",
-        "blendkit_old_farm_windmill",
-        "african_elephant_bull",
-        "giraffe_sdpm_esare",
-        "acaciatree_alexis_ramos",
-        "acacia_tree",
-        "plantcatalog_candelabra_tree",
-        "megascans_wheat_grass",
-        "megascans_thatching_grass",
-        "megascans_dry_grass",
-        "megascans_grassland_african_mound_termite_sand_medium_01",
-        "megascans_shrubland_african_rock_layered_sandstone_large",
-        "boulder_01",
-        "searsia_burchellii",
-        "wild_rooibos_bush",
-        "Ground085",
-        "red_laterite_soil_stones"
+        "blendkit_old_farm_windmill"
       ]
     },
     {
@@ -172,29 +123,11 @@
         "#f3cd98",
         "#b89a6a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_sunrise_puresky",
-        "hut_itezhi_tezhi_zambia",
-        "hut_with_thatched_pointed_roof",
-        "megascans_modular_wooden_fence",
-        "nomads_haven_tent",
-        "african_elephant_bull",
-        "giraffe_sdpm_esare",
-        "acaciatree_alexis_ramos",
-        "acacia_tree",
-        "plantcatalog_candelabra_tree",
-        "megascans_wheat_grass",
-        "megascans_thatching_grass",
-        "megascans_dry_grass",
-        "megascans_grassland_african_mound_termite_sand_medium_01",
-        "megascans_shrubland_african_rock_layered_sandstone_large",
-        "boulder_01",
-        "searsia_burchellii",
-        "wild_rooibos_bush",
-        "Ground085",
-        "red_laterite_soil_stones"
+        "nomads_haven_tent"
       ]
     },
     {
@@ -211,30 +144,12 @@
         "#e8e6dc",
         "#b3623a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_noon_puresky",
-        "hut_itezhi_tezhi_zambia",
-        "hut_with_thatched_pointed_roof",
-        "megascans_modular_wooden_fence",
-        "african_elephant_bull",
-        "giraffe_sdpm_esare",
-        "acaciatree_alexis_ramos",
-        "acacia_tree",
         "african_baobab_med",
         "plantcatalog_african_continental_baobab",
-        "plantcatalog_candelabra_tree",
-        "megascans_wheat_grass",
-        "megascans_thatching_grass",
-        "megascans_dry_grass",
-        "megascans_grassland_african_mound_termite_sand_medium_01",
-        "megascans_shrubland_african_rock_layered_sandstone_large",
-        "boulder_01",
-        "searsia_burchellii",
-        "wild_rooibos_bush",
-        "Ground085",
-        "red_laterite_soil_stones",
         "dry_ground_rocks"
       ]
     }

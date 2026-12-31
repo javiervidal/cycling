@@ -1,5 +1,32 @@
 {
   "description": "A sandy path across a red desert, winding between buttes, spires and mesas.",
+  "common": {
+    "in_use": [
+      "buttes",
+      "sandstone_knolls",
+      "dry_tufts",
+      "red_laterite_soil_stones",
+      "terrain_red_01",
+      "red_dirt_mud_01",
+      "boulder_01",
+      "namaqualand_boulder_02"
+    ],
+    "proposed": [
+      "navajo_hogan",
+      "old_wooden_wagon",
+      "megascans_modular_fence",
+      "vintage_wind_turbine",
+      "megascans_australian_desolation_rusty_vehicle",
+      "megascans_ram_skull",
+      "horse_victorberdugo1",
+      "western_juniper",
+      "megascans_dead_shrubs",
+      "megascans_grass_clumps",
+      "megascans_huge_canyon_sandstone_mesa",
+      "megascans_canyon_sandstone_hoodoo",
+      "megascans_desert_western_cliff_layered_xxl_02"
+    ]
+  },
   "looks": [
     {
       "id": "low_sun_clear_sky",
@@ -16,43 +43,11 @@
         "#a5482a"
       ],
       "finish": "Vivid colours, darker corners and a soft glow. The camera leans into the bends",
-      "drawn": [
-        "syferfontein_18d_clear_puresky",
-        "buttes",
-        "sandstone_knolls",
-        "dry_tufts",
-        "red_laterite_soil_stones",
-        "terrain_red_01",
-        "red_dirt_mud_01",
-        "boulder_01",
-        "namaqualand_boulder_02"
-      ],
+      "made": true,
       "in_use": [
-        "syferfontein_18d_clear_puresky",
-        "buttes",
-        "sandstone_knolls",
-        "dry_tufts",
-        "red_laterite_soil_stones",
-        "terrain_red_01",
-        "red_dirt_mud_01",
-        "boulder_01",
-        "namaqualand_boulder_02"
+        "syferfontein_18d_clear_puresky"
       ],
-      "proposed": [
-        "navajo_hogan",
-        "old_wooden_wagon",
-        "megascans_modular_fence",
-        "vintage_wind_turbine",
-        "megascans_australian_desolation_rusty_vehicle",
-        "megascans_ram_skull",
-        "horse_victorberdugo1",
-        "western_juniper",
-        "megascans_dead_shrubs",
-        "megascans_grass_clumps",
-        "megascans_huge_canyon_sandstone_mesa",
-        "megascans_canyon_sandstone_hoodoo",
-        "megascans_desert_western_cliff_layered_xxl_02"
-      ]
+      "proposed": []
     },
     {
       "id": "sunrise_between_the_buttes",
@@ -68,32 +63,10 @@
         "#f2c46a",
         "#6e3428"
       ],
-      "drawn": [],
-      "in_use": [
-        "buttes",
-        "sandstone_knolls",
-        "dry_tufts",
-        "red_laterite_soil_stones",
-        "terrain_red_01",
-        "red_dirt_mud_01",
-        "boulder_01",
-        "namaqualand_boulder_02"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
-        "syferfontein_1d_clear_puresky",
-        "navajo_hogan",
-        "old_wooden_wagon",
-        "megascans_modular_fence",
-        "vintage_wind_turbine",
-        "megascans_australian_desolation_rusty_vehicle",
-        "megascans_ram_skull",
-        "horse_victorberdugo1",
-        "western_juniper",
-        "megascans_dead_shrubs",
-        "megascans_grass_clumps",
-        "megascans_huge_canyon_sandstone_mesa",
-        "megascans_canyon_sandstone_hoodoo",
-        "megascans_desert_western_cliff_layered_xxl_02"
+        "syferfontein_1d_clear_puresky"
       ]
     },
     {
@@ -110,32 +83,10 @@
         "#e6ecf2",
         "#cc8352"
       ],
-      "drawn": [],
-      "in_use": [
-        "buttes",
-        "sandstone_knolls",
-        "dry_tufts",
-        "red_laterite_soil_stones",
-        "terrain_red_01",
-        "red_dirt_mud_01",
-        "boulder_01",
-        "namaqualand_boulder_02"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
         "pizzo_pernice_puresky",
-        "navajo_hogan",
-        "old_wooden_wagon",
-        "megascans_modular_fence",
-        "vintage_wind_turbine",
-        "megascans_australian_desolation_rusty_vehicle",
-        "megascans_ram_skull",
-        "horse_victorberdugo1",
-        "western_juniper",
-        "megascans_dead_shrubs",
-        "megascans_grass_clumps",
-        "megascans_huge_canyon_sandstone_mesa",
-        "megascans_canyon_sandstone_hoodoo",
-        "megascans_desert_western_cliff_layered_xxl_02",
         "cracked_red_ground"
       ]
     },
@@ -153,32 +104,10 @@
         "#e6ebf1",
         "#a5401f"
       ],
-      "drawn": [],
-      "in_use": [
-        "buttes",
-        "sandstone_knolls",
-        "dry_tufts",
-        "red_laterite_soil_stones",
-        "terrain_red_01",
-        "red_dirt_mud_01",
-        "boulder_01",
-        "namaqualand_boulder_02"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
         "table_mountain_2_puresky",
-        "navajo_hogan",
-        "old_wooden_wagon",
-        "megascans_modular_fence",
-        "vintage_wind_turbine",
-        "megascans_australian_desolation_rusty_vehicle",
-        "megascans_ram_skull",
-        "horse_victorberdugo1",
-        "western_juniper",
-        "megascans_dead_shrubs",
-        "megascans_grass_clumps",
-        "megascans_huge_canyon_sandstone_mesa",
-        "megascans_canyon_sandstone_hoodoo",
-        "megascans_desert_western_cliff_layered_xxl_02",
         "rainbow"
       ]
     },
@@ -196,32 +125,10 @@
         "#f5b35a",
         "#93412f"
       ],
-      "drawn": [],
-      "in_use": [
-        "buttes",
-        "sandstone_knolls",
-        "dry_tufts",
-        "red_laterite_soil_stones",
-        "terrain_red_01",
-        "red_dirt_mud_01",
-        "boulder_01",
-        "namaqualand_boulder_02"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
-        "belfast_sunset_puresky",
-        "navajo_hogan",
-        "old_wooden_wagon",
-        "megascans_modular_fence",
-        "vintage_wind_turbine",
-        "megascans_australian_desolation_rusty_vehicle",
-        "megascans_ram_skull",
-        "horse_victorberdugo1",
-        "western_juniper",
-        "megascans_dead_shrubs",
-        "megascans_grass_clumps",
-        "megascans_huge_canyon_sandstone_mesa",
-        "megascans_canyon_sandstone_hoodoo",
-        "megascans_desert_western_cliff_layered_xxl_02"
+        "belfast_sunset_puresky"
       ]
     },
     {
@@ -238,32 +145,10 @@
         "#e2e6e6",
         "#b2603a"
       ],
-      "drawn": [],
-      "in_use": [
-        "buttes",
-        "sandstone_knolls",
-        "dry_tufts",
-        "red_laterite_soil_stones",
-        "terrain_red_01",
-        "red_dirt_mud_01",
-        "boulder_01",
-        "namaqualand_boulder_02"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
-        "sunflowers_puresky",
-        "navajo_hogan",
-        "old_wooden_wagon",
-        "megascans_modular_fence",
-        "vintage_wind_turbine",
-        "megascans_australian_desolation_rusty_vehicle",
-        "megascans_ram_skull",
-        "horse_victorberdugo1",
-        "western_juniper",
-        "megascans_dead_shrubs",
-        "megascans_grass_clumps",
-        "megascans_huge_canyon_sandstone_mesa",
-        "megascans_canyon_sandstone_hoodoo",
-        "megascans_desert_western_cliff_layered_xxl_02"
+        "sunflowers_puresky"
       ]
     }
   ],

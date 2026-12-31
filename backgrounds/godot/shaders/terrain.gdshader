@@ -30,6 +30,12 @@ uniform float macro_strength = 0.25;
 uniform float rock_desat = 0.0;
 uniform float green_line = -99999.0;   // below this height, slopes are forested instead of bare rock
 uniform vec3 forest_tint = vec3(0.06, 0.1, 0.045);
+uniform vec4 headland = vec4(0.0);     // peninsula of a hamlet: center x, z, radius and distance to the path; radius 0: none
+uniform vec2 headland_land = vec2(0.0);   // from its center to the path
+uniform vec4 trails[40];               // trails from the path to every building: x, z of both ends of each piece
+uniform int trail_count = 0;
+uniform vec4 trails_in = vec4(0.0);   // the ground where they all are: min x, z and max x, z
+uniform vec3 far_ground = vec3(1.0);   // times the ground from 400 m on, where no grass is drawn over it
 uniform float near_cut = 0.0;   // >0: don't draw near the camera (far terrain)
 
 varying vec3 wpos;
@@ -105,6 +111,7 @@ void fragment() {
 
 	vec3 ga; vec3 gn; float gr;
 	planar(ground_albedo, ground_normal, ground_rough, ground_scale, far_t, ga, gn, gr);
+	ga *= mix(vec3(1.0), far_ground, smoothstep(150.0, 400.0, dist));
 	ga *= ground_tint * mix(1.0 - macro_strength, 1.0 + macro_strength * 0.6, mac);
 
 	vec3 ra; vec3 rn; float rr;
@@ -137,6 +144,34 @@ void fragment() {
 		float canopy = fbm(wpos.xz * 0.11 + 5.0);
 		ga = mix(ga, forest_tint * mix(0.45, 1.5, canopy) * mix(0.85, 1.15, mac2), fw);
 		gr = mix(gr, 0.9, fw);
+	}
+
+	// The peninsula of a hamlet: bare rock all around, grass on top, and its trails.
+	if (headland.z > 0.0) {
+		vec2 hd = wpos.xz - headland.xy;
+		float v = dot(hd, headland_land);
+		float u = abs(dot(hd, vec2(headland_land.y, -headland_land.x)));
+		float e = length(hd) / headland.z;
+		if (v > 0.0) {
+			e = min(e, u / (headland.z * mix(0.65, 1.2, smoothstep(0.0, headland.w, v))));
+		}
+		if (e < 1.7 && v < headland.w) {
+			float rim = smoothstep(0.66, 0.8, e + (mac2 - 0.5) * 0.7) * (1.0 - smoothstep(1.4, 1.7, e));
+			rw = max(rw, rim * (1.0 - smoothstep(shore_level + 10.0, shore_level + 14.0, wpos.y)));
+		}
+	}
+	if (trail_count > 0 && all(greaterThan(wpos.xz, trails_in.xy)) && all(lessThan(wpos.xz, trails_in.zw))) {
+		float td = 1e6;
+		for (int i = 0; i < trail_count; i++) {
+			vec2 ab = trails[i].zw - trails[i].xy;
+			vec2 ap = wpos.xz - trails[i].xy;
+			td = min(td, length(ap - ab * clamp(dot(ap, ab) / dot(ab, ab), 0.0, 1.0)));
+		}
+		td += (vnoise(wpos.xz * 0.7) - 0.5) * 0.8;
+		float wide = max(0.0, dist * 0.004 - 0.4);   // from far it has to be seen too, like the path
+		float trail = 1.0 - smoothstep(0.8 + wide, 1.3 + wide, td);
+		ga = mix(ga, vec3(0.245, 0.17, 0.095) * mix(0.75, 1.1, mac2) * mix(0.8, 1.2, vnoise(wpos.xz * 5.0)), trail);
+		rw *= 1.0 - trail;
 	}
 
 	vec3 alb = mix(ga, ra, rw);

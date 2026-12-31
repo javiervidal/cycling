@@ -29,7 +29,8 @@ workout script ──┼─► backgrounds (Godot) ─────────�
 | 5. Assembly | all of the above | the final video: the tracks with their HUD, which is generated here, the [transitions and the credits](#transitions-and-credits-planned) |
 
 The **HUD** is deterministic, like the backgrounds: it is drawn by code from the workout JSON, without AI, so the same workout always
-gives the same HUD.
+gives the same HUD. Besides the zones and the timers, it shows the distance as the rider advances, in the track and in the whole workout: the
+[speed of the background](backgrounds/README.md) over time (`speed_kmh` and `meters` in `backgrounds/track.py`), so the number and the landscape move together.
 
 The studio shows the step each workout is in as its [status](studio/README.md#the-list-of-workouts).
 

@@ -6,7 +6,7 @@
   "music_style": "funk_disco",
   "avatar": "alicia",
   "languages": ["es", "en"],
-  "seed": 1,
+  "look": "green_moss",
   "tracks": [
   ]
 }

@@ -6,7 +6,7 @@
   "music_style": "funk_disco",
   "avatar": "leo",
   "languages": ["es", "en"],
-  "seed": 4,
+  "look": "towering_clouds",
   "tracks": [
   ]
 }

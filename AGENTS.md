@@ -24,8 +24,9 @@ and outputs media that is assembled at the end. Each subproject is self-containe
 | Path | What it is |
 |---|---|
 | `backgrounds/` | Landscape clip generator. `godot/main.gd` is the generator, `render.py` the CLI. |
-| `backgrounds/landscapes/` | One JSON per landscape: its six looks (sky, light, map…), each with its assets in use and proposed, and the assets with their rules and authors. `looks.py` checks them. |
+| `backgrounds/landscapes/` | One JSON per landscape: the assets common to its looks and its six looks (sky, light, map…), each with its own, in use and proposed, and the assets with their rules and authors. `looks.py` checks them. |
 | `backgrounds/godot/shaders/` | Terrain, path, grass and impostor shaders. |
+| `backgrounds/blender/` | Headless Blender script that prepares the downloaded models. |
 | `backgrounds/godot/tools/` | Offline tools (impostor baking). |
 | `workout/` | Workout scripts: one JSON file per workout (`workouts/`) and `validate.py` (rules, summary, profile chart). |
 | `avatar/` | The instructors (Alicia, Zoe, Naomi, Leo, Max and Ken, all with a model) and their spin bike. |
@@ -61,6 +62,7 @@ downloads them from the `cycling-glb` R2 bucket. See [avatar/README.md](avatar/R
 |---|---|---|
 | `GODOT_BIN` | `/Applications/Godot.app/Contents/MacOS/Godot` | Godot executable used by the render scripts |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | none | Cloudflare R2 bucket for the music audio (`music/sync.py`); can also go in the git-ignored `music/r2.env` |
+| `SKETCHFAB_API_TOKEN` | none | Account that downloads the Sketchfab models (`backgrounds/sketchfab.py`); can also go in the git-ignored `backgrounds/sketchfab.env` |
 | `GLB_BUCKET` | `cycling-glb` | R2 bucket for the avatars' GLB models and pictures (`avatar/sync.py`, with the same credentials) |
 | `VIDEO_BUCKET` | `cycling-videos` | R2 bucket for the backgrounds of the workouts (`backgrounds/r2.py`, with the same credentials) |
 
@@ -93,8 +95,9 @@ python3 backgrounds/render.py --preset monument_valley --duration 2400 --speed 2
 ```bash
 python3 backgrounds/looks.py   # check backgrounds/landscapes/ and list the looks
 python3 backgrounds/looks.py find 1c8db33   # the asset with this id: the owner names assets by their id in the chat
-python3 backgrounds/looks.py use 1c8db33 <look> [--undo]   # put it in use in a look, or back in the proposed ones
+python3 backgrounds/looks.py use 1c8db33 <look>|common [--undo]   # put it in use in a look or in all of them, or back in the proposed ones
 python3 backgrounds/looks.py ids   # after adding assets: gives them their id
+python3 backgrounds/sketchfab.py 1c8db33   # download the Sketchfab model with this id (--info: only its license and size)
 python3 backgrounds/thumbs.py  # fetch the missing pictures of the assets, for the studio
 ```
 
@@ -136,6 +139,7 @@ tables in that README, `problems()` in `music/sync.py`, the two skills and the s
 ### Offline Tools
 ```bash
 /Applications/Godot.app/Contents/MacOS/Godot --path backgrounds/godot -s tools/bake_impostors.gd   # after changing the tree model
+blender -b --python backgrounds/blender/prepare_models.py   # Sketchfab models of norway -> <name>_ready: size, front, ground, lighter scans
 blender -b --python avatar/blender/anim_fbx_to_glb.py -- <in.fbx> <out.glb>   # FBX animation library -> GLB clips
 blender -b --python avatar/blender/clean_edges.py -- <id>_rigged_meshy.glb <id>_rigged.glb   # clean neckline and armholes of a Meshy model
 ```

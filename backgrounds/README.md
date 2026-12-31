@@ -21,7 +21,9 @@ python3 track.py beginner_norway_fjords_electronic_zoe                          
 `track.py` writes the config of a track from its segments and calls `render.py`. If the workout changes, run it again: the studio sees that
 the config next to a clip is not the one of its track any more (so do not use `--config-only` over an old clip). Its rules:
 
-- **Speed**: cadence × 0.31 km/h, less 1 km/h per % of grade (90 rpm on the flat is 28 km/h; 63 rpm at 4%, 15.5 km/h).
+- **Speed**: cadence × 0.31 km/h, less 1 km/h per % of grade (90 rpm on the flat is 28 km/h; 63 rpm at 4%, 15.5 km/h; the recoveries, downhill at 3%, 29 km/h).
+  Where these speeds come from is in [Speeds](#speeds). The distance of a track
+  is this speed over its time (`meters`): the seed has nothing to do with it. The path has no end, so a longer workout sees more of the same route.
 - **Climbs** (`type: climb`) are drawn 5 times steeper than the workout says, 25% at most, with a level camera (`cam_level`), and go flat
   6 s before the end: the summit.
 - **Recoveries** go downhill, with a negative grade in the workout. They are also drawn 5 times steeper (-3% as -15%), with the level camera,
@@ -30,6 +32,17 @@ the config next to a clip is not the one of its track any more (so do not use `-
 - `hills` is 3 m in every track, so that the path goes where the workout says.
 - Changes of grade and speed take 3 s, centred on the change of segment.
 - Each track starts about where the one before ended (`start_m`), so no two show the same place.
+
+#### Speeds
+
+Reviewed in December 2026, and agreed with the owner: believable on a dirt path, not the longest distance.
+
+- The Indoor Cycling Association gives no speeds or distances in the pages we found, only cadence and resistance: most programs [climb at 60-80 rpm](https://indoorcyclingassociation.com/quick-profile-one-cadence-wonder-the-magic-of-80-rpm/).
+- Peloton gets its speed from cadence and resistance, not from a landscape, and publishes no averages.
+- On gravel, amateurs ride at [15-20 km/h and experienced cyclists at 20-25](https://en.upway.be/blogs/news/vitesse-moyenne-gravel-sur-route). Our first workout averages 23 km/h: 11.4 km in 29 minutes.
+- Climbs, estimated for 85 kg of rider and bike at 160-200 W on gravel: 18-22 km/h at 2%, 15-18 at 3%, 13-15 at 4%, 11-13 at 5%. Ours go from 17.5 (2%) to 14.8 (5%).
+- Dropped: climbs at 15 km/h at most (the rider did not speed up on their gentler parts, for 0.1 km less), descents at 41 km/h (for asphalt, not for a path),
+  and everything 10% or 20% faster (12.5 or 13.7 km), which moves the scenery of every track.
 
 Godot writes a temporary AVI, about 0.5 GB per minute, that cannot be over 4 GB: about 8 minutes.
 
@@ -83,10 +96,45 @@ Keys behind this look, all off by default and usable from `overrides` in any pre
 | `fence_drop` | wooden rail fence on the water side of the path wherever the bank drops more than this many meters within 15 m (4.5 m: about a third of the route); none on flat stretches |
 | `rock_max_slope` | steepest ground, in degrees, where a rock can lie (20 in `norway`; without it, up to about 53) |
 | `power_line` | share of the route with a wooden power line (poles every 45 m, sagging wires). `norway` has 1, all of it; no tree stands in the wires |
+| `hamlet`, `lone`, `herds`, `boats`, `gulls` | people and animals: houses on a peninsula, buildings alone on the slope, sheep, boats and gulls; different in each track. See [below](#life-in-norway). `false` in the overrides takes one away |
+| `path_far` | the path is drawn at least this wide at each side, times its distance (0.0035 in `norway`, so from 285 m on), and tilted to the viewer: at 2 m wide and seen edge-on, nobody could tell where it goes. It also turns paler with the distance, never yellower than from near |
+| `far_ground` | tint of the ground from 400 m on, where no grass is drawn over it: greener in `norway`, or the shores looked yellow |
 | `saturation`, `contrast`, `vignette`, `glow`, `fog_aerial` | grade: punchier colors, darker corners, bloom, bluer distance |
 | `green_line` | height (m) below which mountain slopes read as forest from a distance; rock only on cliffs |
 | `cam_level` | how level the camera stays on a slope: 0 (default) tilts with the path, which hides the grade; 1 looks at the horizon, so a climb rises ahead |
 | `lean` | the camera rolls into bends, as a share of a real bike's lean (capped at ±5°) |
+
+### Life in Norway
+
+What each thing is and its rules are in [`landscapes/norway.json`](landscapes/norway.json); the numbers, in the `norway` preset. Everything is
+different in each track, and depends on the seed and on `start_m`, not on the piece that is rendered. The generator looks for places that can be
+seen from the path, and prints them with the second of the track when they are seen:
+
+```
+hamlet: at_m 5623, off_m -80, best seen at second 103 of the track, from 28 m over the water (1.9)
+red_barn_ready: at_m 4938, off_m 37, slope before 16, seen from second 16 of the track
+herd: 10 sheep, at_m 5413, off_m 42, slope before 16, seen from second 80 of the track
+```
+
+- **Hamlet**: a peninsula joined to the coast by a neck, with 3 or 4 painted houses, an old timber house, trails, and smoke in 1 or 2
+  chimneys. `paints` are the colours for the walls (sRGB), over our own planks, and `own_red`
+  darkens the red walls that come with the model, which one house of every hamlet keeps: in our sun they looked pink; `roof_tints` multiply the photo of the roof; `at_m` and `off_m` set
+  the place by hand. A track where it would not be seen well has none, like the climbs: the path goes up ahead, and its bank hides the shore.
+- **Lone buildings**: one of each per track, at `[min, max]` meters from the path, with a trail to it. The mountain side is steep, so a gentle meadow
+  is made in the slope under each one, and under each herd (`_add_meadow`).
+- **Boats and gulls**: out in the fjord, 120 m or more from any coast (`BOAT_COAST`), seen beyond the hamlet, or without one, where the water is seen best. On a steep climb the water may not be seen, nor they.
+- **Trails**: every one starts in the middle of the path. The fence opens there, and no grass, rock or tree stands on them. The trees also leave
+  free the view of each thing.
+
+`"debug_at": [at_m, off_m, distance]` in the overrides puts the camera next to one of these places, to look at it up close.
+
+Before the first render, the models have to be downloaded and prepared (a missing one stops the render):
+
+```bash
+python3 backgrounds/sketchfab.py aa90abc ae44c82 cb507a3 7058eef 5f674b5 37debec
+blender -b --python backgrounds/blender/prepare_models.py   # real size, front and ground; cuts the scans out of their slab and makes them lighter
+python3 backgrounds/fetch_assets.py                         # Godot import
+```
 
 ## The 12 landscapes
 
@@ -114,18 +162,21 @@ the key that each preset must have, are in `LANDSCAPES` of `workout/validate.py`
 Each landscape has six **looks**, one for each of its workouts: sky, light, air, ground and map. They are in `landscapes/<landscape>.json`,
 the studio shows each one in a tab of its *Backgrounds* page, and `python3 looks.py` checks the files.
 
+Most assets, with their rules, are the same in the six: they are in `common`, with its own `in_use` and `proposed`, and the studio shows them in the *Common* tab. A
+look only lists what is specific to it: its sky, always, and things like the palms of an oasis or the leaves of a season. No asset is in both. In `norway`
+everything is common except the skies.
+
 | Field of a look | Meaning |
 |---|---|
-| `seed` | its map. A workout gets the look with its `landscape` and `seed` |
+| `seed` | its map: any whole number from 0, and it means nothing by itself. It is only here: a workout names its `landscape` and its `look`, by its `id`, and gets this seed |
 | `sky`, `light`, `air`, `ground`, `map`, `finish` | what it looks like, in words |
 | `colours` | sky, horizon and ground, shown until there is a picture |
-| `in_use` | the assets it has, or will have when it is made. One sky at most |
-| `proposed` | the ideas for it. The owner asks in the chat to move them to `in_use`, or back: `looks.py use` |
-| `drawn` | the assets that its render shows today. Empty until the look is made |
+| `in_use` | the assets, besides the common ones, that we have agreed to use, whether or not a video shows them yet. One sky at most |
+| `proposed` | the ideas for it, not agreed yet. The owner asks in the chat to move them to `in_use`, or back: `looks.py use` |
+| `made` | `true` when the generator draws this look |
 
-**Moving an asset does not change any video**: the generator does not read these files. In a look that is made, the difference between `in_use` and
-`drawn` is the work to do (*To add* and *To take out* in the studio). When it is done, copy the list to `drawn`, add the new assets to
-[CREDITS.md](../CREDITS.md), and save a frame as the picture of the look (`out/` is not in git):
+**Moving an asset does not change any video**: the generator does not read these files. In a look that is made, change the
+generator too, add the new assets to [CREDITS.md](../CREDITS.md), and save a frame as the picture of the look (`out/` is not in git):
 
 ```bash
 ffmpeg -ss 0.5 -i <clip>.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 3 out/<landscape>/<look>.jpg
@@ -144,12 +195,13 @@ chat. It says the landscape too: a model that two landscapes have has two ids, s
 python3 looks.py find 1c8db33                    # which asset it is, its looks and its rules
 python3 looks.py use 1c8db33 sunny_mist          # put it in use in a look of its landscape (a look has one sky: the one it had is proposed again)
 python3 looks.py use 1c8db33 sunny_mist --undo   # back to the proposed ones
+python3 looks.py use 1c8db33 common              # in use in every look: it leaves their lists. Naming a look takes it out of the common ones
 python3 looks.py ids                             # after adding assets to a file: gives them their id
 ```
 
 ### Rules of the assets
 
-`rules` says how an asset has to appear, in every look that has it. They are agreed in the chat with Claude, written here, and shown in the studio:
+`rules` says how an asset has to appear, in every look that has it, so in all of them if it is common. They are agreed in the chat with Claude, written here, and shown in the studio:
 
 ```json
 "rules": [
@@ -162,8 +214,8 @@ python3 looks.py ids                             # after adding assets to a file
 yet: do it when the asset is added, and then write its `in`. If a number changes in `main.gd`, change the text too.
 
 Today only the first looks of `norway` (seed 3) and `monument_valley` (seed 7) are made: they are the presets as they are, approved by the owner.
-The other looks of these two start with the same base in use, without the sky; in the other ten landscapes everything is still proposed.
-`track.py` does not read the looks yet: it draws every workout with the preset of its landscape, whatever its seed.
+The other looks of these two have the same base in use, the common one; in the other ten landscapes everything is still proposed.
+`track.py` only takes the seed from the look of the workout yet: the rest is the preset of its landscape, whatever the look.
 
 **No grey, sad days.** Clouds are welcome, but every look needs blue or warm light in its sky, and mist or rain only with sun. As a guide, the upper
 half of the sky has a mean saturation (HSV) of 0.15 or more; the skies of 16 looks were below it and were changed (`kloofendal_overcast`,
@@ -175,7 +227,7 @@ In reserve: Guilin (limestone towers by a river), the Moon, Namaqualand in flowe
 
 ### Where the assets come from
 
-Reviewed in December 2026 through the catalogues of each site. The proposals are in `assets`, with their authors and licenses; none has been downloaded or tested yet.
+Reviewed in December 2026 through the catalogues of each site. The proposals are in `assets`, with their authors and licenses; only those in use have been downloaded.
 
 | Source | License | Good for |
 |---|---|---|
@@ -193,6 +245,17 @@ Reviewed in December 2026 through the catalogues of each site. The proposals are
 - **Weight.** Scans over about 300,000 faces have to be simplified, and trees need distant versions, like the impostors of Monument Valley.
 - **CC-BY needs credit** in every video that shows the model: see [CREDITS.md](../CREDITS.md).
 - Quaternius, Kenney and KayKit (CC0) are cartoon-like: they do not fit these landscapes.
+
+### Downloading from Sketchfab
+
+```bash
+python3 backgrounds/sketchfab.py aa90abc          # by the id of the asset, into godot/assets/models/<asset>/ (not in git)
+python3 backgrounds/sketchfab.py aa90abc --info   # only its author, license and faces: needs no token
+```
+
+Sketchfab asks for an account, also for the free models. The script uses its official API with the token of the account, from
+https://sketchfab.com/settings/password, in the git-ignored `backgrounds/sketchfab.env`: `SKETCHFAB_API_TOKEN=value`. It stops if the
+license in Sketchfab is not the one in the landscape.
 
 ## Route map for iterating
 
@@ -233,6 +296,12 @@ Layout: `godot/main.gd` (generator), `godot/shaders/` (terrain, path, grass, shr
 
 ## Tried and dropped
 
+- One house by the path in `norway` (17 m from it): strange, alone, so near and without a trail. Now it is a hamlet in the distance, by the water.
+- A dock by each hamlet (`e578137`) and the museum cabin with two roofs (`8c68a43`), alone on the slope: the owner did not like how they looked.
+- Transparent smoke: the water reflected it upside down, as a faint second trail. Turning off the reflections (`ssr`) made the water pale and the far
+  shore flat. Now the smoke is made of solid grains that change in every frame, and TAA makes them soft. Judge it after some frames, not in the first.
+- The hamlet on a rock of its own in the water: it looked like an island. The peninsula needs its neck in sight.
+- The last grade of a descent going on for 200 m after its end: the path that is seen ahead went 20 m under the fjord, and the cliff there had no shore.
 - Impostors for the trees of `norway` beyond 45 m: the photo has no shadows and looks grey, so every tree suddenly turned dark on getting close.
 - Recoveries drawn at 10% downhill: it hardly showed.
 - Climbs drawn 2.5 times steeper (4% as 10%), with the camera that tilts and with the level one: they did not look like climbs. The one that tilts

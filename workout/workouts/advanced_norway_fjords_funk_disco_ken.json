@@ -6,7 +6,7 @@
   "music_style": "funk_disco",
   "avatar": "ken",
   "languages": ["es", "en"],
-  "seed": 6,
+  "look": "autumn_birches",
   "tracks": [
   ]
 }

@@ -6,7 +6,7 @@
   "music_style": "latin",
   "avatar": "zoe",
   "languages": ["es", "en"],
-  "seed": 2,
+  "look": "petal_rain",
   "tracks": [
   ]
 }

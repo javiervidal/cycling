@@ -6,7 +6,7 @@
   "music_style": "rock_metal",
   "avatar": "max",
   "languages": ["es", "en"],
-  "seed": 5,
+  "look": "morning_haze",
   "tracks": [
   ]
 }

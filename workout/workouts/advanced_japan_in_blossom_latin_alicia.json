@@ -6,7 +6,7 @@
   "music_style": "latin",
   "avatar": "alicia",
   "languages": ["es", "en"],
-  "seed": 1,
+  "look": "full_bloom",
   "tracks": [
   ]
 }

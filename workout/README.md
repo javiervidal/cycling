@@ -24,7 +24,7 @@ broken.
   "music_style": "electronic",
   "avatar": "zoe",
   "languages": ["es", "en"],
-  "seed": 3,
+  "look": "clear_summer_midday",
   "tracks": [
     {
       "name": "Warm-up",
@@ -50,7 +50,7 @@ Workout:
 | `music_style` | `electronic`, `rock_metal`, `latin`, `funk_disco` |
 | `avatar` | an avatar of [`avatar/characters/`](../avatar/characters/): `alicia`, `zoe`, `naomi`, `leo`, `max`, `ken` |
 | `languages` | audio tracks of the video (`es`, `en`…) |
-| `seed` | used by every generator (landscape, variations) |
+| `look` | the look of its landscape that its background has, by its id in [`backgrounds/landscapes/`](../backgrounds/README.md#looks). The seed of the map is in the look, not here |
 | `backgrounds_open` | optional: the backgrounds are not finished even if every track has its video. A sentence that says what is still to do, shown in the studio. Remove it when the owner is happy with them |
 
 Track:

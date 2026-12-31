@@ -6,7 +6,7 @@
   "music_style": "funk_disco",
   "avatar": "zoe",
   "languages": ["es", "en"],
-  "seed": 2,
+  "look": "pink_sunrise",
   "tracks": [
   ]
 }

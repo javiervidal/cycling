@@ -1,5 +1,52 @@
 {
   "description": "A dirt path along the shore of a fjord, between dark firs and snowy ranges.",
+  "common": {
+    "in_use": [
+      "fence",
+      "power_line",
+      "grass",
+      "water",
+      "mountains",
+      "knolls",
+      "aerial_grass_rock",
+      "rock_face_03",
+      "snow_02",
+      "rocky_trail",
+      "weathered_planks",
+      "fir_sapling_medium",
+      "rock_moss_set_01",
+      "rock_moss_set_02",
+      "shrub_02",
+      "shrub_03",
+      "fern_02",
+      "tree_stump_01",
+      "norwegian_house",
+      "norwegian_timber_house_17th_century",
+      "red_barn",
+      "fishing_boat_masterjack20",
+      "sheep_hendrikreyneke",
+      "cabin_kjone_fra_karlsrud_norsk_folkemuse",
+      "chimney_smoke",
+      "gulls"
+    ],
+    "proposed": [
+      "torpo_stave_church",
+      "rustic_wooden_dock",
+      "signpost",
+      "megascans_rusty_metal_milk_churn",
+      "megascans_wooden_beehive",
+      "megascans_historic_medieval_farm_log_pile",
+      "five_birch_trees_pack",
+      "quaking_aspen_trees",
+      "cabin_56_norsk_folkemuseum",
+      "geiranger_center_boathouses",
+      "oselvar_wooden_boat",
+      "megascans_mossy_birch_log",
+      "megascans_nordic_forest_tree_uprooted_small",
+      "snow_field_aerial",
+      "rainbow"
+    ]
+  },
   "looks": [
     {
       "id": "clear_summer_midday",
@@ -16,69 +63,11 @@
         "#6f9a3a"
       ],
       "finish": "Vivid colours, darker corners and a soft glow. The camera leans into the bends. Drawn at double size, for clean trees",
-      "drawn": [
-        "kloofendal_48d_partly_cloudy_puresky",
-        "fence",
-        "power_line",
-        "grass",
-        "water",
-        "mountains",
-        "knolls",
-        "aerial_grass_rock",
-        "rock_face_03",
-        "snow_02",
-        "rocky_trail",
-        "weathered_planks",
-        "fir_sapling_medium",
-        "rock_moss_set_01",
-        "rock_moss_set_02",
-        "shrub_02",
-        "shrub_03",
-        "fern_02",
-        "tree_stump_01"
-      ],
+      "made": true,
       "in_use": [
-        "kloofendal_48d_partly_cloudy_puresky",
-        "fence",
-        "power_line",
-        "grass",
-        "water",
-        "mountains",
-        "knolls",
-        "aerial_grass_rock",
-        "rock_face_03",
-        "snow_02",
-        "rocky_trail",
-        "weathered_planks",
-        "fir_sapling_medium",
-        "rock_moss_set_01",
-        "rock_moss_set_02",
-        "shrub_02",
-        "shrub_03",
-        "fern_02",
-        "tree_stump_01"
+        "kloofendal_48d_partly_cloudy_puresky"
       ],
-      "proposed": [
-        "norwegian_house",
-        "norwegian_timber_house_17th_century",
-        "torpo_stave_church",
-        "red_barn",
-        "rustic_wooden_dock",
-        "fishing_boat_masterjack20",
-        "signpost",
-        "sheep_hendrikreyneke",
-        "megascans_rusty_metal_milk_churn",
-        "megascans_wooden_beehive",
-        "megascans_historic_medieval_farm_log_pile",
-        "cabin_56_norsk_folkemuseum",
-        "cabin_kjone_fra_karlsrud_norsk_folkemuse",
-        "geiranger_center_boathouses",
-        "oselvar_wooden_boat",
-        "megascans_mossy_birch_log",
-        "megascans_nordic_forest_tree_uprooted_small",
-        "chimney_smoke",
-        "gulls"
-      ]
+      "proposed": []
     },
     {
       "id": "sunny_mist",
@@ -94,47 +83,11 @@
         "#f3d6a4",
         "#5f8a45"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [
-        "qwantani_sunrise_puresky",
-        "fence",
-        "power_line",
-        "grass",
-        "water",
-        "mountains",
-        "knolls",
-        "aerial_grass_rock",
-        "rock_face_03",
-        "snow_02",
-        "rocky_trail",
-        "weathered_planks",
-        "fir_sapling_medium",
-        "rock_moss_set_01",
-        "rock_moss_set_02",
-        "shrub_02",
-        "shrub_03",
-        "fern_02",
-        "tree_stump_01"
+        "qwantani_sunrise_puresky"
       ],
-      "proposed": [
-        "norwegian_house",
-        "norwegian_timber_house_17th_century",
-        "torpo_stave_church",
-        "red_barn",
-        "rustic_wooden_dock",
-        "fishing_boat_masterjack20",
-        "signpost",
-        "megascans_rusty_metal_milk_churn",
-        "megascans_historic_medieval_farm_log_pile",
-        "cabin_56_norsk_folkemuseum",
-        "cabin_kjone_fra_karlsrud_norsk_folkemuse",
-        "geiranger_center_boathouses",
-        "oselvar_wooden_boat",
-        "megascans_mossy_birch_log",
-        "megascans_nordic_forest_tree_uprooted_small",
-        "chimney_smoke",
-        "gulls"
-      ]
+      "proposed": []
     },
     {
       "id": "golden_evening",
@@ -150,47 +103,11 @@
         "#f3c98b",
         "#8a8c3c"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [
-        "rocky_ridge_puresky",
-        "fence",
-        "power_line",
-        "grass",
-        "water",
-        "mountains",
-        "knolls",
-        "aerial_grass_rock",
-        "rock_face_03",
-        "snow_02",
-        "rocky_trail",
-        "weathered_planks",
-        "fir_sapling_medium",
-        "rock_moss_set_01",
-        "rock_moss_set_02",
-        "shrub_02",
-        "shrub_03",
-        "fern_02",
-        "tree_stump_01"
+        "rocky_ridge_puresky"
       ],
-      "proposed": [
-        "norwegian_house",
-        "norwegian_timber_house_17th_century",
-        "torpo_stave_church",
-        "red_barn",
-        "rustic_wooden_dock",
-        "fishing_boat_masterjack20",
-        "signpost",
-        "megascans_rusty_metal_milk_churn",
-        "megascans_historic_medieval_farm_log_pile",
-        "cabin_56_norsk_folkemuseum",
-        "cabin_kjone_fra_karlsrud_norsk_folkemuse",
-        "geiranger_center_boathouses",
-        "oselvar_wooden_boat",
-        "megascans_mossy_birch_log",
-        "megascans_nordic_forest_tree_uprooted_small",
-        "chimney_smoke",
-        "gulls"
-      ]
+      "proposed": []
     },
     {
       "id": "sun_after_the_rain",
@@ -206,48 +123,10 @@
         "#dfe5ee",
         "#4d8a35"
       ],
-      "drawn": [],
-      "in_use": [
-        "fence",
-        "power_line",
-        "grass",
-        "water",
-        "mountains",
-        "knolls",
-        "aerial_grass_rock",
-        "rock_face_03",
-        "snow_02",
-        "rocky_trail",
-        "weathered_planks",
-        "fir_sapling_medium",
-        "rock_moss_set_01",
-        "rock_moss_set_02",
-        "shrub_02",
-        "shrub_03",
-        "fern_02",
-        "tree_stump_01"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
-        "table_mountain_1_puresky",
-        "norwegian_house",
-        "norwegian_timber_house_17th_century",
-        "torpo_stave_church",
-        "red_barn",
-        "rustic_wooden_dock",
-        "fishing_boat_masterjack20",
-        "signpost",
-        "sheep_hendrikreyneke",
-        "megascans_rusty_metal_milk_churn",
-        "megascans_historic_medieval_farm_log_pile",
-        "cabin_56_norsk_folkemuseum",
-        "cabin_kjone_fra_karlsrud_norsk_folkemuse",
-        "geiranger_center_boathouses",
-        "oselvar_wooden_boat",
-        "megascans_mossy_birch_log",
-        "megascans_nordic_forest_tree_uprooted_small",
-        "chimney_smoke",
-        "gulls",
-        "rainbow"
+        "table_mountain_1_puresky"
       ]
     },
     {
@@ -264,47 +143,10 @@
         "#d6e2ee",
         "#e3e8ec"
       ],
-      "drawn": [],
-      "in_use": [
-        "fence",
-        "power_line",
-        "grass",
-        "water",
-        "mountains",
-        "knolls",
-        "aerial_grass_rock",
-        "rock_face_03",
-        "snow_02",
-        "rocky_trail",
-        "weathered_planks",
-        "fir_sapling_medium",
-        "rock_moss_set_01",
-        "rock_moss_set_02",
-        "shrub_02",
-        "shrub_03",
-        "fern_02",
-        "tree_stump_01"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
-        "qwantani_mid_morning_puresky",
-        "norwegian_house",
-        "norwegian_timber_house_17th_century",
-        "torpo_stave_church",
-        "red_barn",
-        "rustic_wooden_dock",
-        "fishing_boat_masterjack20",
-        "signpost",
-        "megascans_rusty_metal_milk_churn",
-        "megascans_historic_medieval_farm_log_pile",
-        "cabin_56_norsk_folkemuseum",
-        "cabin_kjone_fra_karlsrud_norsk_folkemuse",
-        "geiranger_center_boathouses",
-        "oselvar_wooden_boat",
-        "megascans_mossy_birch_log",
-        "megascans_nordic_forest_tree_uprooted_small",
-        "snow_field_aerial",
-        "chimney_smoke",
-        "gulls"
+        "qwantani_mid_morning_puresky"
       ]
     },
     {
@@ -321,49 +163,10 @@
         "#cfe0f2",
         "#b07a2c"
       ],
-      "drawn": [],
-      "in_use": [
-        "fence",
-        "power_line",
-        "grass",
-        "water",
-        "mountains",
-        "knolls",
-        "aerial_grass_rock",
-        "rock_face_03",
-        "snow_02",
-        "rocky_trail",
-        "weathered_planks",
-        "fir_sapling_medium",
-        "rock_moss_set_01",
-        "rock_moss_set_02",
-        "shrub_02",
-        "shrub_03",
-        "fern_02",
-        "tree_stump_01"
-      ],
+      "made": false,
+      "in_use": [],
       "proposed": [
-        "rustig_koppie_puresky",
-        "norwegian_house",
-        "norwegian_timber_house_17th_century",
-        "torpo_stave_church",
-        "red_barn",
-        "rustic_wooden_dock",
-        "fishing_boat_masterjack20",
-        "signpost",
-        "sheep_hendrikreyneke",
-        "megascans_rusty_metal_milk_churn",
-        "megascans_historic_medieval_farm_log_pile",
-        "five_birch_trees_pack",
-        "quaking_aspen_trees",
-        "cabin_56_norsk_folkemuseum",
-        "cabin_kjone_fra_karlsrud_norsk_folkemuse",
-        "geiranger_center_boathouses",
-        "oselvar_wooden_boat",
-        "megascans_mossy_birch_log",
-        "megascans_nordic_forest_tree_uprooted_small",
-        "chimney_smoke",
-        "gulls"
+        "rustig_koppie_puresky"
       ]
     }
   ],
@@ -854,10 +657,15 @@
       "id": "aa90abc",
       "kind": "model",
       "name": "Norwegian house",
-      "use": "red wooden houses by the fjord",
+      "use": "hamlet of wooden houses by the fjord",
       "rules": [
         {
-          "text": "Once per track at most"
+          "text": "A different hamlet in each track, only where it is seen well: some tracks, like the climbs, have none. 3 or 4 of these houses, each with its own colour and turned its own way, and one always with the red walls of the model",
+          "in": "_setup_hamlet"
+        },
+        {
+          "text": "On a clear peninsula, never an island: its neck and a trail join it to the path. In the distance, seen from 15 m over the water or more",
+          "in": "HAMLET_FROM"
         }
       ],
       "source": "Sketchfab",
@@ -872,7 +680,12 @@
       "kind": "model",
       "name": "17th Century Norwegian Timber House",
       "use": "old timber house on a stone base",
-      "rules": [],
+      "rules": [
+        {
+          "text": "One in each hamlet",
+          "in": "old_house"
+        }
+      ],
       "source": "Sketchfab",
       "url": "https://sketchfab.com/3d-models/305408efddf24852bea24d8587de49bc",
       "license": "CC-BY 4.0",
@@ -902,7 +715,16 @@
       "kind": "model",
       "name": "Red Barn",
       "use": "barn on a stone base",
-      "rules": [],
+      "rules": [
+        {
+          "text": "One per track, alone, 32 m from the path or more",
+          "in": "lone"
+        },
+        {
+          "text": "In a place that is not steep, with its own trail to the path",
+          "in": "_setup_lone"
+        }
+      ],
       "source": "Sketchfab",
       "url": "https://sketchfab.com/3d-models/906b74a1b8d7443eb66545dcc8a1b1c7",
       "license": "CC-BY 4.0",
@@ -928,7 +750,16 @@
       "kind": "model",
       "name": "Fishing Boat",
       "use": "fishing boat at anchor",
-      "rules": [],
+      "rules": [
+        {
+          "text": "2 or 3 per track, together, out in the fjord: 120 m from any coast or more",
+          "in": "BOAT_COAST"
+        },
+        {
+          "text": "In sight of the hamlet's best view. In a track without one, anywhere they can be seen",
+          "in": "_setup_boats"
+        }
+      ],
       "source": "Sketchfab",
       "url": "https://sketchfab.com/3d-models/649c006b72e748bf84e7cda011faaff2",
       "license": "CC-BY 4.0",
@@ -960,10 +791,12 @@
       "use": "sheep in the meadows",
       "rules": [
         {
-          "text": "In herds of 5 to 10"
+          "text": "2 or 3 herds per track, of 5 to 10",
+          "in": "herds"
         },
         {
-          "text": "Still and far away"
+          "text": "Not near, 40 m from the path or more, and not on a steep slope. They stand still",
+          "in": "_setup_herds"
         }
       ],
       "source": "Sketchfab",
@@ -1062,7 +895,12 @@
       "use": "wooden storehouse with a grass roof (scan)",
       "rules": [
         {
-          "text": "Simplify first: it has 498,000 faces"
+          "text": "One per track, alone, not very near: 50 m from the path or more",
+          "in": "lone"
+        },
+        {
+          "text": "In a place that is not steep, with its own trail to the path",
+          "in": "_setup_lone"
         }
       ],
       "source": "Sketchfab",
@@ -1146,18 +984,28 @@
       "kind": "built",
       "name": "Smoke from the chimneys",
       "use": "smoke of the houses",
-      "rules": [],
+      "rules": [
+        {
+          "text": "In 1 or 2 houses of each hamlet",
+          "in": "smoke"
+        }
+      ],
       "source": "Made here",
-      "how": "To make: particles"
+      "how": "Soft puffs that rise with the clock of the track (shaders/smoke.gdshader)"
     },
     "gulls": {
       "id": "6cd086a",
       "kind": "built",
       "name": "Gulls",
       "use": "gulls over the water",
-      "rules": [],
+      "rules": [
+        {
+          "text": "One flock of 5 to 10 per track, not far from the boats, flying around",
+          "in": "_setup_gulls"
+        }
+      ],
       "source": "Made here",
-      "how": "To make: a few flying shapes"
+      "how": "A small model made in code, which beats its wings (shaders/gull.gdshader)"
     },
     "rainbow": {
       "id": "908d23a",

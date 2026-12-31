@@ -154,7 +154,7 @@ def in_r2(song: dict) -> bool:
         return bool(keys)
 
 
-def track_view(track: dict, start: int) -> dict:
+def track_view(track: dict, start: int, start_m: float) -> dict:
     song, seconds = song_view(track), fit.length(track)
     if song is None:
         state = "no_song"
@@ -166,7 +166,7 @@ def track_view(track: dict, start: int) -> dict:
         state = "synced"
     else:
         state = "adapted" if song["local"] else "not_local"
-    return {**track, "start_s": start, "length_s": seconds, "state": state, "song": song}
+    return {**track, "start_s": start, "length_s": seconds, "start_m": start_m, "length_m": backgrounds.meters(track), "state": state, "song": song}
 
 
 def track_parts(state: str, background: str) -> dict:
@@ -192,21 +192,22 @@ def workout_view(path: pathlib.Path) -> dict:
     try:
         c = json.loads(path.read_text())
         errors = validate.validate(c)
-        tracks, t, scripts = [], 0, check.read_all(c)
+        tracks, t, m, scripts = [], 0, 0, check.read_all(c)
         for track in c["tracks"]:
             speech = scripts.get(track["name"])
-            tracks.append(track_view(track, t) | {"speech": speech and speech_view(*speech, track, c["languages"])})
+            tracks.append(track_view(track, t, m) | {"speech": speech and speech_view(*speech, track, c["languages"])})
             t += tracks[-1]["length_s"]
+            m += tracks[-1]["length_m"]
         manifest = r2.load()
         clips = [r2.state(c, i, manifest) for i in range(len(tracks))]
         rendered = sum(clip != "none" for clip in clips)
         for i, (track, clip) in enumerate(zip(tracks, clips)):
             track |= {"parts": track_parts(track["state"], clip), "uploading": UPLOADS.get((path.stem, i))}
-    except (json.JSONDecodeError, KeyError, TypeError) as e:
+    except (json.JSONDecodeError, KeyError, TypeError, looks.LookError) as e:
         return {**base, "title": path.stem, "stage": "broken", "errors": [f"cannot read the file: {e!r}"], "tracks": []}
     songs = sum(x["state"] not in ("no_song", "missing", "to_write") for x in tracks)
     adapted = sum(x["state"] in ("adapted", "synced") for x in tracks)
-    return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t,
+    return {**base, **{k: v for k, v in c.items() if k not in ("id", "tracks")}, "tracks": tracks, "length_s": t, "length_m": m,
             "errors": errors, "songs": songs, "adapted": adapted, "backgrounds": rendered,
             "parts": {"credits": "none", "video": "none"},      # of the whole workout: nothing makes them yet
             "stage": stage_of(tracks, adapted, rendered, errors, bool(c.get("backgrounds_open")))}
@@ -229,7 +230,7 @@ def genre_names() -> dict:
 
 def library() -> dict:
     return {"revision": library_revision(), "levels": validate.LEVELS, "level_names": validate.LEVEL_NAMES,
-            "styles": validate.MUSIC_STYLES, "genres": genre_names(), "landscapes": validate.LANDSCAPES,
+            "styles": validate.MUSIC_STYLES, "genres": genre_names(), "landscapes": validate.LANDSCAPES, "looks": {k: validate.look_names(k) for k in validate.LANDSCAPES},
             "zone_colours": validate.ZONE_COLOURS,
             "resistance": [{"up_to": top, "name": name["en"].removesuffix(" resistance")} for top, name in validate.RESISTANCE],
             "workouts": [summary(p) for p in sorted(WORKOUTS.glob("*.json"))]}
@@ -303,13 +304,13 @@ def avatar_list() -> dict:
 
 
 def background_list() -> dict:
-    """The landscapes of the workouts, with the looks and the assets of backgrounds/landscapes/. The seed of a workout is its
-    map, so it says which look the workout has."""
+    """The landscapes of the workouts, with the looks and the assets of backgrounds/landscapes/. Each workout
+    names its look."""
     played = {}
     for path in sorted(WORKOUTS.glob("*.json")):
         try:
             c = json.loads(path.read_text())
-            played.setdefault((c["landscape"], c["seed"]), []).append({"id": path.stem, "title": c.get("title") or path.stem})
+            played.setdefault((c["landscape"], c["look"]), []).append({"id": path.stem, "title": c.get("title") or path.stem})
         except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
             continue        # its own page says what is wrong
 
@@ -321,7 +322,7 @@ def background_list() -> dict:
         try:
             data = looks.load(landscape)
             return {**base, **data, "problems": looks.problems(landscape, data), "looks": [
-                {**x, "picture": link(looks.picture(landscape, x["id"])), "workouts": played.get((landscape, x["seed"]), [])} for x in data["looks"]],
+                {**x, "picture": link(looks.picture(landscape, x["id"])), "workouts": played.get((landscape, x["id"]), [])} for x in data["looks"]],
                 "assets": {k: {**a, "picture": link(looks.thumbnail(k))} for k, a in data["assets"].items()}}
         except (looks.LookError, ValueError, KeyError, TypeError, AttributeError) as e:
             return {**base, "description": "", "looks": [], "assets": {}, "to_find": [], "problems": [f"cannot read its file: {e}"]}

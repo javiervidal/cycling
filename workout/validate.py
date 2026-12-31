@@ -19,6 +19,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SONGS = ROOT.parent / "music" / "songs"
+BACKGROUNDS = ROOT.parent / "backgrounds" / "landscapes"
 
 # Workout format: README.md (repo root), section "Workouts".
 LEVELS = {
@@ -99,6 +100,12 @@ def workout_id(c: dict) -> str:
     return f"{c['level']}_{place}_{c['music_style']}_{c['avatar']}"
 
 
+def look_names(landscape: str) -> dict:
+    """The looks of a landscape, by their id. The seed of its map is in each one."""
+    path = BACKGROUNDS / f"{landscape}.json"
+    return {x["id"]: x["name"] for x in json.loads(path.read_text())["looks"]} if path.exists() else {}
+
+
 def validate(c: dict) -> list:
     err = []
 
@@ -108,7 +115,7 @@ def validate(c: dict) -> list:
             return False
         return True
 
-    for k in ("id", "title", "level", "landscape", "music_style", "avatar", "languages", "seed", "tracks"):
+    for k in ("id", "title", "level", "landscape", "music_style", "avatar", "languages", "look", "tracks"):
         need(c, k, "workout")
     if err:
         return err
@@ -119,10 +126,12 @@ def validate(c: dict) -> list:
         err.append(f"workout: unknown music_style '{c['music_style']}' ({', '.join(MUSIC_STYLES)})")
     if c["landscape"] not in LANDSCAPES:
         err.append(f"workout: unknown landscape '{c['landscape']}' ({', '.join(LANDSCAPES)})")
+    elif c["look"] not in (names := look_names(c["landscape"])):
+        err.append(f"workout: {LANDSCAPES[c['landscape']]} has no look '{c['look']}' ({', '.join(names)})")
     if c["avatar"] not in AVATARS:
         err.append(f"workout: unknown avatar '{c['avatar']}' ({', '.join(sorted(AVATARS))})")
-    if not isinstance(c["seed"], int):
-        err.append("workout: seed must be an integer")
+    if "seed" in c:
+        err.append("workout: the seed belongs to the look (backgrounds/landscapes/), not to the workout")
     if not isinstance(why := c.get("backgrounds_open", "-"), str) or not why.strip():
         err.append("workout: backgrounds_open must be a text that says what is still to do")
     if c["landscape"] in LANDSCAPES and c["music_style"] in MUSIC_STYLES and c["avatar"] in AVATARS:

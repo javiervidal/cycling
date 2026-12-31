@@ -6,7 +6,7 @@
   "music_style": "latin",
   "avatar": "zoe",
   "languages": ["es", "en"],
-  "seed": 2,
+  "look": "african_sunset",
   "tracks": [
   ]
 }

@@ -6,7 +6,7 @@
   "music_style": "electronic",
   "avatar": "max",
   "languages": ["es", "en"],
-  "seed": 5,
+  "look": "snow_on_lava",
   "tracks": [
   ]
 }

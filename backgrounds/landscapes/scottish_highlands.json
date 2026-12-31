@@ -1,5 +1,26 @@
 {
   "description": "A gravel track over open moorland, with stone walls, lochs and round, bare hills.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "blendkit_barn",
+      "sheep_shed",
+      "ruthven_barracks",
+      "sheep_hendrikreyneke",
+      "scots_pine_trees_set",
+      "megascans_bilberry",
+      "megascans_tundra_grass",
+      "megascans_mossy_stone_wall",
+      "ruins_on_the_law_scotland",
+      "rock_moss_set_01",
+      "grass_medium_01",
+      "Rock064",
+      "mossy_rock",
+      "lichen_rock",
+      "gravel_road",
+      "stacked_stone_wall"
+    ]
+  },
   "looks": [
     {
       "id": "heather_in_bloom",
@@ -15,28 +36,12 @@
         "#d8dfe7",
         "#8f5f9a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloofendal_38d_partly_cloudy_puresky",
-        "blendkit_barn",
-        "sheep_shed",
-        "ruthven_barracks",
-        "sheep_hendrikreyneke",
         "highland_cattle_cow",
-        "scots_pine_trees_set",
-        "heather",
-        "megascans_bilberry",
-        "megascans_tundra_grass",
-        "megascans_mossy_stone_wall",
-        "ruins_on_the_law_scotland",
-        "rock_moss_set_01",
-        "grass_medium_01",
-        "Rock064",
-        "mossy_rock",
-        "lichen_rock",
-        "gravel_road",
-        "stacked_stone_wall"
+        "heather"
       ]
     },
     {
@@ -53,27 +58,11 @@
         "#dbe5ef",
         "#76913d"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloofendal_48d_partly_cloudy_puresky",
-        "blendkit_barn",
-        "sheep_shed",
-        "ruthven_barracks",
-        "sheep_hendrikreyneke",
-        "highland_cattle_cow",
-        "scots_pine_trees_set",
-        "megascans_bilberry",
-        "megascans_tundra_grass",
-        "megascans_mossy_stone_wall",
-        "ruins_on_the_law_scotland",
-        "rock_moss_set_01",
-        "grass_medium_01",
-        "Rock064",
-        "mossy_rock",
-        "lichen_rock",
-        "gravel_road",
-        "stacked_stone_wall"
+        "highland_cattle_cow"
       ]
     },
     {
@@ -90,28 +79,12 @@
         "#e8c4b4",
         "#66744f"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "citrus_orchard_road_puresky",
-        "blendkit_barn",
-        "sheep_shed",
-        "ruthven_barracks",
         "ballymeanoch_stones",
-        "sheep_hendrikreyneke",
-        "scots_pine_trees_set",
-        "megascans_bilberry",
-        "megascans_tundra_grass",
-        "megascans_mossy_stone_wall",
-        "ruins_on_the_law_scotland",
-        "venus_a_shetland_fourareen",
-        "rock_moss_set_01",
-        "grass_medium_01",
-        "Rock064",
-        "mossy_rock",
-        "lichen_rock",
-        "gravel_road",
-        "stacked_stone_wall"
+        "venus_a_shetland_fourareen"
       ]
     },
     {
@@ -128,29 +101,13 @@
         "#dfe5ee",
         "#6d8a35"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "table_mountain_1_puresky",
-        "blendkit_barn",
-        "sheep_shed",
-        "ruthven_barracks",
         "stone_bridge_xplanepilot",
         "blendkit_telephone_booth",
-        "sheep_hendrikreyneke",
-        "scots_pine_trees_set",
-        "megascans_bracken_fern",
-        "megascans_bilberry",
-        "megascans_tundra_grass",
-        "megascans_mossy_stone_wall",
-        "ruins_on_the_law_scotland",
-        "rock_moss_set_01",
-        "grass_medium_01",
-        "Rock064",
-        "mossy_rock",
-        "lichen_rock",
-        "gravel_road",
-        "stacked_stone_wall"
+        "megascans_bracken_fern"
       ]
     },
     {
@@ -167,29 +124,13 @@
         "#f0dba0",
         "#b0803a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "wasteland_clouds_puresky",
-        "blendkit_barn",
-        "sheep_shed",
-        "ruthven_barracks",
         "ballymeanoch_stones",
         "stone_bridge_xplanepilot",
-        "sheep_hendrikreyneke",
-        "scots_pine_trees_set",
-        "megascans_bracken_fern",
-        "megascans_bilberry",
-        "megascans_tundra_grass",
-        "megascans_mossy_stone_wall",
-        "ruins_on_the_law_scotland",
-        "rock_moss_set_01",
-        "grass_medium_01",
-        "Rock064",
-        "mossy_rock",
-        "lichen_rock",
-        "gravel_road",
-        "stacked_stone_wall"
+        "megascans_bracken_fern"
       ]
     },
     {
@@ -206,26 +147,10 @@
         "#f1dcb8",
         "#a39a78"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
-        "kloppenheim_06_puresky",
-        "blendkit_barn",
-        "sheep_shed",
-        "ruthven_barracks",
-        "sheep_hendrikreyneke",
-        "scots_pine_trees_set",
-        "megascans_bilberry",
-        "megascans_tundra_grass",
-        "megascans_mossy_stone_wall",
-        "ruins_on_the_law_scotland",
-        "rock_moss_set_01",
-        "grass_medium_01",
-        "Rock064",
-        "mossy_rock",
-        "lichen_rock",
-        "gravel_road",
-        "stacked_stone_wall"
+        "kloppenheim_06_puresky"
       ]
     }
   ],

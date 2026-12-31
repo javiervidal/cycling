@@ -6,7 +6,7 @@
   "music_style": "electronic",
   "avatar": "naomi",
   "languages": ["es", "en"],
-  "seed": 3,
+  "look": "black_sand_and_glacier",
   "tracks": [
   ]
 }

@@ -6,7 +6,7 @@
   "music_style": "electronic",
   "avatar": "max",
   "languages": ["es", "en"],
-  "seed": 5,
+  "look": "golden_autumn_moor",
   "tracks": [
   ]
 }

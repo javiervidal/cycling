@@ -1,5 +1,21 @@
 {
   "description": "A quiet path under cherry trees in blossom, by rivers, old walls and wooden temples.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "cherry_blossom_trees",
+      "japanese_cherry_tree_medium_poly",
+      "japanese_torii_gate_game_asset",
+      "torii_gate_at_kinosaki_japan",
+      "japanese_stone_lanterns",
+      "megascans_japanese_stone_lantern",
+      "megascans_japanese_stone_bridge",
+      "nachi_three_story_pagoda",
+      "megascans_japanese_mossy_boulder",
+      "rock_moss_set_01",
+      "japanese_stone_wall"
+    ]
+  },
   "looks": [
     {
       "id": "full_bloom",
@@ -15,24 +31,13 @@
         "#e6dbe8",
         "#efb9c8"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "rustig_koppie_puresky",
         "japanese_village_house",
         "japanese_red_bridge",
         "japanese_garden_bench",
-        "cherry_blossom_trees",
-        "japanese_cherry_tree_medium_poly",
-        "japanese_torii_gate_game_asset",
-        "torii_gate_at_kinosaki_japan",
-        "japanese_stone_lanterns",
-        "megascans_japanese_stone_lantern",
-        "megascans_japanese_stone_bridge",
-        "nachi_three_story_pagoda",
-        "megascans_japanese_mossy_boulder",
-        "rock_moss_set_01",
-        "japanese_stone_wall",
         "flower_scattered_dirt",
         "falling_petals"
       ]
@@ -51,25 +56,14 @@
         "#efe6ea",
         "#e2a5b8"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "aristea_wreck_puresky",
         "japanese_red_bridge",
         "megascans_japanese_park_stairs",
         "japanese_garden_bench",
-        "cherry_blossom_trees",
-        "japanese_cherry_tree_medium_poly",
-        "japanese_torii_gate_game_asset",
-        "torii_gate_at_kinosaki_japan",
-        "japanese_stone_lanterns",
-        "megascans_japanese_stone_lantern",
-        "megascans_japanese_stone_bridge",
-        "nachi_three_story_pagoda",
         "horyu_ji_temple",
-        "megascans_japanese_mossy_boulder",
-        "rock_moss_set_01",
-        "japanese_stone_wall",
         "flower_scattered_dirt",
         "falling_petals"
       ]
@@ -88,7 +82,7 @@
         "#f3cd98",
         "#6d8a45"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_sunrise_puresky",
@@ -96,21 +90,10 @@
         "megascans_japanese_komainu_statue",
         "megascans_japanese_park_stairs",
         "megascans_japanese_shrine_stone_floor",
-        "cherry_blossom_trees",
-        "japanese_cherry_tree_medium_poly",
-        "japanese_torii_gate_game_asset",
-        "torii_gate_at_kinosaki_japan",
-        "japanese_stone_lanterns",
-        "megascans_japanese_stone_lantern",
-        "megascans_japanese_stone_bridge",
         "siramori_jinja",
-        "nachi_three_story_pagoda",
         "horyu_ji_temple",
         "sh_k_ji_temple_gate_kyoto_japan",
-        "megascans_japanese_mossy_boulder",
         "moss_01",
-        "rock_moss_set_01",
-        "japanese_stone_wall",
         "stone_pathway"
       ]
     },
@@ -128,23 +111,12 @@
         "#e3e9f1",
         "#c9a3ad"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_mid_morning_puresky",
         "blendkit_japanese_l_house",
-        "megascans_wooden_boat",
-        "cherry_blossom_trees",
-        "japanese_cherry_tree_medium_poly",
-        "japanese_torii_gate_game_asset",
-        "torii_gate_at_kinosaki_japan",
-        "japanese_stone_lanterns",
-        "megascans_japanese_stone_lantern",
-        "megascans_japanese_stone_bridge",
-        "nachi_three_story_pagoda",
-        "megascans_japanese_mossy_boulder",
-        "rock_moss_set_01",
-        "japanese_stone_wall"
+        "megascans_wooden_boat"
       ]
     },
     {
@@ -161,7 +133,7 @@
         "#e2d6cf",
         "#a57f7a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_dusk_1_puresky",
@@ -169,19 +141,8 @@
         "blendkit_japanese_house",
         "megascans_japanese_wooden_lamp",
         "megascans_wooden_boat",
-        "cherry_blossom_trees",
-        "japanese_cherry_tree_medium_poly",
-        "japanese_torii_gate_game_asset",
-        "torii_gate_at_kinosaki_japan",
-        "japanese_stone_lanterns",
-        "megascans_japanese_stone_lantern",
-        "megascans_japanese_stone_bridge",
         "japanese_house_minka",
         "blendkit_japanese_zen_shrine",
-        "nachi_three_story_pagoda",
-        "megascans_japanese_mossy_boulder",
-        "rock_moss_set_01",
-        "japanese_stone_wall",
         "stone_pathway"
       ]
     },
@@ -199,26 +160,15 @@
         "#d8dfe7",
         "#6f9f4a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloofendal_38d_partly_cloudy_puresky",
         "blendkit_japanese_l_house",
         "nakata_rice_terraces",
         "kasa_jizo",
-        "cherry_blossom_trees",
-        "japanese_cherry_tree_medium_poly",
         "free_bamboo_set",
-        "japanese_torii_gate_game_asset",
-        "torii_gate_at_kinosaki_japan",
-        "japanese_stone_lanterns",
-        "megascans_japanese_stone_lantern",
-        "megascans_japanese_stone_bridge",
         "japanese_house_minka",
-        "nachi_three_story_pagoda",
-        "megascans_japanese_mossy_boulder",
-        "rock_moss_set_01",
-        "japanese_stone_wall",
         "rice_field_water"
       ]
     }

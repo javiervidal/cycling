@@ -6,7 +6,7 @@
   "music_style": "funk_disco",
   "avatar": "naomi",
   "languages": ["es", "en"],
-  "seed": 3,
+  "look": "temple_at_first_light",
   "tracks": [
   ]
 }

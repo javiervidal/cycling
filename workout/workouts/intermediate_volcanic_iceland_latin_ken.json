@@ -6,7 +6,7 @@
   "music_style": "latin",
   "avatar": "ken",
   "languages": ["es", "en"],
-  "seed": 6,
+  "look": "wind_on_the_black_beach",
   "tracks": [
   ]
 }

@@ -1,5 +1,25 @@
 {
   "description": "A path covered in leaves through a forest of oaks, ash and aspens in full colour.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "wooden_log_cabin",
+      "log_pile_meerschaum",
+      "plantcatalog_black_poplar",
+      "oak_trees_pack_17_variations",
+      "plantcatalog_red_oak_leaf_litter",
+      "plantcatalog_male_fern",
+      "megascans_mossy_log",
+      "tree_stump_01",
+      "fern_02",
+      "root_cluster_01",
+      "dead_tree_trunk",
+      "ez-tree",
+      "leaves_forest_ground",
+      "brown_mud_leaves_01",
+      "falling_leaves"
+    ]
+  },
   "looks": [
     {
       "id": "peak_of_colour",
@@ -15,28 +35,13 @@
         "#dbe2ee",
         "#c4661f"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloppenheim_05_puresky",
-        "wooden_log_cabin",
         "covered_bridge",
-        "log_pile_meerschaum",
         "plantcatalog_northern_red_oak",
-        "plantcatalog_black_poplar",
-        "oak_trees_pack_17_variations",
-        "maple_trees",
-        "plantcatalog_red_oak_leaf_litter",
-        "plantcatalog_male_fern",
-        "megascans_mossy_log",
-        "tree_stump_01",
-        "fern_02",
-        "root_cluster_01",
-        "dead_tree_trunk",
-        "ez-tree",
-        "leaves_forest_ground",
-        "brown_mud_leaves_01",
-        "falling_leaves"
+        "maple_trees"
       ]
     },
     {
@@ -53,29 +58,14 @@
         "#f3cd98",
         "#7d5128"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_sunrise_puresky",
-        "wooden_log_cabin",
         "old_bridge_noodlepoodle",
-        "log_pile_meerschaum",
         "realistic_deer",
         "plantcatalog_northern_red_oak",
-        "plantcatalog_black_poplar",
-        "oak_trees_pack_17_variations",
-        "plantcatalog_red_oak_leaf_litter",
-        "plantcatalog_male_fern",
-        "megascans_mossy_log",
-        "tree_stump_01",
-        "fern_02",
-        "root_cluster_01",
-        "dead_tree_trunk",
-        "ez-tree",
-        "ScatteredLeaves009",
-        "leaves_forest_ground",
-        "brown_mud_leaves_01",
-        "falling_leaves"
+        "ScatteredLeaves009"
       ]
     },
     {
@@ -92,28 +82,13 @@
         "#eadfc4",
         "#d9a62b"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_afternoon_puresky",
-        "wooden_log_cabin",
         "old_hunting_tower",
-        "log_pile_meerschaum",
-        "plantcatalog_black_poplar",
-        "oak_trees_pack_17_variations",
         "quaking_aspen_trees",
-        "plantcatalog_red_oak_leaf_litter",
-        "plantcatalog_male_fern",
-        "megascans_mossy_log",
-        "tree_stump_01",
-        "fern_02",
-        "root_cluster_01",
-        "dead_tree_trunk",
-        "ez-tree",
-        "ScatteredLeaves008",
-        "leaves_forest_ground",
-        "brown_mud_leaves_01",
-        "falling_leaves"
+        "ScatteredLeaves008"
       ]
     },
     {
@@ -130,31 +105,16 @@
         "#f0dba0",
         "#9a4422"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "wasteland_clouds_puresky",
-        "wooden_log_cabin",
         "covered_bridge",
-        "log_pile_meerschaum",
         "plantcatalog_northern_red_oak",
-        "plantcatalog_black_poplar",
-        "oak_trees_pack_17_variations",
         "maple_trees",
-        "plantcatalog_red_oak_leaf_litter",
-        "plantcatalog_male_fern",
         "megascans_bolete_mushrooms",
-        "megascans_mossy_log",
         "old_bridge_in_graves_park_sheffield",
-        "tree_stump_01",
-        "fern_02",
-        "root_cluster_01",
-        "dead_tree_trunk",
-        "ez-tree",
-        "leaves_forest_ground",
-        "forest_leaves_02",
-        "brown_mud_leaves_01",
-        "falling_leaves"
+        "forest_leaves_02"
       ]
     },
     {
@@ -171,28 +131,13 @@
         "#f3c98b",
         "#a8683a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "rocky_ridge_puresky",
-        "wooden_log_cabin",
         "old_hunting_tower",
-        "log_pile_meerschaum",
         "blendkit_logs_stack_with_tarp",
-        "plantcatalog_black_poplar",
-        "oak_trees_pack_17_variations",
-        "plantcatalog_red_oak_leaf_litter",
-        "plantcatalog_male_fern",
-        "megascans_mossy_log",
-        "tree_stump_01",
-        "fern_02",
-        "root_cluster_01",
-        "dead_tree_trunk",
-        "ez-tree",
-        "ScatteredLeaves009",
-        "leaves_forest_ground",
-        "brown_mud_leaves_01",
-        "falling_leaves"
+        "ScatteredLeaves009"
       ]
     },
     {
@@ -209,30 +154,15 @@
         "#d8dfe7",
         "#8a8f35"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloofendal_38d_partly_cloudy_puresky",
-        "wooden_log_cabin",
         "old_bridge_noodlepoodle",
-        "log_pile_meerschaum",
         "wooden_park_bench",
         "wooden_picnic_table",
-        "plantcatalog_black_poplar",
-        "oak_trees_pack_17_variations",
-        "plantcatalog_red_oak_leaf_litter",
-        "plantcatalog_male_fern",
         "megascans_bolete_mushrooms",
-        "megascans_mossy_log",
-        "tree_stump_01",
-        "fern_02",
-        "root_cluster_01",
-        "dead_tree_trunk",
-        "ez-tree",
-        "ScatteredLeaves008",
-        "leaves_forest_ground",
-        "brown_mud_leaves_01",
-        "falling_leaves"
+        "ScatteredLeaves008"
       ]
     }
   ],

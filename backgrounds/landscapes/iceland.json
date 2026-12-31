@@ -1,5 +1,28 @@
 {
   "description": "A dark gravel track over lava fields covered in moss, between volcanoes and glacier rivers.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "church_at_hvalsnes",
+      "happiness_cairn",
+      "megascans_icelandic_mossy_rock_formation",
+      "megascans_icelandic_moss_clusters",
+      "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
+      "megascans_huge_icelandic_lava_cliff",
+      "megascans_icelandic_lava_outcrop",
+      "iceland_basalt_canyon",
+      "fingal_s_cave",
+      "moss_01",
+      "Moss002",
+      "Rock035",
+      "dark_rock",
+      "dark_rock_02",
+      "lichen_rock",
+      "gravelly_sand",
+      "basalt_columns",
+      "waterfalls"
+    ]
+  },
   "looks": [
     {
       "id": "green_moss",
@@ -15,30 +38,12 @@
         "#cfdde9",
         "#7aa534"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloofendal_48d_partly_cloudy_puresky",
-        "church_at_hvalsnes",
         "old_farm_house_iceland",
-        "happiness_cairn",
-        "horse_victorberdugo1",
-        "megascans_icelandic_mossy_rock_formation",
-        "megascans_icelandic_moss_clusters",
-        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
-        "megascans_huge_icelandic_lava_cliff",
-        "megascans_icelandic_lava_outcrop",
-        "iceland_basalt_canyon",
-        "fingal_s_cave",
-        "moss_01",
-        "Moss002",
-        "Rock035",
-        "dark_rock",
-        "dark_rock_02",
-        "lichen_rock",
-        "gravelly_sand",
-        "basalt_columns",
-        "waterfalls"
+        "horse_victorberdugo1"
       ]
     },
     {
@@ -55,30 +60,12 @@
         "#f6c27a",
         "#5b5236"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "syferfontein_0d_clear_puresky",
-        "church_at_hvalsnes",
         "old_farm_house_iceland",
-        "happiness_cairn",
-        "horse_victorberdugo1",
-        "megascans_icelandic_mossy_rock_formation",
-        "megascans_icelandic_moss_clusters",
-        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
-        "megascans_huge_icelandic_lava_cliff",
-        "megascans_icelandic_lava_outcrop",
-        "iceland_basalt_canyon",
-        "fingal_s_cave",
-        "moss_01",
-        "Moss002",
-        "Rock035",
-        "dark_rock",
-        "dark_rock_02",
-        "lichen_rock",
-        "gravelly_sand",
-        "basalt_columns",
-        "waterfalls"
+        "horse_victorberdugo1"
       ]
     },
     {
@@ -95,29 +82,11 @@
         "#dfe3e8",
         "#34363a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "aristea_wreck_puresky",
-        "church_at_hvalsnes",
-        "piaggio_p_166_wreck",
-        "happiness_cairn",
-        "megascans_icelandic_mossy_rock_formation",
-        "megascans_icelandic_moss_clusters",
-        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
-        "megascans_huge_icelandic_lava_cliff",
-        "megascans_icelandic_lava_outcrop",
-        "iceland_basalt_canyon",
-        "fingal_s_cave",
-        "moss_01",
-        "Moss002",
-        "Rock035",
-        "dark_rock",
-        "dark_rock_02",
-        "lichen_rock",
-        "gravelly_sand",
-        "basalt_columns",
-        "waterfalls"
+        "piaggio_p_166_wreck"
       ]
     },
     {
@@ -134,29 +103,11 @@
         "#f0ead2",
         "#c9853f"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "quarry_04_puresky",
-        "church_at_hvalsnes",
-        "happiness_cairn",
-        "megascans_icelandic_mossy_rock_formation",
-        "megascans_icelandic_moss_clusters",
-        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
-        "megascans_huge_icelandic_lava_cliff",
-        "megascans_icelandic_lava_outcrop",
-        "iceland_basalt_canyon",
-        "fingal_s_cave",
-        "moss_01",
-        "Moss002",
-        "Rock035",
-        "dark_rock",
-        "dark_rock_02",
-        "lichen_rock",
-        "gravelly_sand",
-        "basalt_columns",
-        "steam",
-        "waterfalls"
+        "steam"
       ]
     },
     {
@@ -173,29 +124,11 @@
         "#e8dcc8",
         "#8f949b"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_late_afternoon_puresky",
-        "church_at_hvalsnes",
-        "happiness_cairn",
-        "megascans_icelandic_mossy_rock_formation",
-        "megascans_icelandic_moss_clusters",
-        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
-        "megascans_huge_icelandic_lava_cliff",
-        "megascans_icelandic_lava_outcrop",
-        "iceland_basalt_canyon",
-        "fingal_s_cave",
-        "moss_01",
-        "Moss002",
-        "Rock035",
-        "Snow012",
-        "dark_rock",
-        "dark_rock_02",
-        "lichen_rock",
-        "gravelly_sand",
-        "basalt_columns",
-        "waterfalls"
+        "Snow012"
       ]
     },
     {
@@ -212,30 +145,12 @@
         "#e6ebf1",
         "#34363a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "table_mountain_2_puresky",
-        "church_at_hvalsnes",
         "old_fishermans_house_iceland",
-        "point_reyes_shipwreck",
-        "happiness_cairn",
-        "megascans_icelandic_mossy_rock_formation",
-        "megascans_icelandic_moss_clusters",
-        "megascans_tundra_icelandic_rock_mossy_volcanic_large_05",
-        "megascans_huge_icelandic_lava_cliff",
-        "megascans_icelandic_lava_outcrop",
-        "iceland_basalt_canyon",
-        "fingal_s_cave",
-        "moss_01",
-        "Moss002",
-        "Rock035",
-        "dark_rock",
-        "dark_rock_02",
-        "lichen_rock",
-        "gravelly_sand",
-        "basalt_columns",
-        "waterfalls"
+        "point_reyes_shipwreck"
       ]
     }
   ],

@@ -1,5 +1,26 @@
 {
   "description": "A sandy path under coconut palms, next to a white beach and a clear, shallow sea.",
+  "common": {
+    "in_use": [],
+    "proposed": [
+      "canoe_outrigged",
+      "fishingboat_godot2000",
+      "realistic_palm_tree_2_free",
+      "plantcatalog_royal_palm",
+      "megascans_tropical_palm",
+      "plantcatalog_chinese_hibiscus",
+      "plantcatalog_frangipani_tree",
+      "bamboo_hut",
+      "megascans_thai_beach_rocks",
+      "megascans_coconut",
+      "coast_line_01",
+      "island_tree_02",
+      "Ground093A",
+      "aerial_sand",
+      "coast_sand_01",
+      "waves"
+    ]
+  },
   "looks": [
     {
       "id": "postcard_noon",
@@ -15,28 +36,12 @@
         "#cfe4ee",
         "#e8d9b0"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloofendal_48d_partly_cloudy_puresky",
-        "canoe_outrigged",
-        "fishingboat_godot2000",
         "vietnamese_hammock",
-        "free_surfboards_saritasa",
-        "realistic_palm_tree_2_free",
-        "plantcatalog_royal_palm",
-        "megascans_tropical_palm",
-        "plantcatalog_chinese_hibiscus",
-        "plantcatalog_frangipani_tree",
-        "bamboo_hut",
-        "megascans_thai_beach_rocks",
-        "megascans_coconut",
-        "coast_line_01",
-        "island_tree_02",
-        "Ground093A",
-        "aerial_sand",
-        "coast_sand_01",
-        "waves"
+        "free_surfboards_saritasa"
       ]
     },
     {
@@ -53,28 +58,12 @@
         "#f2b9b0",
         "#cfa99a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_dusk_2_puresky",
-        "canoe_outrigged",
-        "fishingboat_godot2000",
         "rustic_wooden_dock",
-        "realistic_palm_tree_2_free",
-        "plantcatalog_royal_palm",
-        "megascans_tropical_palm",
-        "plantcatalog_chinese_hibiscus",
-        "plantcatalog_frangipani_tree",
-        "bamboo_hut",
-        "atap_straw_house",
-        "megascans_thai_beach_rocks",
-        "megascans_coconut",
-        "coast_line_01",
-        "island_tree_02",
-        "Ground093A",
-        "aerial_sand",
-        "coast_sand_01",
-        "waves"
+        "atap_straw_house"
       ]
     },
     {
@@ -91,29 +80,13 @@
         "#d8dfe7",
         "#3f6b35"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "kloofendal_38d_partly_cloudy_puresky",
-        "canoe_outrigged",
-        "fishingboat_godot2000",
-        "realistic_palm_tree_2_free",
-        "plantcatalog_royal_palm",
         "tropical_plants_pack_m02p",
-        "megascans_tropical_palm",
         "megascans_taro",
-        "plantcatalog_chinese_hibiscus",
-        "plantcatalog_frangipani_tree",
-        "bamboo_hut",
-        "megascans_thai_beach_rocks",
-        "megascans_coconut",
-        "coast_rocks_01",
-        "coast_line_01",
-        "island_tree_02",
-        "Ground093A",
-        "aerial_sand",
-        "coast_sand_01",
-        "waves"
+        "coast_rocks_01"
       ]
     },
     {
@@ -130,29 +103,13 @@
         "#dfe5ee",
         "#5f9a4a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "table_mountain_1_puresky",
-        "canoe_outrigged",
-        "fishingboat_godot2000",
         "wooden_shack",
         "fishing_net",
-        "realistic_palm_tree_2_free",
-        "plantcatalog_royal_palm",
-        "megascans_tropical_palm",
-        "plantcatalog_chinese_hibiscus",
-        "plantcatalog_frangipani_tree",
-        "bamboo_hut",
-        "megascans_thai_beach_rocks",
-        "megascans_coconut",
         "coast_rocks_01",
-        "coast_line_01",
-        "island_tree_02",
-        "Ground093A",
-        "aerial_sand",
-        "coast_sand_01",
-        "waves",
         "rainbow"
       ]
     },
@@ -170,28 +127,12 @@
         "#f5b35a",
         "#7a5a4a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "belfast_sunset_puresky",
-        "canoe_outrigged",
-        "fishingboat_godot2000",
         "wooden_shack",
-        "realistic_palm_tree_2_free",
-        "plantcatalog_royal_palm",
-        "megascans_tropical_palm",
-        "plantcatalog_chinese_hibiscus",
-        "plantcatalog_frangipani_tree",
-        "bamboo_hut",
-        "megascans_thai_beach_rocks",
-        "megascans_coconut",
-        "coast_line_01",
-        "island_tree_02",
-        "modular_wooden_pier",
-        "Ground093A",
-        "aerial_sand",
-        "coast_sand_01",
-        "waves"
+        "modular_wooden_pier"
       ]
     },
     {
@@ -208,29 +149,13 @@
         "#e4ebf0",
         "#d8c99a"
       ],
-      "drawn": [],
+      "made": false,
       "in_use": [],
       "proposed": [
         "qwantani_morning_puresky",
-        "canoe_outrigged",
-        "fishingboat_godot2000",
         "rustic_wooden_dock",
         "vietnamese_hammock",
-        "realistic_palm_tree_2_free",
-        "plantcatalog_royal_palm",
-        "megascans_tropical_palm",
-        "plantcatalog_chinese_hibiscus",
-        "plantcatalog_frangipani_tree",
-        "bamboo_hut",
-        "atap_straw_house",
-        "megascans_thai_beach_rocks",
-        "megascans_coconut",
-        "coast_line_01",
-        "island_tree_02",
-        "Ground093A",
-        "aerial_sand",
-        "coast_sand_01",
-        "waves"
+        "atap_straw_house"
       ]
     }
   ],
