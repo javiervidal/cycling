@@ -55,7 +55,7 @@ Create the directory only when that subproject starts.
 python3 backgrounds/fetch_assets.py   # CC0 Poly Haven assets, Godot import and distant-tree impostors
 ```
 The avatars' GLB models (Meshy exports, the spin bike, the Quaternius clips) and their pictures are not in git: `python3 avatar/sync.py pull`
-downloads them from the `cycling-glb` R2 bucket. See [avatar/README.md](avatar/README.md#assets-not-in-git).
+downloads them from the `cycling-avatar` R2 bucket. See [avatar/README.md](avatar/README.md#assets-not-in-git).
 
 ### Environment Variables
 | Variable | Default | Use |
@@ -63,8 +63,8 @@ downloads them from the `cycling-glb` R2 bucket. See [avatar/README.md](avatar/R
 | `GODOT_BIN` | `/Applications/Godot.app/Contents/MacOS/Godot` | Godot executable used by the render scripts |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | none | Cloudflare R2 bucket for the music audio (`music/sync.py`); can also go in the git-ignored `music/r2.env` |
 | `SKETCHFAB_API_TOKEN` | none | Account that downloads the Sketchfab models (`backgrounds/sketchfab.py`); can also go in the git-ignored `backgrounds/sketchfab.env` |
-| `GLB_BUCKET` | `cycling-glb` | R2 bucket for the avatars' GLB models and pictures (`avatar/sync.py`, with the same credentials) |
-| `VIDEO_BUCKET` | `cycling-videos` | R2 bucket for the backgrounds of the workouts (`backgrounds/r2.py`, with the same credentials) |
+| `GLB_BUCKET` | `cycling-avatar` | R2 bucket for the avatars' GLB models and pictures (`avatar/sync.py`, with the same credentials) |
+| `VIDEO_BUCKET` | `cycling-backgrounds` | R2 bucket for the backgrounds of the workouts (`backgrounds/r2.py`, with the same credentials) |
 
 ### Local Services and Dependencies
 - Studio: `python3 studio/serve.py`, port 8766 (`studio` in `.claude/launch.json`). Local only; it needs internet just to add books and to upload songs to R2.
@@ -118,7 +118,7 @@ python3 script/check.py <workout> [--track "Track 2"] [--prompt es]   # rules an
 
 ### Avatar models
 ```bash
-python3 avatar/sync.py         # new or changed GLBs and pictures -> cycling-glb bucket, versions in avatar/glb.json
+python3 avatar/sync.py         # new or changed GLBs and pictures -> cycling-avatar bucket, versions in avatar/glb.json
 python3 avatar/sync.py pull    # download the files missing here
 python3 avatar/render_intro.py # video that presents the instructors, drawn in the browser -> avatar/out/intro/instructors.mp4
 ```

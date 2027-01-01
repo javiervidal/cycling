@@ -3,8 +3,8 @@
 
 Every *.glb under avatar/assets/ (Meshy models, the spin bike, the Quaternius clips) is git-ignored, and so is the picture of
 each avatar that Meshy made its model from: assets/reference/<id>.png, .jpg or .webp, where <id> is an avatar of
-characters/. The style picture of the cast, assets/reference/cast_style.png, goes too (it is also in git). Other pictures in
-reference/ (third-party ones) stay out of the bucket. This script uploads the files that are new or changed to the bucket,
+characters/. The other pictures in reference/ stay out of the bucket: the style picture of the cast, cast_style.png, is in
+git, and the rest are third-party ones. This script uploads the files that are new or changed to the bucket,
 at their path inside avatar/assets/ (meshy/ken.glb, reference/leo.png), and records the sha256 and size of each in glb.json,
 which is in git: it says which version of every file goes with each commit. `pull` downloads the ones missing here, e.g. on
 a new machine.
@@ -17,7 +17,7 @@ Examples:
   python3 avatar/sync.py status        # local files, glb.json and the bucket
 
 Credentials: the same as music/sync.py (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, in the environment or
-in the git-ignored music/r2.env). The bucket is GLB_BUCKET, cycling-glb by default.
+in the git-ignored music/r2.env). The bucket is GLB_BUCKET, cycling-avatar by default.
 """
 from __future__ import annotations
 
@@ -33,9 +33,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 ASSETS = ROOT / "assets"
 MANIFEST = ROOT / "glb.json"
-BUCKET = os.environ.get("GLB_BUCKET", "cycling-glb")
+BUCKET = os.environ.get("GLB_BUCKET", "cycling-avatar")
 CONTENT_TYPES = {".glb": "model/gltf-binary", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}
-STYLE_PICTURE = "reference/cast_style.png"
 
 
 def music_sync():
@@ -61,12 +60,10 @@ def sha256(path: pathlib.Path) -> str:
 
 
 def local_files() -> dict[str, pathlib.Path]:
-    """Every GLB under avatar/assets/, the picture of each avatar and the style picture, by its path from there: its key in
-    the bucket."""
+    """Every GLB under avatar/assets/ and the picture of each avatar, by its path from there: its key in the bucket."""
     avatars = {p.stem for p in (ROOT / "characters").glob("*.json")}
     files = [p for p in ASSETS.rglob("*.glb") if p.is_file()]
     files += [p for p in (ASSETS / "reference").glob("*") if p.suffix in CONTENT_TYPES and p.stem in avatars]
-    files += [p for p in [ASSETS / STYLE_PICTURE] if p.is_file()]
     return {p.relative_to(ASSETS).as_posix(): p for p in sorted(files)}
 
 

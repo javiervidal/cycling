@@ -83,10 +83,10 @@ The gestures, chosen but not made yet. Each one always means the same, with one 
 
 ## Assets (not in git)
 
-No GLB is in git (`*.glb` in `.gitignore`), nor the pictures of the avatars: they are in the `cycling-glb` R2 bucket, at
+No GLB is in git (`*.glb` in `.gitignore`), nor the pictures of the avatars: they are in the `cycling-avatar` R2 bucket, at
 their path inside `assets/` (`meshy/ken.glb`, `reference/leo.png`), and `glb.json` records the sha256 and size of each, so
-every commit says which version of each model and picture it uses. The bucket gets every GLB, the picture of each avatar
-of `characters/` (`reference/<id>.*`) and `cast_style.png` (which is also in git); the third-party pictures of `reference/`
+every commit says which version of each model and picture it uses. The bucket gets every GLB and the picture of each avatar
+of `characters/` (`reference/<id>.*`); `cast_style.png`, which is in git, and the third-party pictures of `reference/`
 stay out. After saving or changing a model or a picture, upload it; on a new machine, download them:
 
 ```bash

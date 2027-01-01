@@ -48,7 +48,7 @@ Godot writes a temporary AVI, about 0.5 GB per minute, that cannot be over 4 GB:
 
 ### In R2
 
-The videos of a workout are about 13 GB, so they are not in git: they go to the `cycling-videos` bucket (or `VIDEO_BUCKET`), as
+The videos of a workout are about 13 GB, so they are not in git: they go to the `cycling-backgrounds` bucket (or `VIDEO_BUCKET`), as
 `<workout>/backgrounds/<nn>_<track>.mp4`.
 
 ```bash

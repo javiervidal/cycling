@@ -1,0 +1,42 @@
+{
+  "beginner_norway_fjords_electronic_zoe/backgrounds/01_warm_up.mp4": {
+    "sha256": "a63fea1d9dcd0eb215cd221598fdc7f1d16fd3231a624f50e3f1833a9848a91a",
+    "bytes": 2121231902,
+    "config": "d01d8dbaff7e152c"
+  },
+  "beginner_norway_fjords_electronic_zoe/backgrounds/02_track_1.mp4": {
+    "sha256": "bb3a981f931e183cfc7e99af65bef93da240edea8c79ab2cfd73e1d79f8a539a",
+    "bytes": 1907805542,
+    "config": "8c2e0108817e42e0"
+  },
+  "beginner_norway_fjords_electronic_zoe/backgrounds/03_track_2.mp4": {
+    "sha256": "7e4d6ab202e267b2721eabb866a32c305a9bf2370c89c216855ae90e01855ad2",
+    "bytes": 1935185332,
+    "config": "456587f806343825"
+  },
+  "beginner_norway_fjords_electronic_zoe/backgrounds/04_recovery.mp4": {
+    "sha256": "7cd0d6cfff32fa9ffc0e9dd64423669dfe6d32810e2942fac72b12f14a7a31e0",
+    "bytes": 830439648,
+    "config": "73ec327c41695eb0"
+  },
+  "beginner_norway_fjords_electronic_zoe/backgrounds/05_track_3.mp4": {
+    "sha256": "c94fedd91b206edd83fab85669785bb65ffc41f61aced1d62499adb1f7880b8a",
+    "bytes": 1866733921,
+    "config": "9c9c77bef878c560"
+  },
+  "beginner_norway_fjords_electronic_zoe/backgrounds/06_track_4.mp4": {
+    "sha256": "1a29038dee1d84cb7c57d0be90f026d9a483bbeaabf657ac4b7dada7937edd43",
+    "bytes": 1613260002,
+    "config": "84ccc675c9a07a00"
+  },
+  "beginner_norway_fjords_electronic_zoe/backgrounds/07_track_5.mp4": {
+    "sha256": "dd1988e3a04d7b28911f8063ffe02a668745775d35433d828d9ed83d2fd06a7b",
+    "bytes": 1619022012,
+    "config": "66a7591b4e061075"
+  },
+  "beginner_norway_fjords_electronic_zoe/backgrounds/08_cool_down.mp4": {
+    "sha256": "35008767db25cf28103b2124891000d79598987952717bc82b76a26647f32a95",
+    "bytes": 1943705417,
+    "config": "d084074254ab70d9"
+  }
+}

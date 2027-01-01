@@ -11,7 +11,7 @@ Examples:
   python3 backgrounds/r2.py pull beginner_norway_fjords_electronic_zoe              # download the ones missing here
   python3 backgrounds/r2.py status [<workout>]                                      # what is here and in the bucket
 
-Credentials: the same as music/sync.py (music/r2.env). The bucket is VIDEO_BUCKET, cycling-videos by default.
+Credentials: the same as music/sync.py (music/r2.env). The bucket is VIDEO_BUCKET, cycling-backgrounds by default.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def bucket():
     spec = importlib.util.spec_from_file_location("music_sync", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.Bucket(os.environ.get("VIDEO_BUCKET", "cycling-videos"))
+    return module.Bucket(os.environ.get("VIDEO_BUCKET", "cycling-backgrounds"))
 
 
 def load() -> dict:
